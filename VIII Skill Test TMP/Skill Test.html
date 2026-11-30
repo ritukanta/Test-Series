@@ -1,0 +1,2064 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Computer Skill Test - 5 Full-Length Mock Tests</title>
+<style>
+  :root {
+    --primary: #1e4e79;
+    --primary-dark: #15395a;
+    --primary-light: #e8f1f8;
+    --accent: #2b6cb0;
+    --bg: #f3f6fa;
+    --surface: #ffffff;
+    --border: #d0d9e4;
+    --text: #1e293b;
+    --text-muted: #526071;
+    --green: #2e7d32;
+    --green-bg: #e8f5e9;
+    --red: #c62828;
+    --red-bg: #ffebee;
+    --purple: #6a1b9a;
+    --purple-bg: #f3e5f5;
+    --amber: #b45309;
+    --amber-bg: #fef3c7;
+    --gray-btn: #e2e8f0;
+    --header-h: 54px;
+    --subbar-h: 42px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    height: 100%;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  button {
+    font-family: inherit;
+    cursor: pointer;
+    border: none;
+    border-radius: 4px;
+    font-size: 13px;
+    font-weight: 600;
+    transition: background-color 0.15s, border-color 0.15s, opacity 0.15s;
+  }
+  button:disabled { opacity: 0.45; cursor: not-allowed; }
+
+  .hidden { display: none !important; }
+
+  /* ==================== LANDING / HUB VIEW ==================== */
+  .portal-header {
+    background: var(--primary);
+    color: #fff;
+    padding: 16px 24px;
+    border-bottom: 3px solid #0f2c47;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .portal-brand { display: flex; align-items: center; gap: 12px; }
+  .portal-logo {
+    width: 38px; height: 38px; border-radius: 6px;
+    background: #fff; color: var(--primary);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 800; font-size: 16px; letter-spacing: -0.5px;
+  }
+  .portal-title h1 { font-size: 18px; font-weight: 700; line-height: 1.2; }
+  .portal-title p { font-size: 12px; color: #cfe2f3; margin-top: 2px; }
+
+  .portal-container {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 24px 16px 48px;
+  }
+
+  .summary-strip {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 16px 20px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 14px;
+    margin-bottom: 22px;
+  }
+  .summary-stat { border-left: 3px solid var(--primary); padding-left: 12px; }
+  .summary-stat .label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.4px; color: var(--text-muted); font-weight: 600; }
+  .summary-stat .val { font-size: 16px; font-weight: 700; color: var(--text); margin-top: 2px; }
+
+  .hub-toolbar {
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 10px; margin-bottom: 14px;
+  }
+  .hub-toolbar h2 { font-size: 16px; font-weight: 700; color: var(--primary-dark); }
+
+  .mock-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 16px;
+  }
+  .mock-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .mock-card-head {
+    background: var(--primary-light);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .mock-card-head h3 { font-size: 15px; font-weight: 700; color: var(--primary-dark); }
+  .mock-card-sub { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+  .mock-card-body { padding: 14px 16px; flex: 1; display: flex; flex-direction: column; gap: 10px; }
+  .section-pills { display: flex; flex-direction: column; gap: 6px; font-size: 12.5px; }
+  .section-pill {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 6px 10px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 4px;
+  }
+  .section-pill span:first-child { font-weight: 600; color: var(--text); }
+  .section-pill span:last-child { color: var(--text-muted); font-size: 12px; }
+
+  .saved-score-box {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 4px;
+    padding: 8px 10px;
+    font-size: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .mock-card-foot {
+    padding: 12px 16px;
+    border-top: 1px solid var(--border);
+    background: #fafbfd;
+    display: flex;
+    gap: 8px;
+  }
+
+  .badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .badge-pass { background: var(--green-bg); color: var(--green); border: 1px solid #a5d6a7; }
+  .badge-fail { background: var(--red-bg); color: var(--red); border: 1px solid #ef9a9a; }
+  .badge-new { background: #e2e8f0; color: #475569; }
+  .badge-topic { background: var(--primary-light); color: var(--primary-dark); border: 1px solid #bcd4ea; }
+
+  .btn-primary { background: var(--primary); color: #fff; padding: 8px 14px; }
+  .btn-primary:hover:not(:disabled) { background: var(--primary-dark); }
+  .btn-success { background: var(--green); color: #fff; padding: 8px 14px; }
+  .btn-success:hover:not(:disabled) { background: #1b5e20; }
+  .btn-outline { background: #fff; color: var(--text); border: 1px solid #b8c4d4; padding: 7px 13px; }
+  .btn-outline:hover:not(:disabled) { background: #f1f5f9; }
+  .btn-purple { background: var(--purple); color: #fff; padding: 8px 14px; }
+  .btn-purple:hover:not(:disabled) { background: #4a148c; }
+  .btn-danger { background: var(--red); color: #fff; padding: 8px 14px; }
+  .btn-danger:hover:not(:disabled) { background: #991b1b; }
+  .btn-amber { background: #d97706; color: #fff; padding: 7px 12px; }
+  .btn-amber:hover:not(:disabled) { background: #b45309; }
+  .btn-sm { padding: 5px 10px; font-size: 12px; }
+  .flex-1 { flex: 1; }
+
+  /* ==================== INSTRUCTIONS VIEW ==================== */
+  .inst-card {
+    max-width: 900px;
+    margin: 24px auto;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  .inst-header {
+    background: var(--primary-light);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 20px;
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+  }
+  .inst-header h2 { font-size: 17px; color: var(--primary-dark); }
+  .inst-body { padding: 20px; display: flex; flex-direction: column; gap: 16px; }
+  .inst-section h3 {
+    font-size: 14px; font-weight: 700; color: var(--primary-dark);
+    margin-bottom: 8px; padding-bottom: 4px; border-bottom: 1px solid #e2e8f0;
+  }
+  .inst-list { padding-left: 20px; display: flex; flex-direction: column; gap: 6px; font-size: 13.5px; }
+  .inst-table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 6px; }
+  .inst-table th, .inst-table td {
+    border: 1px solid var(--border); padding: 8px 10px; text-align: left;
+  }
+  .inst-table th { background: #f1f5f9; font-weight: 700; color: var(--primary-dark); }
+  .legend-inline { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 6px; }
+  .legend-chip { display: flex; align-items: center; gap: 6px; font-size: 12.5px; }
+  .pal-dot {
+    width: 24px; height: 22px; border-radius: 3px;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 700; position: relative;
+  }
+  .st-not-visited { background: #e2e8f0; color: #334155; border: 1px solid #cbd5e1; }
+  .st-not-answered { background: #d32f2f; color: #fff; }
+  .st-answered { background: #2e7d32; color: #fff; }
+  .st-review { background: #6a1b9a; color: #fff; }
+  .st-ans-review { background: #6a1b9a; color: #fff; }
+  .st-ans-review::after {
+    content: ""; position: absolute; right: 2px; bottom: 2px;
+    width: 7px; height: 7px; border-radius: 50%; background: #4ade80; border: 1px solid #fff;
+  }
+
+  .inst-footer {
+    padding: 16px 20px;
+    background: #f8fafc;
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .consent-label {
+    display: flex; align-items: flex-start; gap: 8px;
+    font-size: 13px; font-weight: 600; cursor: pointer;
+  }
+  .consent-label input { margin-top: 3px; width: 16px; height: 16px; }
+  .inst-actions { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+  /* ==================== EXAM INTERFACE (TCS / EDUQUITY) ==================== */
+  #exam-view {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: var(--bg);
+  }
+  .exam-topbar {
+    height: var(--header-h);
+    background: var(--primary);
+    color: #fff;
+    padding: 0 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-shrink: 0;
+  }
+  .exam-topbar-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+  .exam-name { font-size: 15px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .exam-topbar-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+
+  .timer-box {
+    background: #0f2c47;
+    border: 1px solid #3b6f9c;
+    border-radius: 4px;
+    padding: 5px 12px;
+    font-size: 14px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .timer-box.warn { background: #92400e; border-color: #f59e0b; }
+  .timer-box.danger { background: #991b1b; border-color: #f87171; }
+
+  .top-ctrl-btn {
+    background: rgba(255,255,255,0.14);
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.3);
+    padding: 5px 10px;
+    font-size: 12px;
+    border-radius: 4px;
+  }
+  .top-ctrl-btn:hover { background: rgba(255,255,255,0.25); }
+
+  .section-bar {
+    height: var(--subbar-h);
+    background: #eaf0f6;
+    border-bottom: 1px solid var(--border);
+    padding: 0 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-shrink: 0;
+    overflow-x: auto;
+  }
+  .sec-tabs { display: flex; align-items: center; gap: 6px; }
+  .sec-tab {
+    padding: 5px 12px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 600;
+    border: 1px solid #c5d2e0;
+    background: #fff;
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+  .sec-tab.active { background: var(--accent); color: #fff; border-color: var(--primary-dark); }
+  .sec-tab.done { background: var(--green-bg); color: var(--green); border-color: #a5d6a7; }
+  .sec-tab.locked { background: #e2e8f0; color: #64748b; }
+
+  .exam-body {
+    flex: 1;
+    display: flex;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  /* Left Main Workspace */
+  .exam-main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+    background: var(--surface);
+  }
+  .q-meta-bar {
+    padding: 10px 18px;
+    border-bottom: 1px solid var(--border);
+    background: #fafbfd;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+  .q-number-label { font-size: 14px; font-weight: 700; color: var(--primary-dark); }
+  .q-marks-label { font-size: 12px; color: var(--text-muted); font-weight: 600; }
+
+  .q-scroll-area {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px 22px;
+    min-height: 0;
+  }
+  .q-text {
+    font-size: 15.5px;
+    font-weight: 600;
+    color: #0f172a;
+    margin-bottom: 18px;
+    line-height: 1.55;
+  }
+  .options-list { display: flex; flex-direction: column; gap: 10px; max-width: 780px; }
+  .option-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 11px 14px;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    background: #fff;
+    cursor: pointer;
+    transition: border-color 0.12s, background-color 0.12s;
+  }
+  .option-item:hover { background: #f8fafc; border-color: #94a3b8; }
+  .option-item.selected { background: var(--primary-light); border-color: var(--accent); }
+  .option-item input[type="radio"] {
+    margin-top: 3px; width: 16px; height: 16px; accent-color: var(--primary); flex-shrink: 0;
+  }
+  .option-letter { font-weight: 700; color: var(--primary-dark); margin-right: 4px; }
+  .option-text { font-size: 14px; color: var(--text); }
+
+  /* Pinned Bottom Bar */
+  .exam-bottom-bar {
+    padding: 10px 18px;
+    border-top: 1px solid var(--border);
+    background: #f4f7fb;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+  .bottom-left-btns, .bottom-right-btns { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+  /* Right Sidebar (Palette for MCQ / Live Stats for Typing) */
+  .exam-sidebar {
+    width: 268px;
+    flex-shrink: 0;
+    border-left: 1px solid var(--border);
+    background: #f8fafc;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+  .sidebar-profile {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border);
+    background: #eef4fa;
+    display: flex; align-items: center; gap: 10px;
+    flex-shrink: 0;
+  }
+  .avatar-circle {
+    width: 34px; height: 34px; border-radius: 50%;
+    background: var(--primary); color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 13px; flex-shrink: 0;
+  }
+  .profile-info .pname { font-size: 13px; font-weight: 700; color: var(--primary-dark); }
+  .profile-info .psub { font-size: 11px; color: var(--text-muted); }
+
+  .palette-legend {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    font-size: 11.5px;
+    flex-shrink: 0;
+  }
+  .pal-leg-item { display: flex; align-items: center; gap: 6px; }
+  .pal-leg-item.full { grid-column: 1 / -1; }
+
+  .palette-head {
+    padding: 7px 12px;
+    background: var(--primary);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .palette-scroll {
+    flex: 1;
+    overflow-y: auto;
+    padding: 12px;
+    min-height: 0;
+  }
+  .palette-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+  }
+  .pal-btn {
+    height: 34px;
+    border-radius: 4px;
+    font-size: 13px;
+    font-weight: 700;
+    position: relative;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .pal-btn.current { outline: 2px solid #0f172a; outline-offset: 1px; }
+
+  .sidebar-footer {
+    padding: 10px 12px;
+    border-top: 1px solid var(--border);
+    background: #eef2f7;
+    flex-shrink: 0;
+  }
+  .sidebar-footer button { width: 100%; }
+
+  /* ==================== TYPING SECTION LAYOUT ==================== */
+  .typing-workspace {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 14px 18px;
+    gap: 12px;
+    min-height: 0;
+    overflow: hidden;
+  }
+  .passage-box {
+    flex: 1.08;
+    min-height: 150px;
+    overflow-y: auto;
+    background: #fbfcfe;
+    border: 1px solid #cbd5e1;
+    border-radius: 5px;
+    padding: 14px 18px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 15.5px;
+    line-height: 1.75;
+    color: #1e293b;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  .passage-title {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--primary-dark);
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    margin-bottom: 10px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid #e2e8f0;
+  }
+  .passage-para { margin-bottom: 12px; }
+  .passage-para:last-child { margin-bottom: 0; }
+  .p-word { padding: 1px 2px; border-radius: 3px; }
+  .p-word.current-word { background: #dbeafe; color: #1e3a8a; font-weight: 700; }
+  .p-word.typed-word { color: #64748b; }
+
+  .typing-input-wrap {
+    flex: 0.92;
+    min-height: 130px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .typing-input-label {
+    font-size: 12px; font-weight: 700; color: var(--primary-dark);
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .typing-textarea {
+    flex: 1;
+    width: 100%;
+    resize: none;
+    padding: 12px 14px;
+    border: 2px solid #94a3b8;
+    border-radius: 5px;
+    font-family: "Segoe UI", Roboto, Arial, sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    color: #0f172a;
+    background: #fff;
+    outline: none;
+  }
+  .typing-textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(43,108,176,0.12); }
+
+  /* Right Sidebar Typing Stats */
+  .stats-scroll {
+    flex: 1;
+    overflow-y: auto;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .stat-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    padding: 9px 11px;
+  }
+  .stat-card .sc-label { font-size: 11px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.3px; }
+  .stat-card .sc-val { font-size: 18px; font-weight: 700; color: var(--primary-dark); margin-top: 2px; font-variant-numeric: tabular-nums; }
+  .stat-card .sc-sub { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+  .stat-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .prog-track {
+    height: 7px; background: #e2e8f0; border-radius: 4px; overflow: hidden; margin-top: 6px;
+  }
+  .prog-fill { height: 100%; background: var(--accent); width: 0%; transition: width 0.2s; }
+
+  /* ==================== RESULTS & ANALYSIS VIEW ==================== */
+  .results-container {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 24px 16px 56px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .score-banner {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-top: 4px solid var(--primary);
+    border-radius: 6px;
+    padding: 20px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  .score-banner.passed { border-top-color: var(--green); }
+  .score-banner.failed { border-top-color: var(--red); }
+  .score-big { font-size: 32px; font-weight: 800; color: var(--primary-dark); line-height: 1.1; }
+  .score-meta { font-size: 13px; color: var(--text-muted); margin-top: 4px; }
+
+  .sec-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 14px;
+  }
+  .res-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 16px;
+  }
+  .res-card h3 {
+    font-size: 14px; font-weight: 700; color: var(--primary-dark);
+    padding-bottom: 8px; border-bottom: 1px solid #e2e8f0; margin-bottom: 10px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .kv-row {
+    display: flex; justify-content: space-between; font-size: 13px;
+    padding: 4px 0; border-bottom: 1px dashed #eef2f6;
+  }
+  .kv-row:last-child { border-bottom: none; }
+  .kv-row span:first-child { color: var(--text-muted); }
+  .kv-row span:last-child { font-weight: 600; color: var(--text); }
+
+  .solution-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--red);
+    border-radius: 5px;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+  }
+  .solution-item.unattempted { border-left-color: #64748b; }
+  .sol-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+  .sol-q { font-size: 14px; font-weight: 600; color: #0f172a; margin-bottom: 10px; }
+  .sol-ans-grid { display: flex; flex-wrap: wrap; gap: 12px; font-size: 13px; margin-bottom: 8px; }
+  .sol-box { padding: 5px 10px; border-radius: 4px; font-weight: 600; }
+  .sol-yours { background: var(--red-bg); color: var(--red); }
+  .sol-correct { background: var(--green-bg); color: var(--green); }
+  .sol-unatt { background: #f1f5f9; color: #475569; }
+  .sol-exp {
+    font-size: 13px; color: #334155; background: #f8fafc;
+    border: 1px solid #e2e8f0; border-radius: 4px; padding: 8px 12px;
+  }
+
+  /* ==================== OVERLAYS / MODALS / TOAST ==================== */
+  .overlay {
+    position: fixed; inset: 0;
+    background: rgba(15, 23, 42, 0.55);
+    display: flex; align-items: center; justify-content: center;
+    z-index: 1000; padding: 16px;
+  }
+  .pause-overlay {
+    background: #f1f5f9;
+    z-index: 1100;
+  }
+  .modal-box {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    width: 100%;
+    max-width: 460px;
+    overflow: hidden;
+    box-shadow: 0 12px 32px rgba(15,23,42,0.18);
+  }
+  .modal-head {
+    background: var(--primary);
+    color: #fff;
+    padding: 12px 16px;
+    font-size: 15px;
+    font-weight: 700;
+  }
+  .modal-body { padding: 16px; font-size: 13.5px; color: var(--text); }
+  .modal-foot {
+    padding: 12px 16px;
+    background: #f8fafc;
+    border-top: 1px solid var(--border);
+    display: flex; justify-content: flex-end; gap: 8px;
+  }
+
+  .toast {
+    position: fixed;
+    bottom: 64px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #1e293b;
+    color: #fff;
+    padding: 8px 16px;
+    border-radius: 4px;
+    font-size: 12.5px;
+    font-weight: 600;
+    z-index: 1200;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  }
+
+  /* Mobile Responsive: Hide Right Question Palette on Mobile as Required */
+  .mobile-typing-strip { display: none; }
+  @media (max-width: 768px) {
+    .exam-sidebar { display: none !important; }
+    .exam-name { font-size: 13px; }
+    .top-ctrl-btn { padding: 4px 7px; font-size: 11px; }
+    .timer-box { padding: 4px 8px; font-size: 12.5px; }
+    .q-scroll-area { padding: 14px; }
+    .exam-bottom-bar { padding: 8px 12px; }
+    .mobile-typing-strip {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      background: #eef4fa;
+      border-bottom: 1px solid var(--border);
+      padding: 6px 12px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--primary-dark);
+      flex-shrink: 0;
+    }
+  }
+
+  @media print {
+    .no-print { display: none !important; }
+    body { background: #fff; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ==================== 1. MAIN HUB VIEW ==================== -->
+<div id="hub-view">
+  <header class="portal-header">
+    <div class="portal-brand">
+      <div class="portal-logo">CST</div>
+      <div class="portal-title">
+        <h1>Computer Skill Test - Mock Examination Portal</h1>
+        <p>5 Full-Length Practical Mock Tests | TCS / Eduquity Exam Interface</p>
+      </div>
+    </div>
+    <div>
+      <button type="button" class="top-ctrl-btn" id="btn-clear-all-history">Clear Saved History</button>
+    </div>
+  </header>
+
+  <main class="portal-container">
+    <div class="summary-strip">
+      <div class="summary-stat">
+        <div class="label">Total Mock Tests</div>
+        <div class="val">5 Full-Length Mocks</div>
+      </div>
+      <div class="summary-stat">
+        <div class="label">Maximum Marks</div>
+        <div class="val">50 Marks / Mock</div>
+      </div>
+      <div class="summary-stat">
+        <div class="label">Total Duration</div>
+        <div class="val">60 Min (30+15+15)</div>
+      </div>
+      <div class="summary-stat">
+        <div class="label">Passing Criteria</div>
+        <div class="val">20 / 50 (40%)</div>
+      </div>
+      <div class="summary-stat">
+        <div class="label">Completed Mocks</div>
+        <div class="val" id="hub-completed-count">0 / 5</div>
+      </div>
+    </div>
+
+    <div class="hub-toolbar">
+      <h2>Select a Mock Test to Begin</h2>
+      <span style="font-size:12.5px; color:var(--text-muted);">Sections unlock sequentially: Practical MCQs &rarr; Typing Test I &rarr; Typing Test II</span>
+    </div>
+
+    <div class="mock-grid" id="mock-cards-grid"></div>
+  </main>
+</div>
+
+<!-- ==================== 2. PRE-TEST INSTRUCTIONS VIEW ==================== -->
+<div id="instructions-view" class="hidden">
+  <header class="portal-header">
+    <div class="portal-brand">
+      <div class="portal-logo">CST</div>
+      <div class="portal-title">
+        <h1 id="inst-mock-title">Mock Test 1 - Instructions</h1>
+        <p>Please read all instructions carefully before starting the test</p>
+      </div>
+    </div>
+    <button type="button" class="top-ctrl-btn" id="btn-inst-back">Back to Portal</button>
+  </header>
+
+  <div class="inst-card">
+    <div class="inst-header">
+      <h2>Examination Pattern &amp; General Instructions</h2>
+      <span class="badge badge-topic">50 Marks | 60 Minutes | Passing: 20/50</span>
+    </div>
+    <div class="inst-body">
+      <div class="inst-section">
+        <h3>1. Sequential Test Structure</h3>
+        <table class="inst-table">
+          <thead>
+            <tr>
+              <th>Order</th>
+              <th>Section</th>
+              <th>Details</th>
+              <th>Duration</th>
+              <th>Max Marks</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Section 1</strong></td>
+              <td>Practical MCQs</td>
+              <td>20 Questions (MS Word, Excel, PowerPoint, Windows, Internet)</td>
+              <td>30 Minutes</td>
+              <td>20 Marks (+1 / 0)</td>
+            </tr>
+            <tr>
+              <td><strong>Section 2</strong></td>
+              <td>Typing Test Paragraph I</td>
+              <td>~600+ Words Story (40 WPM Target; Copy &amp; Paste Disabled)</td>
+              <td>15 Minutes</td>
+              <td>15 Marks</td>
+            </tr>
+            <tr>
+              <td><strong>Section 3</strong></td>
+              <td>Typing Test Paragraph II</td>
+              <td>~600+ Words Story (40 WPM Target; Copy &amp; Paste Disabled)</td>
+              <td>15 Minutes</td>
+              <td>15 Marks</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="inst-section">
+        <h3>2. Important Rules &amp; Navigation</h3>
+        <ul class="inst-list">
+          <li>Sections open <strong>strictly in order (1 &rarr; 2 &rarr; 3)</strong>. Once a section is submitted or its timer expires, you automatically proceed to the next section and cannot return.</li>
+          <li>In Section 1 (MCQs), question order stays fixed (1 to 20), while the four options are randomized on every attempt. Selecting an option does not auto-advance or reveal correctness during the test.</li>
+          <li>The test enters <strong>Fullscreen Mode</strong> automatically when you click Begin. You may use the <strong>Exit Fullscreen</strong> or <strong>Pause</strong> button in the top bar whenever needed.</li>
+          <li>Your score and detailed analysis are displayed <strong>only after submitting Section 3</strong> and are saved automatically in your browser's <code>localStorage</code>.</li>
+          <li>Solutions are provided <strong>only for Incorrect and Un-attempted MCQs</strong> upon final submission.</li>
+        </ul>
+      </div>
+
+      <div class="inst-section">
+        <h3>3. Question Palette Color Legend (Section 1)</h3>
+        <div class="legend-inline">
+          <div class="legend-chip"><span class="pal-dot st-not-visited">1</span> Not Visited</div>
+          <div class="legend-chip"><span class="pal-dot st-not-answered">2</span> Not Answered</div>
+          <div class="legend-chip"><span class="pal-dot st-answered">3</span> Answered</div>
+          <div class="legend-chip"><span class="pal-dot st-review">4</span> Marked for Review</div>
+          <div class="legend-chip"><span class="pal-dot st-ans-review">5</span> Answered &amp; Marked</div>
+        </div>
+      </div>
+
+      <div class="inst-section">
+        <h3>4. Typing Test Marking Scheme (15 Marks Each | Passing Total: 20 / 50)</h3>
+        <ul class="inst-list">
+          <li><strong>Speed Marks (Max 10 Marks):</strong> Calculated proportionally up to the 40 WPM benchmark: <code>min(10, (Net WPM / 40) &times; 10)</code>.</li>
+          <li><strong>Accuracy Marks (Max 5 Marks):</strong> Based on word accuracy, weighted smoothly up to 150 typed words: <code>min(1, Words Typed / 150) &times; (Accuracy % / 100) &times; 5</code>.</li>
+          <li><strong>Net WPM Formula:</strong> <code>Correct Words / Effective Time (Minutes)</code>, where Effective Time is 15 minutes (or actual elapsed minutes if all passage words are completed early).</li>
+          <li><strong>Passing Criteria:</strong> A combined total of <strong>20.00 / 50 (40%)</strong> or higher across all three sections is required to pass.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="inst-footer">
+      <label class="consent-label">
+        <input type="checkbox" id="inst-agree-check">
+        <span>I have read and understood all instructions, sequential section rules, and the typing marking scheme.</span>
+      </label>
+      <div class="inst-actions">
+        <button type="button" class="btn-outline" id="btn-inst-cancel">Return to Mock List</button>
+        <button type="button" class="btn-primary" id="btn-begin-mock" disabled>Begin Mock Test (Enter Fullscreen)</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== 3. ACTIVE EXAM VIEW ==================== -->
+<div id="exam-view" class="hidden">
+  <div class="exam-topbar">
+    <div class="exam-topbar-left">
+      <div class="exam-name" id="exam-title-bar">Mock Test 1 - Computer Skill Test</div>
+    </div>
+    <div class="exam-topbar-right">
+      <div class="timer-box" id="exam-timer-box">
+        <span>Time Left:</span>
+        <span id="exam-timer-text">30:00</span>
+      </div>
+      <button type="button" class="top-ctrl-btn" id="btn-pause">Pause</button>
+      <button type="button" class="top-ctrl-btn" id="btn-fullscreen">Exit Fullscreen</button>
+    </div>
+  </div>
+
+  <div class="section-bar">
+    <div class="sec-tabs">
+      <div class="sec-tab active" id="tab-sec-1">1. Practical MCQs (30m | 20M)</div>
+      <div class="sec-tab locked" id="tab-sec-2">2. Typing Test I (15m | 15M)</div>
+      <div class="sec-tab locked" id="tab-sec-3">3. Typing Test II (15m | 15M)</div>
+    </div>
+    <div style="font-size:12px; font-weight:600; color:var(--primary-dark); white-space:nowrap;" id="sec-status-note">Section 1 of 3</div>
+  </div>
+
+  <!-- Mobile compact typing stats bar (visible only on mobile during typing sections) -->
+  <div class="mobile-typing-strip hidden" id="mobile-typing-strip">
+    <span>Words: <strong id="m-stat-words">0</strong></span>
+    <span>Keys: <strong id="m-stat-keys">0</strong></span>
+    <span>Net WPM: <strong id="m-stat-wpm">0</strong></span>
+    <span>Acc: <strong id="m-stat-acc">100%</strong></span>
+  </div>
+
+  <div class="exam-body">
+    <!-- LEFT MAIN WORKSPACE -->
+    <div class="exam-main">
+      <!-- MCQ WORKSPACE -->
+      <div id="mcq-workspace" style="display:flex; flex-direction:column; flex:1; min-height:0;">
+        <div class="q-meta-bar">
+          <div style="display:flex; align-items:center; gap:10px;">
+            <span class="q-number-label" id="mcq-q-num">Question No. 1 of 20</span>
+            <span class="badge badge-topic" id="mcq-q-topic">MS Word</span>
+          </div>
+          <span class="q-marks-label">Marks: +1.0 | Negative: 0</span>
+        </div>
+
+        <div class="q-scroll-area">
+          <div class="q-text" id="mcq-q-text"></div>
+          <div class="options-list" id="mcq-options-list"></div>
+        </div>
+
+        <div class="exam-bottom-bar">
+          <div class="bottom-left-btns">
+            <button type="button" class="btn-outline" id="btn-mcq-prev">Previous</button>
+            <button type="button" class="btn-outline" id="btn-mcq-clear">Clear</button>
+            <button type="button" class="btn-purple" id="btn-mcq-review">Mark for Review &amp; Next</button>
+          </div>
+          <div class="bottom-right-btns">
+            <button type="button" class="btn-primary" id="btn-mcq-next">Next</button>
+            <button type="button" class="btn-success" id="btn-mcq-submit">Submit</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- TYPING WORKSPACE (Used for Section 2 & Section 3) -->
+      <div id="typing-workspace" class="hidden" style="display:flex; flex-direction:column; flex:1; min-height:0;">
+        <div class="q-meta-bar">
+          <span class="q-number-label" id="typing-sec-heading">Typing Test Paragraph I</span>
+          <span class="q-marks-label">Target: 40 WPM | Max Marks: 15 | Copy &amp; Paste Disabled</span>
+        </div>
+
+        <div class="typing-workspace">
+          <div class="passage-box" id="typing-passage-box" aria-label="Typing Source Passage"></div>
+
+          <div class="typing-input-wrap">
+            <div class="typing-input-label">
+              <span>Type the passage accurately in the box below:</span>
+              <span style="color:var(--text-muted); font-weight:500;">Do not use Copy/Paste</span>
+            </div>
+            <textarea
+              id="typing-textarea"
+              class="typing-textarea"
+              placeholder="Start typing the passage shown above..."
+              spellcheck="false"
+              autocomplete="off"
+              autocorrect="off"
+              autocapitalize="off"
+            ></textarea>
+          </div>
+        </div>
+
+        <div class="exam-bottom-bar">
+          <div class="bottom-left-btns">
+            <span style="font-size:12.5px; color:var(--text-muted); font-weight:600;" id="typing-bottom-hint">Typing Test in progress...</span>
+          </div>
+          <div class="bottom-right-btns">
+            <button type="button" class="btn-success" id="btn-typing-submit">Submit Section</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT SIDEBAR: MCQ PALETTE -->
+    <aside class="exam-sidebar" id="mcq-sidebar">
+      <div class="sidebar-profile">
+        <div class="avatar-circle">TT</div>
+        <div class="profile-info">
+          <div class="pname">Candidate</div>
+          <div class="psub" id="pal-mock-label">Mock Test 1 - Sec 1</div>
+        </div>
+      </div>
+
+      <div class="palette-legend">
+        <div class="pal-leg-item"><span class="pal-dot st-answered" id="cnt-answered">0</span> Answered</div>
+        <div class="pal-leg-item"><span class="pal-dot st-not-answered" id="cnt-not-answered">0</span> Not Answered</div>
+        <div class="pal-leg-item"><span class="pal-dot st-not-visited" id="cnt-not-visited">20</span> Not Visited</div>
+        <div class="pal-leg-item"><span class="pal-dot st-review" id="cnt-review">0</span> Marked</div>
+        <div class="pal-leg-item full"><span class="pal-dot st-ans-review" id="cnt-ans-review">0</span> Answered &amp; Marked</div>
+      </div>
+
+      <div class="palette-head">Question Palette (1 - 20)</div>
+      <div class="palette-scroll">
+        <div class="palette-grid" id="mcq-palette-grid"></div>
+      </div>
+
+      <div class="sidebar-footer">
+        <button type="button" class="btn-success" id="btn-palette-submit">Submit Section 1</button>
+      </div>
+    </aside>
+
+    <!-- RIGHT SIDEBAR: TYPING LIVE STATS TAB -->
+    <aside class="exam-sidebar hidden" id="typing-sidebar">
+      <div class="sidebar-profile">
+        <div class="avatar-circle">TP</div>
+        <div class="profile-info">
+          <div class="pname">Live Typing Monitor</div>
+          <div class="psub" id="typing-side-sub">40 WPM Benchmark</div>
+        </div>
+      </div>
+
+      <div class="palette-head">Live Typing Statistics</div>
+      <div class="stats-scroll">
+        <div class="stat-card">
+          <div class="sc-label">Words Typed / Passage</div>
+          <div class="sc-val"><span id="st-words-typed">0</span> <span style="font-size:13px; color:var(--text-muted); font-weight:600;">/ <span id="st-words-total">600</span></span></div>
+          <div class="prog-track"><div class="prog-fill" id="st-prog-fill"></div></div>
+          <div class="sc-sub"><span id="st-prog-pct">0%</span> of passage typed</div>
+        </div>
+
+        <div class="stat-grid-2">
+          <div class="stat-card">
+            <div class="sc-label">Net WPM</div>
+            <div class="sc-val" id="st-net-wpm">0.0</div>
+          </div>
+          <div class="stat-card">
+            <div class="sc-label">Gross WPM</div>
+            <div class="sc-val" id="st-gross-wpm">0.0</div>
+          </div>
+        </div>
+
+        <div class="stat-grid-2">
+          <div class="stat-card">
+            <div class="sc-label">Keystrokes</div>
+            <div class="sc-val" id="st-keystrokes">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="sc-label">Backspaces</div>
+            <div class="sc-val" id="st-backspaces">0</div>
+          </div>
+        </div>
+
+        <div class="stat-grid-2">
+          <div class="stat-card">
+            <div class="sc-label">Accuracy</div>
+            <div class="sc-val" id="st-accuracy">100%</div>
+          </div>
+          <div class="stat-card">
+            <div class="sc-label">Word Errors</div>
+            <div class="sc-val" id="st-errors">0</div>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="sc-label">Characters Typed</div>
+          <div class="sc-val" id="st-chars">0</div>
+          <div class="sc-sub">Target speed: 40 WPM (600 words / 15 min)</div>
+        </div>
+      </div>
+
+      <div class="sidebar-footer">
+        <button type="button" class="btn-success" id="btn-typing-side-submit">Submit Typing Section</button>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<!-- ==================== 4. FINAL RESULTS & ANALYSIS VIEW ==================== -->
+<div id="results-view" class="hidden">
+  <header class="portal-header no-print">
+    <div class="portal-brand">
+      <div class="portal-logo">CST</div>
+      <div class="portal-title">
+        <h1 id="res-header-title">Mock Test 1 - Score &amp; Analysis</h1>
+        <p id="res-header-date">Saved to browser localStorage</p>
+      </div>
+    </div>
+    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+      <button type="button" class="top-ctrl-btn" id="btn-res-print">Print Report</button>
+      <button type="button" class="top-ctrl-btn" id="btn-res-retake">Retake Mock</button>
+      <button type="button" class="top-ctrl-btn" id="btn-res-hub">Back to Portal</button>
+    </div>
+  </header>
+
+  <main class="results-container" id="results-content"></main>
+</div>
+
+<!-- ==================== PAUSE OVERLAY ==================== -->
+<div class="overlay pause-overlay hidden" id="pause-overlay">
+  <div class="modal-box">
+    <div class="modal-head">Examination Paused</div>
+    <div class="modal-body">
+      <p style="margin-bottom:10px;">Your countdown timer is paused and the exam content is hidden.</p>
+      <p style="color:var(--text-muted); font-size:12.5px;">Click <strong>Resume Test</strong> when you are ready to continue.</p>
+    </div>
+    <div class="modal-foot">
+      <button type="button" class="btn-primary" id="btn-resume-test">Resume Test</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== CONFIRM / TRANSITION MODAL ==================== -->
+<div class="overlay hidden" id="app-modal">
+  <div class="modal-box">
+    <div class="modal-head" id="modal-title">Confirm Action</div>
+    <div class="modal-body" id="modal-body"></div>
+    <div class="modal-foot" id="modal-foot"></div>
+  </div>
+</div>
+
+<!-- ==================== TOAST ==================== -->
+<div class="toast hidden" id="app-toast"></div>
+
+<script>
+(function() {
+  "use strict";
+
+  const MOCKS = [{"id": 1, "title": "Mock Test 1", "subtitle": "Core Office Productivity & Essentials", "mcqs": [{"id": 1, "topic": "MS Word", "q": "In Microsoft Word, which keyboard shortcut inserts a manual page break at the current cursor position?", "options": ["Ctrl + Enter", "Shift + Enter", "Alt + Enter", "Ctrl + Shift + Enter"], "answer": "Ctrl + Enter", "solution": "Pressing Ctrl + Enter inserts a manual page break immediately at the cursor position. Shift + Enter inserts a line break within the same paragraph."}, {"id": 2, "topic": "MS Word", "q": "Which feature in MS Word allows you to copy the formatting of selected text and apply it to another block of text?", "options": ["Format Painter", "Style Inspector", "Quick Parts", "Clear All Formatting"], "answer": "Format Painter", "solution": "Format Painter (found in the Home tab, Clipboard group, or via Ctrl + Shift + C / Ctrl + Shift + V) copies formatting from one selection and applies it to another."}, {"id": 3, "topic": "MS Word", "q": "While editing a document in MS Word, which shortcut key opens the 'Find and Replace' dialog box directly on the Replace tab?", "options": ["Ctrl + H", "Ctrl + F", "Ctrl + R", "Ctrl + G"], "answer": "Ctrl + H", "solution": "Ctrl + H opens the Find and Replace dialog box on the Replace tab. Ctrl + F opens Navigation/Find, Ctrl + R aligns text right, and Ctrl + G opens Go To."}, {"id": 4, "topic": "MS Word", "q": "To create personalized letters for 200 recipients using a single template document and an Excel contact list in MS Word, which tool should you use?", "options": ["Mail Merge", "Track Changes", "Cross-reference", "SmartArt"], "answer": "Mail Merge", "solution": "Mail Merge (under the Mailings tab) connects a Word template to a data source such as an Excel sheet to generate individualized letters, labels, or emails."}, {"id": 5, "topic": "MS Excel", "q": "In Microsoft Excel, what will the formula =SUM(A1:A4) return if cells A1 to A4 contain 10, 20, 'Text', and 30 respectively?", "options": ["60", "#VALUE!", "0", "30"], "answer": "60", "solution": "The SUM function automatically ignores text values inside a cell range and adds only the numeric values (10 + 20 + 30 = 60)."}, {"id": 6, "topic": "MS Excel", "q": "Which symbol is used in an MS Excel cell reference to make both the column and row absolute when copying a formula?", "options": ["$ (e.g., $A$1)", "# (e.g., #A#1)", "@ (e.g., @A@1)", "& (e.g., &A&1)"], "answer": "$ (e.g., $A$1)", "solution": "Placing a dollar sign ($) before the column letter and row number (e.g., $A$1) locks the reference so it does not change when copied to other cells."}, {"id": 7, "topic": "MS Excel", "q": "What is the quickest keyboard shortcut in MS Excel to edit the active cell directly inside the cell without using the mouse?", "options": ["F2", "F4", "F5", "F7"], "answer": "F2", "solution": "Pressing F2 puts the active cell into Edit mode and places the cursor at the end of its contents."}, {"id": 8, "topic": "MS Excel", "q": "In MS Excel, which feature keeps the top header row visible on screen while you scroll down through hundreds of rows of data?", "options": ["Freeze Top Row", "Split Window", "Filter Header", "Wrap Text"], "answer": "Freeze Top Row", "solution": "Freeze Top Row (under View > Freeze Panes) locks Row 1 at the top of the worksheet while the remaining rows scroll."}, {"id": 9, "topic": "MS PowerPoint", "q": "In Microsoft PowerPoint, which shortcut key starts the Slide Show from the currently selected slide?", "options": ["Shift + F5", "F5", "Ctrl + F5", "Alt + F5"], "answer": "Shift + F5", "solution": "Shift + F5 starts the presentation from the current slide, whereas pressing F5 alone starts the Slide Show from the very first slide."}, {"id": 10, "topic": "MS PowerPoint", "q": "Which view in MS PowerPoint displays all slides as small thumbnails on a single screen, making it easy to reorder or delete multiple slides?", "options": ["Slide Sorter View", "Normal View", "Outline View", "Reading View"], "answer": "Slide Sorter View", "solution": "Slide Sorter View arranges miniature thumbnails of all slides in sequence so you can easily drag to reorder, delete, or apply transitions across slides."}, {"id": 11, "topic": "MS PowerPoint", "q": "If you want your company logo and footer to appear in the exact same position on every slide of a PowerPoint presentation, where should you insert them?", "options": ["Slide Master", "Notes Master", "Handout Master", "Animation Pane"], "answer": "Slide Master", "solution": "Edits made to the Slide Master (View > Slide Master) apply consistently to all slides using that master layout."}, {"id": 12, "topic": "MS PowerPoint", "q": "Which keyboard shortcut inserts a new slide immediately after the current slide in MS PowerPoint?", "options": ["Ctrl + M", "Ctrl + N", "Ctrl + D", "Ctrl + Shift + N"], "answer": "Ctrl + M", "solution": "Ctrl + M inserts a new slide in the active presentation. Ctrl + N creates a brand-new presentation file, and Ctrl + D duplicates the selected object or slide."}, {"id": 13, "topic": "Windows & Operations", "q": "In Microsoft Windows, which keyboard shortcut immediately locks your computer screen?", "options": ["Windows Key + L", "Windows Key + D", "Ctrl + Alt + L", "Alt + F4"], "answer": "Windows Key + L", "solution": "Windows Key + L locks the Windows session immediately, requiring a password or PIN to sign back in."}, {"id": 14, "topic": "Windows & Operations", "q": "How do you permanently delete a selected file in Windows File Explorer without sending it to the Recycle Bin?", "options": ["Shift + Delete", "Ctrl + Delete", "Alt + Delete", "Delete"], "answer": "Shift + Delete", "solution": "Pressing Shift + Delete bypasses the Recycle Bin and permanently removes the selected file after confirmation."}, {"id": 15, "topic": "Windows & Operations", "q": "Which shortcut opens Windows Task Manager directly without passing through the security screen?", "options": ["Ctrl + Shift + Esc", "Ctrl + Alt + Tab", "Windows Key + T", "Alt + Shift + Esc"], "answer": "Ctrl + Shift + Esc", "solution": "Ctrl + Shift + Esc launches Task Manager directly, allowing you to monitor processes and end unresponsive applications."}, {"id": 16, "topic": "Windows & Operations", "q": "What is the primary purpose of the 'Win + E' keyboard shortcut in Windows?", "options": ["Open File Explorer", "Open Settings", "Minimize all windows", "Open Run dialog box"], "answer": "Open File Explorer", "solution": "Pressing Windows Key + E opens File Explorer directly to browse drives, folders, and files."}, {"id": 17, "topic": "Internet & Browsing", "q": "In modern web browsers like Google Chrome and Microsoft Edge, which keyboard shortcut reopens the most recently closed tab?", "options": ["Ctrl + Shift + T", "Ctrl + T", "Ctrl + W", "Ctrl + Shift + N"], "answer": "Ctrl + Shift + T", "solution": "Ctrl + Shift + T restores the last closed tab (and can be pressed repeatedly to restore earlier closed tabs). Ctrl + T opens a new blank tab."}, {"id": 18, "topic": "Internet & Browsing", "q": "What does the 'S' in HTTPS stand for in a website URL?", "options": ["Secure", "Standard", "Server", "Static"], "answer": "Secure", "solution": "HTTPS stands for Hypertext Transfer Protocol Secure; it encrypts data exchanged between the browser and web server using TLS/SSL."}, {"id": 19, "topic": "Internet & Browsing", "q": "When sending an email to multiple recipients, which field hides the email addresses of recipients from one another?", "options": ["BCC (Blind Carbon Copy)", "CC (Carbon Copy)", "To", "Reply-To"], "answer": "BCC (Blind Carbon Copy)", "solution": "Addresses entered in the BCC field remain hidden from all other recipients, whereas addresses in To and CC are visible to everyone."}, {"id": 20, "topic": "Internet & Browsing", "q": "Which internet system translates human-readable domain names (such as example.com) into numeric IP addresses?", "options": ["DNS (Domain Name System)", "FTP (File Transfer Protocol)", "SMTP (Simple Mail Transfer Protocol)", "DHCP (Dynamic Host Configuration Protocol)"], "answer": "DNS (Domain Name System)", "solution": "DNS resolves domain names into IP addresses so browsers can locate and connect to the right web servers."}], "typing1": {"text": "For nearly fifty years, Arthur kept a small corner shop near the stone bridge in Riverbend, where the steady ticking of seventy clocks greeted every visitor who pushed open the brass-handled door. Long before digital watches and smartphones became common in every pocket, the townspeople relied on Arthur not only to repair broken springs and worn gears, but also to keep the tall tower clock above the town hall running accurately through rain, frost, and summer heat. His workbench was a museum of patience: tiny screwdrivers arranged by size, glass jars filled with miniature brass wheels, a soft leather mat, and a heavy magnifying lamp that cast a warm pool of light over every delicate movement.\n\nOne brisk October morning, a young woman named Clara stepped into the shop carrying a wooden box wrapped in a faded wool scarf. Inside lay a pocket watch with a cracked crystal, tarnished silver casing, and hands frozen at quarter past four. She explained that the watch had belonged to her grandfather, a railway stationmaster who had timed every departing train with it for three decades. Two repair shops in the city had already turned her away, saying that replacement parts for such an old model were no longer manufactured anywhere. Arthur adjusted his spectacles, lifted the watch gently with gloved fingers, and listened closely as he tested the winding crown.\n\nRather than promising an easy miracle, Arthur showed Clara the tiny balance staff inside, bent slightly out of alignment from an old fall. He explained that while modern factories no longer stamped that exact piece, a patient craftsman with a small lathe and steady hands could still shape a new one from tempered steel. For the next ten afternoons, whenever the shop grew quiet after lunch, Arthur measured each fraction of a millimeter, polished the pivot ends, oiled the jeweled bearings, and cleaned decades of dust from the silver case. Every evening he checked the ticking rhythm against his master regulator clock on the back wall, making minute adjustments until the pocket watch neither gained nor lost a single second over twenty-four hours.\n\nWhen Clara returned on Saturday morning, the autumn sun was streaming across the wooden counter. Arthur placed the restored watch in her palm, and she smiled at the clear crystal and the smooth, reassuring heartbeat ticking inside the silver shell. Before leaving, she asked Arthur why he still spent so many hours repairing mechanical timepieces in a world that rushed past on glowing screens. Arthur looked around at the pendulums swinging in calm harmony along his shelves and replied that machines built with care deserve to be understood rather than discarded. Every watch carries the rhythm of someone's daily work, he said, and bringing that rhythm back to life reminds us that careful craftsmanship never truly goes out of date.\n\nThat afternoon, Clara walked across the stone bridge with her grandfather's watch tucked safely into her coat pocket, hearing the familiar chime of the town hall tower strike noon right on schedule. Back in his corner shop, Arthur swept the brass shavings from his workbench, wound the tall wall clock near the window, and opened his ledger for the next customer. Though seasons changed and new buildings rose along the riverbank, the little shop remained a quiet anchor in Riverbend, proving that skill, attention to detail, and honest pride in one's craft can outlast every passing trend. Neighbors passing by at dusk still paused by the warm lit window, comforted by the sight of the old clockmaker leaning over his lamp, keeping time faithful for another generation and inspiring young apprentices to value patience over haste.", "title": "The Old Clockmaker of Riverbend"}, "typing2": {"text": "When the brick post office on Maple Street closed its doors after eighty years of service, most residents assumed the building would sit empty until a developer replaced it with a parking lot. Its tall arched windows were dusty, the wooden counters were scarred from decades of parcel stamps, and weeds had begun to climb the front stone steps. Yet a retired schoolteacher named Meera saw something very different when she walked past it each morning on her way to the market. She imagined warm bookshelves lining the high plaster walls, long oak reading tables under the sunlit windows, and a neighborhood space where students, parents, and elders could gather without spending a single rupee.\n\nGetting the project off the ground required far more than enthusiasm. Meera began by hosting a Sunday afternoon meeting under the banyan tree in the nearby park, inviting shopkeepers, college students, carpenters, and local office workers to share practical ideas. Within two weeks, a committee of twelve volunteers had drafted a formal proposal for the municipal council, requesting a five-year community lease at a nominal fee. Local hardware dealers donated paint and timber, two retired electricians rewired the old ceiling lamps safely, and high school students spent their weekends sanding shelves and sorting three thousand donated books by subject and age group.\n\nOn opening day in early March, the transformed hall barely resembled the quiet ruin of the previous winter. Fresh cream paint brightened every corner, potted ferns stood beside the entrance, and a hand-painted wooden sign read Maple Street Community Library. A small desk near the doorway held two refurbished desktop computers connected to the internet so job seekers could format resumes, practice typing, and submit online applications with help from volunteer mentors. In the children's corner, woven floor mats and low picture-book bins welcomed young readers who had never owned a library card before.\n\nOver the following months, the library grew into the true heart of the neighborhood. Every Tuesday evening, a retired accountant helped small business owners organize their ledgers and understand digital banking safely. On Thursday afternoons, college volunteers led quiet study hours for tenth-grade students preparing for board examinations, patiently working through mathematics problems and English essays. Senior citizens dropped by each morning to read the daily newspapers, exchange gardening tips, and enjoy a cup of ginger tea on the shaded porch while sharing stories of the town's earlier decades.\n\nDuring the heavy monsoon rains in July, when power cuts left many small apartments dark and humid, the library's solar backup lamps kept the reading hall bright and comfortable until eight every night. Parents remarked how relieved they felt knowing their children had a safe, dry, and encouraging room for evening homework instead of wandering into crowded tea stalls. Even local musicians began offering quiet Saturday morning storytelling sessions for primary school pupils, turning shy first-time visitors into eager weekly borrowers.\n\nBy the end of its first year, the library had registered over nine hundred active members and recorded more than six thousand book loans without losing its calm, welcoming atmosphere. At the annual community gathering, Meera declined to take personal credit for the transformation, pointing instead to the framed roster of eighty-five volunteer names hanging beside the front desk. A library, she reminded everyone, is never just a warehouse of paper and ink; it is a shared promise that knowledge belongs to the entire street. When people pool small amounts of time, practical skill, and goodwill, even an abandoned brick hall can open thousands of new doors for the future. Each evening as the reading lamps dimmed and the front brass bolt slid shut, Meera smiled at the tidy rows of returned books ready for tomorrow's eager readers.", "title": "The Community Library on Maple Street"}}, {"id": 2, "title": "Mock Test 2", "subtitle": "Formatting, Functions & Safe Browsing", "mcqs": [{"id": 1, "topic": "MS Word", "q": "In MS Word, which alignment option stretches text evenly between both the left and right margins?", "options": ["Justify (Ctrl + J)", "Center (Ctrl + E)", "Align Right (Ctrl + R)", "Align Left (Ctrl + L)"], "answer": "Justify (Ctrl + J)", "solution": "Justify (Ctrl + J) distributes spacing evenly so that both the left and right edges of a paragraph align cleanly with the page margins."}, {"id": 2, "topic": "MS Word", "q": "Which keyboard shortcut toggles selected text between UPPERCASE, lowercase, and Capitalize Each Word in MS Word?", "options": ["Shift + F3", "Ctrl + F3", "Alt + F3", "F3"], "answer": "Shift + F3", "solution": "Shift + F3 cycles selected text through UPPERCASE, lowercase, and Title/Sentence Case without retyping."}, {"id": 3, "topic": "MS Word", "q": "In MS Word, what does a wavy blue underline beneath a word or phrase typically indicate?", "options": ["A grammatical or contextual formatting issue", "A misspelled word not in the dictionary", "A broken hyperlink", "Text marked for deletion"], "answer": "A grammatical or contextual formatting issue", "solution": "Word uses a red wavy underline for spelling errors and a blue double/wavy underline for grammar, clarity, or contextual word-choice issues."}, {"id": 4, "topic": "MS Word", "q": "Which tab on the MS Word Ribbon contains the option to change Page Orientation from Portrait to Landscape?", "options": ["Layout (or Page Layout)", "Insert", "View", "Review"], "answer": "Layout (or Page Layout)", "solution": "Page Orientation, Margins, Size, and Columns are all located in the Page Setup group on the Layout tab."}, {"id": 5, "topic": "MS Excel", "q": "Which MS Excel function counts only the cells in a range that contain numeric values?", "options": ["COUNT", "COUNTA", "COUNTBLANK", "SUM"], "answer": "COUNT", "solution": "COUNT tallies only cells containing numbers, whereas COUNTA counts all non-empty cells (including text and numbers)."}, {"id": 6, "topic": "MS Excel", "q": "What error does MS Excel display when a formula attempts to divide a number by zero or an empty cell?", "options": ["#DIV/0!", "#REF!", "#NAME?", "#N/A"], "answer": "#DIV/0!", "solution": "#DIV/0! indicates division by zero. #REF! indicates an invalid cell reference, #NAME? indicates an unrecognized function name, and #N/A indicates a lookup value was not found."}, {"id": 7, "topic": "MS Excel", "q": "In MS Excel, which keyboard shortcut inserts the current system date into the active cell as a static value?", "options": ["Ctrl + ; (Semicolon)", "Ctrl + Shift + ; (Semicolon)", "Alt + D", "Ctrl + T"], "answer": "Ctrl + ; (Semicolon)", "solution": "Ctrl + ; inserts the static current date, while Ctrl + Shift + ; inserts the static current time."}, {"id": 8, "topic": "MS Excel", "q": "Which Excel feature automatically highlights cells in red or green based on rules such as 'Value greater than 80'?", "options": ["Conditional Formatting", "Data Validation", "Goal Seek", "Consolidate"], "answer": "Conditional Formatting", "solution": "Conditional Formatting (Home tab) dynamically changes cell colors, fonts, or icons based on cell values or formulas."}, {"id": 9, "topic": "MS PowerPoint", "q": "In MS PowerPoint, what is the difference between a 'Transition' and an 'Animation'?", "options": ["Transitions apply between slides; animations apply to objects on a slide", "Transitions apply to text only; animations apply to images only", "Transitions work only in PDF export; animations work in Slide Show", "There is no difference; both terms refer to slide timing"], "answer": "Transitions apply between slides; animations apply to objects on a slide", "solution": "Slide Transitions control how one slide moves to the next, while Animations control how individual text boxes, shapes, or charts enter, move, or exit on a slide."}, {"id": 10, "topic": "MS PowerPoint", "q": "During a live PowerPoint Slide Show, pressing which key temporarily turns the screen completely black to bring audience focus back to the speaker?", "options": ["B", "W", "Esc", "H"], "answer": "B", "solution": "Pressing B (or period '.') turns the Slide Show screen black; pressing W turns it white; pressing the key again resumes the slide."}, {"id": 11, "topic": "MS PowerPoint", "q": "What is the standard default file extension for a Microsoft PowerPoint presentation created in Office 2007 and later versions?", "options": [".pptx", ".ppt", ".ppsx", ".potx"], "answer": ".pptx", "solution": ".pptx is the default XML-based PowerPoint presentation format. .ppsx is a PowerPoint Show, and .potx is a PowerPoint Template."}, {"id": 12, "topic": "MS PowerPoint", "q": "Which feature in MS PowerPoint allows the presenter to view speaker notes and the upcoming slide on their laptop while the audience sees only the current slide on the projector?", "options": ["Presenter View", "Reading View", "Outline View", "Broadcast View"], "answer": "Presenter View", "solution": "Presenter View uses dual-display mode so the speaker sees notes, timer, and the next slide privately while the audience sees only the full-screen slide."}, {"id": 13, "topic": "Windows & Operations", "q": "In Windows, which keyboard shortcut minimizes or restores all open windows at once to show the Desktop?", "options": ["Windows Key + D", "Windows Key + R", "Windows Key + I", "Alt + Tab"], "answer": "Windows Key + D", "solution": "Windows Key + D toggles between showing the Desktop and restoring all previously open windows."}, {"id": 14, "topic": "Windows & Operations", "q": "Which built-in Windows utility lets you capture a rectangular region, a specific window, or the full screen as an image using the shortcut Win + Shift + S?", "options": ["Snipping Tool", "Disk Cleanup", "Device Manager", "Event Viewer"], "answer": "Snipping Tool", "solution": "Win + Shift + S launches the Snipping Tool capture bar to take rectangular, freeform, window, or full-screen screenshots."}, {"id": 15, "topic": "Windows & Operations", "q": "In Windows File Explorer, which function key lets you quickly rename a currently selected file or folder?", "options": ["F2", "F3", "F5", "F11"], "answer": "F2", "solution": "Pressing F2 highlights the filename (excluding the extension) so you can type a new name immediately."}, {"id": 16, "topic": "Windows & Operations", "q": "What is the purpose of compressing multiple files into a .ZIP archive in Windows?", "options": ["To reduce total file size and bundle files into a single package for easier sharing", "To convert Word documents into executable programs", "To increase monitor resolution automatically", "To permanently erase file metadata from the hard drive"], "answer": "To reduce total file size and bundle files into a single package for easier sharing", "solution": "ZIP compression bundles multiple files/folders into one archive while reducing storage and email attachment size."}, {"id": 17, "topic": "Internet & Browsing", "q": "What is the primary effect of browsing in Incognito or Private mode in a web browser?", "options": ["The browser does not save local browsing history, cookies, or form data after the window is closed", "Your ISP and employer cannot see any websites you visit", "All downloaded files are automatically deleted when the browser closes", "It provides built-in antivirus protection against all malware"], "answer": "The browser does not save local browsing history, cookies, or form data after the window is closed", "solution": "Incognito/Private mode prevents local storage of history and cookies after closing the session, but downloads remain saved and ISPs/networks can still see traffic."}, {"id": 18, "topic": "Internet & Browsing", "q": "Which keyboard shortcut performs a hard refresh in Chrome, Edge, or Firefox on Windows, reloading the webpage while bypassing the local cache?", "options": ["Ctrl + F5 (or Ctrl + Shift + R)", "Alt + F5", "Shift + Tab", "Ctrl + D"], "answer": "Ctrl + F5 (or Ctrl + Shift + R)", "solution": "Ctrl + F5 (or Ctrl + Shift + R) forces the browser to fetch fresh assets from the server instead of loading cached copies."}, {"id": 19, "topic": "Internet & Browsing", "q": "A fraudulent email pretending to be from your bank asks you to click a link and enter your password immediately to prevent account suspension. What type of cyber attack is this?", "options": ["Phishing", "Defragmentation", "Caching", "Indexing"], "answer": "Phishing", "solution": "Phishing uses deceptive emails, messages, or fake websites impersonating trusted organizations to steal credentials or financial details."}, {"id": 20, "topic": "Internet & Browsing", "q": "In a web browser, what is the function of the shortcut Ctrl + D?", "options": ["Bookmark the current webpage", "Open the Downloads manager", "Delete browsing history", "Duplicate the current tab"], "answer": "Bookmark the current webpage", "solution": "Ctrl + D adds the active webpage to your bookmarks/favorites. Ctrl + J opens the Downloads page."}], "typing1": {"text": "The evening express pulled out of the coastal junction just as the station lamps flickered on against a violet sky. Inside coach B4, passengers settled into their berths with thermoses of hot tea, folded newspapers, and woven travel bags tucked neatly beneath the lower seats. Among them sat Vikram, a junior civil engineer traveling to inspect a restored mountain culvert before the monsoon rains arrived. He opened his notebook on the small folding table beside the window, checking his survey sketches one last time before the city lights faded into dark fields and quiet silhouettes of palm trees.\n\nAcross the aisle sat an elderly botanist named Professor Rao, who had traveled this exact railway route more than forty times while cataloging wild orchids and medicinal shrubs along the hill slopes. Noticing Vikram's engineering blueprints, the professor struck up a pleasant conversation about how the nineteenth-century builders had carved seventeen tunnels through solid granite without modern boring machines. He explained how every retaining wall and stone arch along the climb had been angled carefully to channel heavy seasonal runoff away from the iron tracks. Vikram listened eagerly, realizing that textbooks rarely captured the practical wisdom gained from decades of observing how water, soil, and stone behave during real storms.\n\nAround ten o'clock, the locomotive slowed its tempo as the gradient began to steepen into the Western Hills. Cool mist drifted through the half-open corridor vent, carrying the crisp scent of wet earth, eucalyptus leaves, and wild cardamom from the forest outside. The rhythmic clatter of steel wheels softened to a steady mechanical hum as the train curved along high stone viaducts suspended above deep silver valleys. Occasionally, the glow from the coach windows illuminated waterfalls tumbling down mossy rock faces, vanishing again as the carriages entered another echoing tunnel.\n\nAt the midway hill station, the train paused for ten minutes while railway inspectors walked briskly along the gravel track with bright torches, tapping brake blocks and checking axle couplings with practiced ears. A small tea stall glowing under a single yellow bulb served piping hot ginger tea in clay cups to sleepy passengers stretching on the cool stone platform. Professor Rao pointed toward the dark ridge above the signal box, explaining that a century-old stone rain gauge still stood near the crest, helping engineers monitor heavy cloudbursts before water reached the lower bridges.\n\nAfter midnight, the dining car attendant passed quietly down the aisle, and most passengers drew their curtains to sleep. Vikram stepped briefly into the doorway vestibule to stretch his legs and watch the red tail lamp of a passing freight train gleam on the adjacent loop line at a tiny hillside halt. A station guard in a crisp uniform stood on the misty platform holding a green signal lamp steady until the last coach cleared the points. Watching that silent coordination between driver, guard, and signalman reminded Vikram how much unseen discipline keeps public transport running smoothly through every hour of the night.\n\nWhen dawn finally broke in pale streaks of amber and rose, the express glided smoothly into the highland terminal right on the scheduled minute. Vendors along the platform called out with steaming brass kettles of filter coffee and fresh bananas wrapped in green leaves. Vikram thanked Professor Rao for the memorable company, shouldered his canvas survey pack, and stepped out into the brisk mountain air. The overnight journey had given him more than a comfortable ride to his inspection site; it had deepened his respect for both the landscape and the generations of engineers who had built a safe path across it. With his notebook tucked securely inside his jacket pocket, Vikram walked briskly toward the jeep waiting outside the station gate.", "title": "The Night Train Through the Western Hills"}, "typing2": {"text": "When Priya joined the regional logistics office as an administrative assistant, her first assignment seemed deceptively simple: locate the signed transport invoices from the previous financial quarter so the audit team could verify freight charges. Within an hour, however, she discovered that the shared office computer contained hundreds of files scattered across the desktop, downloads folder, and three unlabelled subfolders with names like New Folder, Final, and Final Updated Two. Important spreadsheets had been saved without dates, scanned receipts were mixed with personal screenshots, and nobody could tell which version of the vendor rate sheet was currently active.\n\nRather than complaining about the clutter, Priya spent the afternoon mapping out every recurring document category the office handled. She listed four core groups: Vendor Contracts, Monthly Invoices, Fleet Maintenance Logs, and Staff Attendance Records. Next, she designed a clean, logical folder hierarchy organized first by financial year, then by category, and finally by month. Every file would follow a single consistent naming standard starting with the date in year-month-day format, followed by the vendor name and document type, so files sorted chronologically without any manual effort.\n\nBefore moving a single document, Priya created a complete backup copy on the office's encrypted external drive and presented her proposed structure to the branch manager during a ten-minute briefing. The manager immediately saw the value of the system and approved a two-day cleanup schedule. Working methodically, Priya verified duplicate spreadsheets, archived outdated drafts into a dedicated read-only archive folder, and built a simple master index sheet in Excel containing clickable hyperlinks to the most frequently accessed monthly trackers. She also wrote a one-page quick-reference guide explaining the naming convention and pinned it beside the shared workstation.\n\nTo prevent the desktop from becoming messy again during busy billing weeks, she also set up a weekly fifteen-minute Friday afternoon filing routine for the entire administrative desk. Every incoming email attachment was downloaded directly into a single staging folder called Pending Review, checked against the dispatch register, renamed accurately, and moved into its permanent monthly folder before the office closed for the weekend. Whenever a revised quotation arrived from a transport partner, the older file was shifted into a History subfolder rather than overwritten blindly, preserving a clean paper trail for future audits.\n\nThe real test of the new workflow arrived three weeks later when an urgent supplier query came in just twenty minutes before closing time. Previously, tracking down a six-month-old dispatch slip and matching it with the bank transfer record would have taken two staff members nearly half a day. This time, Priya typed the vendor code into the File Explorer search bar, opened the exact folder within seconds, cross-checked the amount on the master summary sheet, and emailed the verified PDF receipt before the clock struck five. The supplier confirmed the reconciliation immediately, preventing a delayed shipment scheduled for the next morning.\n\nOver the next quarter, every colleague in the branch adopted the same folder structure and naming rules, noticing how much calmer Monday mornings became when information was easy to find. During her half-yearly review, the branch manager noted that Priya's quiet initiative had cut document retrieval time by more than half and eliminated billing errors during the external audit. Good digital habits, Priya realized, rarely require expensive software; they rely on clear structure, consistent naming, regular backups, and the discipline to put every file in its proper place the very first time. Months later, new hires joining the logistics branch still studied her simple folder guide on their very first day, grateful that someone had taken the trouble to turn daily digital chaos into an effortless, dependable workplace system.", "title": "A Practical Lesson in Office Organization"}}, {"id": 3, "title": "Mock Test 3", "subtitle": "Workflow Tools, Lookups & System Control", "mcqs": [{"id": 1, "topic": "MS Word", "q": "In MS Word, which shortcut creates a hyperlink on the currently selected text?", "options": ["Ctrl + K", "Ctrl + L", "Ctrl + H", "Ctrl + U"], "answer": "Ctrl + K", "solution": "Ctrl + K opens the Insert Hyperlink dialog box in MS Word, Excel, and PowerPoint."}, {"id": 2, "topic": "MS Word", "q": "Which feature in MS Word should you enable before sending a draft contract to a colleague so that every insertion and deletion they make is highlighted for your approval?", "options": ["Track Changes", "Restrict Formatting", "Compare Versions", "Macro Recorder"], "answer": "Track Changes", "solution": "Track Changes (Review tab, or Ctrl + Shift + E) records all edits visually so the author can accept or reject each modification."}, {"id": 3, "topic": "MS Word", "q": "In MS Word, what happens when you press Ctrl + Shift + > (Greater Than) on selected text?", "options": ["Increases the font size to the next preset size", "Indents the paragraph to the right", "Moves the cursor to the end of the document", "Applies superscript formatting"], "answer": "Increases the font size to the next preset size", "solution": "Ctrl + Shift + > increases font size to the next standard size in the font list, while Ctrl + Shift + < decreases it."}, {"id": 4, "topic": "MS Word", "q": "Where do Headers and Footers appear in an MS Word document?", "options": ["In the top and bottom margin areas of pages", "Only on the cover page", "Inside the Navigation Pane", "Only in Draft View"], "answer": "In the top and bottom margin areas of pages", "solution": "Headers appear in the top margin and Footers in the bottom margin, repeating across pages for titles, dates, or page numbers."}, {"id": 5, "topic": "MS Excel", "q": "In MS Excel, what does the formula =AVERAGE(10, 20, 30, 40) evaluate to?", "options": ["25", "100", "20", "30"], "answer": "25", "solution": "AVERAGE sums all numeric arguments (10 + 20 + 30 + 40 = 100) and divides by the count of numbers (4), giving 25."}, {"id": 6, "topic": "MS Excel", "q": "When a number in an MS Excel cell is too wide to fit in the column width, what does Excel display in that cell?", "options": ["#####", "#VALUE!", "#NUM!", "ERR"], "answer": "#####", "solution": "Excel displays ##### when a numeric value or date does not fit in the current column width; widening the column resolves it."}, {"id": 7, "topic": "MS Excel", "q": "Which MS Excel tool restricts cell entries to a predefined drop-down list of allowed options?", "options": ["Data Validation", "Remove Duplicates", "Text to Columns", "Flash Fill"], "answer": "Data Validation", "solution": "Data Validation (Data tab) lets you enforce rules on cell input, including creating an in-cell drop-down list."}, {"id": 8, "topic": "MS Excel", "q": "In MS Excel, which function searches for a value in the leftmost column of a table and returns a corresponding value from a specified column in the same row?", "options": ["VLOOKUP", "HLOOKUP", "COUNTIF", "SUMIF"], "answer": "VLOOKUP", "solution": "VLOOKUP (Vertical Lookup) searches down the first column of a range and retrieves data from a specified column to the right in the matching row."}, {"id": 9, "topic": "MS PowerPoint", "q": "In MS PowerPoint, which shortcut duplicates the currently selected slide or object?", "options": ["Ctrl + D", "Ctrl + M", "Ctrl + B", "Ctrl + G"], "answer": "Ctrl + D", "solution": "Ctrl + D duplicates the selected slide (when clicked in the thumbnail pane) or the selected shape/image on a slide."}, {"id": 10, "topic": "MS PowerPoint", "q": "How can you group multiple shapes on a PowerPoint slide so they move and resize together as a single unit?", "options": ["Select all shapes and press Ctrl + G", "Select all shapes and press Ctrl + M", "Select all shapes and press Ctrl + U", "Select all shapes and press Ctrl + J"], "answer": "Select all shapes and press Ctrl + G", "solution": "Ctrl + G groups selected objects together, and Ctrl + Shift + G ungroups them."}, {"id": 11, "topic": "MS PowerPoint", "q": "Which tab in MS PowerPoint provides pre-built color schemes, fonts, and background styles called 'Themes'?", "options": ["Design", "Insert", "Transitions", "Review"], "answer": "Design", "solution": "The Design tab contains Themes, Variants, Slide Size (4:3 or 16:9), and Format Background controls."}, {"id": 12, "topic": "MS PowerPoint", "q": "What is the standard widescreen aspect ratio used by default in modern versions of MS PowerPoint?", "options": ["16:9", "4:3", "1:1", "21:9"], "answer": "16:9", "solution": "Modern PowerPoint defaults to 16:9 widescreen aspect ratio to match modern monitors and HD projectors."}, {"id": 13, "topic": "Windows & Operations", "q": "Which keyboard shortcut opens the Windows 'Run' dialog box where you can type commands like cmd, notepad, or calc?", "options": ["Windows Key + R", "Windows Key + E", "Windows Key + S", "Ctrl + R"], "answer": "Windows Key + R", "solution": "Windows Key + R opens the Run dialog box for launching utilities, executables, and system folders quickly."}, {"id": 14, "topic": "Windows & Operations", "q": "In Windows, what does pressing Alt + Tab allow you to do?", "options": ["Switch quickly between open applications", "Close the active window", "Open a new virtual desktop", "Lock the screen"], "answer": "Switch quickly between open applications", "solution": "Holding Alt and tapping Tab cycles through all currently open application windows."}, {"id": 15, "topic": "Windows & Operations", "q": "Which Windows feature lets you view your recent clipboard history (multiple copied items) once enabled?", "options": ["Windows Key + V", "Ctrl + V", "Windows Key + C", "Alt + V"], "answer": "Windows Key + V", "solution": "Windows Key + V opens the Windows Clipboard History panel so you can paste earlier copied text or screenshots."}, {"id": 16, "topic": "Windows & Operations", "q": "If a desktop application becomes completely frozen and cannot be closed via its X button, what is the standard Windows method to terminate it?", "options": ["Open Task Manager, select the unresponsive app, and click End Task", "Unplug the monitor cable and reconnect it", "Delete the application's desktop shortcut", "Empty the Recycle Bin"], "answer": "Open Task Manager, select the unresponsive app, and click End Task", "solution": "Task Manager (Ctrl + Shift + Esc) lets you safely force-close a hung process via 'End Task' without restarting the entire computer."}, {"id": 17, "topic": "Internet & Browsing", "q": "What is a browser 'cookie'?", "options": ["A small text file stored by a website on your browser to remember session data or preferences", "A hardware chip inside a Wi-Fi router", "A type of antivirus program built into Windows", "An encrypted email attachment format"], "answer": "A small text file stored by a website on your browser to remember session data or preferences", "solution": "Cookies store small pieces of data such as login sessions, shopping cart items, and site preferences."}, {"id": 18, "topic": "Internet & Browsing", "q": "In most web browsers, which shortcut immediately moves the cursor to the address bar so you can type a new URL?", "options": ["Ctrl + L (or Alt + D)", "Ctrl + P", "Ctrl + S", "Ctrl + B"], "answer": "Ctrl + L (or Alt + D)", "solution": "Ctrl + L, Alt + D, and F6 highlight the browser's address bar for quick URL entry."}, {"id": 19, "topic": "Internet & Browsing", "q": "Which protocol is primarily used to send outgoing emails from an email client to a mail server?", "options": ["SMTP", "HTTP", "FTP", "SNMP"], "answer": "SMTP", "solution": "SMTP (Simple Mail Transfer Protocol) handles outgoing mail transmission, while IMAP and POP3 are used to retrieve incoming mail."}, {"id": 20, "topic": "Internet & Browsing", "q": "When searching on Google, what is the effect of enclosing a multi-word phrase inside double quotation marks, such as \"computer skill test\"?", "options": ["It searches for pages containing that exact phrase in that exact word order", "It excludes those words from the search results", "It searches only for PDF files", "It translates the phrase into another language"], "answer": "It searches for pages containing that exact phrase in that exact word order", "solution": "Double quotation marks act as an exact-match search operator, returning results containing the exact sequence of words."}], "typing1": {"text": "For generations, daily life in the hillside hamlet of Kaveri followed the strict schedule of the sun. Because the village lay twelve kilometers beyond the main highway and across two seasonal streams, extending high-voltage power lines over the steep rocky ridge had repeatedly been delayed by storms and rising costs. After dusk, families relied on smoky kerosene lanterns for cooking and studying, while farmers had to walk nearly an hour to the nearest market town just to charge a mobile phone or mill a sack of grain.\n\nEverything began to shift when a cooperative of rural engineers partnered with the village council to design a community-owned solar microgrid. Instead of installing isolated panels on only a few wealthy rooftops, the team proposed a central array of forty high-efficiency photovoltaic panels mounted on an unused patch of rocky common land above the schoolhouse. Connected to a bank of deep-cycle lithium batteries and smart prepaid meters, the compact station could deliver steady alternating current to all sixty-five households, the primary health clinic, and a shared grain-milling shed.\n\nTo ensure the system would remain reliable long after the visiting engineers departed, six local youths, three women and three men, enrolled in a rigorous eight-week technical training course. They learned how to inspect wiring harnesses, clean dust from glass panels safely, monitor battery charge levels on a digital controller, and troubleshoot minor inverter faults without waiting for outside technicians. Residents contributed labor to dig shallow cable trenches along the village footpaths, turning the installation into a collective neighborhood effort rather than an external charity project.\n\nDuring the final week of testing, the young technicians carefully checked voltage stability at the farthest cottage on the southern slope and calibrated every household meter so usage could be tracked fairly down to the last unit. They also set up a simple maintenance logbook inside the control shed, recording daily solar generation, evening peak demand, and weekly panel-washing dates. Older farmers who had initially doubted whether sunlight alone could run a heavy flour mill stood amazed as the electric motor hummed smoothly through its first hundred kilograms of freshly harvested millet without a single flicker.\n\nOn the evening the main switch was finally turned on, cheers echoed down the hillside as crisp white LED bulbs lit up doorways, courtyards, and the school veranda all at once. Within a month, the practical changes were visible everywhere. The local health worker could now store temperature-sensitive vaccines safely inside a small medical refrigerator instead of making daily trips for ice packs. Evening tailoring classes opened for village women using electric sewing machines, and schoolchildren gathered under bright study lamps without breathing lantern fumes.\n\nA year later, the village microgrid committee reviewed its financial ledger under the courtyard neem tree. Modest monthly usage fees collected transparently through digital receipts had already built a healthy maintenance reserve fund while still costing each family less than half of what they previously spent on kerosene and battery charging. Two neighboring hamlets sent representatives to study the wiring layout and management rules so they could replicate the model on their own hillsides. Standing beside the gleaming blue solar panels at sunset, the young village technicians took quiet pride in knowing that clean energy, paired with local skill and shared accountability, had illuminated far more than their homes; it had brightened their entire community's confidence. As evening settled over the valley and warm window lights twinkled across every terraced lane, children opened their textbooks while farmers sorted the next morning's produce under steady, clean light. What had begun as an ambitious engineering blueprint had quietly grown into an everyday symbol of dignity and self-reliance.", "title": "The Solar Microgrid in Kaveri Village"}, "typing2": {"text": "Many learners approach computer typing with the mistaken belief that speed comes simply from tapping the keys as rapidly as possible while looking down at the keyboard. In practice, looking back and forth between the screen and the keys breaks concentration, strains the neck, and causes dozens of tiny spelling mistakes that must be corrected with the backspace key. Every time a typist pauses to erase an incorrect word, valuable seconds slip away and the natural rhythm of the hands collapses. True typing proficiency is built the other way around: consistent accuracy comes first, and dependable speed follows naturally from clean muscle memory.\n\nThe foundation of touch typing rests on the home row keys: A, S, D, and F for the left hand, and J, K, L, and the semicolon for the right hand. If you run your index fingers lightly across almost any standard keyboard, you will notice two tiny raised bumps on the F and J keys. Those tactile markers exist specifically so your hands can return to their exact starting position without a single glance downward. From that anchor, each finger becomes responsible for a narrow vertical zone of letters, reducing wasted hand movement and keeping wrists relaxed and level above the desk.\n\nPosture plays an equally important role during a fifteen-minute or thirty-minute skill test. Sitting upright with both feet flat on the floor, elbows bent near a ninety-degree angle, and the monitor positioned at eye level prevents shoulder tension from creeping in halfway through a long passage. Keeping the eyes fixed smoothly on the source text, reading two or three words ahead of what the fingers are currently typing, allows the brain to queue upcoming keystrokes smoothly instead of reacting letter by letter. Just like playing a musical instrument, steady even pacing always outperforms frantic bursts followed by sudden pauses.\n\nPunctuation and capitalization are two areas where many candidates unexpectedly lose marks during formal skill examinations. Using the opposite hand's Shift key for capital letters, such as holding the right Shift key with the right little finger while typing a capital A or S with the left hand, keeps both hands balanced and avoids awkward twisting. Similarly, maintaining a light, crisp tap on the spacebar with the dominant thumb prevents accidental double spaces or merged words that count as errors in automated evaluation software. Practicing full paragraphs with commas, periods, hyphens, and apostrophes prepares your fingers far better than repeating isolated three-letter drills.\n\nWhen preparing for a forty-words-per-minute benchmark, fifteen minutes of focused daily practice is far more effective than cramming for three hours once a week. Smart learners track not only their gross speed, but also their net speed, accuracy percentage, and recurring problem keys such as capital letters, commas, hyphens, or number rows. Whenever accuracy drops below ninety-five percent, slowing down deliberately for two minutes restores clean keystrokes and retrains the fingers to strike the right targets automatically. Ignoring errors during practice only reinforces bad habits that reappear under examination pressure.\n\nOn the day of an official computer skill test, calm preparation makes all the difference. Taking three slow breaths before the timer starts, placing both index fingers firmly on F and J, and resisting the urge to panic at the sound of neighboring keyboards keeps your focus anchored on the passage in front of you. Steady, accurate keystrokes accumulate quietly minute by minute, easily crossing the target word count with time to spare. Once mastered, touch typing becomes a lifelong professional asset that saves hundreds of hours across emails, reports, spreadsheets, and everyday digital communication. Every calm practice session builds lasting confidence that carries smoothly into any timed examination hall.", "title": "Mastering Keyboard Discipline for Accurate Typing"}}, {"id": 4, "title": "Mock Test 4", "subtitle": "Document Layout, PivotTables & Cyber Hygiene", "mcqs": [{"id": 1, "topic": "MS Word", "q": "In MS Word, which shortcut key applies or removes subscript formatting (such as the '2' in H2O)?", "options": ["Ctrl + =", "Ctrl + Shift + +", "Alt + =", "Ctrl + -"], "answer": "Ctrl + =", "solution": "Ctrl + = toggles Subscript formatting, whereas Ctrl + Shift + + (Plus) toggles Superscript formatting."}, {"id": 2, "topic": "MS Word", "q": "To generate an automatic Table of Contents in MS Word, which formatting must you apply to your chapter and section titles first?", "options": ["Built-in Heading styles (Heading 1, Heading 2, etc.)", "Bold and Underline manually", "Page Borders", "Drop Caps"], "answer": "Built-in Heading styles (Heading 1, Heading 2, etc.)", "solution": "Word's automatic Table of Contents scans paragraphs formatted with Heading 1, Heading 2, and Heading 3 styles to build entries and page numbers."}, {"id": 3, "topic": "MS Word", "q": "What is the function of the 'Gutter Margin' in MS Word's Page Setup?", "options": ["Adds extra space to the side or top margin for document binding", "Sets the spacing between lines of a paragraph", "Controls the width of table borders", "Adds a watermark behind the text"], "answer": "Adds extra space to the side or top margin for document binding", "solution": "A gutter margin reserves extra blank space along the binding edge so printed text is not obscured when stapled or bound."}, {"id": 4, "topic": "MS Word", "q": "Which shortcut key runs the Spelling and Grammar check in MS Word?", "options": ["F7", "F5", "F1", "F12"], "answer": "F7", "solution": "Pressing F7 opens the Editor / Spelling & Grammar pane. F12 opens the Save As dialog box."}, {"id": 5, "topic": "MS Excel", "q": "In MS Excel, which function counts the number of cells in a range that meet a single specific condition, such as sales greater than 500?", "options": ["COUNTIF", "COUNT", "IF", "MAX"], "answer": "COUNTIF", "solution": "COUNTIF(range, criteria) counts cells matching one condition, e.g., =COUNTIF(B2:B20, \">500\")."}, {"id": 6, "topic": "MS Excel", "q": "How do you start a new line of text inside the exact same cell in MS Excel?", "options": ["Alt + Enter", "Ctrl + Enter", "Shift + Enter", "Tab + Enter"], "answer": "Alt + Enter", "solution": "Pressing Alt + Enter inserts a line break within the active cell while keeping the text inside that single cell."}, {"id": 7, "topic": "MS Excel", "q": "Which MS Excel feature summarizes large tables of data dynamically by allowing you to drag fields into Rows, Columns, Values, and Filters?", "options": ["PivotTable", "Sparklines", "Macro", "Freeze Panes"], "answer": "PivotTable", "solution": "PivotTables (Insert > PivotTable) let you group, aggregate, filter, and cross-tabulate large datasets without writing complex formulas."}, {"id": 8, "topic": "MS Excel", "q": "What does the 'Merge & Center' button do in MS Excel?", "options": ["Combines selected adjacent cells into one larger cell and centers the content", "Merges two separate Excel workbooks into one file", "Centers all charts on the worksheet", "Combines the numeric values of two cells using addition"], "answer": "Combines selected adjacent cells into one larger cell and centers the content", "solution": "Merge & Center joins selected cells into a single cell (retaining the upper-left value) and centers the alignment\u2014commonly used for report titles."}, {"id": 9, "topic": "MS PowerPoint", "q": "In MS PowerPoint, which key immediately exits an active full-screen Slide Show and returns to editing view?", "options": ["Esc", "Spacebar", "Enter", "Backspace"], "answer": "Esc", "solution": "Pressing Esc ends the Slide Show immediately. Spacebar and Enter advance to the next animation or slide."}, {"id": 10, "topic": "MS PowerPoint", "q": "Which PowerPoint feature lets you record the exact amount of time you spend speaking on each slide so the presentation can advance automatically later?", "options": ["Rehearse Timings", "Slide Sorter", "Action Buttons", "Eyedropper"], "answer": "Rehearse Timings", "solution": "Rehearse Timings (Slide Show tab) records your pacing per slide and saves those durations for automatic playback."}, {"id": 11, "topic": "MS PowerPoint", "q": "To keep an image's height-to-width proportions undistorted when resizing it in PowerPoint, which handle should you drag?", "options": ["Any of the four corner handles", "The top middle handle", "The left middle handle", "The rotation handle at the top"], "answer": "Any of the four corner handles", "solution": "Dragging a corner handle scales the image proportionally, whereas dragging side/top/bottom handles stretches or squashes the aspect ratio."}, {"id": 12, "topic": "MS PowerPoint", "q": "Which option converts a PowerPoint presentation into a non-editable portable document that preserves fonts and layout on any computer?", "options": ["Export / Save As PDF", "Save As .txt", "Save As .csv", "Save As .potx"], "answer": "Export / Save As PDF", "solution": "Exporting as PDF embeds fonts and locks layout so slides look identical across devices without requiring PowerPoint."}, {"id": 13, "topic": "Windows & Operations", "q": "Which keyboard shortcut closes the currently active application window in Windows?", "options": ["Alt + F4", "Ctrl + F2", "Shift + F4", "Windows Key + F4"], "answer": "Alt + F4", "solution": "Alt + F4 closes the active window; when pressed on the Desktop with no apps focused, it opens the Shut Down Windows dialog."}, {"id": 14, "topic": "Windows & Operations", "q": "In Windows, what is the quickest way to snap the currently active window to the left half of your screen using the keyboard?", "options": ["Windows Key + Left Arrow", "Ctrl + Left Arrow", "Alt + Left Arrow", "Shift + Left Arrow"], "answer": "Windows Key + Left Arrow", "solution": "Windows Snap shortcuts (Win + Left/Right Arrow) dock the active window neatly to half of the screen for side-by-side multitasking."}, {"id": 15, "topic": "Windows & Operations", "q": "Which file extension identifies a plain text file that contains no bold, font, or layout formatting?", "options": [".txt", ".docx", ".rtf", ".pdf"], "answer": ".txt", "solution": ".txt files store unformatted plain text, whereas .docx, .rtf, and .pdf support rich formatting and layouts."}, {"id": 16, "topic": "Windows & Operations", "q": "In Windows Settings or Control Panel, which tool lets you safely remove an unwanted installed software program?", "options": ["Apps & Features / Programs and Features (Uninstall)", "Disk Defragmenter", "Character Map", "Sound Recorder"], "answer": "Apps & Features / Programs and Features (Uninstall)", "solution": "Using Uninstall in Settings > Apps (or Control Panel > Programs and Features) cleanly removes program files and registry entries."}, {"id": 17, "topic": "Internet & Browsing", "q": "What does 'Two-Factor Authentication (2FA)' require when signing in to an online account?", "options": ["Two distinct forms of verification, such as a password plus a one-time code on your phone", "Typing the same password twice in a row", "Using two different web browsers at the same time", "Changing your password every two days"], "answer": "Two distinct forms of verification, such as a password plus a one-time code on your phone", "solution": "2FA adds a second verification layer (e.g., an authenticator app code, SMS OTP, or security key) beyond just your password."}, {"id": 18, "topic": "Internet & Browsing", "q": "In a web browser, which shortcut opens the Downloads list so you can quickly find a file you just saved from the internet?", "options": ["Ctrl + J", "Ctrl + H", "Ctrl + U", "Ctrl + K"], "answer": "Ctrl + J", "solution": "Ctrl + J opens the Downloads tab/panel in Chrome, Edge, and Firefox. Ctrl + H opens Browsing History."}, {"id": 19, "topic": "Internet & Browsing", "q": "What is the meaning of the HTTP status code '404 Not Found' displayed on a webpage?", "options": ["The web server was reached, but the specific requested page or resource does not exist at that URL", "Your computer has no internet connection", "Your browser is infected with a virus", "The website requires a faster broadband plan"], "answer": "The web server was reached, but the specific requested page or resource does not exist at that URL", "solution": "HTTP 404 is a client-side error returned by the server when the requested URL path cannot be found."}, {"id": 20, "topic": "Internet & Browsing", "q": "Which keyboard shortcut closes only the currently active tab in a web browser without closing the entire browser window?", "options": ["Ctrl + W", "Alt + F4", "Ctrl + Shift + Q", "Ctrl + N"], "answer": "Ctrl + W", "solution": "Ctrl + W (or Ctrl + F4) closes only the active tab, leaving other open tabs intact."}], "typing1": {"text": "Every morning before the tide rose over the mudflats, Ananya pulled on her rubber boots, strapped a waterproof field notebook to her belt, and walked out along the wooden boardwalk stretching into the coastal mangrove sanctuary. To casual visitors passing along the highway, the marsh looked like an impenetrable tangle of knotted roots and salty water. To Ananya, who had spent four years mapping the estuary's plant life, every tide pool and arching mangrove branch was part of an intricate living barrier protecting the inland farms from cyclones and coastal erosion.\n\nHer current survey focused on a three-kilometer strip where local fishermen had planted ten thousand young mangrove saplings two winters earlier. Each week she measured stem height, recorded water salinity with a handheld meter, and noted which bird species had returned to nest among the thickening canopy. Unlike laboratory research where conditions remain neatly controlled, coastal fieldwork demanded constant adaptability: sudden squalls could soak paper charts in seconds, and shifting silt banks altered the depth of familiar channels overnight. For that reason, Ananya wrote every field measurement neatly in pencil first and entered the verified figures into a structured spreadsheet back at the research station each afternoon.\n\nOne humid Tuesday, while inspecting Plot Twelve near the outer creek, Ananya noticed dozens of tiny fiddler crabs darting between the newly established roots, alongside a pair of kingfishers perched silently above the clear shallow water. Two years earlier, that exact bank had been bare, eroding mud swept clean by every high tide. Now the intertwined roots trapped fine sediment, slowed the incoming waves, and created sheltered nurseries for juvenile shrimp and mud crabs that local fishing families depended on for their livelihood. The ecological recovery was no longer just a line on a conservation chart; it was visibly thriving before her eyes.\n\nBy midday, a group of high school students from the nearby coastal town joined her on the boardwalk as part of their environmental science field visit. Ananya showed them how to distinguish salt-excreting leaves from ordinary river shrubs and let each student record one sample measurement on a waterproof clipboard. Several teenagers who had lived beside the estuary all their lives admitted they had never realized how strongly those curved roots softened storm surges during October cyclones. Seeing their curiosity spark reminded Ananya why public education was just as vital to coastal conservation as technical water testing.\n\nLater that week, Ananya met with the village fishing cooperative at the harbor shed to share the two-year monitoring graphs she had prepared. Using clear bar charts and side-by-side photographs rather than dense scientific jargon, she showed how the restored mangrove belt had already reduced shoreline soil loss by nearly sixty percent compared to the unplanted stretch further south. The elders examined the maps carefully and pointed out two additional tidal creeks where winter currents were still cutting into the embankment, suggesting those spots for the next monsoon planting drive.\n\nWalking back to the station as orange evening light reflected across the calm estuary, Ananya felt grateful for the bridge between careful data collection and local experience. Science could measure salinity, root density, and erosion rates with precision, but lasting conservation succeeded only when the people who lived beside the water helped shape the plan. She closed her field notebook, backed up the day's survey table onto the station server, and marked the newly suggested creek sites in green ink for the coming season. Outside the wooden window, the evening tide whispered gently through the thriving green roots, already guarding the coastal fields for the seasons ahead while tiny crabs and shorebirds settled quietly into their restored estuarine home.", "title": "The Botanist's Notebook in the Coastal Marsh"}, "typing2": {"text": "Modern offices, banks, schools, and government portals rely on continuous internet connectivity to deliver services in minutes that once required days of standing in queues. Paying utility bills, downloading official certificates, filing tax returns, and collaborating on cloud documents have made everyday work faster and far more convenient. At the same time, this deep digital dependence means that every computer user, whether a senior administrator or a first-time applicant, carries a practical responsibility to protect their accounts and data from common online threats.\n\nMost security breaches do not begin with dramatic movie-style hacking; they begin with simple everyday mistakes such as reusing the same weak password across ten websites or clicking an urgent link in an unverified email. A strong password should be at least twelve characters long, combining uppercase letters, lowercase letters, numbers, and symbols, or better yet, a memorable four-word passphrase that is unique to each important account. Enabling two-factor authentication adds a crucial second lock: even if someone steals your password, they still cannot sign in without the temporary verification code generated on your personal phone.\n\nRecognizing deceptive messages is another essential skill for every internet user. Phishing emails and fraudulent text messages often create artificial panic, claiming that a bank account will be frozen within two hours or that a courier parcel cannot be delivered unless you pay a small fee immediately. Before clicking any button, a cautious user checks the sender's actual email domain, hovers over the link to inspect the real destination address, and verifies the padlock and HTTPS prefix in the browser bar. Whenever doubt remains, the safest move is to close the message and type the official website address directly into a fresh browser tab.\n\nManaging browser extensions and software downloads with equal care prevents silent trouble on work computers. Installing unverified tools from pop-up banners or pirated file portals can introduce hidden adware that slows down the browser and tracks sensitive keystrokes in the background. Sticking strictly to official vendor websites, reviewing permission prompts before clicking allow, and signing out cleanly after using any shared library or cybercafe computer keep personal profiles isolated from strangers. Checking active login sessions once a month inside your primary email settings takes less than two minutes and immediately alerts you to any unfamiliar device.\n\nEveryday device hygiene matters just as much as cautious browsing. Keeping the operating system and web browser updated closes known security flaws automatically before attackers can exploit them. Public Wi-Fi networks at airports, cafes, and railway stations are convenient for reading news, but sensitive banking or office logins should wait until you are connected to a trusted private network or mobile hotspot. Equally important is locking your workstation with Windows Key plus L whenever you step away from your desk, even for two minutes.\n\nFinally, no digital workflow is complete without a reliable backup habit. Hard drives eventually wear out, laptops get dropped, and accidental deletions happen even to experienced professionals. Following the simple rule of keeping important work in at least two places, for instance on your computer and synchronized to encrypted cloud storage or an external drive, turns a potential disaster into a minor inconvenience. Good digital security is not about fearing technology; it is about using clear, calm habits so you can enjoy every benefit of the connected world with lasting peace of mind. Reviewing your privacy settings twice a year, updating recovery phone numbers, and deleting unused accounts reduce your digital footprint even further. When calm awareness becomes part of your normal computer routine, staying safe online feels as natural as locking your front door before leaving home each morning for work or school.", "title": "Building Safer Habits in a Connected World"}}, {"id": 5, "title": "Mock Test 5", "subtitle": "Shortcuts, Data Automation & Cloud Skills", "mcqs": [{"id": 1, "topic": "MS Word", "q": "In MS Word, which keyboard shortcut opens the 'Save As' dialog box directly?", "options": ["F12", "F2", "F7", "F9"], "answer": "F12", "solution": "Pressing F12 opens the Save As dialog box in MS Word, Excel, and PowerPoint, letting you save a copy with a new name or format."}, {"id": 2, "topic": "MS Word", "q": "What does pressing Ctrl + Backspace do while typing in MS Word?", "options": ["Deletes one entire word to the left of the cursor", "Deletes one single character to the left of the cursor", "Deletes the entire document", "Undoes the last action"], "answer": "Deletes one entire word to the left of the cursor", "solution": "Ctrl + Backspace deletes the full word to the left of the cursor, and Ctrl + Delete deletes the full word to the right."}, {"id": 3, "topic": "MS Word", "q": "Which MS Word feature lets you display text in two or three vertical newspaper-style strips on the same page?", "options": ["Columns (under Layout tab)", "Text Wrapping", "Indentation", "Footnotes"], "answer": "Columns (under Layout tab)", "solution": "The Columns tool (Layout > Page Setup > Columns) splits page text into two, three, or custom vertical columns."}, {"id": 4, "topic": "MS Word", "q": "What is the purpose of the 'Show/Hide' (pilcrow symbol) button on the MS Word Home tab?", "options": ["Displays non-printing formatting marks such as spaces, tabs, and paragraph breaks", "Hides the Ribbon menu completely", "Encrypts the document with a password", "Removes all images before printing"], "answer": "Displays non-printing formatting marks such as spaces, tabs, and paragraph breaks", "solution": "The Show/Hide button (Ctrl + *) reveals hidden spaces, tabs, section breaks, and paragraph markers to help troubleshoot layout issues."}, {"id": 5, "topic": "MS Excel", "q": "In MS Excel, which shortcut automatically inserts the =SUM() function to total an adjacent column or row of numbers?", "options": ["Alt + =", "Ctrl + =", "Shift + =", "Ctrl + S"], "answer": "Alt + =", "solution": "Pressing Alt + = triggers AutoSum, automatically inserting =SUM(...) for the contiguous numeric cells directly above or to the left."}, {"id": 6, "topic": "MS Excel", "q": "What will the Excel formula =IF(75>=40, \"Pass\", \"Fail\") return?", "options": ["Pass", "Fail", "TRUE", "75"], "answer": "Pass", "solution": "Since 75 >= 40 evaluates to TRUE, the IF function returns its second argument, \"Pass\"."}, {"id": 7, "topic": "MS Excel", "q": "Which Paste Special option in MS Excel pastes only the calculated numeric result of a formula without copying the formula itself?", "options": ["Paste Values", "Paste Formats", "Paste Link", "Transpose"], "answer": "Paste Values", "solution": "Paste Values (Ctrl + Alt + V, then V) replaces dynamic formulas with their static calculated outputs."}, {"id": 8, "topic": "MS Excel", "q": "In MS Excel, which keyboard shortcut toggles Filter drop-down arrows on or off for the header row of a data table?", "options": ["Ctrl + Shift + L", "Ctrl + F", "Alt + F1", "Ctrl + K"], "answer": "Ctrl + Shift + L", "solution": "Ctrl + Shift + L quickly turns AutoFilter arrows on or off for the active data range."}, {"id": 9, "topic": "MS PowerPoint", "q": "Which visual diagram tool in MS PowerPoint lets you quickly create process flows, org charts, and cycle diagrams with editable text?", "options": ["SmartArt", "WordArt", "Slide Zoom", "Header & Footer"], "answer": "SmartArt", "solution": "SmartArt (Insert > SmartArt) converts bulleted lists and structured concepts into polished process, hierarchy, and cycle graphics."}, {"id": 10, "topic": "MS PowerPoint", "q": "In MS PowerPoint, what does 'Hide Slide' do?", "options": ["Keeps the slide in the file for editing but skips it during the Slide Show", "Permanently deletes the slide from the presentation", "Turns the slide background black", "Locks the slide with a password"], "answer": "Keeps the slide in the file for editing but skips it during the Slide Show", "solution": "Hidden slides remain available in Normal/Slide Sorter view (and can still be jumped to by slide number) but are skipped during normal presentation flow."}, {"id": 11, "topic": "MS PowerPoint", "q": "Which shortcut key starts a PowerPoint Slide Show from the very first slide regardless of which slide you are currently editing?", "options": ["F5", "Shift + F5", "F7", "Ctrl + P"], "answer": "F5", "solution": "F5 always starts the Slide Show from Slide 1, whereas Shift + F5 starts from the currently selected slide."}, {"id": 12, "topic": "MS PowerPoint", "q": "What is the purpose of the 'Animation Painter' tool in MS PowerPoint?", "options": ["Copies animation effects from one object and applies them to another object", "Changes the background color of all slides", "Converts a slide into a hand-drawn sketch", "Records voice narration over a slide"], "answer": "Copies animation effects from one object and applies them to another object", "solution": "Animation Painter (Animations tab) works like Format Painter, duplicating an object's animation settings onto another object."}, {"id": 13, "topic": "Windows & Operations", "q": "In Windows File Explorer, how do you select multiple non-adjacent (separate) files at the same time?", "options": ["Hold down the Ctrl key while clicking each desired file", "Hold down the Shift key while clicking each desired file", "Press Ctrl + A", "Double-click each file one by one"], "answer": "Hold down the Ctrl key while clicking each desired file", "solution": "Holding Ctrl lets you toggle individual non-contiguous files in your selection; Shift selects a continuous range between two clicks."}, {"id": 14, "topic": "Windows & Operations", "q": "Which keyboard shortcut opens the Windows Settings app directly in Windows 10 and Windows 11?", "options": ["Windows Key + I", "Windows Key + U", "Windows Key + P", "Ctrl + I"], "answer": "Windows Key + I", "solution": "Windows Key + I opens Settings immediately. Windows Key + P opens the Project/Display mode menu."}, {"id": 15, "topic": "Windows & Operations", "q": "What does the 'Ctrl + Z' keyboard shortcut do across Windows and Office applications?", "options": ["Undoes the last action", "Redoes the last undone action", "Cuts selected text", "Closes the program"], "answer": "Undoes the last action", "solution": "Ctrl + Z reverses (undoes) the most recent action, while Ctrl + Y redoes an undone action."}, {"id": 16, "topic": "Windows & Operations", "q": "Before unplugging a USB flash drive from a Windows PC after copying files, why is it good practice to use 'Safely Remove Hardware and Eject Media'?", "options": ["It ensures all cached write operations finish so files are not corrupted", "It formats the drive for faster speed next time", "It recharges the USB drive's internal battery", "It permanently locks the files against editing"], "answer": "It ensures all cached write operations finish so files are not corrupted", "solution": "Safely ejecting flushes any pending write buffers to the USB drive, preventing data loss or file-system corruption."}, {"id": 17, "topic": "Internet & Browsing", "q": "What does 'URL' stand for in web browsing?", "options": ["Uniform Resource Locator", "Universal Reference Link", "Unified Routing Layer", "User Retrieval Language"], "answer": "Uniform Resource Locator", "solution": "A URL (Uniform Resource Locator) is the complete web address used to locate a specific resource on the internet."}, {"id": 18, "topic": "Internet & Browsing", "q": "Which browser keyboard shortcut lets you search for a specific word or phrase on the currently open webpage?", "options": ["Ctrl + F", "Ctrl + H", "Ctrl + N", "Ctrl + R"], "answer": "Ctrl + F", "solution": "Ctrl + F opens the in-page Find bar to highlight and jump to matching text on the active webpage."}, {"id": 19, "topic": "Internet & Browsing", "q": "What is the main purpose of clearing a web browser's cache when a website is not displaying updated content properly?", "options": ["Removes outdated stored copies of web files so the browser downloads fresh versions", "Increases your internet service provider's bandwidth limit", "Deletes all your saved bookmarks permanently", "Uninstalls browser extensions automatically"], "answer": "Removes outdated stored copies of web files so the browser downloads fresh versions", "solution": "Clearing cached images and scripts forces the browser to retrieve the latest files from the server, fixing stale layouts or broken scripts."}, {"id": 20, "topic": "Internet & Browsing", "q": "In cloud storage services such as Google Drive or OneDrive, what does setting a shared document's permission to 'Viewer' allow recipients to do?", "options": ["Read the document without being able to edit its contents", "Delete the file from the owner's account", "Change sharing permissions for other users", "Directly rewrite and save changes to the original document"], "answer": "Read the document without being able to edit its contents", "solution": "Viewer access grants read-only permission, protecting the original document from unintended edits."}], "typing1": {"text": "At four-thirty every morning, long before delivery vans or commuters stirred along Station Road, warm yellow light spilled from the frosted windows of Sunrise Bakery. Inside, twenty-year-old Rohan tied his crisp cotton apron, washed his hands thoroughly, and checked the digital thermometer mounted beside the stone deck oven. Six months earlier, when he first started as an apprentice under Master Baker Thomas, the morning schedule had felt overwhelming: dozens of trays to proof, exact hydration ratios to weigh, and unforgiving oven timers that left zero margin for distraction.\n\nThomas was a quiet teacher who believed that baking was equal parts craft and discipline. He never allowed guesswork with cups or spoons; every gram of whole-wheat flour, water, salt, and natural starter had to be weighed accurately on the stainless-steel scale. He taught Rohan to notice subtle signals that no recipe card could fully explain: how cool winter humidity slowed fermentation by twenty minutes, how properly kneaded dough sprang back gently under a fingertip, and how the crisp aroma of toasted crust signaled the exact moment to vent steam from the oven.\n\nOne rainy Friday in August, Thomas called in unexpectedly with a high fever, leaving Rohan in charge of the full morning bake for the very first time. For a brief second, nervousness tightened Rohan's chest as he stared at the whiteboard listing eighty sourdough loaves, sixty seeded rolls, and four trays of cinnamon buns ordered by local cafes for seven o'clock pickup. Then he remembered his mentor's favorite advice: never rush the whole morning at once; simply execute the current step cleanly and trust the checklist.\n\nRohan broke the schedule into calm fifteen-minute blocks, preheating both oven decks, scoring each proofed loaf with steady shallow cuts, and logging every batch time on his clipboard. When the humidity made the second batch of rolls rise slightly slower than usual, he resisted the temptation to crank the oven temperature higher, knowing that impatience would burn the crust before baking the center. Instead, he adjusted the loading order so the faster-proofing whole-wheat loaves baked first, giving the seeded rolls the extra twelve minutes they needed to reach perfect volume.\n\nAround six o'clock, the front counter assistant arrived to arrange display baskets, prepare paper bags, and verify the printed delivery slips against the whiteboard totals. Working smoothly together without raised voices, they transferred crisp loaves onto wire racks, brushed warm glaze lightly across the cinnamon buns, and packed each cafe crate in the exact sequence of the morning route. Rohan even found five spare minutes to wipe down the marble shaping bench and feed the starter jar for the next day's dough so the afternoon shift would walk into a spotless kitchen.\n\nBy six-fifty, golden racks of steaming bread lined the cooling tables just as the cafe drivers backed their vans up to the rear door. Every single order went out warm, fragrant, and right on schedule, without a single scorched tray or missing count. When Thomas stopped by at noon to check in, he tapped the crisp underside of a sample loaf, listened to the hollow resonant sound, and offered Rohan a rare, proud grin. Standing amid the clean swept flour counters, Rohan realized that real skill is proven quietly in the moments when preparation meets unexpected responsibility. Later that afternoon, Thomas sent a brief note thanking Rohan for stepping up without hesitation and promoting him to assistant shift lead starting the following Monday. Hanging his freshly washed apron on the wooden peg beside the oven, Rohan felt a quiet warmth that had nothing to do with the baking stones and everything to do with earning genuine trust through steady work.", "title": "The Apprentice Baker's Morning Shift"}, "typing2": {"text": "Whether you are managing a household monthly budget, tracking inventory at a neighborhood stationery store, or summarizing examination scores for a school department, raw numbers scattered across paper notebooks rarely tell a clear story on their own. A well-structured spreadsheet transforms disconnected figures into an organized workspace where totals update automatically, patterns stand out immediately, and costly arithmetic mistakes disappear. Learning a handful of practical spreadsheet principles can save hours of repetitive calculation every single week.\n\nThe first rule of reliable spreadsheet design is separating raw input data from summary calculations. In a clean table, every column represents one distinct attribute, such as Date, Item Description, Category, Quantity, and Unit Price, while every row represents a single complete record. Leaving random blank rows in the middle of a data table or merging cells across numeric columns may look decorative at first glance, but it breaks sorting, filtering, and automated formulas later. Simple, consistent formatting with clear column headers and frozen top rows makes any workbook easy for another person to read and audit.\n\nOnce the data table is organized cleanly, basic functions unlock tremendous practical power. Functions such as SUM, AVERAGE, MIN, and MAX summarize hundreds of rows in a fraction of a second, while conditional functions like COUNTIF and SUMIF answer targeted questions without manual tallying, for example calculating total travel expenses spent strictly in March or counting how many candidates scored above the passing threshold. Using absolute cell references with dollar signs ensures that tax rates or discount percentages stored in a single assumptions cell stay locked accurately when formulas are dragged down across an entire column.\n\nLookup functions and PivotTables take structured sheets one step further when teams work across multiple tabs. Instead of typing product prices or employee department names manually on every row, a single VLOOKUP or XLOOKUP formula pulls the exact value from a central master list, guaranteeing consistency across the entire workbook. When a manager suddenly asks for quarterly totals grouped by region and product category, a PivotTable produces the complete summary in under a minute without altering a single cell of the original source table. Keeping formulas dynamic means that updating one figure refreshes every dependent total and chart automatically.\n\nVisual clarity is equally valuable when presenting findings to managers or clients. Conditional formatting can automatically highlight overdue invoices in soft red or top-performing branches in calm green, guiding attention directly to items that need action. Inserting a clean bar chart or line graph beside a monthly summary table turns rows of figures into an immediate visual trend, helping decision makers spot seasonal dips or steady growth at a single glance. Data validation drop-down lists further protect accuracy by preventing typos in category names before they ever enter the sheet.\n\nBefore sharing a finished workbook with colleagues, a quick final check separates amateur sheets from professional ones. Verifying that no error messages like division by zero or invalid references appear, adjusting column widths so numbers never display as hash symbols, and checking the print preview layout ensure the document is ready for immediate use. Ultimately, a spreadsheet is far more than an electronic ledger; it is a practical thinking tool that brings clarity, speed, and confidence to everyday numerical decisions. Taking just ten minutes each Friday to review formulas, archive completed tabs, and back up active workbooks keeps every project accurate throughout the entire fiscal year. Over time, colleagues begin to rely on those clean, transparent sheets whenever important budgets, staffing schedules, or inventory targets must be decided quickly. Mastery of simple spreadsheet habits pays quiet dividends across nearly every modern office career.", "title": "How Spreadsheets Simplify Everyday Decision Making"}}];
+  const STORAGE_KEY = "cst_mock_history_v1";
+  const PASS_MARK = 20;
+  const MCQ_DURATION = 30 * 60;
+  const TYPING_DURATION = 15 * 60;
+
+  // ---------- Safe localStorage helpers ----------
+  function loadHistory() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      return raw ? JSON.parse(raw) : {};
+    } catch (e) {
+      return {};
+    }
+  }
+  function saveHistory(data) {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    } catch (e) {
+      // ignore quota/sandbox errors
+    }
+  }
+
+  // ---------- Utility helpers ----------
+  function shuffleArray(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+    }
+    return a;
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function formatTime(sec) {
+    const s = Math.max(0, Math.floor(sec));
+    const m = Math.floor(s / 60);
+    const r = s % 60;
+    return String(m).padStart(2, "0") + ":" + String(r).padStart(2, "0");
+  }
+
+  let toastTimer = null;
+  function showToast(msg) {
+    const el = document.getElementById("app-toast");
+    el.textContent = msg;
+    el.classList.remove("hidden");
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.add("hidden"), 2400);
+  }
+
+  function openModal(title, bodyHtml, buttons) {
+    document.getElementById("modal-title").textContent = title;
+    document.getElementById("modal-body").innerHTML = bodyHtml;
+    const foot = document.getElementById("modal-foot");
+    foot.innerHTML = "";
+    buttons.forEach(b => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = b.cls || "btn-outline";
+      btn.textContent = b.label;
+      btn.addEventListener("click", () => {
+        closeModal();
+        if (b.onClick) b.onClick();
+      });
+      foot.appendChild(btn);
+    });
+    document.getElementById("app-modal").classList.remove("hidden");
+  }
+  function closeModal() {
+    document.getElementById("app-modal").classList.add("hidden");
+  }
+
+  function enterFullscreen() {
+    try {
+      const el = document.documentElement;
+      if (el.requestFullscreen) el.requestFullscreen().catch(() => {});
+      else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen();
+    } catch (e) {}
+  }
+  function exitFullscreen() {
+    try {
+      if (document.fullscreenElement && document.exitFullscreen) {
+        document.exitFullscreen().catch(() => {});
+      } else if (document.webkitFullscreenElement && document.webkitExitFullscreen) {
+        document.webkitExitFullscreen();
+      }
+    } catch (e) {}
+  }
+  function updateFullscreenButton() {
+    const btn = document.getElementById("btn-fullscreen");
+    const isFs = !!(document.fullscreenElement || document.webkitFullscreenElement);
+    btn.textContent = isFs ? "Exit Fullscreen" : "Enter Fullscreen";
+  }
+  document.addEventListener("fullscreenchange", updateFullscreenButton);
+  document.addEventListener("webkitfullscreenchange", updateFullscreenButton);
+
+  // ---------- View Management ----------
+  const views = {
+    hub: document.getElementById("hub-view"),
+    inst: document.getElementById("instructions-view"),
+    exam: document.getElementById("exam-view"),
+    results: document.getElementById("results-view")
+  };
+  function showView(name) {
+    Object.keys(views).forEach(k => views[k].classList.toggle("hidden", k !== name));
+    window.scrollTo(0, 0);
+  }
+
+  // ---------- Application State ----------
+  let activeMock = null;
+  let currentSection = 1; // 1 = MCQ, 2 = Typing I, 3 = Typing II
+  let timerInterval = null;
+  let secondsLeft = 0;
+  let sectionElapsed = 0;
+  let isPaused = false;
+
+  // Section 1 state
+  let mcqSession = []; // { id, topic, q, options (shuffled), answer, solution, selected, visited, marked }
+  let currentQIdx = 0;
+
+  // Typing state (for Sec 2 and Sec 3)
+  let typingPassageWords = [];
+  let typingKeystrokes = 0;
+  let typingBackspaces = 0;
+  let typingResults = { sec2: null, sec3: null };
+  let mcqResult = null;
+
+  function stopTimer() {
+    if (timerInterval) {
+      clearInterval(timerInterval);
+      timerInterval = null;
+    }
+  }
+
+  // ---------- 1. RENDER HUB ----------
+  function renderHub() {
+    stopTimer();
+    const history = loadHistory();
+    const grid = document.getElementById("mock-cards-grid");
+    grid.innerHTML = "";
+
+    let completedCount = 0;
+    MOCKS.forEach(mock => {
+      const saved = history[String(mock.id)];
+      if (saved) completedCount++;
+
+      const card = document.createElement("div");
+      card.className = "mock-card";
+
+      let statusBadge = '<span class="badge badge-new">Not Attempted</span>';
+      let savedHtml = "";
+      if (saved) {
+        statusBadge = saved.passed
+          ? '<span class="badge badge-pass">PASSED</span>'
+          : '<span class="badge badge-fail">NOT PASSED</span>';
+        savedHtml =
+          '<div class="saved-score-box">' +
+            '<div><strong>Last Score: ' + saved.totalScore.toFixed(2) + ' / 50</strong>' +
+            '<div style="color:var(--text-muted); font-size:11px;">' + escapeHtml(saved.dateStr) + '</div></div>' +
+            '<div style="text-align:right; font-size:11.5px; color:var(--text-muted);">' +
+              'MCQ: ' + saved.mcq.score + '/20<br>' +
+              'T1: ' + saved.typing1.score.toFixed(1) + ' | T2: ' + saved.typing2.score.toFixed(1) +
+            '</div>' +
+          '</div>';
+      }
+
+      const t1Words = mock.typing1.text.trim().split(/\s+/).length;
+      const t2Words = mock.typing2.text.trim().split(/\s+/).length;
+
+      card.innerHTML =
+        '<div class="mock-card-head">' +
+          '<div><h3>' + escapeHtml(mock.title) + '</h3><div class="mock-card-sub">' + escapeHtml(mock.subtitle) + '</div></div>' +
+          statusBadge +
+        '</div>' +
+        '<div class="mock-card-body">' +
+          '<div class="section-pills">' +
+            '<div class="section-pill"><span>1. Practical MCQs (20 Qs)</span><span>30 Min | 20 Marks</span></div>' +
+            '<div class="section-pill"><span>2. Typing Test I (' + t1Words + ' words)</span><span>15 Min | 15 Marks</span></div>' +
+            '<div class="section-pill"><span>3. Typing Test II (' + t2Words + ' words)</span><span>15 Min | 15 Marks</span></div>' +
+          '</div>' +
+          savedHtml +
+        '</div>' +
+        '<div class="mock-card-foot">' +
+          '<button type="button" class="btn-primary flex-1" data-start-mock="' + mock.id + '">' + (saved ? 'Retake Mock Test' : 'Start Mock Test') + '</button>' +
+          (saved ? '<button type="button" class="btn-outline" data-view-analysis="' + mock.id + '">View Analysis</button>' : '') +
+        '</div>';
+
+      grid.appendChild(card);
+    });
+
+    document.getElementById("hub-completed-count").textContent = completedCount + " / " + MOCKS.length;
+
+    grid.querySelectorAll("[data-start-mock]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const id = Number(btn.getAttribute("data-start-mock"));
+        openInstructions(id);
+      });
+    });
+    grid.querySelectorAll("[data-view-analysis]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const id = Number(btn.getAttribute("data-view-analysis"));
+        const saved = loadHistory()[String(id)];
+        if (saved) renderResults(saved);
+      });
+    });
+
+    showView("hub");
+  }
+
+  document.getElementById("btn-clear-all-history").addEventListener("click", () => {
+    const history = loadHistory();
+    if (Object.keys(history).length === 0) {
+      showToast("No saved test history to clear.");
+      return;
+    }
+    openModal(
+      "Clear Saved History",
+      "<p>Are you sure you want to delete all saved mock test scores and analysis records from your browser?</p>",
+      [
+        { label: "Cancel", cls: "btn-outline" },
+        {
+          label: "Clear All",
+          cls: "btn-danger",
+          onClick: () => {
+            saveHistory({});
+            renderHub();
+            showToast("All saved history cleared.");
+          }
+        }
+      ]
+    );
+  });
+
+  // ---------- 2. INSTRUCTIONS ----------
+  function openInstructions(mockId) {
+    activeMock = MOCKS.find(m => m.id === mockId);
+    if (!activeMock) return;
+    document.getElementById("inst-mock-title").textContent = activeMock.title + " - Instructions";
+    const chk = document.getElementById("inst-agree-check");
+    chk.checked = false;
+    document.getElementById("btn-begin-mock").disabled = true;
+    showView("inst");
+  }
+
+  document.getElementById("inst-agree-check").addEventListener("change", (e) => {
+    document.getElementById("btn-begin-mock").disabled = !e.target.checked;
+  });
+  document.getElementById("btn-inst-back").addEventListener("click", renderHub);
+  document.getElementById("btn-inst-cancel").addEventListener("click", renderHub);
+  document.getElementById("btn-begin-mock").addEventListener("click", () => {
+    if (!activeMock) return;
+    enterFullscreen();
+    startMockTest(activeMock);
+  });
+
+  // ---------- 3. START MOCK TEST (SECTION 1: MCQs) ----------
+  function startMockTest(mock) {
+    activeMock = mock;
+    currentSection = 1;
+    isPaused = false;
+    mcqResult = null;
+    typingResults = { sec2: null, sec3: null };
+
+    // Keep question order fixed (1..20), randomize ONLY the 4 options on each start/refresh
+    mcqSession = mock.mcqs.map(q => ({
+      id: q.id,
+      topic: q.topic,
+      q: q.q,
+      options: shuffleArray(q.options),
+      answer: q.answer,
+      solution: q.solution,
+      selected: null,
+      visited: false,
+      marked: false
+    }));
+    currentQIdx = 0;
+    mcqSession[0].visited = true;
+
+    document.getElementById("exam-title-bar").textContent = mock.title + " - Computer Skill Test";
+    document.getElementById("pal-mock-label").textContent = mock.title + " - Section 1";
+    showView("exam");
+    updateFullscreenButton();
+    setupSectionUI(1);
+    renderMcqQuestion();
+    renderMcqPalette();
+    startSectionTimer(MCQ_DURATION);
+  }
+
+  function setupSectionUI(sec) {
+    currentSection = sec;
+    const t1 = document.getElementById("tab-sec-1");
+    const t2 = document.getElementById("tab-sec-2");
+    const t3 = document.getElementById("tab-sec-3");
+
+    [t1, t2, t3].forEach((el, idx) => {
+      const sNum = idx + 1;
+      el.classList.remove("active", "done", "locked");
+      if (sNum < sec) el.classList.add("done");
+      else if (sNum === sec) el.classList.add("active");
+      else el.classList.add("locked");
+    });
+
+    t1.textContent = (sec > 1 ? "[Done] " : "") + "1. Practical MCQs (30m | 20M)";
+    t2.textContent = (sec > 2 ? "[Done] " : sec < 2 ? "[Locked] " : "") + "2. Typing Test I (15m | 15M)";
+    t3.textContent = (sec < 3 ? "[Locked] " : "") + "3. Typing Test II (15m | 15M)";
+    document.getElementById("sec-status-note").textContent = "Section " + sec + " of 3";
+
+    const isMcq = sec === 1;
+    document.getElementById("mcq-workspace").classList.toggle("hidden", !isMcq);
+    document.getElementById("mcq-sidebar").classList.toggle("hidden", !isMcq);
+    document.getElementById("typing-workspace").classList.toggle("hidden", isMcq);
+    document.getElementById("typing-sidebar").classList.toggle("hidden", isMcq);
+    document.getElementById("mobile-typing-strip").classList.toggle("hidden", isMcq);
+  }
+
+  function startSectionTimer(durationSec) {
+    stopTimer();
+    secondsLeft = durationSec;
+    sectionElapsed = 0;
+    isPaused = false;
+    updateTimerDisplay();
+
+    timerInterval = setInterval(() => {
+      if (isPaused) return;
+      secondsLeft--;
+      sectionElapsed++;
+      updateTimerDisplay();
+      if (currentSection === 2 || currentSection === 3) {
+        updateLiveTypingStats();
+      }
+      if (secondsLeft <= 0) {
+        stopTimer();
+        handleTimerExpiry();
+      }
+    }, 1000);
+  }
+
+  function updateTimerDisplay() {
+    const box = document.getElementById("exam-timer-box");
+    const txt = document.getElementById("exam-timer-text");
+    txt.textContent = formatTime(secondsLeft);
+    box.classList.remove("warn", "danger");
+    if (secondsLeft <= 60) box.classList.add("danger");
+    else if (secondsLeft <= 300) box.classList.add("warn");
+  }
+
+  function handleTimerExpiry() {
+    if (currentSection === 1) {
+      finalizeMcqSection(true);
+    } else if (currentSection === 2) {
+      finalizeTypingSection(2, true);
+    } else if (currentSection === 3) {
+      finalizeTypingSection(3, true);
+    }
+  }
+
+  // ---------- Pause & Fullscreen Controls ----------
+  document.getElementById("btn-pause").addEventListener("click", () => {
+    isPaused = true;
+    document.getElementById("pause-overlay").classList.remove("hidden");
+  });
+  document.getElementById("btn-resume-test").addEventListener("click", () => {
+    isPaused = false;
+    document.getElementById("pause-overlay").classList.add("hidden");
+    if (currentSection === 2 || currentSection === 3) {
+      document.getElementById("typing-textarea").focus();
+    }
+  });
+  document.getElementById("btn-fullscreen").addEventListener("click", () => {
+    const isFs = !!(document.fullscreenElement || document.webkitFullscreenElement);
+    if (isFs) exitFullscreen();
+    else enterFullscreen();
+  });
+
+  // ---------- SECTION 1: MCQ RENDERING & ACTIONS ----------
+  function renderMcqQuestion() {
+    const item = mcqSession[currentQIdx];
+    item.visited = true;
+
+    document.getElementById("mcq-q-num").textContent = "Question No. " + (currentQIdx + 1) + " of " + mcqSession.length;
+    document.getElementById("mcq-q-topic").textContent = item.topic;
+    document.getElementById("mcq-q-text").textContent = item.q;
+
+    const list = document.getElementById("mcq-options-list");
+    list.innerHTML = "";
+    const letters = ["A", "B", "C", "D"];
+
+    item.options.forEach((optText, idx) => {
+      const label = document.createElement("label");
+      label.className = "option-item" + (item.selected === optText ? " selected" : "");
+
+      const radio = document.createElement("input");
+      radio.type = "radio";
+      radio.name = "mcq-opt";
+      radio.value = optText;
+      radio.checked = item.selected === optText;
+      radio.addEventListener("change", () => {
+        // Select option ONLY: do not mark right/wrong, do not auto-advance
+        item.selected = optText;
+        list.querySelectorAll(".option-item").forEach(el => el.classList.remove("selected"));
+        label.classList.add("selected");
+        renderMcqPalette();
+      });
+
+      const span = document.createElement("span");
+      span.className = "option-text";
+      span.innerHTML = '<span class="option-letter">(' + letters[idx] + ')</span> ' + escapeHtml(optText);
+
+      label.appendChild(radio);
+      label.appendChild(span);
+      list.appendChild(label);
+    });
+
+    document.getElementById("btn-mcq-prev").disabled = currentQIdx === 0;
+    document.getElementById("btn-mcq-next").textContent = (currentQIdx === mcqSession.length - 1) ? "Save & Stay" : "Next";
+  }
+
+  function renderMcqPalette() {
+    const grid = document.getElementById("mcq-palette-grid");
+    grid.innerHTML = "";
+
+    let cAns = 0, cNotAns = 0, cNotVis = 0, cRev = 0, cAnsRev = 0;
+
+    mcqSession.forEach((item, idx) => {
+      let cls = "st-not-visited";
+      if (!item.visited) {
+        cls = "st-not-visited";
+        cNotVis++;
+      } else if (item.selected !== null && item.marked) {
+        cls = "st-ans-review";
+        cAnsRev++;
+      } else if (item.selected !== null) {
+        cls = "st-answered";
+        cAns++;
+      } else if (item.marked) {
+        cls = "st-review";
+        cRev++;
+      } else {
+        cls = "st-not-answered";
+        cNotAns++;
+      }
+
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "pal-btn " + cls + (idx === currentQIdx ? " current" : "");
+      btn.textContent = String(idx + 1);
+      btn.addEventListener("click", () => {
+        currentQIdx = idx;
+        renderMcqQuestion();
+        renderMcqPalette();
+      });
+      grid.appendChild(btn);
+    });
+
+    document.getElementById("cnt-answered").textContent = String(cAns);
+    document.getElementById("cnt-not-answered").textContent = String(cNotAns);
+    document.getElementById("cnt-not-visited").textContent = String(cNotVis);
+    document.getElementById("cnt-review").textContent = String(cRev);
+    document.getElementById("cnt-ans-review").textContent = String(cAnsRev);
+  }
+
+  document.getElementById("btn-mcq-prev").addEventListener("click", () => {
+    if (currentQIdx > 0) {
+      currentQIdx--;
+      renderMcqQuestion();
+      renderMcqPalette();
+    }
+  });
+  document.getElementById("btn-mcq-clear").addEventListener("click", () => {
+    mcqSession[currentQIdx].selected = null;
+    mcqSession[currentQIdx].marked = false;
+    renderMcqQuestion();
+    renderMcqPalette();
+  });
+  document.getElementById("btn-mcq-review").addEventListener("click", () => {
+    mcqSession[currentQIdx].marked = true;
+    if (currentQIdx < mcqSession.length - 1) currentQIdx++;
+    renderMcqQuestion();
+    renderMcqPalette();
+  });
+  document.getElementById("btn-mcq-next").addEventListener("click", () => {
+    mcqSession[currentQIdx].marked = false;
+    if (currentQIdx < mcqSession.length - 1) currentQIdx++;
+    renderMcqQuestion();
+    renderMcqPalette();
+  });
+
+  function promptSubmitMcq() {
+    const answered = mcqSession.filter(q => q.selected !== null).length;
+    const marked = mcqSession.filter(q => q.marked).length;
+    const unattempted = mcqSession.length - answered;
+    openModal(
+      "Submit Section 1 (Practical MCQs)?",
+      '<p style="margin-bottom:10px;">Once submitted, you cannot return to Section 1. You will immediately proceed to <strong>Section 2: Typing Test Paragraph I</strong>.</p>' +
+      '<table class="inst-table">' +
+        '<tr><th>Total Questions</th><td>' + mcqSession.length + '</td></tr>' +
+        '<tr><th>Answered</th><td>' + answered + '</td></tr>' +
+        '<tr><th>Not Answered</th><td>' + unattempted + '</td></tr>' +
+        '<tr><th>Marked for Review</th><td>' + marked + '</td></tr>' +
+      '</table>',
+      [
+        { label: "Cancel", cls: "btn-outline" },
+        { label: "Submit & Proceed to Typing Test I", cls: "btn-success", onClick: () => finalizeMcqSection(false) }
+      ]
+    );
+  }
+  document.getElementById("btn-mcq-submit").addEventListener("click", promptSubmitMcq);
+  document.getElementById("btn-palette-submit").addEventListener("click", promptSubmitMcq);
+
+  function finalizeMcqSection(byTimer) {
+    stopTimer();
+    let correct = 0, incorrect = 0, unattempted = 0;
+    const topicStats = {};
+    const reviewItems = []; // ONLY incorrect & un-attempted questions
+
+    mcqSession.forEach((item, idx) => {
+      if (!topicStats[item.topic]) topicStats[item.topic] = { total: 0, correct: 0 };
+      topicStats[item.topic].total++;
+
+      if (item.selected === null) {
+        unattempted++;
+        reviewItems.push({
+          num: idx + 1,
+          topic: item.topic,
+          status: "unattempted",
+          q: item.q,
+          selected: null,
+          answer: item.answer,
+          solution: item.solution
+        });
+      } else if (item.selected === item.answer) {
+        correct++;
+        topicStats[item.topic].correct++;
+      } else {
+        incorrect++;
+        reviewItems.push({
+          num: idx + 1,
+          topic: item.topic,
+          status: "incorrect",
+          q: item.q,
+          selected: item.selected,
+          answer: item.answer,
+          solution: item.solution
+        });
+      }
+    });
+
+    mcqResult = {
+      score: correct,
+      maxMarks: 20,
+      correct,
+      incorrect,
+      unattempted,
+      timeSpentSec: sectionElapsed,
+      topicStats,
+      reviewItems
+    };
+
+    const msg = byTimer
+      ? "<p>Time for <strong>Section 1 (Practical MCQs)</strong> has expired and your responses have been recorded.</p>"
+      : "<p><strong>Section 1 (Practical MCQs)</strong> has been submitted successfully.</p>";
+
+    openModal(
+      "Proceed to Section 2: Typing Test Paragraph I",
+      msg + '<p style="margin-top:8px;">Next up: <strong>Typing Test Paragraph I</strong> (15 Minutes, 15 Marks, 40 WPM target). Copy &amp; Paste is disabled.</p>',
+      [{ label: "Start Typing Test I", cls: "btn-primary", onClick: () => startTypingSection(2) }]
+    );
+  }
+
+  // ---------- SECTION 2 & 3: TYPING TEST ----------
+  const typingArea = document.getElementById("typing-textarea");
+  const passageBox = document.getElementById("typing-passage-box");
+
+  // Strictly block copy, paste, cut, drop, right-click on both passage and textarea
+  ["copy", "paste", "cut", "drop", "contextmenu"].forEach(ev => {
+    typingArea.addEventListener(ev, (e) => {
+      e.preventDefault();
+      if (ev === "paste" || ev === "copy" || ev === "cut") {
+        showToast("Copy, Cut & Paste are disabled during the typing test.");
+      }
+    });
+    passageBox.addEventListener(ev, (e) => {
+      e.preventDefault();
+      if (ev === "copy" || ev === "cut") {
+        showToast("Copying the passage is disabled.");
+      }
+    });
+  });
+
+  typingArea.addEventListener("keydown", (e) => {
+    if (isPaused) { e.preventDefault(); return; }
+    const key = e.key.toLowerCase();
+    if ((e.ctrlKey || e.metaKey) && (key === "c" || key === "v" || key === "x" || key === "insert")) {
+      e.preventDefault();
+      showToast("Copy & Paste shortcuts are disabled.");
+      return;
+    }
+    if (e.shiftKey && e.key === "Insert") {
+      e.preventDefault();
+      showToast("Paste shortcut is disabled.");
+      return;
+    }
+    if (e.key === "Backspace") {
+      typingBackspaces++;
+    } else if (e.key.length === 1 || e.key === "Enter") {
+      typingKeystrokes++;
+    }
+  });
+
+  typingArea.addEventListener("input", () => {
+    updateLiveTypingStats();
+  });
+
+  function startTypingSection(secNum) {
+    setupSectionUI(secNum);
+    const passageObj = secNum === 2 ? activeMock.typing1 : activeMock.typing2;
+    typingPassageWords = passageObj.text.trim().split(/\s+/);
+    typingKeystrokes = 0;
+    typingBackspaces = 0;
+
+    document.getElementById("typing-sec-heading").textContent =
+      (secNum === 2 ? "Typing Test Paragraph I" : "Typing Test Paragraph II") + " - " + passageObj.title;
+    document.getElementById("typing-side-sub").textContent =
+      activeMock.title + " - Section " + secNum;
+    document.getElementById("typing-bottom-hint").textContent =
+      "Section " + secNum + " of 3 | Passage: " + typingPassageWords.length + " words | Target: 40 WPM";
+    const submitLabel = secNum === 2 ? "Submit Typing Test I" : "Submit Typing Test II & Finish";
+    document.getElementById("btn-typing-submit").textContent = submitLabel;
+    document.getElementById("btn-typing-side-submit").textContent = submitLabel;
+
+    // Render passage with word spans for gentle neutral position tracking
+    const paragraphs = passageObj.text.trim().split(/\n\n+/);
+    let globalIdx = 0;
+    let html = '<div class="passage-title">' + escapeHtml(passageObj.title) + '</div>';
+    paragraphs.forEach(para => {
+      const words = para.trim().split(/\s+/);
+      html += '<p class="passage-para">';
+      words.forEach((w, i) => {
+        html += '<span class="p-word" data-widx="' + globalIdx + '">' + escapeHtml(w) + '</span>' + (i < words.length - 1 ? ' ' : '');
+        globalIdx++;
+      });
+      html += '</p>';
+    });
+    passageBox.innerHTML = html;
+    passageBox.scrollTop = 0;
+
+    typingArea.value = "";
+    document.getElementById("st-words-total").textContent = String(typingPassageWords.length);
+    updateLiveTypingStats();
+    startSectionTimer(TYPING_DURATION);
+    typingArea.focus();
+  }
+
+  function evaluateTypingText(rawText, elapsedSec, isFinal) {
+    const trimmed = rawText.trim();
+    const typedWords = trimmed ? trimmed.split(/\s+/) : [];
+    const totalTyped = typedWords.length;
+    const totalTarget = typingPassageWords.length;
+
+    let correctWords = 0;
+    let errorWords = 0;
+    const compareLen = Math.min(totalTyped, totalTarget);
+    for (let i = 0; i < compareLen; i++) {
+      if (typedWords[i] === typingPassageWords[i]) correctWords++;
+      else errorWords++;
+    }
+    if (totalTyped > totalTarget) {
+      errorWords += (totalTyped - totalTarget);
+    }
+
+    const accuracy = totalTyped > 0 ? (correctWords / totalTyped) * 100 : 100;
+
+    // Live WPM uses actual elapsed time (>= 1 sec); Final WPM uses full 15 min unless all passage words completed early
+    const elapsedMin = Math.max(1 / 60, elapsedSec / 60);
+    const effectiveMin = isFinal
+      ? (totalTyped >= totalTarget ? Math.max(1, elapsedSec / 60) : 15)
+      : Math.max(0.05, elapsedMin);
+
+    const grossWpm = totalTyped > 0 ? (totalTyped / effectiveMin) : 0;
+    const netWpm = totalTyped > 0 ? (correctWords / effectiveMin) : 0;
+
+    const speedMarks = Math.min(10, (netWpm / 40) * 10);
+    const accWeight = Math.min(1, totalTyped / 150);
+    const accuracyMarks = totalTyped > 0 ? accWeight * (accuracy / 100) * 5 : 0;
+    const score = Math.min(15, Number((speedMarks + accuracyMarks).toFixed(2)));
+
+    return {
+      totalTyped,
+      totalTarget,
+      correctWords,
+      errorWords,
+      accuracy: Number(accuracy.toFixed(1)),
+      grossWpm: Number(grossWpm.toFixed(1)),
+      netWpm: Number(netWpm.toFixed(1)),
+      charsTyped: rawText.length,
+      keystrokes: typingKeystrokes,
+      backspaces: typingBackspaces,
+      speedMarks: Number(speedMarks.toFixed(2)),
+      accuracyMarks: Number(accuracyMarks.toFixed(2)),
+      score,
+      timeSpentSec: elapsedSec
+    };
+  }
+
+  let lastHighlightedIdx = -1;
+  function updateLiveTypingStats() {
+    const stats = evaluateTypingText(typingArea.value, sectionElapsed, false);
+    const pct = Math.min(100, Math.round((stats.totalTyped / Math.max(1, stats.totalTarget)) * 100));
+
+    document.getElementById("st-words-typed").textContent = String(stats.totalTyped);
+    document.getElementById("st-prog-fill").style.width = pct + "%";
+    document.getElementById("st-prog-pct").textContent = pct + "%";
+    document.getElementById("st-net-wpm").textContent = stats.netWpm.toFixed(1);
+    document.getElementById("st-gross-wpm").textContent = stats.grossWpm.toFixed(1);
+    document.getElementById("st-keystrokes").textContent = String(stats.keystrokes);
+    document.getElementById("st-backspaces").textContent = String(stats.backspaces);
+    document.getElementById("st-accuracy").textContent = stats.accuracy.toFixed(1) + "%";
+    document.getElementById("st-errors").textContent = String(stats.errorWords);
+    document.getElementById("st-chars").textContent = String(stats.charsTyped);
+
+    // Mobile strip
+    document.getElementById("m-stat-words").textContent = stats.totalTyped + "/" + stats.totalTarget;
+    document.getElementById("m-stat-keys").textContent = String(stats.keystrokes);
+    document.getElementById("m-stat-wpm").textContent = stats.netWpm.toFixed(1);
+    document.getElementById("m-stat-acc").textContent = stats.accuracy.toFixed(0) + "%";
+
+    // Gentle neutral current-word tracking in passage (no right/wrong coloring)
+    const activeIdx = Math.min(stats.totalTyped, stats.totalTarget - 1);
+    if (activeIdx !== lastHighlightedIdx) {
+      const spans = passageBox.querySelectorAll(".p-word");
+      spans.forEach((sp, i) => {
+        sp.classList.toggle("typed-word", i < activeIdx);
+        sp.classList.toggle("current-word", i === activeIdx);
+      });
+      const curEl = passageBox.querySelector('.p-word[data-widx="' + activeIdx + '"]');
+      if (curEl) {
+        const boxRect = passageBox.getBoundingClientRect();
+        const elRect = curEl.getBoundingClientRect();
+        if (elRect.bottom > boxRect.bottom - 20 || elRect.top < boxRect.top + 20) {
+          curEl.scrollIntoView({ block: "center", behavior: "smooth" });
+        }
+      }
+      lastHighlightedIdx = activeIdx;
+    }
+  }
+
+  function promptSubmitTyping() {
+    const isSec2 = currentSection === 2;
+    const stats = evaluateTypingText(typingArea.value, sectionElapsed, false);
+    openModal(
+      isSec2 ? "Submit Section 2 (Typing Test I)?" : "Submit Section 3 & Finish Mock Test?",
+      '<p style="margin-bottom:10px;">' +
+        (isSec2
+          ? "Once submitted, you will proceed directly to <strong>Section 3: Typing Test Paragraph II</strong>."
+          : "Submitting Section 3 will complete the mock test and display your final score and analysis.") +
+      '</p>' +
+      '<table class="inst-table">' +
+        '<tr><th>Words Typed</th><td>' + stats.totalTyped + ' / ' + stats.totalTarget + '</td></tr>' +
+        '<tr><th>Total Keystrokes</th><td>' + stats.keystrokes + '</td></tr>' +
+        '<tr><th>Time Remaining</th><td>' + formatTime(secondsLeft) + '</td></tr>' +
+      '</table>',
+      [
+        { label: "Continue Typing", cls: "btn-outline" },
+        {
+          label: isSec2 ? "Submit & Start Typing Test II" : "Submit & View Final Score",
+          cls: "btn-success",
+          onClick: () => finalizeTypingSection(currentSection, false)
+        }
+      ]
+    );
+  }
+  document.getElementById("btn-typing-submit").addEventListener("click", promptSubmitTyping);
+  document.getElementById("btn-typing-side-submit").addEventListener("click", promptSubmitTyping);
+
+  function finalizeTypingSection(secNum, byTimer) {
+    stopTimer();
+    const res = evaluateTypingText(typingArea.value, sectionElapsed, true);
+    res.title = secNum === 2 ? activeMock.typing1.title : activeMock.typing2.title;
+
+    if (secNum === 2) {
+      typingResults.sec2 = res;
+      lastHighlightedIdx = -1;
+      const msg = byTimer
+        ? "<p>Time for <strong>Section 2 (Typing Test I)</strong> has expired and your typing entry has been saved.</p>"
+        : "<p><strong>Section 2 (Typing Test I)</strong> has been submitted.</p>";
+      openModal(
+        "Proceed to Section 3: Typing Test Paragraph II",
+        msg + '<p style="margin-top:8px;">Next up: <strong>Typing Test Paragraph II</strong> (15 Minutes, 15 Marks, 40 WPM target).</p>',
+        [{ label: "Start Typing Test II", cls: "btn-primary", onClick: () => startTypingSection(3) }]
+      );
+    } else {
+      typingResults.sec3 = res;
+      lastHighlightedIdx = -1;
+      completeEntireMock();
+    }
+  }
+
+  // ---------- 4. COMPLETE MOCK, SAVE TO LOCALSTORAGE & RENDER ANALYSIS ----------
+  function completeEntireMock() {
+    exitFullscreen();
+    const t1 = typingResults.sec2;
+    const t2 = typingResults.sec3;
+    const totalScore = Number((mcqResult.score + t1.score + t2.score).toFixed(2));
+    const pct = Number(((totalScore / 50) * 100).toFixed(1));
+    const passed = totalScore >= PASS_MARK;
+
+    const record = {
+      mockId: activeMock.id,
+      mockTitle: activeMock.title,
+      mockSubtitle: activeMock.subtitle,
+      dateStr: new Date().toLocaleString(),
+      totalScore,
+      maxMarks: 50,
+      percentage: pct,
+      passed,
+      mcq: mcqResult,
+      typing1: t1,
+      typing2: t2
+    };
+
+    const history = loadHistory();
+    history[String(activeMock.id)] = record;
+    saveHistory(history);
+
+    renderResults(record);
+  }
+
+  function renderResults(rec) {
+    activeMock = MOCKS.find(m => m.id === rec.mockId) || activeMock;
+    document.getElementById("res-header-title").textContent = rec.mockTitle + " - Final Score & Analysis";
+    document.getElementById("res-header-date").textContent = "Completed on " + rec.dateStr + " | Saved in localStorage";
+
+    const container = document.getElementById("results-content");
+    const mcqAcc = (rec.mcq.correct + rec.mcq.incorrect) > 0
+      ? ((rec.mcq.correct / (rec.mcq.correct + rec.mcq.incorrect)) * 100).toFixed(1) + "%"
+      : "0.0%";
+
+    let topicRows = "";
+    Object.keys(rec.mcq.topicStats).forEach(topic => {
+      const st = rec.mcq.topicStats[topic];
+      topicRows += '<tr><td>' + escapeHtml(topic) + '</td><td>' + st.correct + ' / ' + st.total + '</td><td>' + Math.round((st.correct / st.total) * 100) + '%</td></tr>';
+    });
+
+    // Solutions strictly ONLY for incorrect and un-attempted questions
+    let solutionsHtml = "";
+    if (!rec.mcq.reviewItems || rec.mcq.reviewItems.length === 0) {
+      solutionsHtml =
+        '<div class="res-card" style="border-left:4px solid var(--green);">' +
+          '<p style="color:var(--green); font-weight:700;">All 20 MCQs were answered correctly! There are no incorrect or un-attempted questions to review.</p>' +
+        '</div>';
+    } else {
+      rec.mcq.reviewItems.forEach(item => {
+        const isUnatt = item.status === "unattempted";
+        solutionsHtml +=
+          '<div class="solution-item ' + (isUnatt ? 'unattempted' : '') + '">' +
+            '<div class="sol-head">' +
+              '<div style="display:flex; align-items:center; gap:8px;">' +
+                '<strong>Question ' + item.num + '</strong>' +
+                '<span class="badge badge-topic">' + escapeHtml(item.topic) + '</span>' +
+              '</div>' +
+              '<span class="badge ' + (isUnatt ? 'badge-new' : 'badge-fail') + '">' + (isUnatt ? 'Un-attempted' : 'Incorrect') + '</span>' +
+            '</div>' +
+            '<div class="sol-q">' + escapeHtml(item.q) + '</div>' +
+            '<div class="sol-ans-grid">' +
+              (isUnatt
+                ? '<div class="sol-box sol-unatt">Your Answer: Not Attempted</div>'
+                : '<div class="sol-box sol-yours">Your Answer: ' + escapeHtml(item.selected) + '</div>') +
+              '<div class="sol-box sol-correct">Correct Answer: ' + escapeHtml(item.answer) + '</div>' +
+            '</div>' +
+            '<div class="sol-exp"><strong>Solution:</strong> ' + escapeHtml(item.solution) + '</div>' +
+          '</div>';
+      });
+    }
+
+    container.innerHTML =
+      '<div class="score-banner ' + (rec.passed ? 'passed' : 'failed') + '">' +
+        '<div>' +
+          '<div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">' +
+            '<span class="score-big">' + rec.totalScore.toFixed(2) + ' / 50</span>' +
+            '<span class="badge ' + (rec.passed ? 'badge-pass' : 'badge-fail') + '" style="font-size:13px; padding:4px 12px;">' + (rec.passed ? 'PASSED' : 'NOT PASSED') + '</span>' +
+          '</div>' +
+          '<div class="score-meta">Overall Percentage: <strong>' + rec.percentage + '%</strong> | Passing Mark: <strong>20.00 / 50 (40%)</strong></div>' +
+        '</div>' +
+        '<div style="text-align:right; font-size:13px; color:var(--text-muted);">' +
+          '<div><strong>' + escapeHtml(rec.mockTitle) + '</strong></div>' +
+          '<div>' + escapeHtml(rec.mockSubtitle) + '</div>' +
+        '</div>' +
+      '</div>' +
+
+      '<div class="sec-cards-grid">' +
+        '<div class="res-card">' +
+          '<h3><span>Section 1: Practical MCQs</span><span>' + rec.mcq.score + ' / 20</span></h3>' +
+          '<div class="kv-row"><span>Correct Answers</span><span style="color:var(--green);">' + rec.mcq.correct + '</span></div>' +
+          '<div class="kv-row"><span>Incorrect Answers</span><span style="color:var(--red);">' + rec.mcq.incorrect + '</span></div>' +
+          '<div class="kv-row"><span>Un-attempted</span><span>' + rec.mcq.unattempted + '</span></div>' +
+          '<div class="kv-row"><span>Attempted Accuracy</span><span>' + mcqAcc + '</span></div>' +
+          '<div class="kv-row"><span>Time Taken</span><span>' + formatTime(rec.mcq.timeSpentSec) + '</span></div>' +
+        '</div>' +
+
+        '<div class="res-card">' +
+          '<h3><span>Section 2: Typing Test I</span><span>' + rec.typing1.score.toFixed(2) + ' / 15</span></h3>' +
+          '<div class="kv-row"><span>Net Speed / Gross Speed</span><span>' + rec.typing1.netWpm + ' / ' + rec.typing1.grossWpm + ' WPM</span></div>' +
+          '<div class="kv-row"><span>Accuracy</span><span>' + rec.typing1.accuracy + '%</span></div>' +
+          '<div class="kv-row"><span>Words (Correct / Typed)</span><span>' + rec.typing1.correctWords + ' / ' + rec.typing1.totalTyped + '</span></div>' +
+          '<div class="kv-row"><span>Keystrokes / Backspaces</span><span>' + rec.typing1.keystrokes + ' / ' + rec.typing1.backspaces + '</span></div>' +
+          '<div class="kv-row"><span>Marks (Speed + Accuracy)</span><span>' + rec.typing1.speedMarks.toFixed(2) + ' + ' + rec.typing1.accuracyMarks.toFixed(2) + '</span></div>' +
+        '</div>' +
+
+        '<div class="res-card">' +
+          '<h3><span>Section 3: Typing Test II</span><span>' + rec.typing2.score.toFixed(2) + ' / 15</span></h3>' +
+          '<div class="kv-row"><span>Net Speed / Gross Speed</span><span>' + rec.typing2.netWpm + ' / ' + rec.typing2.grossWpm + ' WPM</span></div>' +
+          '<div class="kv-row"><span>Accuracy</span><span>' + rec.typing2.accuracy + '%</span></div>' +
+          '<div class="kv-row"><span>Words (Correct / Typed)</span><span>' + rec.typing2.correctWords + ' / ' + rec.typing2.totalTyped + '</span></div>' +
+          '<div class="kv-row"><span>Keystrokes / Backspaces</span><span>' + rec.typing2.keystrokes + ' / ' + rec.typing2.backspaces + '</span></div>' +
+          '<div class="kv-row"><span>Marks (Speed + Accuracy)</span><span>' + rec.typing2.speedMarks.toFixed(2) + ' + ' + rec.typing2.accuracyMarks.toFixed(2) + '</span></div>' +
+        '</div>' +
+      '</div>' +
+
+      '<div class="res-card">' +
+        '<h3><span>Topic-Wise MCQ Performance</span><span>5 Skill Domains</span></h3>' +
+        '<table class="inst-table">' +
+          '<thead><tr><th>Topic</th><th>Score</th><th>Accuracy</th></tr></thead>' +
+          '<tbody>' + topicRows + '</tbody>' +
+        '</table>' +
+      '</div>' +
+
+      '<div>' +
+        '<h2 style="font-size:16px; color:var(--primary-dark); margin-bottom:10px;">Solutions for Incorrect &amp; Un-attempted MCQs (' + (rec.mcq.reviewItems ? rec.mcq.reviewItems.length : 0) + ')</h2>' +
+        solutionsHtml +
+      '</div>';
+
+    showView("results");
+  }
+
+  document.getElementById("btn-res-hub").addEventListener("click", renderHub);
+  document.getElementById("btn-res-print").addEventListener("click", () => window.print());
+  document.getElementById("btn-res-retake").addEventListener("click", () => {
+    if (activeMock) openInstructions(activeMock.id);
+    else renderHub();
+  });
+
+  // Initial Boot
+  renderHub();
+})();
+</script>
+</body>
+</html>
