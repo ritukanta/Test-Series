@@ -1,191 +1,368 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SSC Spelling Errors Notes - 201 Words</title>
-    
-    <script src="https://cdn.tailwindcss.com"></script>
-    
-    <style>
-        /* Base font definition prioritizing Calibri as requested */
-        body {
-            font-family: 'Calibri', 'Segoe UI', Arial, sans-serif;
-            background-color: #f3f4f6; /* Soft gray for premium feel */
-            color: #1f2937;
-        }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Spelling Errors (A–Z) — 201 Words</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
 
-        /* Hover animations and transitions */
-        .hover-card {
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-        .hover-card:hover {
-            transform: translateY(-4px) scale(1.02);
-            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
-        }
+    .word-card {
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+    }
 
-        /* Essential Print Styles for physical paper perfection */
-        @media print {
-            body {
-                background-color: #ffffff !important;
-                color: #000000 !important;
-                padding: 0 !important;
-            }
-            .no-print {
-                display: none !important;
-            }
-            /* Adjust grid for print to ensure it fits and flows correctly */
-            #wordGrid {
-                display: grid !important;
-                grid-template-columns: repeat(4, 1fr) !important;
-                gap: 8px !important;
-            }
-            /* Make cards print friendly: dark text, rigid borders, no page breaks inside */
-            .word-card {
-                page-break-inside: avoid !important;
-                break-inside: avoid !important;
-                background-color: #ffffff !important;
-                border: 1px solid #111111 !important; /* Dark solid border for print */
-                box-shadow: none !important;
-                transform: none !important; /* Disable hover scale on print */
-                padding: 10px !important;
-            }
-            .word-text {
-                color: #000000 !important;
-                font-weight: bold !important;
-            }
-            .word-num {
-                color: #333333 !important; /* Dark gray for the number */
-            }
-            header {
-                box-shadow: none !important;
-                border-bottom: 2px solid #000 !important;
-                background: none !important;
-                color: #000 !important;
-                padding-bottom: 10px !important;
-                margin-bottom: 20px !important;
-            }
-            .header-text {
-                color: #000000 !important;
-            }
-        }
-    </style>
+    .word-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px -6px rgba(15, 23, 42, 0.1);
+      border-color: #6366f1;
+    }
+
+    .word-text {
+      overflow-wrap: anywhere;
+      word-break: normal;
+    }
+
+    @media print {
+      body {
+        background-color: #ffffff !important;
+        color: #000000 !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      header {
+        position: static !important;
+        box-shadow: none !important;
+        border-bottom: 2px solid #000000 !important;
+        background: #ffffff !important;
+      }
+      .letter-section {
+        break-inside: avoid-page;
+        margin-bottom: 1rem !important;
+      }
+      .words-grid {
+        display: grid !important;
+        grid-template-columns: repeat(4, 1fr) !important;
+        gap: 6px !important;
+      }
+      .word-card {
+        border: 1px solid #334155 !important;
+        box-shadow: none !important;
+        transform: none !important;
+        padding: 6px 8px !important;
+        break-inside: avoid !important;
+      }
+    }
+  </style>
 </head>
-<body class="antialiased min-h-screen">
+<body class="antialiased min-h-screen flex flex-col">
 
-    <header class="bg-gradient-to-r from-slate-900 to-indigo-900 shadow-xl sticky top-0 z-50">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-            <div class="flex flex-col md:flex-row justify-between items-center text-center md:text-left gap-4">
-                <div>
-                    <h1 class="text-3xl font-extrabold text-white tracking-tight header-text">
-                        English Spelling Errors
-                    </h1>
-                    <p class="mt-1 text-sm font-medium text-indigo-200 header-text">
-                        SSC CGL, CHSL, CPO 2026 • Toppers' Wisdom • 15 Days Marathon
-                    </p>
-                </div>
-                <div class="bg-white/10 backdrop-blur-sm rounded-lg p-3 border border-white/20 no-print">
-                    <p class="text-white text-sm font-semibold">Total Verified Words: <span class="text-amber-400 text-lg">201</span></p>
-                </div>
-            </div>
-        </div>
-    </header>
-
-    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-        
-        <div class="mb-8">
-            <h2 class="text-2xl font-bold text-gray-900 mb-2 header-text">Complete Verified Vocabulary List</h2>
-            <p class="text-gray-600">Correctly spelt target words extracted from the notes, meticulously checked for accuracy.</p>
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <h1 class="text-xl sm:text-2xl font-bold tracking-tight text-slate-900">
+            Spelling Errors
+          </h1>
+          <span id="wordCountBadge" class="inline-flex items-center rounded-full bg-indigo-50 px-2.5 py-0.5 text-xs font-semibold text-indigo-700 border border-indigo-200">
+            201 words
+          </span>
         </div>
 
-        <!-- Dynamic Grid Container -->
-        <div id="wordGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-4">
-            <!-- Words will be injected here via JavaScript -->
+        <div class="flex flex-wrap items-center gap-2.5 no-print">
+          <div class="flex items-center gap-2">
+            <label for="letterSelect" class="text-xs font-semibold uppercase tracking-wider text-slate-500 whitespace-nowrap">
+              Group
+            </label>
+            <select
+              id="letterSelect"
+              aria-label="Filter words by alphabetical group"
+              class="h-10 rounded-lg border border-slate-300 bg-white pl-3 pr-8 text-sm font-medium text-slate-800 shadow-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 cursor-pointer"
+            >
+              <!-- Populated dynamically with only non-empty A-Z groups -->
+            </select>
+          </div>
+
+          <div class="relative flex-1 sm:flex-initial min-w-[170px]">
+            <input
+              id="searchInput"
+              type="search"
+              placeholder="Search word..."
+              aria-label="Search words"
+              class="h-10 w-full sm:w-48 rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-800 placeholder-slate-400 shadow-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+            >
+          </div>
+
+          <button
+            id="resetBtn"
+            type="button"
+            class="hidden h-10 rounded-lg border border-slate-300 bg-slate-50 px-3 text-sm font-medium text-slate-700 hover:bg-slate-100 transition-colors cursor-pointer"
+          >
+            Reset
+          </button>
         </div>
-        
-    </main>
+      </div>
+    </div>
+  </header>
 
-    <script>
-        // Exactly 201 extracted and verified words from the document source.
-        const words = [
-            "ephemeral", "transient", "transitory", "bankrupt", "pauper", 
-            "indigent", "penniless", "millionaire", "tycoon", "magnate", 
-            "stratigraphic", "aberrant", "kindergarten", "associate", "manageable", 
-            "lovable", "noticeable", "facsimile", "simile", "smile", 
-            "dilemma", "quandary", "enigmatic", "mysterious", "uncanny", 
-            "dumbbell", "apocryphal", "dubious", "assassinate", "epistemology", 
-            "accommodate", "artisan", "superannuation", "despotic", "personnel", 
-            "jejune", "boring", "bleak", "sullen", "gloomy", 
-            "recession", "vituperative", "scathing", "abusive", "accommodation", 
-            "palette", "palate", "millennium", "cholera", "embellish", 
-            "adorn", "beautify", "garnish", "phonology", "assassination", 
-            "forecast", "possession", "lackadaisical", "arraign", "equanimity", 
-            "calmness", "cigarette", "quarantine", "collectible", "collectable", 
-            "memento", "hypothesis", "hybrid", "therapist", "hypnosis", 
-            "hygienic", "ventriculoperitoneal", "nitrocellulose", "cumulative", "rehearsal", 
-            "parachute", "assembly", "privilege", "effervescence", "twelfth", 
-            "segued", "seamlessly", "ophthalmologist", "odyssey", "prophylaxis", 
-            "sycophant", "cytochrome", "acknowledge", "acquire", "absence", 
-            "connoisseur", "characteristics", "hierarchy", "chiaroscuro", "anniversary", 
-            "consistently", "insouciant", "porphyroblastic", "euphemism", "fractious", 
-            "willful", "supplication", "photolithography", "necessary", "embarrass", 
-            "occurrence", "committee", "possess", "until", "useful", 
-            "skilful", "fulfil", "welcome", "beautiful", "grateful", 
-            "careful", "beginning", "referred", "travelled", "colonel", 
-            "pusillanimous", "enthusiasm", "recalcitrant", "articulate", "vociferous", 
-            "amalgamation", "innocuous", "miscellaneous", "discipline", "governance", 
-            "deployments", "accountable", "aesthetic", "fascinated", "intrigued", 
-            "hypnotized", "engaging", "separate", "irresistible", "diploma", 
-            "lieutenant", "quizzical", "vacuum", "meticulous", "resuscitate", 
-            "periphery", "jaundice", "prudence", "currency", "hemoglobinopathy", 
-            "correspond", "ascetic", "accessories", "obstinate", "grandiloquence", 
-            "vogue", "polysemy", "intertextuality", "similitude", "postmodernism", 
-            "trisomy", "ubiquitous", "magnanimous", "obfuscate", "surreptitious", 
-            "epiphany", "resilience", "diversification", "recluse", "annotate", 
-            "extragalactic", "assess", "neutral", "environment", "exhilarate", 
-            "assets", "adversity", "unforeseen", "reconcile", "impetuous", 
-            "impertinent", "implication", "imperial", "playwright", "infrastructure", 
-            "stipulated", "opposition", "overrun", "meteorological", "anthropology", 
-            "ecosystems", "zoology", "stoichiometric", "affidavit", "relevant", 
-            "vicereine", "floccinaucinihilipilification", "defenestrate", "quintessence", "interference", 
-            "interrupt"
-        ];
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+    <div id="groupsContainer" class="space-y-8">
+      <!-- Alphabetical groups rendered here -->
+    </div>
 
-        // Ensure the exact count is respected
-        if(words.length !== 201) {
-            console.warn("Word count anomaly: " + words.length);
+    <div id="emptyState" class="hidden rounded-xl border border-dashed border-slate-300 bg-white py-14 px-6 text-center">
+      <p class="text-base font-semibold text-slate-800">No matching words found</p>
+      <p class="mt-1 text-sm text-slate-500">Try a different search term or switch back to all alphabetical groups.</p>
+      <button
+        id="emptyResetBtn"
+        type="button"
+        class="mt-4 inline-flex items-center rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-700 transition-colors cursor-pointer"
+      >
+        Show All 201 Words
+      </button>
+    </div>
+  </main>
+
+  <script>
+    // Complete verified list of 201 accurately spelled words from the source list.
+    const WORDS = [
+      "aberrant", "absence", "abusive", "accessories", "accommodate",
+      "accommodation", "accountable", "acknowledge", "acquire", "adorn",
+      "adversity", "aesthetic", "affidavit", "amalgamation", "anniversary",
+      "annotate", "anthropology", "apocryphal", "arraign", "articulate",
+      "artisan", "ascetic", "assassinate", "assassination", "assembly",
+      "assess", "assets", "associate",
+
+      "bankrupt", "beautiful", "beautify", "beginning", "bleak",
+      "boring",
+
+      "calmness", "careful", "characteristics", "chiaroscuro", "cholera",
+      "cigarette", "collectable", "collectible", "colonel", "committee",
+      "connoisseur", "consistently", "correspond", "cumulative", "currency",
+      "cytochrome",
+
+      "defenestrate", "deployments", "despotic", "dilemma", "diploma",
+      "discipline", "diversification", "dubious", "dumbbell",
+
+      "ecosystems", "effervescence", "embarrass", "embellish", "engaging",
+      "enigmatic", "enthusiasm", "environment", "ephemeral", "epiphany",
+      "epistemology", "equanimity", "euphemism", "exhilarate", "extragalactic",
+
+      "facsimile", "fascinated", "floccinaucinihilipilification", "forecast", "fractious",
+      "fulfil",
+
+      "garnish", "gloomy", "governance", "grandiloquence", "grateful",
+
+      "hemoglobinopathy", "hierarchy", "hybrid", "hygienic", "hypnosis",
+      "hypnotized", "hypothesis",
+
+      "imperial", "impertinent", "impetuous", "implication", "indigent",
+      "infrastructure", "innocuous", "insouciant", "interference", "interrupt",
+      "intertextuality", "intrigued", "irresistible",
+
+      "jaundice", "jejune",
+
+      "kindergarten",
+
+      "lackadaisical", "lieutenant", "lovable",
+
+      "magnanimous", "magnate", "manageable", "memento", "meteorological",
+      "meticulous", "millennium", "millionaire", "miscellaneous", "mysterious",
+
+      "necessary", "neutral", "nitrocellulose", "noticeable",
+
+      "obfuscate", "obstinate", "occurrence", "odyssey", "ophthalmologist",
+      "opposition", "overrun",
+
+      "palate", "palette", "parachute", "pauper", "penniless",
+      "periphery", "personnel", "phonology", "photolithography", "playwright",
+      "polysemy", "porphyroblastic", "possess", "possession", "postmodernism",
+      "privilege", "prophylaxis", "prudence", "pusillanimous",
+
+      "quandary", "quarantine", "quintessence", "quizzical",
+
+      "recalcitrant", "recession", "recluse", "reconcile", "referred",
+      "rehearsal", "relevant", "resilience", "resuscitate",
+
+      "scathing", "seamlessly", "segued", "separate", "simile",
+      "similitude", "skilful", "smile", "stipulated", "stoichiometric",
+      "stratigraphic", "sullen", "superannuation", "supplication", "surreptitious",
+      "sycophant",
+
+      "therapist", "transient", "transitory", "travelled", "trisomy",
+      "twelfth", "tycoon",
+
+      "ubiquitous", "uncanny", "unforeseen", "until", "useful",
+
+      "vacuum", "ventriculoperitoneal", "vicereine", "vituperative", "vociferous",
+      "vogue",
+
+      "welcome", "willful",
+
+      "zoology"
+    ];
+
+    function buildAlphabetGroups(wordList) {
+      const map = new Map();
+      const sorted = [...wordList].sort((a, b) => a.localeCompare(b, 'en', { sensitivity: 'base' }));
+
+      for (const word of sorted) {
+        const letter = word.charAt(0).toUpperCase();
+        if (!map.has(letter)) {
+          map.set(letter, []);
+        }
+        map.get(letter).push(word);
+      }
+
+      return Array.from(map.entries()).sort((a, b) => a[0].localeCompare(b[0]));
+    }
+
+    const alphabetGroups = buildAlphabetGroups(WORDS);
+
+    const state = {
+      selectedLetter: 'ALL',
+      query: ''
+    };
+
+    const letterSelect = document.getElementById('letterSelect');
+    const searchInput = document.getElementById('searchInput');
+    const resetBtn = document.getElementById('resetBtn');
+    const emptyResetBtn = document.getElementById('emptyResetBtn');
+    const groupsContainer = document.getElementById('groupsContainer');
+    const emptyState = document.getElementById('emptyState');
+    const wordCountBadge = document.getElementById('wordCountBadge');
+
+    function populateDropdown() {
+      letterSelect.innerHTML = '';
+
+      const allOption = document.createElement('option');
+      allOption.value = 'ALL';
+      allOption.textContent = `All Groups (${WORDS.length})`;
+      letterSelect.appendChild(allOption);
+
+      // Only add options for letters that contain at least one word
+      for (const [letter, list] of alphabetGroups) {
+        if (list.length === 0) continue;
+        const option = document.createElement('option');
+        option.value = letter;
+        option.textContent = `${letter} (${list.length})`;
+        letterSelect.appendChild(option);
+      }
+    }
+
+    function render() {
+      const normalizedQuery = state.query.trim().toLowerCase();
+      const filteredGroups = [];
+      let totalVisible = 0;
+
+      for (const [letter, list] of alphabetGroups) {
+        if (state.selectedLetter !== 'ALL' && letter !== state.selectedLetter) {
+          continue;
+        }
+        const matched = normalizedQuery
+          ? list.filter((w) => w.toLowerCase().includes(normalizedQuery))
+          : list;
+
+        if (matched.length > 0) {
+          filteredGroups.push([letter, matched]);
+          totalVisible += matched.length;
+        }
+      }
+
+      const isFiltered = state.selectedLetter !== 'ALL' || normalizedQuery.length > 0;
+      resetBtn.classList.toggle('hidden', !isFiltered);
+
+      if (isFiltered) {
+        wordCountBadge.textContent = `${totalVisible} of ${WORDS.length} words`;
+      } else {
+        wordCountBadge.textContent = `${WORDS.length} words`;
+      }
+
+      groupsContainer.innerHTML = '';
+
+      if (filteredGroups.length === 0) {
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+
+      const fragment = document.createDocumentFragment();
+
+      for (const [letter, list] of filteredGroups) {
+        const section = document.createElement('section');
+        section.className = 'letter-section';
+        section.setAttribute('aria-label', `Words starting with ${letter}`);
+
+        const headingRow = document.createElement('div');
+        headingRow.className = 'flex items-center justify-between pb-2.5 mb-3.5 border-b border-slate-200';
+
+        const headingLeft = document.createElement('div');
+        headingLeft.className = 'flex items-center gap-2.5';
+
+        const letterBadge = document.createElement('span');
+        letterBadge.className = 'inline-flex h-8 w-8 items-center justify-center rounded-lg bg-indigo-600 text-sm font-bold text-white shadow-sm';
+        letterBadge.textContent = letter;
+
+        const countText = document.createElement('span');
+        countText.className = 'text-sm font-medium text-slate-500';
+        countText.textContent = list.length === 1 ? '1 word' : `${list.length} words`;
+
+        headingLeft.appendChild(letterBadge);
+        headingLeft.appendChild(countText);
+        headingRow.appendChild(headingLeft);
+        section.appendChild(headingRow);
+
+        const grid = document.createElement('div');
+        grid.className = 'words-grid grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3';
+
+        for (const word of list) {
+          const card = document.createElement('div');
+          card.className = 'word-card bg-white rounded-xl border border-slate-200 px-3.5 py-3 flex items-center justify-center text-center shadow-sm';
+
+          const text = document.createElement('span');
+          text.className = 'word-text text-sm sm:text-base font-semibold text-slate-800';
+          text.textContent = word;
+
+          card.appendChild(text);
+          grid.appendChild(card);
         }
 
-        // Color coding palette for borders to make it visually premium
-        const colorPalette = [
-            "border-blue-500",
-            "border-rose-500",
-            "border-emerald-500",
-            "border-violet-500",
-            "border-amber-500",
-            "border-cyan-500",
-            "border-fuchsia-500"
-        ];
+        section.appendChild(grid);
+        fragment.appendChild(section);
+      }
 
-        document.addEventListener('DOMContentLoaded', () => {
-            const gridContainer = document.getElementById('wordGrid');
+      groupsContainer.appendChild(fragment);
+    }
 
-            words.forEach((word, index) => {
-                const colorClass = colorPalette[index % colorPalette.length];
-                
-                // Create Card Element
-                const card = document.createElement('div');
-                card.className = `word-card hover-card bg-white rounded-xl shadow-sm border-b-4 ${colorClass} p-4 flex flex-col justify-center items-center text-center`;
-                
-                // Content HTML
-                card.innerHTML = `
-                    <span class="word-num text-xs font-bold text-gray-400 mb-1 tracking-wider uppercase w-full text-left">No. ${index + 1}</span>
-                    <span class="word-text text-lg font-bold text-gray-800 break-words w-full">${word}</span>
-                `;
-                
-                gridContainer.appendChild(card);
-            });
-        });
-    </script>
+    function resetFilters() {
+      state.selectedLetter = 'ALL';
+      state.query = '';
+      letterSelect.value = 'ALL';
+      searchInput.value = '';
+      render();
+    }
+
+    letterSelect.addEventListener('change', (e) => {
+      state.selectedLetter = e.target.value;
+      render();
+    });
+
+    searchInput.addEventListener('input', (e) => {
+      state.query = e.target.value;
+      render();
+    });
+
+    resetBtn.addEventListener('click', resetFilters);
+    emptyResetBtn.addEventListener('click', resetFilters);
+
+    populateDropdown();
+    render();
+  </script>
 </body>
 </html>
