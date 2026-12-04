@@ -1,0 +1,1251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Biology Mock Test 3: Nervous System &amp; Hormones</title>
+<style>
+  :root {
+    --navy: #1b3b6f;
+    --navy-dark: #132a52;
+    --blue: #2563eb;
+    --blue-hover: #1d4ed8;
+    --bg: #eef2f6;
+    --card: #ffffff;
+    --border: #cfd8e3;
+    --text: #1e293b;
+    --muted: #5b6b80;
+    --green: #16a34a;
+    --green-bg: #dcfce7;
+    --red: #dc2626;
+    --red-bg: #fee2e2;
+    --purple: #7c3aed;
+    --purple-bg: #ede9fe;
+    --gray-btn: #e2e8f0;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    height: 100%;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.5;
+  }
+  .hidden { display: none !important; }
+
+  /* ===== INTRO SCREEN ===== */
+  .intro-wrapper {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+  .top-banner {
+    background: var(--navy);
+    color: #fff;
+    padding: 14px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+  }
+  .top-banner h1 { font-size: 18px; font-weight: 700; letter-spacing: 0.2px; }
+  .top-banner .badge {
+    background: rgba(255,255,255,0.16);
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .intro-container {
+    max-width: 920px;
+    width: 100%;
+    margin: 24px auto;
+    padding: 0 16px 32px;
+  }
+  .intro-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 24px 28px;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+  }
+  .intro-title { font-size: 22px; font-weight: 700; color: var(--navy); margin-bottom: 4px; }
+  .intro-subtitle { font-size: 13.5px; color: var(--muted); margin-bottom: 20px; }
+  .meta-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 12px;
+    margin-bottom: 22px;
+  }
+  .meta-box {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    padding: 12px 14px;
+  }
+  .meta-label { font-size: 11.5px; text-transform: uppercase; color: var(--muted); font-weight: 600; letter-spacing: 0.4px; }
+  .meta-value { font-size: 18px; font-weight: 700; color: var(--navy); margin-top: 2px; }
+
+  .inst-heading { font-size: 15px; font-weight: 700; color: var(--navy); margin: 16px 0 8px; border-bottom: 1px solid var(--border); padding-bottom: 4px; }
+  .inst-list { padding-left: 20px; color: #334155; font-size: 14px; margin-bottom: 16px; }
+  .inst-list li { margin-bottom: 6px; }
+
+  .legend-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin: 12px 0 20px;
+    padding: 12px;
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    font-size: 13px;
+  }
+  .legend-item { display: flex; align-items: center; gap: 7px; }
+  .swatch {
+    width: 24px;
+    height: 24px;
+    border-radius: 4px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 700;
+    border: 1px solid #cbd5e1;
+  }
+  .sw-not-visited { background: #f1f5f9; color: #475569; }
+  .sw-not-answered { background: var(--red); color: #fff; border-color: var(--red); border-radius: 4px 4px 12px 12px; }
+  .sw-answered { background: var(--green); color: #fff; border-color: var(--green); border-radius: 12px 12px 4px 4px; }
+  .sw-marked { background: var(--purple); color: #fff; border-color: var(--purple); border-radius: 50%; }
+  .sw-ans-marked { background: var(--purple); color: #fff; border-color: var(--purple); border-radius: 50%; position: relative; }
+  .sw-ans-marked::after {
+    content: "";
+    width: 8px; height: 8px;
+    background: #22c55e;
+    border: 1.5px solid #fff;
+    border-radius: 50%;
+    position: absolute;
+    bottom: -1px; right: -1px;
+  }
+
+  .start-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+  }
+  .btn {
+    padding: 9px 18px;
+    border-radius: 4px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: background 0.15s, border-color 0.15s;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+  }
+  .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+  .btn-primary { background: var(--blue); color: #fff; }
+  .btn-primary:hover:not(:disabled) { background: var(--blue-hover); }
+  .btn-success { background: var(--green); color: #fff; }
+  .btn-success:hover:not(:disabled) { background: #15803d; }
+  .btn-purple { background: var(--purple); color: #fff; }
+  .btn-purple:hover:not(:disabled) { background: #6d28d9; }
+  .btn-outline { background: #fff; color: var(--text); border-color: #94a3b8; }
+  .btn-outline:hover:not(:disabled) { background: #f1f5f9; }
+  .btn-danger { background: var(--red); color: #fff; }
+  .btn-danger:hover:not(:disabled) { background: #b91c1c; }
+  .btn-sm { padding: 6px 12px; font-size: 13px; }
+  .btn-header {
+    background: rgba(255,255,255,0.14);
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.28);
+    padding: 6px 12px;
+    font-size: 13px;
+  }
+  .btn-header:hover { background: rgba(255,255,255,0.24); }
+
+  .history-box { margin-top: 20px; }
+  .history-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    margin-top: 8px;
+  }
+  .history-table th, .history-table td {
+    border: 1px solid var(--border);
+    padding: 7px 10px;
+    text-align: left;
+  }
+  .history-table th { background: #f1f5f9; color: var(--navy); font-weight: 600; }
+
+  /* ===== EXAM INTERFACE (FIXED VIEWPORT, NO MAIN SCROLL NEEDED FOR BUTTONS) ===== */
+  .exam-shell {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: var(--bg);
+  }
+  .exam-header {
+    background: var(--navy);
+    color: #fff;
+    height: 54px;
+    min-height: 54px;
+    padding: 0 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    border-bottom: 2px solid var(--navy-dark);
+  }
+  .exam-header-title {
+    font-size: 15.5px;
+    font-weight: 700;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .exam-header-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+  .timer-pill {
+    background: #fff;
+    color: var(--navy);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    padding: 5px 12px;
+    border-radius: 4px;
+    font-size: 14.5px;
+    border: 1px solid #cbd5e1;
+    min-width: 106px;
+    text-align: center;
+  }
+  .timer-pill.warning { background: var(--red-bg); color: var(--red); border-color: var(--red); }
+
+  .exam-body {
+    flex: 1;
+    display: flex;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  /* Left Main Question Area */
+  .question-pane {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+    background: var(--card);
+    border-right: 1px solid var(--border);
+  }
+  .q-subbar {
+    padding: 10px 20px;
+    background: #f8fafc;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .q-num-label { font-size: 15px; font-weight: 700; color: var(--navy); }
+  .q-marks-label { font-size: 12.5px; color: var(--muted); font-weight: 600; }
+  .q-marks-label .pos { color: var(--green); }
+  .q-marks-label .neg { color: var(--red); }
+
+  .q-scroll-area {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px 24px;
+    min-height: 0;
+  }
+  .q-text {
+    font-size: 16px;
+    font-weight: 500;
+    color: #0f172a;
+    margin-bottom: 6px;
+    white-space: pre-line;
+  }
+  .exam-tag {
+    font-size: 12px;
+    color: #64748b;
+    margin-bottom: 16px;
+    display: inline-block;
+    background: #f1f5f9;
+    padding: 2px 8px;
+    border-radius: 3px;
+    border: 1px solid #e2e8f0;
+  }
+  .options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 14px;
+  }
+  .option-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 5px;
+    cursor: pointer;
+    background: #fff;
+    transition: border-color 0.12s, background 0.12s;
+  }
+  .option-item:hover { background: #f8fafc; border-color: #94a3b8; }
+  .option-item.selected { background: #eff6ff; border-color: var(--blue); }
+  .option-item input[type="radio"] {
+    margin-top: 3px;
+    accent-color: var(--blue);
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+    cursor: pointer;
+  }
+  .option-letter {
+    font-weight: 700;
+    color: var(--navy);
+    min-width: 22px;
+  }
+  .option-text { flex: 1; color: #1e293b; font-size: 15px; }
+
+  .action-footer {
+    padding: 11px 18px;
+    background: #f8fafc;
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+  .action-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+  /* Right Palette Sidebar (Small-sized, Independently Scrollable, Hidden on Mobile) */
+  .palette-pane {
+    width: 268px;
+    min-width: 268px;
+    background: #f8fafc;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    overflow: hidden;
+  }
+  .palette-header {
+    padding: 10px 14px;
+    background: #e8eef6;
+    border-bottom: 1px solid var(--border);
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--navy);
+    flex-shrink: 0;
+  }
+  .palette-stats {
+    padding: 10px 12px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    font-size: 11.5px;
+    border-bottom: 1px solid var(--border);
+    background: #fff;
+    flex-shrink: 0;
+  }
+  .p-stat { display: flex; align-items: center; gap: 6px; color: #334155; }
+  .p-stat .swatch { width: 20px; height: 20px; font-size: 10px; }
+
+  .palette-scroll {
+    flex: 1;
+    overflow-y: auto;
+    padding: 12px;
+    min-height: 0;
+  }
+  .palette-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 7px;
+  }
+  .pal-btn {
+    height: 34px;
+    border-radius: 4px;
+    border: 1px solid #cbd5e1;
+    background: #fff;
+    color: #334155;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    position: relative;
+    transition: transform 0.08s;
+  }
+  .pal-btn:hover { border-color: var(--navy); }
+  .pal-btn.current { outline: 2.5px solid var(--navy); outline-offset: 1px; }
+  .pal-btn.st-not-answered { background: var(--red); color: #fff; border-color: var(--red); border-radius: 4px 4px 12px 12px; }
+  .pal-btn.st-answered { background: var(--green); color: #fff; border-color: var(--green); border-radius: 12px 12px 4px 4px; }
+  .pal-btn.st-marked { background: var(--purple); color: #fff; border-color: var(--purple); border-radius: 50%; }
+  .pal-btn.st-ans-marked { background: var(--purple); color: #fff; border-color: var(--purple); border-radius: 50%; }
+  .pal-btn.st-ans-marked::after {
+    content: "";
+    width: 8px; height: 8px;
+    background: #22c55e;
+    border: 1.5px solid #fff;
+    border-radius: 50%;
+    position: absolute;
+    bottom: 0; right: 0;
+  }
+
+  /* Hide question palette on mobile phone interface */
+  @media (max-width: 767px) {
+    .palette-pane { display: none !important; }
+    .exam-header { padding: 0 10px; }
+    .exam-header-title { font-size: 13.5px; }
+    .q-scroll-area { padding: 14px 14px; }
+    .action-footer { padding: 8px 10px; }
+    .btn { padding: 7px 11px; font-size: 12.5px; }
+  }
+
+  /* ===== MODALS (PAUSE & SUBMIT) ===== */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.58);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    padding: 16px;
+  }
+  .modal-box {
+    background: #fff;
+    border-radius: 6px;
+    max-width: 460px;
+    width: 100%;
+    padding: 22px 24px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.2);
+    border: 1px solid var(--border);
+  }
+  .modal-box h2 { font-size: 18px; color: var(--navy); margin-bottom: 10px; }
+  .modal-summary {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0 18px;
+    font-size: 14px;
+  }
+  .modal-summary td { padding: 7px 10px; border: 1px solid var(--border); }
+  .modal-summary td:last-child { font-weight: 700; text-align: right; }
+  .modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 14px; }
+
+  /* ===== RESULT & ANALYSIS SCREEN ===== */
+  .result-wrapper { min-height: 100vh; padding-bottom: 40px; }
+  .result-container { max-width: 960px; margin: 22px auto; padding: 0 16px; }
+  .score-banner {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 22px 26px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 8px rgba(15,23,42,0.05);
+  }
+  .score-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 18px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 14px;
+  }
+  .score-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 12px;
+  }
+  .sc-card {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    padding: 12px 14px;
+    text-align: center;
+  }
+  .sc-card .sc-val { font-size: 22px; font-weight: 700; color: var(--navy); }
+  .sc-card .sc-lbl { font-size: 12px; color: var(--muted); font-weight: 600; margin-top: 2px; }
+  .sc-card.c-green .sc-val { color: var(--green); }
+  .sc-card.c-red .sc-val { color: var(--red); }
+
+  .sol-section {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 20px 24px;
+  }
+  .sol-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .filter-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+  .tab-btn {
+    padding: 6px 12px;
+    border: 1px solid var(--border);
+    background: #f8fafc;
+    border-radius: 4px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    color: var(--text);
+  }
+  .tab-btn.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+
+  .sol-card {
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--red);
+    border-radius: 5px;
+    padding: 14px 16px;
+    margin-bottom: 14px;
+    background: #fff;
+  }
+  .sol-card.unattempted { border-left-color: #64748b; }
+  .sol-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 6px;
+  }
+  .sol-status {
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 3px;
+    text-transform: uppercase;
+  }
+  .sol-status.wrong { background: var(--red-bg); color: var(--red); }
+  .sol-status.skipped { background: #e2e8f0; color: #475569; }
+  .sol-q { font-weight: 600; color: #0f172a; margin-bottom: 8px; white-space: pre-line; }
+  .sol-ans-row { font-size: 14px; margin-bottom: 4px; }
+  .sol-ans-row .lbl { font-weight: 600; color: var(--muted); }
+  .sol-ans-row .val-wrong { color: var(--red); font-weight: 600; }
+  .sol-ans-row .val-right { color: var(--green); font-weight: 700; }
+  .sol-exp {
+    margin-top: 8px;
+    padding: 10px 12px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 4px;
+    font-size: 13.5px;
+    color: #334155;
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== 1. INTRODUCTORY INTERFACE ===== -->
+<div id="introScreen" class="intro-wrapper">
+  <header class="top-banner">
+    <h1>Biology Mock Test 3: Nervous System &amp; Hormones</h1>
+    <span class="badge">CBT Exam Mode &bull; Light Theme</span>
+  </header>
+  <main class="intro-container">
+    <div class="intro-card">
+      <div class="intro-title">Biology Mock Test 3: Nervous System &amp; Hormones</div>
+      <div class="intro-subtitle">RRB PYQs (2019–2026) &amp; Chapter Theory | Nervous System PDF + Core Hormones PYQs</div>
+
+      <div class="meta-grid">
+        <div class="meta-box">
+          <div class="meta-label">Total Questions</div>
+          <div class="meta-value" id="introTotalQ">0</div>
+        </div>
+        <div class="meta-box">
+          <div class="meta-label">Duration (36s / Q)</div>
+          <div class="meta-value" id="introDuration">00:00</div>
+        </div>
+        <div class="meta-box">
+          <div class="meta-label">Maximum Marks</div>
+          <div class="meta-value" id="introMaxMarks">0</div>
+        </div>
+        <div class="meta-box">
+          <div class="meta-label">Marking Scheme</div>
+          <div class="meta-value">+2 / &minus;0.5</div>
+        </div>
+      </div>
+
+      <div class="inst-heading">General Instructions</div>
+      <ol class="inst-list">
+        <li>Each question carries <strong>+2 marks</strong> for a correct answer and a penalty of <strong>&minus;0.5 marks</strong> for an incorrect answer. Unattempted questions carry 0 marks.</li>
+        <li>The strict countdown timer is set at <strong>36 seconds per question</strong>. When the timer reaches 00:00, the test will submit automatically.</li>
+        <li>Questions appear one at a time in fixed order. Answer options are randomized on every refresh/attempt. Selecting an option will <strong>not</strong> auto-jump to the next question.</li>
+        <li>No answers or hints are shown during the exam. Upon submission, detailed solutions are displayed <strong>only for incorrect and unattempted questions</strong>.</li>
+        <li>Clicking <strong>Start Test</strong> enters Fullscreen mode automatically. You can exit Fullscreen or Pause the test anytime from the top bar.</li>
+      </ol>
+
+      <div class="inst-heading">Question Palette Legend</div>
+      <div class="legend-row">
+        <div class="legend-item"><span class="swatch sw-not-visited">1</span> Not Visited</div>
+        <div class="legend-item"><span class="swatch sw-not-answered">2</span> Not Answered</div>
+        <div class="legend-item"><span class="swatch sw-answered">3</span> Answered</div>
+        <div class="legend-item"><span class="swatch sw-marked">4</span> Marked for Review</div>
+        <div class="legend-item"><span class="swatch sw-ans-marked">5</span> Answered &amp; Marked</div>
+      </div>
+
+      <div class="start-bar">
+        <div style="font-size:13px; color:#475569;">Language: <strong>English Only</strong></div>
+        <button id="startTestBtn" class="btn btn-primary" type="button">Start Test &rarr;</button>
+      </div>
+
+      <div id="introHistoryBox" class="history-box hidden">
+        <div class="inst-heading" style="display:flex; justify-content:space-between; align-items:center;">
+          <span>Saved Previous Attempts (Browser LocalStorage)</span>
+          <button id="clearHistoryBtn" class="btn btn-outline btn-sm" type="button">Clear History</button>
+        </div>
+        <div style="overflow-x:auto;">
+          <table class="history-table">
+            <thead>
+              <tr><th>Date &amp; Time</th><th>Score</th><th>Correct</th><th>Incorrect</th><th>Unattempted</th><th>Accuracy</th></tr>
+            </thead>
+            <tbody id="introHistoryBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- ===== 2. MAIN EXAM INTERFACE ===== -->
+<div id="examScreen" class="exam-shell hidden">
+  <header class="exam-header">
+    <div class="exam-header-title">Biology Mock Test 3: Nervous System &amp; Hormones</div>
+    <div class="exam-header-controls">
+      <div id="timerDisplay" class="timer-pill" aria-label="Time Remaining">00:00</div>
+      <button id="pauseBtn" class="btn btn-header" type="button">Pause</button>
+      <button id="fullscreenBtn" class="btn btn-header" type="button">Exit Fullscreen</button>
+    </div>
+  </header>
+
+  <div class="exam-body">
+    <section class="question-pane">
+      <div class="q-subbar">
+        <div class="q-num-label" id="qNumberLabel">Question No. 1</div>
+        <div class="q-marks-label">Marks: <span class="pos">+2.0</span> | <span class="neg">&minus;0.5</span></div>
+      </div>
+
+      <div class="q-scroll-area">
+        <div id="qText" class="q-text"></div>
+        <div id="qTag" class="exam-tag hidden"></div>
+        <div id="optionsContainer" class="options-list"></div>
+      </div>
+
+      <footer class="action-footer">
+        <div class="action-group">
+          <button id="prevBtn" class="btn btn-outline" type="button">Previous</button>
+          <button id="clearBtn" class="btn btn-outline" type="button">Clear</button>
+          <button id="markNextBtn" class="btn btn-purple" type="button">Mark for Review &amp; Next</button>
+        </div>
+        <div class="action-group">
+          <button id="nextBtn" class="btn btn-primary" type="button">Next</button>
+          <button id="submitBtn" class="btn btn-success" type="button">Submit</button>
+        </div>
+      </footer>
+    </section>
+
+    <aside class="palette-pane" aria-label="Question Palette">
+      <div class="palette-header">Question Palette</div>
+      <div class="palette-stats">
+        <div class="p-stat"><span class="swatch sw-answered" id="statAnswered">0</span> Answered</div>
+        <div class="p-stat"><span class="swatch sw-not-answered" id="statNotAnswered">0</span> Not Answered</div>
+        <div class="p-stat"><span class="swatch sw-marked" id="statMarked">0</span> Marked</div>
+        <div class="p-stat"><span class="swatch sw-not-visited" id="statNotVisited">0</span> Not Visited</div>
+      </div>
+      <div class="palette-scroll">
+        <div id="paletteGrid" class="palette-grid"></div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<!-- ===== PAUSE MODAL ===== -->
+<div id="pauseModal" class="modal-backdrop hidden">
+  <div class="modal-box" style="text-align:center;">
+    <h2>Test Paused</h2>
+    <p style="color:#475569; margin-bottom:18px;">The countdown timer is paused and the current question is hidden.</p>
+    <button id="resumeBtn" class="btn btn-primary" type="button">Resume Test</button>
+  </div>
+</div>
+
+<!-- ===== SUBMIT CONFIRMATION MODAL ===== -->
+<div id="submitModal" class="modal-backdrop hidden">
+  <div class="modal-box">
+    <h2>Submit Mock Test?</h2>
+    <p style="color:#475569; font-size:14px;">Please review your attempt summary before final submission:</p>
+    <table class="modal-summary">
+      <tr><td>Total Questions</td><td id="mTotal">0</td></tr>
+      <tr><td>Answered</td><td id="mAnswered">0</td></tr>
+      <tr><td>Not Answered (Visited)</td><td id="mNotAnswered">0</td></tr>
+      <tr><td>Marked for Review</td><td id="mMarked">0</td></tr>
+      <tr><td>Not Visited</td><td id="mNotVisited">0</td></tr>
+    </table>
+    <div class="modal-actions">
+      <button id="cancelSubmitBtn" class="btn btn-outline" type="button">Continue Test</button>
+      <button id="confirmSubmitBtn" class="btn btn-success" type="button">Confirm Submit</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 3. RESULT & ANALYSIS SCREEN ===== -->
+<div id="resultScreen" class="result-wrapper hidden">
+  <header class="top-banner">
+    <h1>Biology Mock Test 3: Nervous System &amp; Hormones &mdash; Performance Analysis</h1>
+    <button id="reattemptBtn" class="btn btn-header" type="button">Re-attempt Test</button>
+  </header>
+  <main class="result-container">
+    <div class="score-banner">
+      <div class="score-top">
+        <div>
+          <div style="font-size:19px; font-weight:700; color:var(--navy);">Test Submitted Successfully</div>
+          <div id="resTimeTaken" style="font-size:13px; color:var(--muted); margin-top:2px;"></div>
+        </div>
+        <button id="backIntroBtn" class="btn btn-outline btn-sm" type="button">Back to Instructions</button>
+      </div>
+      <div class="score-cards">
+        <div class="sc-card"><div class="sc-val" id="resScore">0</div><div class="sc-lbl">Total Score</div></div>
+        <div class="sc-card c-green"><div class="sc-val" id="resCorrect">0</div><div class="sc-lbl">Correct (+2)</div></div>
+        <div class="sc-card c-red"><div class="sc-val" id="resIncorrect">0</div><div class="sc-lbl">Incorrect (&minus;0.5)</div></div>
+        <div class="sc-card"><div class="sc-val" id="resUnattempted">0</div><div class="sc-lbl">Unattempted (0)</div></div>
+        <div class="sc-card"><div class="sc-val" id="resAccuracy">0%</div><div class="sc-lbl">Accuracy</div></div>
+      </div>
+    </div>
+
+    <div class="sol-section">
+      <div class="sol-header">
+        <div>
+          <div style="font-size:17px; font-weight:700; color:var(--navy);">Solutions (Incorrect &amp; Unattempted Only)</div>
+          <div style="font-size:12.5px; color:var(--muted);">Correctly answered questions are excluded so you can focus on weak areas.</div>
+        </div>
+        <div class="filter-tabs">
+          <button class="tab-btn active" data-filter="all" type="button">All (<span id="cntAll">0</span>)</button>
+          <button class="tab-btn" data-filter="incorrect" type="button">Incorrect (<span id="cntWrong">0</span>)</button>
+          <button class="tab-btn" data-filter="unattempted" type="button">Unattempted (<span id="cntSkip">0</span>)</button>
+        </div>
+      </div>
+      <div id="solutionsList"></div>
+    </div>
+
+    <div id="resultHistoryBox" class="score-banner hidden" style="margin-top:20px;">
+      <div style="font-size:15px; font-weight:700; color:var(--navy); margin-bottom:8px;">Saved Attempt History (LocalStorage)</div>
+      <div style="overflow-x:auto;">
+        <table class="history-table">
+          <thead>
+            <tr><th>Date &amp; Time</th><th>Score</th><th>Correct</th><th>Incorrect</th><th>Unattempted</th><th>Accuracy</th></tr>
+          </thead>
+          <tbody id="resultHistoryBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script>
+(function() {
+  const STORAGE_KEY = "tcs_mock_nervous_hormones_v1";
+  const RAW_QUESTIONS = [{"q": "In animals, sensitivity or responsiveness is mainly controlled by the:", "tag": "(RRB Level 01 Stage I 05/12/2025 9:00 AM - 10:30 AM)", "options": ["respiratory system", "digestive system", "circulatory system", "nervous system"], "answer": "nervous system", "explanation": "In animals, sensitivity or responsiveness is primarily controlled by the nervous system . This system consists of the brain , spinal cord , and a network of neurons (nerve cells) that transmit electrical and chemical signals throughout the body. The nervous system detects stimuli from the environment via sensory receptors , processes this information in the central nervous system (CNS), and coordinates appropriate responses through motor neurons to effectors like muscles or glands."}, {"q": "Quickly pulling a hand back on touching a hot object is an example of ________.", "tag": "(RRB Level 01 Stage I 21/12/2025 4:30 PM - 6:00 PM)", "options": ["Conditioned action", "Thinking action", "Hormonal action", "Reflex action"], "answer": "Reflex action", "explanation": "Quickly pulling a hand back on touching a hot object is an example of a reflex action . A reflex action is an involuntary, rapid, and automatic response to a stimulus that occurs without conscious thought or decision-making. This specific example involves the spinal reflex arc where sensory receptors in the skin detect heat, send signals via sensory neurons to the spinal cord , where interneurons process the information and immediately send signals through motor neurons to the muscles, causing withdrawal."}, {"q": "Which of the following correctly pairs a nerve type with its origin?", "tag": "(RRB Level 01 Stage I 24/12/2025 9:00 AM - 10:30 AM)", "options": ["Cranial nerves – Brain", "Cranial nerves – Spinal cord", "Spinal nerves – Brain", "Spinal nerves – Heart"], "answer": "Cranial nerves – Brain", "explanation": "The nervous system is divided into the central nervous system ( CNS : brain and spinal cord) and peripheral nervous system ( PNS : nerves). Cranial nerves originate directly from the brain (specifically the brainstem) and emerge through openings in the skull (foramina). They are primarily involved in sensory and motor functions of the head and neck."}, {"q": "Read the following statements carefully and select the INCORRECT one.", "tag": "(RRB Level 01 Stage I 17/12/2025 9:00 AM - 10:30 AM)", "options": ["Cerebellum helps in maintaining body posture and balance.", "Medulla oblongata controls reflex actions like pulling hand away from a hot object.", "Spinal cord acts as a relay between the brain and the rest of the body and also controls reflex actions.", "Cerebrum is the largest part of the human brain and is responsible for thinking and voluntary actions."], "answer": "Medulla oblongata controls reflex actions like pulling hand away from a hot object.", "explanation": "The incorrect statement is option 2 because medulla oblongata primarily controls involuntary functions like heartbeat, breathing, and blood pressure, not reflex actions. Reflex actions like pulling a hand away from a hot object are controlled by the spinal cord through reflex arcs, which involve sensory neurons, interneurons in the spinal cord, and motor neurons for rapid response without brain involvement. Option 1 is correct: Cerebellum coordinates voluntary movements and maintains posture and balance."}, {"q": "Which of the following performs the function of reflex action?", "tag": "(RRB Level 01 Stage I 26/12/2025 4:30 PM - 6:00 PM)", "options": ["Spinal cord", "Hypothalamus", "Pituitary gland", "Cranium"], "answer": "Spinal cord", "explanation": "Reflex action is an involuntary, rapid, and automatic response to a stimulus that does not involve conscious thought from the brain. It is mediated by a reflex arc , which is a neural pathway consisting of sensory neurons, interneurons (in the spinal cord), and motor neurons. The spinal cord performs this function because it contains the necessary neural circuits to process sensory input and generate motor output without brain involvement, allowing for quick protective responses (e.g., pulling hand away from a hot object)."}, {"q": "Involuntary actions like breathing, salivation and peristalsis are controlled by ______.", "tag": "(RRB NTPC CBT-I : 15 Feb 2021 Shift 1)", "options": ["hypothalamus", "cerebrum", "cerebellum", "medulla oblongata"], "answer": "medulla oblongata", "explanation": "Involuntary actions like breathing, salivation, and peristalsis are controlled by the medulla oblongata , which is the lowest part of the brainstem. The medulla oblongata regulates vital autonomic functions such as respiration, heart rate, blood pressure, and reflex actions like swallowing and vomiting. It contains centers for respiratory rhythm (breathing), cardiovascular control, and digestive reflexes (salivation and peristalsis)."}, {"q": "Which of the following is a part of the central nervous system in human?", "tag": "(RRB Level 01 Stage I 14/12/2025 9:00 AM - 10:30 AM)", "options": ["Spinal nerves", "Cranial nerves", "Pharynx", "Spinal cord"], "answer": "Spinal cord", "explanation": ""}, {"q": "A patient is unable to move his left hand, but brain scans show no damage. Which part of the nervous system is most likely to be affected?", "tag": "(RRB Level 01 Stage I 22/12/2025 12:45 PM - 2:15 PM)", "options": ["Autonomic nervous system", "Parasympathetic nervous system", "Peripheral nervous system", "Central nervous system"], "answer": "Peripheral nervous system", "explanation": "The nervous system is divided into the central nervous system (CNS) (brain and spinal cord) and the peripheral nervous system (PNS) (nerves connecting CNS to body). Since brain scans show no damage to the CNS , the issue likely lies in the PNS , which transmits motor signals from the CNS to muscles. Damage to peripheral nerves (e.g., due to injury or neuropathy) can impair movement in specific limbs without affecting the brain."}, {"q": "The central nervous system that receives information from all parts of the body and integrates it is constituted by:", "tag": "(RRB Technician Grade III : 26 Dec, 2024 Shift 2)", "options": ["only the heart", "only the brain", "the brain and the spinal cord", "only the spinal cord"], "answer": "the brain and the spinal cord", "explanation": "The central nervous system (CNS) is the primary control center of the body that receives sensory information from all parts, processes it, and coordinates responses. It consists of two main components: the brain and the spinal cord . The brain interprets sensory inputs, makes decisions, and initiates responses, while the spinal cord serves as a communication pathway between the brain and peripheral nerves."}, {"q": "Which of the following statements about nervous tissue is correct?", "tag": "(RRB Level 01 Stage I 05/12/2025 12:45 PM - 2:15 PM)", "options": ["Nervous tissue is responsible for voluntary movement and is attached to bones.", "Nervous tissue is composed of epithelial cells that form protective layers.", "Nervous tissue consists of neurons and is found in the brain, spinal cord and nerves", "Nervous tissue is made up of muscle fibres responsible for movement."], "answer": "Nervous tissue consists of neurons and is found in the brain, spinal cord and nerves", "explanation": "Nervous tissue is specialized for receiving, transmitting, and processing information. It is primarily composed of neurons (nerve cells) and supporting neuroglial cells . Neurons have a cell body, dendrites, and an axon, and they generate and conduct nerve impulses."}, {"q": "Afferent neurons in the peripheral nervous system are responsible for which of the following?", "tag": "(RRB NTPC Graduate Level CBT-I : 16 Jun, 2025 Shift 2)", "options": ["Integrating reflex responses at the spinal cord level only", "Facilitating secretion of neurotransmitters exclusively", "Conveying motor commands from the brain to muscles", "Transmitting sensory information from receptors to the central nervous system"], "answer": "Transmitting sensory information from receptors to the central nervous system", "explanation": "Afferent neurons (also called sensory neurons) are specialized nerve cells in the peripheral nervous system that carry sensory information from receptors (e.g., in skin, eyes, ears) to the central nervous system (brain and spinal cord). They detect stimuli like touch, temperature, pain, and sound, converting them into electrical signals (action potentials) that travel to the CNS for processing. Option 4 is correct because it accurately describes this sensory transmission function."}, {"q": "Cranial nerves arising from the brain and spinal nerves arising from the spinal cord together constitute the:", "tag": "(RRB ALP CBT-I 2024 : 25 Nov, 2024 Shift 1)", "options": ["peripheral nervous system", "autonomic nervous system", "central nervous system", "endocrine system"], "answer": "peripheral nervous system", "explanation": "The human nervous system is anatomically divided into two main components: the Central Nervous System (CNS) and the Peripheral Nervous System (PNS) . The CNS consists of the brain and spinal cord , which serve as the main processing and control centers. The PNS comprises all the nerves that connect the CNS to the rest of the body."}, {"q": "The main thinking part of the human brain is located in the:", "tag": "(RRB Level 01 Stage I 02/12/2025 9:00 AM - 10:30 AM)", "options": ["Spinal cord", "Fore-brain", "Mid-brain", "Medulla"], "answer": "Fore-brain", "explanation": "The main thinking part of the human brain is located in the fore-brain . The human brain is divided into three main regions: fore- IN Selection Way cerebrum , which is the largest part and responsible for higher cognitive functions like thinking, reasoning, memory, and voluntary actions. The spinal cord (option 1) is part of the central nervous system but primarily handles reflex actions and transmits signals, not thinking."}, {"q": "In a reflex arc, which of the following represents the correct path of the impulse?", "tag": "(RRB Level 01 Stage I 21/12/2025 12:45 PM - 2:15 PM)", "options": ["Receptor → Motor neuron → Spinal cord → Muscle", "Receptor → Spinal cord → Brain → Muscle", "Receptor → Brain → Spinal cord → Muscle", "Receptor → Spinal cord → Motor neuron → Muscle"], "answer": "Receptor → Spinal cord → Motor neuron → Muscle", "explanation": "A reflex arc is the neural pathway that mediates a reflex action, allowing for rapid, involuntary responses to stimuli without involving the brain. The correct sequence begins with the receptor (e.g., in skin) detecting a stimulus and generating a nerve impulse. This impulse travels via a sensory (afferent) neuron to the spinal cord , where it synapses with an interneuron (not explicitly listed but part of the pathway)."}, {"q": "Which of the following facilitates the communication between the central nervous system and the other parts of the body?", "tag": "(RRB Level 01 Stage I 12/12/2025 9:00 AM - 10:30 AM)", "options": ["Spinal cord", "Involuntary muscles.", "Voluntary muscles", "Peripheral nervous system"], "answer": "Peripheral nervous system", "explanation": "The peripheral nervous system (PNS) consists of all nerves and ganglia outside the brain and spinal cord. It serves as the communication link between the central nervous system (CNS) and the rest of the body. The PNS transmits sensory information from receptors to the CNS and carries motor commands from the CNS to effectors like muscles and glands."}, {"q": "Where is a reflex arc formed in the body?", "tag": "(RRB Level 01 Stage I 29/12/2025 9:00 AM - 10:30 AM)", "options": ["Hind brain", "Spinal cord", "Fore brain", "Muscle"], "answer": "Spinal cord", "explanation": "A reflex arc is formed in the spinal cord , which is part of the central nervous system. This is a rapid, involuntary response pathway that bypasses the brain to allow quick reactions to stimuli. The reflex arc involves specific components: a sensory receptor detects a stimulus (e.g., heat), a sensory neuron transmits the impulse to the spinal cord, an interneuron in the spinal cord processes it, a motor neuron carries the response signal, and an effector (muscle or gland) produces the action (e.g., pulling away)."}, {"q": "The sensation of feeling full after eaten enough is perceived in which part of our body?", "tag": "(RRB Level 01 Stage I 08/01/2026 4:30 PM - 6:00 PM)", "options": ["Fore-brain", "Heart", "Buccal cavity", "Mid-brain"], "answer": "Fore-brain", "explanation": "The sensation of feeling full after eating enough is perceived in the fore-brain , specifically in the cerebrum which is the largest part of the brain. The fore-brain processes sensory information, controls voluntary actions, and is responsible for higher functions like thinking, reasoning, and perception. When we eat, stretch receptors in the stomach send signals via nerves to the brain."}, {"q": "Which part of the brain is primarily responsible for higher-level thought processes and complex interpretation of sensory information?", "tag": "(RRB Level 01 Stage I 06/02/2026 9:00 AM - 10:30 AM)", "options": ["The cerebellum", "The spinal cord", "The brainstem", "The forebrain"], "answer": "The forebrain", "explanation": "The forebrain is the largest and most developed part of the human brain, primarily responsible for higher-level cognitive functions and complex sensory interpretation. It consists of the cerebrum , thalamus , and hypothalamus . The cerebral cortex within the cerebrum handles reasoning, problem-solving, language, memory, and conscious thought."}, {"q": "While cooking, steam escapes from a boiling pot and hits the cook’s hand. Why does she pull away her hand before feeling the burn?", "tag": "(RRB Level 01 Stage I 30/12/2025 12:45 PM - 2:15 PM)", "options": ["Her hand muscles detect the steam.", "The spinal cord initiated a reflex action.", "The brain delayed the response.", "The heat evaporated quickly."], "answer": "The spinal cord initiated a reflex action.", "explanation": "This scenario demonstrates a reflex action , specifically a withdrawal reflex (also called a spinal reflex). When steam (a painful stimulus) contacts the hand, sensory receptors (thermoreceptors and nociceptors) in the skin detect the intense heat. These receptors generate nerve impulses that travel via sensory (afferent) neurons to the spinal cord ."}, {"q": "Which part of the human brain controls thinking and learning abilities of a person?", "tag": "(RRB Level 01 Stage I 27/12/2025 9:00 AM - 10:30 AM)", "options": ["Cerebrum", "Medulla", "Hypothalamus", "Cerebellum"], "answer": "Cerebrum", "explanation": "The cerebrum is the largest part of the human brain and controls higher cognitive functions including thinking, learning, reasoning, memory, and voluntary actions. It consists of two cerebral hemispheres connected by the corpus callosum. The cerebral cortex (outer layer) processes sensory information and initiates motor responses."}, {"q": "Which of the following is a plant hormone?", "tag": "(RRB NTPC CBT-I : 22 Jan 2021 Shift 1)", "options": ["Estrogen", "Chlorophyll", "Thyroxin", "Auxin"], "answer": "Auxin", "explanation": ""}, {"q": "Excessive production of which of the following hormones in the body causes the Cushing's syndrome, leading to weight gain and thinning of the skin?", "tag": "(RPF SI CBT-I 2024 : 03 Dec, 2024 Shift 2)", "options": ["Melatonin", "Vasopressin", "Cortisol", "Erythropoietin"], "answer": "Cortisol", "explanation": "Cushing's syndrome is caused by prolonged exposure to high levels of cortisol , a steroid hormone produced by the adrenal cortex . Cortisol regulates metabolism, immune response, and stress. Excessive cortisol leads to symptoms like weight gain (especially in the face and abdomen), thinning of skin, muscle weakness, and high blood pressure."}, {"q": "The release of which hormone causes simultaneous increase in heartbeat and breathing rate?", "tag": "(RRB NTPC CBT-I : 31 Jan 2021 Shift 2)", "options": ["Estrogen", "Serotonin", "Thyroxin", "Adrenaline"], "answer": "Adrenaline", "explanation": "The hormone that causes simultaneous increase in heartbeat and breathing rate is Adrenaline (also called epinephrine). This hormone is secreted by the adrenal medulla of the adrenal glands during stress or emergency situations (\"fight or flight\" response). Adrenaline acts on the cardiovascular system to increase heart rate and force of contraction, and on the respiratory system to dilate bronchioles and increase breathing rate, ensuring more oxygen supply to muscles."}, {"q": "The ________ gland, which hangs by a thin stalk from the hypothalamus, is called the master gland of the human body.", "tag": "(RRB NTPC CBT-I : 16 Jan 2021 Shift 2)", "options": ["pancreas", "thyroid", "adrenal", "pituitary"], "answer": "pituitary", "explanation": "The pituitary gland is a pea-sized endocrine gland located at the base of the brain, suspended from the hypothalamus by a thin stalk called the infundibulum . It is termed the \"master gland\" because it secretes several hormones that regulate other endocrine glands and vital body functions. The anterior pituitary produces hormones like growth hormone (GH) , thyroid-stimulating hormone (TSH) , adrenocorticotropic hormone (ACTH) , and gonadotropins ."}, {"q": "Which hormone helps in development of the female sex organs and regulates the menstrual cycle?", "tag": "(RRB Technician Grade III : 23 Dec, 2024 Shift 3)", "options": ["Oestrogen", "Testosterone", "Thyroxin", "Adrenaline"], "answer": "Oestrogen", "explanation": "The hormone that helps in development of female sex organs and regulates the menstrual cycle is Oestrogen . This is a primary female sex hormone produced mainly by the ovaries . Oestrogen promotes the development and maintenance of female reproductive structures including the uterus , fallopian tubes , vagina , and mammary glands ."}, {"q": "What is the function of the growth hormone secreted by the pituitary gland?", "tag": "(RRB Technician Grade III : 29 Dec, 2024 Shift 3)", "options": ["It stimulates growth in all organs.", "It regulates the blood sugar level.", "It regulates the menstrual cycle.", "It regulates metabolism for body growth."], "answer": "It stimulates growth in all organs.", "explanation": "The growth hormone (GH) , also known as somatotropin, is secreted by the anterior pituitary gland . Its primary function is to stimulate growth and development in nearly all tissues and organs of the body by promoting protein synthesis, cell division, and bone growth. GH acts directly on tissues and indirectly via the liver by stimulating the production of insulin-like growth factors (IGFs) ."}, {"q": "Human growth hormone is secreted by which gland?", "tag": "(RRB NTPC CBT-I : 19 Jan 2021 Shift 1)", "options": ["Posterior lobe of pituitary gland", "Anterior lobe of pituitary gland", "Thyroid gland", "Pancreas"], "answer": "Anterior lobe of pituitary gland", "explanation": "Human growth hormone (HGH), also known as somatotropin, is secreted by the anterior lobe of the pituitary gland . The pituitary gland, located at the base of the brain, is often called the \"master gland\" because it regulates other endocrine glands. The anterior lobe (adenohypophysis) produces and releases HGH, which stimulates growth, cell reproduction, and regeneration in humans."}, {"q": "Which of the following hormones is secreted by the pituitary gland?", "tag": "(RRB ALP CBT 1 17/02/2026 4:00 PM - 5:00 PM)", "options": ["Growth hormone", "Insulin", "Adrenaline", "Thyroxine"], "answer": "Growth hormone", "explanation": "The pituitary gland (also called the master gland ) is a pea-sized endocrine gland located at the base of the brain. It secretes several important hormones that regulate various bodily functions. Growth hormone (GH) , also known as somatotropin, is produced by the anterior pituitary lobe and stimulates growth, cell reproduction, and cell regeneration."}, {"q": "Identify the correct match of plant hormones with their functions.", "tag": "(RRB ALP CBT-I 2024 : 29 Nov, 2024 Shift 3)", "options": ["Gibberellins: Help in the growth of the stem Cytokinins: Promote cell division Abscisic acid: Inhibits growth", "Gibberellins: Help in the growth of the stem Cytokinins: Inhibits growth Abscisic acid: Promote cell division", "Gibberellins: Promote cell division Cytokinins: Help in the growth of the stem Abscisic acid: Inhibits growth", "Gibberellins: Inhibits growth Cytokinins: Promote cell division Abscisic acid: Help in the growth of the stem"], "answer": "Gibberellins: Help in the growth of the stem Cytokinins: Promote cell division Abscisic acid: Inhibits growth", "explanation": "Plant hormones (phytohormones) regulate growth and development. Gibberellins primarily promote stem elongation by stimulating cell division and elongation in internodes, crucial for processes like bolting. Cytokinins are synthesized in root tips and transported upward; they stimulate cell division (cytokinesis) in shoots and roots, delay senescence, and promote lateral bud growth."}, {"q": "Iodine is necessary for which gland to make the thyroxine hormone?", "tag": "(RRB Technician Grade III : 28 Dec, 2024 Shift 2)", "options": ["Thymus", "Pancreas", "Pineal gland", "Thyroid gland"], "answer": "Thyroid gland", "explanation": "The thyroid gland requires iodine to synthesize the hormone thyroxine (T4) . Iodine is an essential component of thyroxine molecules, specifically incorporated into tyrosine amino acids to form thyroid hormones. Without adequate iodine, the thyroid cannot produce sufficient thyroxine, leading to conditions like goiter (enlarged thyroid) and hypothyroidism."}, {"q": "Which hormone triggers sexual maturation in boys?", "tag": "(RRB Level 01 Stage I 22/12/2025 9:00 AM - 10:30 AM)", "options": ["Estrogen", "Oxytocin", "Testosterone", "Progesterone"], "answer": "Testosterone", "explanation": "The hormone that triggers sexual maturation in boys is testosterone . This is the primary male sex hormone produced by the testes (specifically by Leydig cells ). Testosterone initiates and maintains the development of male secondary sexual characteristics during puberty, including deepening of voice, growth of facial and body hair, muscle development, and maturation of reproductive organs."}, {"q": "The body of a squirrel has to prepare for either fighting or running away by using which of the following hormones?", "tag": "(RRB Technician Grade III : 26 Dec, 2024 Shift 2)", "options": ["Adrenaline", "Oestrogen", "Testosterone", "Thyroxin"], "answer": "Adrenaline", "explanation": "The hormone responsible for preparing the body for fight-or-flight response is adrenaline (also called epinephrine). This hormone is secreted by the adrenal medulla of the adrenal glands during stressful situations. Adrenaline increases heart rate, blood pressure, breathing rate, and blood flow to muscles while decreasing digestive activity—all physiological changes that prepare an organism to either confront danger or escape from it."}, {"q": "Fruits and seeds have a high concentration of which of the following plant hormones?", "tag": "(RRB ALP CBT-I 2024 : 25 Nov, 2024 Shift 2)", "options": ["Auxin", "Gibberellin", "Cytokinin", "Abscisic acid"], "answer": "Cytokinin", "explanation": "Cytokinins are plant hormones that promote cell division and are found in high concentrations in areas of active growth, particularly in fruits and seeds . They work synergistically with auxins to regulate plant growth and development. In developing fruits and seeds, cytokinins stimulate cell division and nutrient mobilization, ensuring proper seed development and fruit growth."}, {"q": "Which of the following is secreted directly into the blood and carried to different parts of the body?", "tag": "(RRB Level 01 Stage I 08/12/2025 12:45 PM - 2:15 PM)", "options": ["Saliva", "Pancreatic juice", "Bile juice", "Adrenaline"], "answer": "Adrenaline", "explanation": "Hormones are chemical messengers secreted by endocrine glands directly into the bloodstream, which transports them to target organs. Adrenaline (also called epinephrine) is a IN Selection Way released during stress responses, increasing heart rate, blood pressure, and glucose levels. In contrast, saliva is secreted by salivary glands into the oral cavity via ducts, pancreatic juice is an exocrine secretion delivered to the duodenum through the pancreatic duct, and bile juice is produced by the liver and stored in the gallbladder before being released into the small intestine via the bile duct."}, {"q": "Diabetes mellitus is caused by the inadequate secretion of which hormone?", "tag": "(RRB NTPC UG CBT-I : 29 Aug, 2025 Shift 3)", "options": ["Estrogen", "Insulin", "Adrenaline", "Thyroxine"], "answer": "Insulin", "explanation": "Diabetes mellitus is a metabolic disorder characterized by high blood glucose levels. It occurs due to inadequate secretion or action of the hormone insulin , which is produced by the beta cells of the pancreatic islets of Langerhans . Insulin regulates glucose uptake by cells, promoting its conversion to glycogen in the liver and muscles."}, {"q": "Which of these hormones stimulates uterine contractions and dilation of the cervix?", "tag": "(RRB NTPC CBT-I : 27 Feb 2021 Shift 1)", "options": ["ADH", "Oxytocin", "Progesterone", "Thyroxine"], "answer": "Oxytocin", "explanation": "The hormone that stimulates uterine contractions and dilation of the cervix during childbirth is oxytocin . This peptide hormone is produced by the hypothalamus and secreted by the posterior pituitary gland. Oxytocin acts on the smooth muscles of the uterus , causing powerful contractions that help in labor and delivery."}, {"q": "Which hormone regulates carbohydrate, protein and fat metabolism in the body and iodine is essential for the synthesis of it?", "tag": "(RRB Technician Grade III : 26 Dec, 2024 Shift 2)", "options": ["Testosterone hormone", "Insulin hormone", "Adrenaline hormone", "Thyroxin hormone"], "answer": "Thyroxin hormone", "explanation": "The hormone that regulates carbohydrate, protein, and fat metabolism in the body and requires iodine for its synthesis is thyroxine (also called T4). Thyroxine is produced by the thyroid gland located in the neck. Iodine is an essential component of thyroxine molecules, and its deficiency can lead to goiter (enlarged thyroid gland)."}, {"q": "Which hormone protects the blood glucose from going too low?", "tag": "(RRB JE 28 May 2019 Shift 1 CBT 1)", "options": ["Insulin", "Oxytocin", "Vasopressin", "Glucagon"], "answer": "Glucagon", "explanation": "The hormone that protects blood glucose from dropping too low is glucagon . This hormone is secreted by the alpha cells of the pancreatic islets (Islets of Langerhans) in response to low blood glucose levels (hypoglycemia). Glucagon acts primarily on the liver to stimulate glycogenolysis (breakdown of glycogen into glucose) and gluconeogenesis (synthesis of glucose from non-carbohydrate sources like amino acids), thereby increasing blood glucose levels."}, {"q": "What does the Pineal gland secrete?", "tag": "(RPF SI 2018 : 10 Jan 2019 Shift 3)", "options": ["Androgen", "Melatonin", "Glucose", "Insulin"], "answer": "Melatonin", "explanation": "The pineal gland is a small endocrine gland located in the brain, specifically in the epithalamus region. Its primary function is to secrete the hormone melatonin , which regulates sleep-wake cycles (circadian rhythms) and seasonal biological rhythms. Melatonin production increases in darkness and decreases in light, helping synchronize the Application correct because melatonin is the specific hormone secreted by the pineal gland."}, {"q": "Which of the following hormones inhibits growth and is responsible for wilting of leaves?", "tag": "(RRB NTPC CBT-I : 14 Mar 2021 Shift 2)", "options": ["Auxin", "Abscisic acid", "Cytokinin", "Gibberellin"], "answer": "Abscisic acid", "explanation": "Abscisic acid (ABA) is a plant hormone primarily responsible for stress responses and growth inhibition . It is synthesized in response to environmental stresses like drought, cold, and salinity. ABA promotes stomatal closure to reduce water loss through transpiration, which leads to wilting of leaves."}, {"q": "How many cranial bones protect the human brain, and what is the correct order of the three meninges layers from outer to inner?", "tag": "", "options": ["8 cranial bones; Dura Mater → Arachnoid Mater → Pia Mater", "14 cranial bones; Pia Mater → Arachnoid Mater → Dura Mater", "8 cranial bones; Arachnoid Mater → Dura Mater → Pia Mater", "12 cranial bones; Dura Mater → Pia Mater → Arachnoid Mater"], "answer": "8 cranial bones; Dura Mater → Arachnoid Mater → Pia Mater", "explanation": "The human brain is protected by 8 cranial bones and three meninges layers from outside to inside: Dura Mater (outer), Arachnoid Mater (thin middle), and Pia Mater (inner, in contact with brain tissue)."}, {"q": "Why do humans not feel the full 1200–1400 g weight of the brain inside the skull?", "tag": "", "options": ["It floats in Cerebrospinal Fluid (CSF), which reduces its effective weight to about 50 g via buoyancy", "The skull bones are hollow and weightless", "The corpus callosum suspends the brain from the spinal cord", "Pain receptors in the cerebral cortex block weight sensation"], "answer": "It floats in Cerebrospinal Fluid (CSF), which reduces its effective weight to about 50 g via buoyancy", "explanation": "The brain floats in Cerebrospinal Fluid (CSF). Due to buoyancy, its effective weight is reduced from ~1300–1400 g (males) / 1200–1300 g (females) down to roughly 50 grams."}, {"q": "Although the adult human brain accounts for only about 2% of total body weight, approximately what percentage of the body's oxygen and glucose does it consume?", "tag": "", "options": ["20% of oxygen and 20–25% of glucose", "2% of oxygen and 5% of glucose", "50% of oxygen and 5% of glucose", "10% of oxygen and 80% of glucose"], "answer": "20% of oxygen and 20–25% of glucose", "explanation": "Despite being ~2% of body weight, the brain is metabolically very active, consuming about 20% of the body's oxygen and 20–25% of its glucose."}, {"q": "The left and right cerebral hemispheres are connected by a thick band of nerve fibers called the ________, and the outer greyish layer covering the cerebrum is the ________.", "tag": "", "options": ["Corpus callosum; Cerebral cortex (grey matter)", "Pons; Pia mater", "Cauda equina; Thalamus", "Vagus nerve; Dura mater"], "answer": "Corpus callosum; Cerebral cortex (grey matter)", "explanation": "The corpus callosum connects the left and right cerebral hemispheres, and the outer layer of the cerebrum is the cerebral cortex (grey matter)."}, {"q": "Which part of the forebrain acts as the 'Relay Station', processing sensory signals (touch, taste, sound) from the body and forwarding them to the cerebral cortex?", "tag": "", "options": ["Thalamus", "Hypothalamus", "Cerebellum", "Medulla Oblongata"], "answer": "Thalamus", "explanation": "The Thalamus is the major coordinating centre and 'Relay Station' for sensory and motor signaling between the body and the cerebral cortex."}, {"q": "Which part of the brain lies at the base of the thalamus, regulates body temperature, hunger, thirst, and fever, and contains neurosecretory cells that secrete hypothalamic hormones?", "tag": "", "options": ["Hypothalamus", "Pons", "Occipital lobe", "Midbrain"], "answer": "Hypothalamus", "explanation": "The Hypothalamus controls the autonomic nervous system, thermoregulation, appetite, thirst, and fever, and secretes hypothalamic hormones."}, {"q": "Which part of the brain is located between the hypothalamus of the forebrain and the pons of the hindbrain, and is involved in eye movements and processing of vision and hearing?", "tag": "", "options": ["Midbrain", "Cerebellum", "Medulla Oblongata", "Temporal lobe"], "answer": "Midbrain", "explanation": "The Midbrain lies between the hypothalamus (forebrain) and pons (hindbrain) and coordinates eye movements as well as visual and auditory processing."}, {"q": "Consider the following parts of the Hindbrain and their functions:\n1. Pons — coordinates face/eye movements, facial sensations, and hearing.\n2. Cerebellum ('little brain') — maintains body posture and balance.\n3. Medulla Oblongata — connected to the spinal cord; controls involuntary actions like respiration, heartbeat, and gastric secretions.\nWhich of the above are correctly matched?", "tag": "", "options": ["1, 2, and 3", "Only 1 and 2", "Only 2 and 3", "Only 1 and 3"], "answer": "1, 2, and 3", "explanation": "All three hindbrain structures (Pons, Cerebellum, and Medulla Oblongata) are correctly matched with their primary functions."}, {"q": "Match the four lobes of the human brain with their primary functions:\n1. Frontal Lobe — Reasoning, planning, problem-solving, motor control\n2. Parietal Lobe — Touch, pain, temperature, spatial awareness\n3. Temporal Lobe — Auditory processing, language comprehension, memory\n4. Occipital Lobe — Visual processing\nWhich of the above pairs are correct?", "tag": "", "options": ["1, 2, 3, and 4", "Only 1, 2, and 4", "Only 1 and 3", "Only 2, 3, and 4"], "answer": "1, 2, 3, and 4", "explanation": "All four lobes are correctly matched: Frontal (front), Parietal (behind frontal), Temporal (sides), and Occipital (back of the brain)."}, {"q": "How many pairs of spinal nerves are connected to the human spinal cord?", "tag": "", "options": ["31 pairs (8 Cervical, 12 Thoracic, 5 Lumbar, 5 Sacral, 1 Coccygeal)", "12 pairs (4 Cervical, 4 Thoracic, 2 Lumbar, 2 Sacral)", "24 pairs (6 Cervical, 10 Thoracic, 4 Lumbar, 4 Sacral)", "33 pairs (7 Cervical, 12 Thoracic, 5 Lumbar, 5 Sacral, 4 Coccygeal)"], "answer": "31 pairs (8 Cervical, 12 Thoracic, 5 Lumbar, 5 Sacral, 1 Coccygeal)", "explanation": "There are 31 pairs of spinal nerves: 8 Cervical, 12 Thoracic, 5 Lumbar, 5 Sacral, and 1 Coccygeal. At the base of the spine, the bundle of lower nerve roots is called the cauda equina."}, {"q": "Within the Somatic Nervous System, nerves carrying information from body organs to the CNS are called ________, whereas nerves carrying commands from the CNS to body organs are called ________.", "tag": "", "options": ["Afferent (Sensory) nerves; Efferent (Motor) nerves", "Efferent (Motor) nerves; Afferent (Sensory) nerves", "Sympathetic nerves; Parasympathetic nerves", "Cranial nerves; Enteric nerves"], "answer": "Afferent (Sensory) nerves; Efferent (Motor) nerves", "explanation": "Sensory nerves carrying signals toward the CNS are Afferent nerves; motor nerves carrying signals from the CNS to muscles/organs are Efferent nerves."}, {"q": "Within the Autonomic Nervous System, which division controls the 'Fight-or-Flight' response during stress and which controls the 'Rest-and-Digest' response?", "tag": "", "options": ["Sympathetic ('Fight-or-Flight'); Parasympathetic ('Rest-and-Digest')", "Parasympathetic ('Fight-or-Flight'); Sympathetic ('Rest-and-Digest')", "Somatic ('Fight-or-Flight'); Enteric ('Rest-and-Digest')", "Sensory ('Fight-or-Flight'); Motor ('Rest-and-Digest')"], "answer": "Sympathetic ('Fight-or-Flight'); Parasympathetic ('Rest-and-Digest')", "explanation": "The Sympathetic Nervous System activates the 'Fight-or-Flight' response during stress or danger, while the Parasympathetic Nervous System restores normal 'Rest-and-Digest' functions."}, {"q": "Consider the following statements about the Enteric Nervous System (ENS):\n1. The ENS is called the 'Second Brain' because the gut contains more neurons than the entire spinal cord.\n2. The gut and main brain are connected via the Vagus nerve (the longest cranial nerve).\n3. Approximately 90% to 95% of the body's serotonin is produced in the gut.\nWhich of the above statements are correct?", "tag": "", "options": ["1, 2, and 3", "Only 1 and 2", "Only 2 and 3", "Only 1 and 3"], "answer": "1, 2, and 3", "explanation": "All three statements are correct. (Note: the Vagus nerve is the longest cranial nerve, while the sciatic nerve is the longest nerve in the entire body.)"}, {"q": "Inflammation of the protective membranes covering the brain and spinal cord is a serious medical condition known as:", "tag": "", "options": ["Meningitis", "Alzheimer's disease", "Amnesia", "Epilepsy"], "answer": "Meningitis", "explanation": "Meningitis is the inflammation of the meninges (Dura mater, Arachnoid mater, and Pia mater) that protect the brain and spinal cord."}, {"q": "Which progressive brain disorder slowly destroys memory and thinking skills and is the most common cause of dementia in older adults?", "tag": "", "options": ["Alzheimer's disease", "Meningitis", "Amnesia", "Poliomyelitis"], "answer": "Alzheimer's disease", "explanation": "Alzheimer's disease is a progressive neurodegenerative disorder and the most common cause of dementia in older adults, whereas amnesia refers specifically to partial or complete memory loss."}];
+  const TOTAL_Q = RAW_QUESTIONS.length;
+  const TOTAL_SECONDS = TOTAL_Q * 36;
+  const MAX_MARKS = TOTAL_Q * 2;
+  const LETTERS = ["A", "B", "C", "D"];
+
+  let shuffledOptions = [];
+  let userAnswers = [];     // string (selected option text) or null
+  let visited = [];         // boolean
+  let marked = [];          // boolean
+  let currentIndex = 0;
+  let remainingSeconds = TOTAL_SECONDS;
+  let timerId = null;
+  let isPaused = false;
+  let isSubmitted = false;
+  let currentFilter = "all";
+  let lastReviewItems = [];
+
+  // DOM refs
+  const introScreen = document.getElementById("introScreen");
+  const examScreen = document.getElementById("examScreen");
+  const resultScreen = document.getElementById("resultScreen");
+  const pauseModal = document.getElementById("pauseModal");
+  const submitModal = document.getElementById("submitModal");
+
+  function shuffleArray(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+    }
+    return a;
+  }
+
+  function formatTime(sec) {
+    const s = Math.max(0, sec);
+    const m = Math.floor(s / 60);
+    const r = s % 60;
+    return String(m).padStart(2, "0") + ":" + String(r).padStart(2, "0");
+  }
+
+  function loadHistory() {
+    try {
+      const raw = window.localStorage.getItem(STORAGE_KEY);
+      return raw ? JSON.parse(raw) : [];
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function saveHistory(entry) {
+    try {
+      const hist = loadHistory();
+      hist.unshift(entry);
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(hist.slice(0, 20)));
+    } catch (e) {}
+  }
+
+  function renderHistoryTables() {
+    const hist = loadHistory();
+    const introBox = document.getElementById("introHistoryBox");
+    const resBox = document.getElementById("resultHistoryBox");
+    const introBody = document.getElementById("introHistoryBody");
+    const resBody = document.getElementById("resultHistoryBody");
+    if (!hist.length) {
+      introBox.classList.add("hidden");
+      resBox.classList.add("hidden");
+      return;
+    }
+    const rows = hist.map(function(h) {
+      return "<tr><td>" + escapeHtml(h.date) + "</td><td><strong>" + h.score + " / " + h.maxMarks +
+        "</strong></td><td>" + h.correct + "</td><td>" + h.incorrect +
+        "</td><td>" + h.unattempted + "</td><td>" + h.accuracy + "%</td></tr>";
+    }).join("");
+    introBody.innerHTML = rows;
+    resBody.innerHTML = rows;
+    introBox.classList.remove("hidden");
+    resBox.classList.remove("hidden");
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function initIntro() {
+    document.getElementById("introTotalQ").textContent = TOTAL_Q;
+    document.getElementById("introDuration").textContent = formatTime(TOTAL_SECONDS) + " min";
+    document.getElementById("introMaxMarks").textContent = MAX_MARKS;
+    renderHistoryTables();
+  }
+
+  function resetExamState() {
+    // Randomize options per question on every refresh/attempt; keep question order fixed
+    shuffledOptions = RAW_QUESTIONS.map(function(item) {
+      return shuffleArray(item.options);
+    });
+    userAnswers = new Array(TOTAL_Q).fill(null);
+    visited = new Array(TOTAL_Q).fill(false);
+    marked = new Array(TOTAL_Q).fill(false);
+    currentIndex = 0;
+    remainingSeconds = TOTAL_SECONDS;
+    isPaused = false;
+    isSubmitted = false;
+    visited[0] = true;
+    buildPalette();
+  }
+
+  function enterFullscreen() {
+    try {
+      const el = document.documentElement;
+      if (el.requestFullscreen) {
+        const p = el.requestFullscreen();
+        if (p && p.catch) p.catch(function() {});
+      }
+    } catch (e) {}
+  }
+
+  function exitFullscreen() {
+    try {
+      if (document.fullscreenElement && document.exitFullscreen) {
+        const p = document.exitFullscreen();
+        if (p && p.catch) p.catch(function() {});
+      }
+    } catch (e) {}
+  }
+
+  function updateFullscreenButton() {
+    const btn = document.getElementById("fullscreenBtn");
+    btn.textContent = document.fullscreenElement ? "Exit Fullscreen" : "Fullscreen";
+  }
+
+  function startTimer() {
+    if (timerId) clearInterval(timerId);
+    updateTimerDisplay();
+    timerId = setInterval(function() {
+      if (isPaused || isSubmitted) return;
+      remainingSeconds--;
+      updateTimerDisplay();
+      if (remainingSeconds <= 0) {
+        clearInterval(timerId);
+        submitExam();
+      }
+    }, 1000);
+  }
+
+  function updateTimerDisplay() {
+    const el = document.getElementById("timerDisplay");
+    el.textContent = formatTime(remainingSeconds);
+    if (remainingSeconds <= 120) {
+      el.classList.add("warning");
+    } else {
+      el.classList.remove("warning");
+    }
+  }
+
+  function buildPalette() {
+    const grid = document.getElementById("paletteGrid");
+    grid.innerHTML = "";
+    for (let i = 0; i < TOTAL_Q; i++) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "pal-btn";
+      btn.textContent = String(i + 1);
+      btn.setAttribute("data-idx", String(i));
+      btn.addEventListener("click", function() {
+        goToQuestion(i);
+      });
+      grid.appendChild(btn);
+    }
+  }
+
+  function updatePalette() {
+    const btns = document.getElementById("paletteGrid").children;
+    let cAns = 0, cNotAns = 0, cMarked = 0, cNotVis = 0;
+    for (let i = 0; i < TOTAL_Q; i++) {
+      const b = btns[i];
+      b.className = "pal-btn";
+      if (i === currentIndex) b.classList.add("current");
+      const hasAns = userAnswers[i] !== null;
+      const isMk = marked[i];
+      const isVis = visited[i];
+      if (!isVis) {
+        cNotVis++;
+      } else if (hasAns && isMk) {
+        b.classList.add("st-ans-marked");
+        cAns++;
+        cMarked++;
+      } else if (hasAns) {
+        b.classList.add("st-answered");
+        cAns++;
+      } else if (isMk) {
+        b.classList.add("st-marked");
+        cMarked++;
+      } else {
+        b.classList.add("st-not-answered");
+        cNotAns++;
+      }
+    }
+    document.getElementById("statAnswered").textContent = cAns;
+    document.getElementById("statNotAnswered").textContent = cNotAns;
+    document.getElementById("statMarked").textContent = cMarked;
+    document.getElementById("statNotVisited").textContent = cNotVis;
+  }
+
+  function renderQuestion() {
+    const qObj = RAW_QUESTIONS[currentIndex];
+    const opts = shuffledOptions[currentIndex];
+    visited[currentIndex] = true;
+
+    document.getElementById("qNumberLabel").textContent =
+      "Question No. " + (currentIndex + 1) + " of " + TOTAL_Q;
+    document.getElementById("qText").textContent = qObj.q;
+
+    const tagEl = document.getElementById("qTag");
+    if (qObj.tag && qObj.tag.trim().length > 0) {
+      tagEl.textContent = qObj.tag;
+      tagEl.classList.remove("hidden");
+    } else {
+      tagEl.textContent = "";
+      tagEl.classList.add("hidden");
+    }
+
+    const container = document.getElementById("optionsContainer");
+    container.innerHTML = "";
+    opts.forEach(function(optText, idx) {
+      const label = document.createElement("label");
+      label.className = "option-item" + (userAnswers[currentIndex] === optText ? " selected" : "");
+
+      const radio = document.createElement("input");
+      radio.type = "radio";
+      radio.name = "mcqOption";
+      radio.value = optText;
+      radio.checked = userAnswers[currentIndex] === optText;
+      radio.addEventListener("change", function() {
+        userAnswers[currentIndex] = optText;
+        // Highlight selected option only; do NOT show correctness or auto-jump
+        const allItems = container.querySelectorAll(".option-item");
+        allItems.forEach(function(el) { el.classList.remove("selected"); });
+        label.classList.add("selected");
+        updatePalette();
+      });
+
+      const letterSpan = document.createElement("span");
+      letterSpan.className = "option-letter";
+      letterSpan.textContent = "(" + LETTERS[idx] + ")";
+
+      const textSpan = document.createElement("span");
+      textSpan.className = "option-text";
+      textSpan.textContent = optText;
+
+      label.appendChild(radio);
+      label.appendChild(letterSpan);
+      label.appendChild(textSpan);
+      container.appendChild(label);
+    });
+
+    document.getElementById("prevBtn").disabled = currentIndex === 0;
+    document.getElementById("nextBtn").disabled = currentIndex === TOTAL_Q - 1;
+    updatePalette();
+  }
+
+  function goToQuestion(idx) {
+    if (idx < 0 || idx >= TOTAL_Q) return;
+    currentIndex = idx;
+    renderQuestion();
+  }
+
+  function openSubmitModal() {
+    let cAns = 0, cNotAns = 0, cMarked = 0, cNotVis = 0;
+    for (let i = 0; i < TOTAL_Q; i++) {
+      if (!visited[i]) cNotVis++;
+      else if (userAnswers[i] !== null) {
+        cAns++;
+        if (marked[i]) cMarked++;
+      } else if (marked[i]) {
+        cMarked++;
+      } else {
+        cNotAns++;
+      }
+    }
+    document.getElementById("mTotal").textContent = TOTAL_Q;
+    document.getElementById("mAnswered").textContent = cAns;
+    document.getElementById("mNotAnswered").textContent = cNotAns;
+    document.getElementById("mMarked").textContent = cMarked;
+    document.getElementById("mNotVisited").textContent = cNotVis;
+    submitModal.classList.remove("hidden");
+  }
+
+  function submitExam() {
+    if (isSubmitted) return;
+    isSubmitted = true;
+    if (timerId) clearInterval(timerId);
+    submitModal.classList.add("hidden");
+    pauseModal.classList.add("hidden");
+    exitFullscreen();
+
+    let correct = 0, incorrect = 0, unattempted = 0;
+    lastReviewItems = [];
+
+    for (let i = 0; i < TOTAL_Q; i++) {
+      const qObj = RAW_QUESTIONS[i];
+      const chosen = userAnswers[i];
+      if (chosen === null) {
+        unattempted++;
+        lastReviewItems.push({ num: i + 1, status: "unattempted", q: qObj, chosen: null });
+      } else if (chosen === qObj.answer) {
+        correct++;
+      } else {
+        incorrect++;
+        lastReviewItems.push({ num: i + 1, status: "incorrect", q: qObj, chosen: chosen });
+      }
+    }
+
+    const score = (correct * 2) - (incorrect * 0.5);
+    const attempted = correct + incorrect;
+    const accuracy = attempted > 0 ? ((correct / attempted) * 100).toFixed(1) : "0.0";
+    const timeUsed = TOTAL_SECONDS - Math.max(0, remainingSeconds);
+
+    document.getElementById("resScore").textContent = score.toFixed(1) + " / " + MAX_MARKS;
+    document.getElementById("resCorrect").textContent = correct;
+    document.getElementById("resIncorrect").textContent = incorrect;
+    document.getElementById("resUnattempted").textContent = unattempted;
+    document.getElementById("resAccuracy").textContent = accuracy + "%";
+    document.getElementById("resTimeTaken").textContent =
+      "Time Taken: " + formatTime(timeUsed) + " / " + formatTime(TOTAL_SECONDS);
+
+    document.getElementById("cntAll").textContent = lastReviewItems.length;
+    document.getElementById("cntWrong").textContent = incorrect;
+    document.getElementById("cntSkip").textContent = unattempted;
+
+    const nowStr = new Date().toLocaleString();
+    saveHistory({
+      date: nowStr,
+      score: score.toFixed(1),
+      maxMarks: MAX_MARKS,
+      correct: correct,
+      incorrect: incorrect,
+      unattempted: unattempted,
+      accuracy: accuracy
+    });
+    renderHistoryTables();
+
+    currentFilter = "all";
+    document.querySelectorAll(".tab-btn").forEach(function(b) {
+      b.classList.toggle("active", b.getAttribute("data-filter") === "all");
+    });
+    renderSolutions();
+
+    examScreen.classList.add("hidden");
+    resultScreen.classList.remove("hidden");
+    window.scrollTo(0, 0);
+  }
+
+  function renderSolutions() {
+    const list = document.getElementById("solutionsList");
+    const items = lastReviewItems.filter(function(it) {
+      if (currentFilter === "all") return true;
+      return it.status === currentFilter;
+    });
+    if (lastReviewItems.length === 0) {
+      list.innerHTML = "<p style='color:var(--green); font-weight:600; padding:12px 0;'>Perfect score! You answered every question correctly, so there are no incorrect or unattempted questions to review.</p>";
+      return;
+    }
+    if (items.length === 0) {
+      list.innerHTML = "<p style='color:var(--muted); padding:10px 0;'>No questions in this filter category.</p>";
+      return;
+    }
+    list.innerHTML = items.map(function(it) {
+      const isWrong = it.status === "incorrect";
+      const tagHtml = (it.q.tag && it.q.tag.trim())
+        ? "<div class='exam-tag' style='margin-bottom:8px;'>" + escapeHtml(it.q.tag) + "</div>"
+        : "";
+      const yourHtml = isWrong
+        ? "<span class='val-wrong'>" + escapeHtml(it.chosen) + "</span>"
+        : "<span style='color:#64748b; font-weight:600;'>Not Attempted</span>";
+      const expHtml = it.q.explanation
+        ? "<div class='sol-exp'><strong>Explanation:</strong> " + escapeHtml(it.q.explanation) + "</div>"
+        : "";
+      return "<div class='sol-card " + (isWrong ? "" : "unattempted") + "'>" +
+        "<div class='sol-meta'><strong>Question " + it.num + "</strong>" +
+        "<span class='sol-status " + (isWrong ? "wrong" : "skipped") + "'>" +
+        (isWrong ? "Incorrect (&minus;0.5)" : "Unattempted (0)") + "</span></div>" +
+        "<div class='sol-q'>" + escapeHtml(it.q.q) + "</div>" +
+        tagHtml +
+        "<div class='sol-ans-row'><span class='lbl'>Your Answer: </span>" + yourHtml + "</div>" +
+        "<div class='sol-ans-row'><span class='lbl'>Correct Answer: </span><span class='val-right'>" + escapeHtml(it.q.answer) + "</span></div>" +
+        expHtml + "</div>";
+    }).join("");
+  }
+
+  // Event Listeners
+  document.getElementById("startTestBtn").addEventListener("click", function() {
+    resetExamState();
+    introScreen.classList.add("hidden");
+    resultScreen.classList.add("hidden");
+    examScreen.classList.remove("hidden");
+    enterFullscreen();
+    renderQuestion();
+    startTimer();
+  });
+
+  document.getElementById("prevBtn").addEventListener("click", function() {
+    if (currentIndex > 0) goToQuestion(currentIndex - 1);
+  });
+
+  document.getElementById("nextBtn").addEventListener("click", function() {
+    if (currentIndex < TOTAL_Q - 1) goToQuestion(currentIndex + 1);
+  });
+
+  document.getElementById("clearBtn").addEventListener("click", function() {
+    userAnswers[currentIndex] = null;
+    marked[currentIndex] = false;
+    renderQuestion();
+  });
+
+  document.getElementById("markNextBtn").addEventListener("click", function() {
+    marked[currentIndex] = true;
+    if (currentIndex < TOTAL_Q - 1) {
+      goToQuestion(currentIndex + 1);
+    } else {
+      updatePalette();
+    }
+  });
+
+  document.getElementById("pauseBtn").addEventListener("click", function() {
+    isPaused = true;
+    pauseModal.classList.remove("hidden");
+  });
+
+  document.getElementById("resumeBtn").addEventListener("click", function() {
+    isPaused = false;
+    pauseModal.classList.add("hidden");
+  });
+
+  document.getElementById("fullscreenBtn").addEventListener("click", function() {
+    if (document.fullscreenElement) exitFullscreen();
+    else enterFullscreen();
+  });
+  document.addEventListener("fullscreenchange", updateFullscreenButton);
+
+  document.getElementById("submitBtn").addEventListener("click", openSubmitModal);
+  document.getElementById("cancelSubmitBtn").addEventListener("click", function() {
+    submitModal.classList.add("hidden");
+  });
+  document.getElementById("confirmSubmitBtn").addEventListener("click", submitExam);
+
+  document.getElementById("reattemptBtn").addEventListener("click", function() {
+    resetExamState();
+    resultScreen.classList.add("hidden");
+    examScreen.classList.remove("hidden");
+    enterFullscreen();
+    renderQuestion();
+    startTimer();
+  });
+
+  document.getElementById("backIntroBtn").addEventListener("click", function() {
+    resultScreen.classList.add("hidden");
+    introScreen.classList.remove("hidden");
+    renderHistoryTables();
+  });
+
+  document.getElementById("clearHistoryBtn").addEventListener("click", function() {
+    try { window.localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+    renderHistoryTables();
+  });
+
+  document.querySelectorAll(".tab-btn").forEach(function(btn) {
+    btn.addEventListener("click", function() {
+      currentFilter = btn.getAttribute("data-filter");
+      document.querySelectorAll(".tab-btn").forEach(function(b) { b.classList.remove("active"); });
+      btn.classList.add("active");
+      renderSolutions();
+    });
+  });
+
+  initIntro();
+})();
+</script>
+</body>
+</html>

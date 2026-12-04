@@ -1,0 +1,1251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Biology Mock Test 2: Plant Kingdom</title>
+<style>
+  :root {
+    --navy: #1b3b6f;
+    --navy-dark: #132a52;
+    --blue: #2563eb;
+    --blue-hover: #1d4ed8;
+    --bg: #eef2f6;
+    --card: #ffffff;
+    --border: #cfd8e3;
+    --text: #1e293b;
+    --muted: #5b6b80;
+    --green: #16a34a;
+    --green-bg: #dcfce7;
+    --red: #dc2626;
+    --red-bg: #fee2e2;
+    --purple: #7c3aed;
+    --purple-bg: #ede9fe;
+    --gray-btn: #e2e8f0;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    height: 100%;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.5;
+  }
+  .hidden { display: none !important; }
+
+  /* ===== INTRO SCREEN ===== */
+  .intro-wrapper {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+  .top-banner {
+    background: var(--navy);
+    color: #fff;
+    padding: 14px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+  }
+  .top-banner h1 { font-size: 18px; font-weight: 700; letter-spacing: 0.2px; }
+  .top-banner .badge {
+    background: rgba(255,255,255,0.16);
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .intro-container {
+    max-width: 920px;
+    width: 100%;
+    margin: 24px auto;
+    padding: 0 16px 32px;
+  }
+  .intro-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 24px 28px;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+  }
+  .intro-title { font-size: 22px; font-weight: 700; color: var(--navy); margin-bottom: 4px; }
+  .intro-subtitle { font-size: 13.5px; color: var(--muted); margin-bottom: 20px; }
+  .meta-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 12px;
+    margin-bottom: 22px;
+  }
+  .meta-box {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    padding: 12px 14px;
+  }
+  .meta-label { font-size: 11.5px; text-transform: uppercase; color: var(--muted); font-weight: 600; letter-spacing: 0.4px; }
+  .meta-value { font-size: 18px; font-weight: 700; color: var(--navy); margin-top: 2px; }
+
+  .inst-heading { font-size: 15px; font-weight: 700; color: var(--navy); margin: 16px 0 8px; border-bottom: 1px solid var(--border); padding-bottom: 4px; }
+  .inst-list { padding-left: 20px; color: #334155; font-size: 14px; margin-bottom: 16px; }
+  .inst-list li { margin-bottom: 6px; }
+
+  .legend-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin: 12px 0 20px;
+    padding: 12px;
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    font-size: 13px;
+  }
+  .legend-item { display: flex; align-items: center; gap: 7px; }
+  .swatch {
+    width: 24px;
+    height: 24px;
+    border-radius: 4px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 700;
+    border: 1px solid #cbd5e1;
+  }
+  .sw-not-visited { background: #f1f5f9; color: #475569; }
+  .sw-not-answered { background: var(--red); color: #fff; border-color: var(--red); border-radius: 4px 4px 12px 12px; }
+  .sw-answered { background: var(--green); color: #fff; border-color: var(--green); border-radius: 12px 12px 4px 4px; }
+  .sw-marked { background: var(--purple); color: #fff; border-color: var(--purple); border-radius: 50%; }
+  .sw-ans-marked { background: var(--purple); color: #fff; border-color: var(--purple); border-radius: 50%; position: relative; }
+  .sw-ans-marked::after {
+    content: "";
+    width: 8px; height: 8px;
+    background: #22c55e;
+    border: 1.5px solid #fff;
+    border-radius: 50%;
+    position: absolute;
+    bottom: -1px; right: -1px;
+  }
+
+  .start-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+  }
+  .btn {
+    padding: 9px 18px;
+    border-radius: 4px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: background 0.15s, border-color 0.15s;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+  }
+  .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+  .btn-primary { background: var(--blue); color: #fff; }
+  .btn-primary:hover:not(:disabled) { background: var(--blue-hover); }
+  .btn-success { background: var(--green); color: #fff; }
+  .btn-success:hover:not(:disabled) { background: #15803d; }
+  .btn-purple { background: var(--purple); color: #fff; }
+  .btn-purple:hover:not(:disabled) { background: #6d28d9; }
+  .btn-outline { background: #fff; color: var(--text); border-color: #94a3b8; }
+  .btn-outline:hover:not(:disabled) { background: #f1f5f9; }
+  .btn-danger { background: var(--red); color: #fff; }
+  .btn-danger:hover:not(:disabled) { background: #b91c1c; }
+  .btn-sm { padding: 6px 12px; font-size: 13px; }
+  .btn-header {
+    background: rgba(255,255,255,0.14);
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.28);
+    padding: 6px 12px;
+    font-size: 13px;
+  }
+  .btn-header:hover { background: rgba(255,255,255,0.24); }
+
+  .history-box { margin-top: 20px; }
+  .history-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    margin-top: 8px;
+  }
+  .history-table th, .history-table td {
+    border: 1px solid var(--border);
+    padding: 7px 10px;
+    text-align: left;
+  }
+  .history-table th { background: #f1f5f9; color: var(--navy); font-weight: 600; }
+
+  /* ===== EXAM INTERFACE (FIXED VIEWPORT, NO MAIN SCROLL NEEDED FOR BUTTONS) ===== */
+  .exam-shell {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: var(--bg);
+  }
+  .exam-header {
+    background: var(--navy);
+    color: #fff;
+    height: 54px;
+    min-height: 54px;
+    padding: 0 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    border-bottom: 2px solid var(--navy-dark);
+  }
+  .exam-header-title {
+    font-size: 15.5px;
+    font-weight: 700;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .exam-header-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+  .timer-pill {
+    background: #fff;
+    color: var(--navy);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    padding: 5px 12px;
+    border-radius: 4px;
+    font-size: 14.5px;
+    border: 1px solid #cbd5e1;
+    min-width: 106px;
+    text-align: center;
+  }
+  .timer-pill.warning { background: var(--red-bg); color: var(--red); border-color: var(--red); }
+
+  .exam-body {
+    flex: 1;
+    display: flex;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  /* Left Main Question Area */
+  .question-pane {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+    background: var(--card);
+    border-right: 1px solid var(--border);
+  }
+  .q-subbar {
+    padding: 10px 20px;
+    background: #f8fafc;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .q-num-label { font-size: 15px; font-weight: 700; color: var(--navy); }
+  .q-marks-label { font-size: 12.5px; color: var(--muted); font-weight: 600; }
+  .q-marks-label .pos { color: var(--green); }
+  .q-marks-label .neg { color: var(--red); }
+
+  .q-scroll-area {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px 24px;
+    min-height: 0;
+  }
+  .q-text {
+    font-size: 16px;
+    font-weight: 500;
+    color: #0f172a;
+    margin-bottom: 6px;
+    white-space: pre-line;
+  }
+  .exam-tag {
+    font-size: 12px;
+    color: #64748b;
+    margin-bottom: 16px;
+    display: inline-block;
+    background: #f1f5f9;
+    padding: 2px 8px;
+    border-radius: 3px;
+    border: 1px solid #e2e8f0;
+  }
+  .options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 14px;
+  }
+  .option-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 5px;
+    cursor: pointer;
+    background: #fff;
+    transition: border-color 0.12s, background 0.12s;
+  }
+  .option-item:hover { background: #f8fafc; border-color: #94a3b8; }
+  .option-item.selected { background: #eff6ff; border-color: var(--blue); }
+  .option-item input[type="radio"] {
+    margin-top: 3px;
+    accent-color: var(--blue);
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+    cursor: pointer;
+  }
+  .option-letter {
+    font-weight: 700;
+    color: var(--navy);
+    min-width: 22px;
+  }
+  .option-text { flex: 1; color: #1e293b; font-size: 15px; }
+
+  .action-footer {
+    padding: 11px 18px;
+    background: #f8fafc;
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+  .action-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+  /* Right Palette Sidebar (Small-sized, Independently Scrollable, Hidden on Mobile) */
+  .palette-pane {
+    width: 268px;
+    min-width: 268px;
+    background: #f8fafc;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    overflow: hidden;
+  }
+  .palette-header {
+    padding: 10px 14px;
+    background: #e8eef6;
+    border-bottom: 1px solid var(--border);
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--navy);
+    flex-shrink: 0;
+  }
+  .palette-stats {
+    padding: 10px 12px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    font-size: 11.5px;
+    border-bottom: 1px solid var(--border);
+    background: #fff;
+    flex-shrink: 0;
+  }
+  .p-stat { display: flex; align-items: center; gap: 6px; color: #334155; }
+  .p-stat .swatch { width: 20px; height: 20px; font-size: 10px; }
+
+  .palette-scroll {
+    flex: 1;
+    overflow-y: auto;
+    padding: 12px;
+    min-height: 0;
+  }
+  .palette-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 7px;
+  }
+  .pal-btn {
+    height: 34px;
+    border-radius: 4px;
+    border: 1px solid #cbd5e1;
+    background: #fff;
+    color: #334155;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    position: relative;
+    transition: transform 0.08s;
+  }
+  .pal-btn:hover { border-color: var(--navy); }
+  .pal-btn.current { outline: 2.5px solid var(--navy); outline-offset: 1px; }
+  .pal-btn.st-not-answered { background: var(--red); color: #fff; border-color: var(--red); border-radius: 4px 4px 12px 12px; }
+  .pal-btn.st-answered { background: var(--green); color: #fff; border-color: var(--green); border-radius: 12px 12px 4px 4px; }
+  .pal-btn.st-marked { background: var(--purple); color: #fff; border-color: var(--purple); border-radius: 50%; }
+  .pal-btn.st-ans-marked { background: var(--purple); color: #fff; border-color: var(--purple); border-radius: 50%; }
+  .pal-btn.st-ans-marked::after {
+    content: "";
+    width: 8px; height: 8px;
+    background: #22c55e;
+    border: 1.5px solid #fff;
+    border-radius: 50%;
+    position: absolute;
+    bottom: 0; right: 0;
+  }
+
+  /* Hide question palette on mobile phone interface */
+  @media (max-width: 767px) {
+    .palette-pane { display: none !important; }
+    .exam-header { padding: 0 10px; }
+    .exam-header-title { font-size: 13.5px; }
+    .q-scroll-area { padding: 14px 14px; }
+    .action-footer { padding: 8px 10px; }
+    .btn { padding: 7px 11px; font-size: 12.5px; }
+  }
+
+  /* ===== MODALS (PAUSE & SUBMIT) ===== */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.58);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    padding: 16px;
+  }
+  .modal-box {
+    background: #fff;
+    border-radius: 6px;
+    max-width: 460px;
+    width: 100%;
+    padding: 22px 24px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.2);
+    border: 1px solid var(--border);
+  }
+  .modal-box h2 { font-size: 18px; color: var(--navy); margin-bottom: 10px; }
+  .modal-summary {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0 18px;
+    font-size: 14px;
+  }
+  .modal-summary td { padding: 7px 10px; border: 1px solid var(--border); }
+  .modal-summary td:last-child { font-weight: 700; text-align: right; }
+  .modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 14px; }
+
+  /* ===== RESULT & ANALYSIS SCREEN ===== */
+  .result-wrapper { min-height: 100vh; padding-bottom: 40px; }
+  .result-container { max-width: 960px; margin: 22px auto; padding: 0 16px; }
+  .score-banner {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 22px 26px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 8px rgba(15,23,42,0.05);
+  }
+  .score-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 18px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 14px;
+  }
+  .score-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 12px;
+  }
+  .sc-card {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    padding: 12px 14px;
+    text-align: center;
+  }
+  .sc-card .sc-val { font-size: 22px; font-weight: 700; color: var(--navy); }
+  .sc-card .sc-lbl { font-size: 12px; color: var(--muted); font-weight: 600; margin-top: 2px; }
+  .sc-card.c-green .sc-val { color: var(--green); }
+  .sc-card.c-red .sc-val { color: var(--red); }
+
+  .sol-section {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 20px 24px;
+  }
+  .sol-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .filter-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+  .tab-btn {
+    padding: 6px 12px;
+    border: 1px solid var(--border);
+    background: #f8fafc;
+    border-radius: 4px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    color: var(--text);
+  }
+  .tab-btn.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+
+  .sol-card {
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--red);
+    border-radius: 5px;
+    padding: 14px 16px;
+    margin-bottom: 14px;
+    background: #fff;
+  }
+  .sol-card.unattempted { border-left-color: #64748b; }
+  .sol-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 6px;
+  }
+  .sol-status {
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 3px;
+    text-transform: uppercase;
+  }
+  .sol-status.wrong { background: var(--red-bg); color: var(--red); }
+  .sol-status.skipped { background: #e2e8f0; color: #475569; }
+  .sol-q { font-weight: 600; color: #0f172a; margin-bottom: 8px; white-space: pre-line; }
+  .sol-ans-row { font-size: 14px; margin-bottom: 4px; }
+  .sol-ans-row .lbl { font-weight: 600; color: var(--muted); }
+  .sol-ans-row .val-wrong { color: var(--red); font-weight: 600; }
+  .sol-ans-row .val-right { color: var(--green); font-weight: 700; }
+  .sol-exp {
+    margin-top: 8px;
+    padding: 10px 12px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 4px;
+    font-size: 13.5px;
+    color: #334155;
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== 1. INTRODUCTORY INTERFACE ===== -->
+<div id="introScreen" class="intro-wrapper">
+  <header class="top-banner">
+    <h1>Biology Mock Test 2: Plant Kingdom</h1>
+    <span class="badge">CBT Exam Mode &bull; Light Theme</span>
+  </header>
+  <main class="intro-container">
+    <div class="intro-card">
+      <div class="intro-title">Biology Mock Test 2: Plant Kingdom</div>
+      <div class="intro-subtitle">RRB PYQs (2019–2026) &amp; Chapter Theory | Strictly Aligned with Plant Kingdom PDF</div>
+
+      <div class="meta-grid">
+        <div class="meta-box">
+          <div class="meta-label">Total Questions</div>
+          <div class="meta-value" id="introTotalQ">0</div>
+        </div>
+        <div class="meta-box">
+          <div class="meta-label">Duration (36s / Q)</div>
+          <div class="meta-value" id="introDuration">00:00</div>
+        </div>
+        <div class="meta-box">
+          <div class="meta-label">Maximum Marks</div>
+          <div class="meta-value" id="introMaxMarks">0</div>
+        </div>
+        <div class="meta-box">
+          <div class="meta-label">Marking Scheme</div>
+          <div class="meta-value">+2 / &minus;0.5</div>
+        </div>
+      </div>
+
+      <div class="inst-heading">General Instructions</div>
+      <ol class="inst-list">
+        <li>Each question carries <strong>+2 marks</strong> for a correct answer and a penalty of <strong>&minus;0.5 marks</strong> for an incorrect answer. Unattempted questions carry 0 marks.</li>
+        <li>The strict countdown timer is set at <strong>36 seconds per question</strong>. When the timer reaches 00:00, the test will submit automatically.</li>
+        <li>Questions appear one at a time in fixed order. Answer options are randomized on every refresh/attempt. Selecting an option will <strong>not</strong> auto-jump to the next question.</li>
+        <li>No answers or hints are shown during the exam. Upon submission, detailed solutions are displayed <strong>only for incorrect and unattempted questions</strong>.</li>
+        <li>Clicking <strong>Start Test</strong> enters Fullscreen mode automatically. You can exit Fullscreen or Pause the test anytime from the top bar.</li>
+      </ol>
+
+      <div class="inst-heading">Question Palette Legend</div>
+      <div class="legend-row">
+        <div class="legend-item"><span class="swatch sw-not-visited">1</span> Not Visited</div>
+        <div class="legend-item"><span class="swatch sw-not-answered">2</span> Not Answered</div>
+        <div class="legend-item"><span class="swatch sw-answered">3</span> Answered</div>
+        <div class="legend-item"><span class="swatch sw-marked">4</span> Marked for Review</div>
+        <div class="legend-item"><span class="swatch sw-ans-marked">5</span> Answered &amp; Marked</div>
+      </div>
+
+      <div class="start-bar">
+        <div style="font-size:13px; color:#475569;">Language: <strong>English Only</strong></div>
+        <button id="startTestBtn" class="btn btn-primary" type="button">Start Test &rarr;</button>
+      </div>
+
+      <div id="introHistoryBox" class="history-box hidden">
+        <div class="inst-heading" style="display:flex; justify-content:space-between; align-items:center;">
+          <span>Saved Previous Attempts (Browser LocalStorage)</span>
+          <button id="clearHistoryBtn" class="btn btn-outline btn-sm" type="button">Clear History</button>
+        </div>
+        <div style="overflow-x:auto;">
+          <table class="history-table">
+            <thead>
+              <tr><th>Date &amp; Time</th><th>Score</th><th>Correct</th><th>Incorrect</th><th>Unattempted</th><th>Accuracy</th></tr>
+            </thead>
+            <tbody id="introHistoryBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- ===== 2. MAIN EXAM INTERFACE ===== -->
+<div id="examScreen" class="exam-shell hidden">
+  <header class="exam-header">
+    <div class="exam-header-title">Biology Mock Test 2: Plant Kingdom</div>
+    <div class="exam-header-controls">
+      <div id="timerDisplay" class="timer-pill" aria-label="Time Remaining">00:00</div>
+      <button id="pauseBtn" class="btn btn-header" type="button">Pause</button>
+      <button id="fullscreenBtn" class="btn btn-header" type="button">Exit Fullscreen</button>
+    </div>
+  </header>
+
+  <div class="exam-body">
+    <section class="question-pane">
+      <div class="q-subbar">
+        <div class="q-num-label" id="qNumberLabel">Question No. 1</div>
+        <div class="q-marks-label">Marks: <span class="pos">+2.0</span> | <span class="neg">&minus;0.5</span></div>
+      </div>
+
+      <div class="q-scroll-area">
+        <div id="qText" class="q-text"></div>
+        <div id="qTag" class="exam-tag hidden"></div>
+        <div id="optionsContainer" class="options-list"></div>
+      </div>
+
+      <footer class="action-footer">
+        <div class="action-group">
+          <button id="prevBtn" class="btn btn-outline" type="button">Previous</button>
+          <button id="clearBtn" class="btn btn-outline" type="button">Clear</button>
+          <button id="markNextBtn" class="btn btn-purple" type="button">Mark for Review &amp; Next</button>
+        </div>
+        <div class="action-group">
+          <button id="nextBtn" class="btn btn-primary" type="button">Next</button>
+          <button id="submitBtn" class="btn btn-success" type="button">Submit</button>
+        </div>
+      </footer>
+    </section>
+
+    <aside class="palette-pane" aria-label="Question Palette">
+      <div class="palette-header">Question Palette</div>
+      <div class="palette-stats">
+        <div class="p-stat"><span class="swatch sw-answered" id="statAnswered">0</span> Answered</div>
+        <div class="p-stat"><span class="swatch sw-not-answered" id="statNotAnswered">0</span> Not Answered</div>
+        <div class="p-stat"><span class="swatch sw-marked" id="statMarked">0</span> Marked</div>
+        <div class="p-stat"><span class="swatch sw-not-visited" id="statNotVisited">0</span> Not Visited</div>
+      </div>
+      <div class="palette-scroll">
+        <div id="paletteGrid" class="palette-grid"></div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<!-- ===== PAUSE MODAL ===== -->
+<div id="pauseModal" class="modal-backdrop hidden">
+  <div class="modal-box" style="text-align:center;">
+    <h2>Test Paused</h2>
+    <p style="color:#475569; margin-bottom:18px;">The countdown timer is paused and the current question is hidden.</p>
+    <button id="resumeBtn" class="btn btn-primary" type="button">Resume Test</button>
+  </div>
+</div>
+
+<!-- ===== SUBMIT CONFIRMATION MODAL ===== -->
+<div id="submitModal" class="modal-backdrop hidden">
+  <div class="modal-box">
+    <h2>Submit Mock Test?</h2>
+    <p style="color:#475569; font-size:14px;">Please review your attempt summary before final submission:</p>
+    <table class="modal-summary">
+      <tr><td>Total Questions</td><td id="mTotal">0</td></tr>
+      <tr><td>Answered</td><td id="mAnswered">0</td></tr>
+      <tr><td>Not Answered (Visited)</td><td id="mNotAnswered">0</td></tr>
+      <tr><td>Marked for Review</td><td id="mMarked">0</td></tr>
+      <tr><td>Not Visited</td><td id="mNotVisited">0</td></tr>
+    </table>
+    <div class="modal-actions">
+      <button id="cancelSubmitBtn" class="btn btn-outline" type="button">Continue Test</button>
+      <button id="confirmSubmitBtn" class="btn btn-success" type="button">Confirm Submit</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 3. RESULT & ANALYSIS SCREEN ===== -->
+<div id="resultScreen" class="result-wrapper hidden">
+  <header class="top-banner">
+    <h1>Biology Mock Test 2: Plant Kingdom &mdash; Performance Analysis</h1>
+    <button id="reattemptBtn" class="btn btn-header" type="button">Re-attempt Test</button>
+  </header>
+  <main class="result-container">
+    <div class="score-banner">
+      <div class="score-top">
+        <div>
+          <div style="font-size:19px; font-weight:700; color:var(--navy);">Test Submitted Successfully</div>
+          <div id="resTimeTaken" style="font-size:13px; color:var(--muted); margin-top:2px;"></div>
+        </div>
+        <button id="backIntroBtn" class="btn btn-outline btn-sm" type="button">Back to Instructions</button>
+      </div>
+      <div class="score-cards">
+        <div class="sc-card"><div class="sc-val" id="resScore">0</div><div class="sc-lbl">Total Score</div></div>
+        <div class="sc-card c-green"><div class="sc-val" id="resCorrect">0</div><div class="sc-lbl">Correct (+2)</div></div>
+        <div class="sc-card c-red"><div class="sc-val" id="resIncorrect">0</div><div class="sc-lbl">Incorrect (&minus;0.5)</div></div>
+        <div class="sc-card"><div class="sc-val" id="resUnattempted">0</div><div class="sc-lbl">Unattempted (0)</div></div>
+        <div class="sc-card"><div class="sc-val" id="resAccuracy">0%</div><div class="sc-lbl">Accuracy</div></div>
+      </div>
+    </div>
+
+    <div class="sol-section">
+      <div class="sol-header">
+        <div>
+          <div style="font-size:17px; font-weight:700; color:var(--navy);">Solutions (Incorrect &amp; Unattempted Only)</div>
+          <div style="font-size:12.5px; color:var(--muted);">Correctly answered questions are excluded so you can focus on weak areas.</div>
+        </div>
+        <div class="filter-tabs">
+          <button class="tab-btn active" data-filter="all" type="button">All (<span id="cntAll">0</span>)</button>
+          <button class="tab-btn" data-filter="incorrect" type="button">Incorrect (<span id="cntWrong">0</span>)</button>
+          <button class="tab-btn" data-filter="unattempted" type="button">Unattempted (<span id="cntSkip">0</span>)</button>
+        </div>
+      </div>
+      <div id="solutionsList"></div>
+    </div>
+
+    <div id="resultHistoryBox" class="score-banner hidden" style="margin-top:20px;">
+      <div style="font-size:15px; font-weight:700; color:var(--navy); margin-bottom:8px;">Saved Attempt History (LocalStorage)</div>
+      <div style="overflow-x:auto;">
+        <table class="history-table">
+          <thead>
+            <tr><th>Date &amp; Time</th><th>Score</th><th>Correct</th><th>Incorrect</th><th>Unattempted</th><th>Accuracy</th></tr>
+          </thead>
+          <tbody id="resultHistoryBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script>
+(function() {
+  const STORAGE_KEY = "tcs_mock_plant_kingdom_v1";
+  const RAW_QUESTIONS = [{"q": "Mushroom is a/an", "tag": "(RRB JE 24 May 2019 Shift 3 CBT 1)", "options": ["Fungus", "Animal", "Slime mould", "Plant"], "answer": "Fungus", "explanation": "Mushrooms belong to the biological kingdom Fungi , which is distinct from plants, animals, and other organisms. Fungi are eukaryotic, heterotrophic organisms that obtain nutrients through absorption, typically by secreting digestive enzymes into their environment. They have cell walls made of chitin , unlike plants whose cell walls contain cellulose."}, {"q": "Which of the following is NOT a unicellular organism?", "tag": "(RRB Technician Grade III : 30 Dec, 2024 Shift 2)", "options": ["Bacteria", "Fungi", "Paramecium", "Chlamydomonas"], "answer": "Fungi", "explanation": "This question tests knowledge of unicellular versus multicellular organisms in the Plant Kingdom and related groups. Unicellular organisms consist of a single cell performing all life functions. Bacteria (e.g., Escherichia coli ) are prokaryotic unicellular organisms."}, {"q": "Plants having no vascular system are known as:", "tag": "(RRB NTPC CBT-I : 12 Feb 2021 Shift 1)", "options": ["tracheophytes", "pteridophytes", "bryophytes", "gametophytes"], "answer": "bryophytes", "explanation": "In plant classification, vascular plants ( Tracheophytes ) possess specialized tissues ( xylem and phloem ) for water and nutrient transport. Bryophytes (mosses, liverworts, hornworts) lack true vascular tissues, relying on diffusion and osmosis for internal transport. They are non-vascular plants with simple structures, requiring moist environments."}, {"q": "In flowering plants, after fertilisation the ovary develops into a _______.", "tag": "(RRB Technician Grade III : 30 Dec, 2024 Shift 2)", "options": ["Seedling", "Fruit", "Seed", "Flower"], "answer": "Fruit", "explanation": "In flowering plants ( angiosperms ), after fertilization (fusion of male gamete with egg cell), the ovary undergoes significant changes and develops into a fruit . This is a fundamental process in plant reproduction where the ovary Application seeds. The correct option is Fruit because the ovary specifically matures into fruit tissue."}, {"q": "Which of the following statements differentiates bryophytes from algae?", "tag": "(RRB NTPC GRADUATE CBT 1 19/03/2026 12:45 PM - 2:15 PM)", "options": ["Bryophytes can prepare their own food", "Bryophytes possess chlorophyll", "Bryophytes are cryptogams", "Bryophytes exhibit the formation of an embryo from the zygote"], "answer": "Bryophytes exhibit the formation of an embryo from the zygote", "explanation": "Bryophytes are non-vascular land plants that show embryo formation from the zygote, a key feature distinguishing them from algae. In bryophytes, the zygote develops into a multicellular embryo within the female reproductive structure ( archegonium ), which is protected and nourished by the parent plant. This represents the beginning of embryophytic condition in plant evolution."}, {"q": "Which of the following parts of the plant is primarily responsible for sexual reproduction in angiosperms?", "tag": "(RRB NTPC UG CBT-I : 12 Aug, 2025 Shift 3)", "options": ["Stem", "Leaf", "Flower", "Root"], "answer": "Flower", "explanation": "In angiosperms (flowering plants), the flower is the primary reproductive structure responsible for sexual reproduction. Flowers contain both male ( stamen with anthers producing pollen grains) and female ( pistil with ovary containing ovules) reproductive organs. The process involves pollination (transfer of pollen to stigma), followed by fertilization where male gametes fuse with female gametes in the ovule, forming a zygote that develops into an embryo within the seed."}, {"q": "Who is called the father of taxonomy ?", "tag": "(RRB NTPC CBT-I : 28 Dec 2020 Shift 2)", "options": ["Eichler", "Carl Linnaeus", "Engler", "Bentham and Hooker"], "answer": "Carl Linnaeus", "explanation": "Taxonomy is the science of classification, naming, and identification of organisms. Carl Linnaeus (1707–1778), a Swedish botanist, is universally recognized as the Father of Taxonomy . He established the foundational principles of modern biological classification."}, {"q": "Litmus, a natural dye, is an extract of-", "tag": "(RRB JE ME 29 Aug 2019 Shift 1 CBT 2)", "options": ["China rose", "Lichen", "Beet root", "Blue berries"], "answer": "Lichen", "explanation": "Litmus is a natural pH indicator dye extracted from lichens , which are symbiotic organisms composed of fungi and algae or cyanobacteria. The dye is obtained through aqueous extraction and fermentation of specific lichen species, primarily Roccella tinctoria and Dendrographa leucophoea . Litmus changes color based on pH: it turns red in acidic solutions (pH < 4.5) and blue in basic solutions (pH > 8.3)."}, {"q": "In which of the following plants is the body NOT differentiated into roots, stems and leaves?", "tag": "(RRB NTPC CBT-I : 14 Mar 2021 Shift 1)", "options": ["Chara", "Deodar", "Fern", "Marsilea"], "answer": "Chara", "explanation": "This question tests knowledge of plant body organization in the Plant Kingdom . Chara is a green alga belonging to the division Charophyta . Unlike higher plants, algae like Chara have a thallus body structure that is NOT differentiated into true roots, stems, and leaves."}, {"q": "Plants are divided into groups. Which of the following is NOT one of them?", "tag": "(RRB NTPC CBT-I : 24 July 2021 Shift 1)", "options": ["Angiosperms", "Gymnosperms", "Thallophytes", "Arthropoda"], "answer": "Arthropoda", "explanation": "The plant kingdom is classified into major divisions based on characteristics like presence of vascular tissue, seed formation, and reproductive structures. Angiosperms are flowering plants with seeds enclosed in fruits. Gymnosperms are non-flowering plants with naked seeds (not enclosed in fruits)."}, {"q": "Plants are divided into five groups. Which of the following is NOT one?", "tag": "(RRB NTPC CBT-I : 10 Jan 2021 Shift 2)", "options": ["Bryophytes", "Gymnosperms", "Pteridophytes", "Protochordata"], "answer": "Protochordata", "explanation": "The plant kingdom is traditionally divided into five major groups based on characteristics like vascular tissue, seeds, and reproductive structures. These groups are: Thallophytes (algae and fungi), Bryophytes (mosses and liverworts), Pteridophytes (ferns and horsetails), Gymnosperms (conifers and cycads), and Angiosperms (flowering plants). Protochordata is NOT a plant group; it belongs to the animal kingdom."}, {"q": "Which of the following shows a symbiotic relationship?", "tag": "(RRB NTPC CBT-I : 28 Dec 2020 Shift 1)", "options": ["Funaria", "Ulothrix", "Marsilea", "Lichen"], "answer": "Lichen", "explanation": "A symbiotic relationship is a close, long-term biological interaction between two different species where both organisms benefit. Lichen is a classic example of mutualism , a type of symbiosis. It is formed by the association between a fungus (usually an ascomycete or basidiomycete ) and a photosynthetic partner, either algae (green algae like Trebouxia ) or cyanobacteria (like Nostoc )."}, {"q": "Which of the following does NOT belong to the plant kingdom?", "tag": "(RRB JE CBT-I : 22 May, 2019 Shift 2)", "options": ["Fungus", "Bush", "Shrub", "Tree"], "answer": "Fungus", "explanation": "The Plant Kingdom includes multicellular, eukaryotic organisms that perform photosynthesis using chlorophyll and have cell walls made of cellulose . Fungus (e.g., mushrooms, yeast) does NOT belong to the Plant Kingdom because it is heterotrophic (absorbs nutrients from dead/decaying matter), lacks chlorophyll, and has cell walls made of chitin . It belongs to a separate kingdom: Fungi ."}, {"q": "Which among the following is a Saprophytic fungus?", "tag": "(RRB NTPC CBT-I : 3 Mar 2021 Shift 2)", "options": ["Algae", "Tapeworm", "Penicillium", "Cuscuta"], "answer": "Penicillium", "explanation": "Saprophytic fungi are organisms that obtain nutrients by decomposing dead organic matter. Among the options, Penicillium is a genus of saprophytic fungi commonly found on decaying fruits, bread, and soil. It secretes enzymes to break down complex organic compounds into simpler forms for absorption."}, {"q": "Which of the following organisms is/are NOT unicellular?", "tag": "(RRB ALP CBT-I 2024 : 26 Nov, 2024 Shift 1)", "options": ["Amoeba", "Plants", "Paramoecium", "Chlamydomonas"], "answer": "Plants", "explanation": "This question tests the distinction between unicellular and multicellular organisms in the Plant Kingdom. Unicellular organisms consist of a single cell that performs all life functions independently. Amoeba ( Amoeba proteus ) is a unicellular protozoan that moves using pseudopodia."}, {"q": "Which of the following plants reproduces by means of spores?", "tag": "(RRB Level 01 Stage I 19/12/2025 12:45 PM - 2:15 PM)", "options": ["Egg plant", "Gram", "Rose", "Moss"], "answer": "Moss", "explanation": "In the Plant Kingdom , plants are classified based on their reproductive structures. Moss belongs to the group Bryophytes , which are non- vascular plants that reproduce via spores rather than seeds. Spores are unicellular reproductive units produced in structures called sporangia during the sporophyte generation."}, {"q": "Which of the following organisms is commonly referred to as bread mould?", "tag": "(RRB Technician Grade III : 23 Dec, 2024 Shift 1)", "options": ["Yeast", "Rhizopus", "Planaria", "Spirogyra"], "answer": "Rhizopus", "explanation": "The question asks about the organism commonly known as bread mould . Rhizopus is a genus of common saprophytic fungi that grows on decaying organic matter like bread, fruits, and vegetables. It reproduces through spores and forms a fuzzy, cottony mass on bread surfaces."}, {"q": "Which of the following is NOT an example of a single cell that constitutes a complete organism?", "tag": "(RRB ALP CBT 1 11/03/2026 9:00 AM - 10:00 AM)", "options": ["Chlamydomonas", "Paramoecium", "Cycas", "Amoeba"], "answer": "Cycas", "explanation": "This question tests knowledge of unicellular organisms versus multicellular organisms . Unicellular organisms are complete living entities composed of a single cell that performs all life functions independently. Chlamydomonas (a green alga), Paramoecium (a ciliate protozoan), and Amoeba (a sarcodine protozoan) are all classic examples of unicellular organisms."}, {"q": "Which of the following plant groups bear naked seeds?", "tag": "(RRB NTPC CBT-I : 13 Jan 2021 Shift 2)", "options": ["Thallophytes", "Gymnosperms", "Angiosperms", "Pteridophytes"], "answer": "Gymnosperms", "explanation": "In plant classification, Gymnosperms are vascular plants that produce naked seeds not enclosed within an ovary or fruit. The term \"gymnosperm\" literally means \"naked seed\" (from Greek: gymnos = naked, sperma = seed). These seeds are typically borne on the surface of scales or leaves, often arranged in cones."}, {"q": "Which of the following plants has specialised tissue for the conduction of water and other substances from one part of the plant body to another?", "tag": "(RRB NTPC CBT-I : 7 April 2021 Shift 2)", "options": ["Riccia", "Chara", "Moss", "Marsilea"], "answer": "Marsilea", "explanation": "This question tests knowledge of vascular tissues in plants. Vascular plants (Tracheophytes) possess specialised tissues called xylem and phloem for conduction. Xylem transports water and minerals from roots to other parts, while phloem transports organic nutrients."}, {"q": "Which of the following are called the amphibians of the plant kingdom?", "tag": "(RRB NTPC CBT-I : 8 Mar 2021 Shift 1)", "options": ["Bryophytes", "Gymnosperm", "Thallophytes", "Pteridophytes"], "answer": "Bryophytes", "explanation": "Bryophytes are called the \"amphibians of the plant kingdom\" because they require water for sexual reproduction, similar to how amphibians need water for their life cycle. They lack true vascular tissues ( xylem and phloem ) and proper roots, stems, and leaves. Their dominant phase is the gametophyte , which produces gametes that need water for fertilization."}, {"q": "Which of the following plants belongs to Bryophyta?", "tag": "(RRB NTPC CBT-I : 29 Dec 2020 Shift 2)", "options": ["Marsilea", "Deodar", "Cladophora", "Marchantia"], "answer": "Marchantia", "explanation": "The question asks which plant belongs to Bryophyta , a division of non-vascular plants commonly called mosses, liverworts, and hornworts. Bryophytes lack true roots, stems, and leaves, and they require water for reproduction. Marchantia is a genus of liverworts, which are bryophytes."}, {"q": "In which of the following plant groups, seeds are present inside the fruit?", "tag": "(RRB NTPC CBT-I : 4 Feb 2021 Shift 2)", "options": ["Gymnosperms", "Pteridophyta", "Angiosperms", "Bryophyta"], "answer": "Angiosperms", "explanation": "The question asks which plant group has seeds enclosed within fruits. Angiosperms (flowering plants) are characterized by seeds that develop inside an ovary, which matures into a fruit. This is a defining feature that distinguishes them from other plant groups."}, {"q": "Which of the following is commonly called red algae?", "tag": "(RPF SI 2018 : 12 Jan 2019 Shift 3)", "options": ["Chrysophyceae", "Rhodophyceae", "Phaeophyceae", "Chlorophyceae"], "answer": "Rhodophyceae", "explanation": "The question asks which group is commonly called red algae. In the plant kingdom classification, algae are divided into three main classes based on their pigment composition: Chlorophyceae (green algae), Phaeophyceae (brown algae), and Rhodophyceae (red algae). Red algae belong to the class Rhodophyceae , characterized by the presence of red pigment phycoerythrin along with chlorophyll a and d."}, {"q": "Arrange the Linnaeus taxonomic hierarchy from the broadest category to the most specific category:", "tag": "", "options": ["Kingdom → Phylum → Class → Order → Family → Genus → Species", "Kingdom → Class → Phylum → Order → Family → Genus → Species", "Phylum → Kingdom → Order → Class → Family → Genus → Species", "Kingdom → Phylum → Order → Class → Genus → Family → Species"], "answer": "Kingdom → Phylum → Class → Order → Family → Genus → Species", "explanation": "The correct Linnaeus hierarchy from broadest to most specific is: Kingdom, Phylum, Class, Order, Family, Genus, Species."}, {"q": "Who proposed the Two Kingdom Classification, published 'Systema Naturae' (1735), and is known as the Father of Binomial Nomenclature?", "tag": "", "options": ["Carolus Linnaeus", "R.H. Whittaker", "Ernst Haeckel", "Carl Woese"], "answer": "Carolus Linnaeus", "explanation": "Carolus Linnaeus introduced the Two Kingdom system (Plantae and Animalia), published Systema Naturae in 1735, and is known as the Father of Taxonomy and Binomial Nomenclature."}, {"q": "Who proposed the Three Kingdom Classification (1866) adding Kingdom Protista and also coined the term 'Ecology'?", "tag": "", "options": ["Ernst Haeckel", "Carolus Linnaeus", "R.H. Whittaker", "Carl Woese"], "answer": "Ernst Haeckel", "explanation": "Ernst Haeckel proposed the Three Kingdom Classification in 1866 (Plantae, Animalia, Protista) and coined the term 'Ecology'."}, {"q": "Carl Woese (1990) proposed the Three Domain Classification dividing all living organisms into:", "tag": "", "options": ["Bacteria, Archaea, and Eukarya", "Monera, Protista, and Eukarya", "Plantae, Animalia, and Fungi", "Eubacteria, Cyanobacteria, and Protista"], "answer": "Bacteria, Archaea, and Eukarya", "explanation": "Carl Woese's Three Domain system (1990) classifies life into Bacteria (true prokaryotes), Archaea (prokaryotes in extreme environments), and Eukarya (all eukaryotes)."}, {"q": "Who proposed the Five Kingdom Classification (1969) consisting of Monera, Protista, Fungi, Plantae, and Animalia?", "tag": "", "options": ["R.H. Whittaker", "Carolus Linnaeus", "Ernst Haeckel", "Cavalier-Smith"], "answer": "R.H. Whittaker", "explanation": "R.H. Whittaker proposed the Five Kingdom Classification in 1969 based on cell structure, mode of nutrition, body organization, and reproduction. Cavalier-Smith later proposed six kingdoms."}, {"q": "Consider the following statements regarding Kingdom Monera:\n1. Organisms are unicellular and prokaryotic (lacking a true nucleus and membrane-bound organelles).\n2. Eubacteria possess peptidoglycan in their cell wall, whereas Archaebacteria lack peptidoglycan.\n3. Cyanobacteria (blue-green algae) are photosynthetic members of Monera.\nWhich of the above statements are correct?", "tag": "", "options": ["1, 2, and 3", "Only 1 and 2", "Only 2 and 3", "Only 1 and 3"], "answer": "1, 2, and 3", "explanation": "All three statements accurately describe Kingdom Monera, including the key cell wall distinction between Eubacteria and Archaebacteria."}, {"q": "Match the protozoan with its locomotory structure:\n1. Euglena — Flagellum\n2. Amoeba — Pseudopodia\n3. Paramecium — Cilia\nWhich of the pairs given above are correctly matched?", "tag": "", "options": ["1, 2, and 3", "Only 1 and 2", "Only 2 and 3", "Only 1 and 3"], "answer": "1, 2, and 3", "explanation": "All three are correctly matched: Euglena moves using a flagellum, Amoeba uses pseudopodia, and Paramecium uses cilia."}, {"q": "The cell wall of Kingdom Fungi is made of ________, and an example of a unicellular fungus is ________.", "tag": "", "options": ["Chitin; Yeast", "Cellulose; Mushroom", "Peptidoglycan; Rhizopus", "Pectin; Lichen"], "answer": "Chitin; Yeast", "explanation": "Fungal cell walls are composed of chitin (not cellulose). While most fungi are multicellular, Yeast is a unicellular fungus."}, {"q": "The branch of biology dealing with the study of fungi is called ________, whereas the study of algae is called ________.", "tag": "", "options": ["Mycology; Phycology (Algology)", "Phycology; Mycology", "Taxonomy; Ecology", "Bryology; Mycology"], "answer": "Mycology; Phycology (Algology)", "explanation": "Mycology is the study of fungi, and Phycology (also called Algology) is the study of algae."}, {"q": "In a lichen (symbiotic association between algae/cyanobacteria and fungi), what role does each partner perform?", "tag": "", "options": ["Fungi provide shelter, water, and nutrients; algae produce food via photosynthesis", "Algae provide shelter and minerals; fungi perform photosynthesis", "Both partners are parasitic on each other", "Fungi produce seeds while algae form vascular tissues"], "answer": "Fungi provide shelter, water, and nutrients; algae produce food via photosynthesis", "explanation": "In lichens, the fungal partner provides shelter, protection, water, and minerals, while the algal/cyanobacterial partner synthesizes food through photosynthesis."}, {"q": "Consider the following statements comparing Cryptogamae and Phanerogamae:\n1. Cryptogams lack seeds, fruits, and flowers, and have hidden reproductive organs.\n2. Thallophytes, Bryophytes, and Pteridophytes are Cryptogams.\n3. Gymnosperms and Angiosperms are Phanerogams with exposed reproductive organs.\nWhich of the above statements are correct?", "tag": "", "options": ["1, 2, and 3", "Only 1 and 2", "Only 2 and 3", "Only 1 and 3"], "answer": "1, 2, and 3", "explanation": "All three statements correctly distinguish Cryptogamae (non-flowering, seedless plants) from Phanerogamae (seed-bearing plants)."}, {"q": "In Thallophyta and Bryophyta, the dominant plant body is ________, whereas in Gymnosperms and Angiosperms it is ________.", "tag": "", "options": ["Haploid gametophytic; Diploid sporophytic", "Diploid sporophytic; Haploid gametophytic", "Both diploid sporophytic", "Both haploid gametophytic"], "answer": "Haploid gametophytic; Diploid sporophytic", "explanation": "In Thallophyta and Bryophyta the dominant plant body is haploid and gametophytic, whereas in Gymnosperms and Angiosperms it is diploid and sporophytic."}, {"q": "Green algae (Chlorophyceae) store food mainly in the form of ________, while brown algae (Phaeophyceae) store food as ________.", "tag": "", "options": ["Starch; Mannitol and Laminarin", "Glycogen; Starch", "Mannitol; Cellulose", "Chitin; Pectin"], "answer": "Starch; Mannitol and Laminarin", "explanation": "Chlorophyceae (green algae) store food as starch, whereas Phaeophyceae (brown algae) store food as mannitol (a sugar alcohol) and laminarin."}, {"q": "Which of the following is a protein-rich unicellular green alga (Chlorophyceae)?", "tag": "", "options": ["Chlorella", "Sargassum", "Gelidium", "Laminaria"], "answer": "Chlorella", "explanation": "Chlorella is a protein-rich green alga (Chlorophyceae). Sargassum and Laminaria are brown algae, and Gelidium is a red alga. (Note: Spirulina is a protein-rich cyanobacterium/blue-green alga.)"}, {"q": "Agar (used in preparing jellies and culture media) and Carrageenan are hydrocolloids obtained from which group of algae?", "tag": "", "options": ["Red algae (e.g., Gelidium and Gracilaria)", "Brown algae (e.g., Laminaria and Fucus)", "Green algae (e.g., Spirogyra and Ulothrix)", "Blue-green algae (Cyanobacteria)"], "answer": "Red algae (e.g., Gelidium and Gracilaria)", "explanation": "Agar (from Gelidium and Gracilaria) and Carrageenan are hydrocolloids obtained from red algae (Rhodophyceae), whereas Algin (alginic acid) is obtained from brown algae."}, {"q": "Algin (alginic acid), a commercially important hydrocolloid, is obtained from:", "tag": "", "options": ["Brown algae (Phaeophyceae)", "Red algae (Rhodophyceae)", "Green algae (Chlorophyceae)", "Bryophytes"], "answer": "Brown algae (Phaeophyceae)", "explanation": "Algin (alginic acid) is obtained from brown algae (Phaeophyceae), such as Laminaria (kelp), Sargassum, Ectocarpus, and Fucus."}, {"q": "Which of the following groups contains ONLY examples of Brown Algae (Phaeophyceae)?", "tag": "", "options": ["Sargassum, Ectocarpus, Laminaria, Fucus", "Spirogyra, Ulothrix, Volvox, Chara", "Gelidium, Porphyra, Gracilaria, Polysiphonia", "Funaria, Marchantia, Riccia, Marsilea"], "answer": "Sargassum, Ectocarpus, Laminaria, Fucus", "explanation": "Sargassum, Ectocarpus, Laminaria (kelp), and Fucus are all brown algae (Phaeophyceae)."}, {"q": "In green algae (Chlorophyceae), the rigid cell wall consists of:", "tag": "", "options": ["An inner layer of cellulose and an outer layer of pectose (pectin)", "An inner layer of chitin and an outer layer of peptidoglycan", "Only peptidoglycan without cellulose", "Only lignin and suberin"], "answer": "An inner layer of cellulose and an outer layer of pectose (pectin)", "explanation": "Factually, green algae possess a two-layered cell wall composed of an inner layer of cellulose and an outer layer of pectose/pectin."}, {"q": "In Bryophytes, root-like structures that anchor the plant are called ________, the male sex organ is ________, and the female sex organ is ________.", "tag": "", "options": ["Rhizoids; Antheridium; Archegonium", "Fronds; Stamen; Pistil", "Hyphae; Sporangium; Ovule", "Sporophylls; Archegonium; Antheridium"], "answer": "Rhizoids; Antheridium; Archegonium", "explanation": "Bryophytes lack true roots, stems, and leaves; they have root-like rhizoids, male sex organs called antheridia, and female sex organs called archegonia."}, {"q": "Which plant division is considered the first terrestrial vascular plant group (possessing xylem and phloem)?", "tag": "", "options": ["Pteridophyta", "Bryophyta", "Thallophyta", "Gymnosperms"], "answer": "Pteridophyta", "explanation": "Pteridophyta (e.g., Ferns, Marsilea, Horsetails, Selaginella, Adiantum) are the first terrestrial plants to possess vascular tissues (xylem and phloem)."}, {"q": "In Pteridophytes (such as ferns), leaves are called ________, and spore-bearing leaves/leaflets are called ________.", "tag": "", "options": ["Fronds; Sporophylls", "Rhizoids; Cotyledons", "Thallus; Gametophytes", "Stipes; Holdfasts"], "answer": "Fronds; Sporophylls", "explanation": "In ferns (Pteridophyta), the leaves are called fronds and the specialized spore-bearing leaves are called sporophylls."}, {"q": "Which vascular tissue elements are generally absent in Gymnosperms?", "tag": "", "options": ["Xylem vessels and phloem companion cells", "Xylem tracheids and phloem sieve cells", "Both xylem and phloem completely", "Chloroplasts and cell walls"], "answer": "Xylem vessels and phloem companion cells", "explanation": "Gymnosperms (e.g., Pines, Deodar, Cycas) are vascular plants, but they generally lack xylem vessels and phloem companion cells."}, {"q": "Which of the following is the correct evolutionary order of plant groups from simplest to most evolved?", "tag": "", "options": ["Thallophytes → Bryophytes → Pteridophytes → Gymnosperms → Angiosperms", "Bryophytes → Thallophytes → Pteridophytes → Angiosperms → Gymnosperms", "Thallophytes → Pteridophytes → Bryophytes → Gymnosperms → Angiosperms", "Pteridophytes → Thallophytes → Bryophytes → Angiosperms → Gymnosperms"], "answer": "Thallophytes → Bryophytes → Pteridophytes → Gymnosperms → Angiosperms", "explanation": "Plant evolution progressed from Thallophytes (simplest) → Bryophytes (land adaptation) → Pteridophytes (first vascular plants) → Gymnosperms (naked seeds) → Angiosperms (flowers and enclosed seeds)."}, {"q": "Consider the following characteristics of Monocots vs Dicots:\n1. Monocots have one cotyledon, fibrous roots, and parallel leaf venation.\n2. Dicots have two cotyledons, a tap root, and reticulate (net) leaf venation.\n3. Grasses, wheat, rice, and onion are monocots, while mango, pea, gram, and rose are dicots.\nWhich of the above statements are correct?", "tag": "", "options": ["1, 2, and 3", "Only 1 and 2", "Only 2 and 3", "Only 1 and 3"], "answer": "1, 2, and 3", "explanation": "All three statements accurately contrast monocotyledonous and dicotyledonous angiosperms."}, {"q": "In Angiosperms, which structural pattern is characteristic of a Dicot plant?", "tag": "", "options": ["Stem vascular bundles arranged in a ring and floral parts in fours or fives", "Scattered stem vascular bundles and floral parts in threes", "Parallel leaf venation and fibrous root system", "Naked seeds without an enclosing fruit"], "answer": "Stem vascular bundles arranged in a ring and floral parts in fours or fives", "explanation": "Dicots have two cotyledons, tap roots, net-like leaf veins, stem vascular bundles arranged in a ring, and flower parts in multiples of four or five."}, {"q": "Which of the following plants is a Monocot?", "tag": "", "options": ["Garlic", "Tamarind", "Sunflower", "Gram"], "answer": "Garlic", "explanation": "Garlic, onion, wheat, rice, grasses, and lilies are monocots (one cotyledon). Tamarind, sunflower, rose, mango, pea, and gram are dicots."}];
+  const TOTAL_Q = RAW_QUESTIONS.length;
+  const TOTAL_SECONDS = TOTAL_Q * 36;
+  const MAX_MARKS = TOTAL_Q * 2;
+  const LETTERS = ["A", "B", "C", "D"];
+
+  let shuffledOptions = [];
+  let userAnswers = [];     // string (selected option text) or null
+  let visited = [];         // boolean
+  let marked = [];          // boolean
+  let currentIndex = 0;
+  let remainingSeconds = TOTAL_SECONDS;
+  let timerId = null;
+  let isPaused = false;
+  let isSubmitted = false;
+  let currentFilter = "all";
+  let lastReviewItems = [];
+
+  // DOM refs
+  const introScreen = document.getElementById("introScreen");
+  const examScreen = document.getElementById("examScreen");
+  const resultScreen = document.getElementById("resultScreen");
+  const pauseModal = document.getElementById("pauseModal");
+  const submitModal = document.getElementById("submitModal");
+
+  function shuffleArray(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+    }
+    return a;
+  }
+
+  function formatTime(sec) {
+    const s = Math.max(0, sec);
+    const m = Math.floor(s / 60);
+    const r = s % 60;
+    return String(m).padStart(2, "0") + ":" + String(r).padStart(2, "0");
+  }
+
+  function loadHistory() {
+    try {
+      const raw = window.localStorage.getItem(STORAGE_KEY);
+      return raw ? JSON.parse(raw) : [];
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function saveHistory(entry) {
+    try {
+      const hist = loadHistory();
+      hist.unshift(entry);
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(hist.slice(0, 20)));
+    } catch (e) {}
+  }
+
+  function renderHistoryTables() {
+    const hist = loadHistory();
+    const introBox = document.getElementById("introHistoryBox");
+    const resBox = document.getElementById("resultHistoryBox");
+    const introBody = document.getElementById("introHistoryBody");
+    const resBody = document.getElementById("resultHistoryBody");
+    if (!hist.length) {
+      introBox.classList.add("hidden");
+      resBox.classList.add("hidden");
+      return;
+    }
+    const rows = hist.map(function(h) {
+      return "<tr><td>" + escapeHtml(h.date) + "</td><td><strong>" + h.score + " / " + h.maxMarks +
+        "</strong></td><td>" + h.correct + "</td><td>" + h.incorrect +
+        "</td><td>" + h.unattempted + "</td><td>" + h.accuracy + "%</td></tr>";
+    }).join("");
+    introBody.innerHTML = rows;
+    resBody.innerHTML = rows;
+    introBox.classList.remove("hidden");
+    resBox.classList.remove("hidden");
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function initIntro() {
+    document.getElementById("introTotalQ").textContent = TOTAL_Q;
+    document.getElementById("introDuration").textContent = formatTime(TOTAL_SECONDS) + " min";
+    document.getElementById("introMaxMarks").textContent = MAX_MARKS;
+    renderHistoryTables();
+  }
+
+  function resetExamState() {
+    // Randomize options per question on every refresh/attempt; keep question order fixed
+    shuffledOptions = RAW_QUESTIONS.map(function(item) {
+      return shuffleArray(item.options);
+    });
+    userAnswers = new Array(TOTAL_Q).fill(null);
+    visited = new Array(TOTAL_Q).fill(false);
+    marked = new Array(TOTAL_Q).fill(false);
+    currentIndex = 0;
+    remainingSeconds = TOTAL_SECONDS;
+    isPaused = false;
+    isSubmitted = false;
+    visited[0] = true;
+    buildPalette();
+  }
+
+  function enterFullscreen() {
+    try {
+      const el = document.documentElement;
+      if (el.requestFullscreen) {
+        const p = el.requestFullscreen();
+        if (p && p.catch) p.catch(function() {});
+      }
+    } catch (e) {}
+  }
+
+  function exitFullscreen() {
+    try {
+      if (document.fullscreenElement && document.exitFullscreen) {
+        const p = document.exitFullscreen();
+        if (p && p.catch) p.catch(function() {});
+      }
+    } catch (e) {}
+  }
+
+  function updateFullscreenButton() {
+    const btn = document.getElementById("fullscreenBtn");
+    btn.textContent = document.fullscreenElement ? "Exit Fullscreen" : "Fullscreen";
+  }
+
+  function startTimer() {
+    if (timerId) clearInterval(timerId);
+    updateTimerDisplay();
+    timerId = setInterval(function() {
+      if (isPaused || isSubmitted) return;
+      remainingSeconds--;
+      updateTimerDisplay();
+      if (remainingSeconds <= 0) {
+        clearInterval(timerId);
+        submitExam();
+      }
+    }, 1000);
+  }
+
+  function updateTimerDisplay() {
+    const el = document.getElementById("timerDisplay");
+    el.textContent = formatTime(remainingSeconds);
+    if (remainingSeconds <= 120) {
+      el.classList.add("warning");
+    } else {
+      el.classList.remove("warning");
+    }
+  }
+
+  function buildPalette() {
+    const grid = document.getElementById("paletteGrid");
+    grid.innerHTML = "";
+    for (let i = 0; i < TOTAL_Q; i++) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "pal-btn";
+      btn.textContent = String(i + 1);
+      btn.setAttribute("data-idx", String(i));
+      btn.addEventListener("click", function() {
+        goToQuestion(i);
+      });
+      grid.appendChild(btn);
+    }
+  }
+
+  function updatePalette() {
+    const btns = document.getElementById("paletteGrid").children;
+    let cAns = 0, cNotAns = 0, cMarked = 0, cNotVis = 0;
+    for (let i = 0; i < TOTAL_Q; i++) {
+      const b = btns[i];
+      b.className = "pal-btn";
+      if (i === currentIndex) b.classList.add("current");
+      const hasAns = userAnswers[i] !== null;
+      const isMk = marked[i];
+      const isVis = visited[i];
+      if (!isVis) {
+        cNotVis++;
+      } else if (hasAns && isMk) {
+        b.classList.add("st-ans-marked");
+        cAns++;
+        cMarked++;
+      } else if (hasAns) {
+        b.classList.add("st-answered");
+        cAns++;
+      } else if (isMk) {
+        b.classList.add("st-marked");
+        cMarked++;
+      } else {
+        b.classList.add("st-not-answered");
+        cNotAns++;
+      }
+    }
+    document.getElementById("statAnswered").textContent = cAns;
+    document.getElementById("statNotAnswered").textContent = cNotAns;
+    document.getElementById("statMarked").textContent = cMarked;
+    document.getElementById("statNotVisited").textContent = cNotVis;
+  }
+
+  function renderQuestion() {
+    const qObj = RAW_QUESTIONS[currentIndex];
+    const opts = shuffledOptions[currentIndex];
+    visited[currentIndex] = true;
+
+    document.getElementById("qNumberLabel").textContent =
+      "Question No. " + (currentIndex + 1) + " of " + TOTAL_Q;
+    document.getElementById("qText").textContent = qObj.q;
+
+    const tagEl = document.getElementById("qTag");
+    if (qObj.tag && qObj.tag.trim().length > 0) {
+      tagEl.textContent = qObj.tag;
+      tagEl.classList.remove("hidden");
+    } else {
+      tagEl.textContent = "";
+      tagEl.classList.add("hidden");
+    }
+
+    const container = document.getElementById("optionsContainer");
+    container.innerHTML = "";
+    opts.forEach(function(optText, idx) {
+      const label = document.createElement("label");
+      label.className = "option-item" + (userAnswers[currentIndex] === optText ? " selected" : "");
+
+      const radio = document.createElement("input");
+      radio.type = "radio";
+      radio.name = "mcqOption";
+      radio.value = optText;
+      radio.checked = userAnswers[currentIndex] === optText;
+      radio.addEventListener("change", function() {
+        userAnswers[currentIndex] = optText;
+        // Highlight selected option only; do NOT show correctness or auto-jump
+        const allItems = container.querySelectorAll(".option-item");
+        allItems.forEach(function(el) { el.classList.remove("selected"); });
+        label.classList.add("selected");
+        updatePalette();
+      });
+
+      const letterSpan = document.createElement("span");
+      letterSpan.className = "option-letter";
+      letterSpan.textContent = "(" + LETTERS[idx] + ")";
+
+      const textSpan = document.createElement("span");
+      textSpan.className = "option-text";
+      textSpan.textContent = optText;
+
+      label.appendChild(radio);
+      label.appendChild(letterSpan);
+      label.appendChild(textSpan);
+      container.appendChild(label);
+    });
+
+    document.getElementById("prevBtn").disabled = currentIndex === 0;
+    document.getElementById("nextBtn").disabled = currentIndex === TOTAL_Q - 1;
+    updatePalette();
+  }
+
+  function goToQuestion(idx) {
+    if (idx < 0 || idx >= TOTAL_Q) return;
+    currentIndex = idx;
+    renderQuestion();
+  }
+
+  function openSubmitModal() {
+    let cAns = 0, cNotAns = 0, cMarked = 0, cNotVis = 0;
+    for (let i = 0; i < TOTAL_Q; i++) {
+      if (!visited[i]) cNotVis++;
+      else if (userAnswers[i] !== null) {
+        cAns++;
+        if (marked[i]) cMarked++;
+      } else if (marked[i]) {
+        cMarked++;
+      } else {
+        cNotAns++;
+      }
+    }
+    document.getElementById("mTotal").textContent = TOTAL_Q;
+    document.getElementById("mAnswered").textContent = cAns;
+    document.getElementById("mNotAnswered").textContent = cNotAns;
+    document.getElementById("mMarked").textContent = cMarked;
+    document.getElementById("mNotVisited").textContent = cNotVis;
+    submitModal.classList.remove("hidden");
+  }
+
+  function submitExam() {
+    if (isSubmitted) return;
+    isSubmitted = true;
+    if (timerId) clearInterval(timerId);
+    submitModal.classList.add("hidden");
+    pauseModal.classList.add("hidden");
+    exitFullscreen();
+
+    let correct = 0, incorrect = 0, unattempted = 0;
+    lastReviewItems = [];
+
+    for (let i = 0; i < TOTAL_Q; i++) {
+      const qObj = RAW_QUESTIONS[i];
+      const chosen = userAnswers[i];
+      if (chosen === null) {
+        unattempted++;
+        lastReviewItems.push({ num: i + 1, status: "unattempted", q: qObj, chosen: null });
+      } else if (chosen === qObj.answer) {
+        correct++;
+      } else {
+        incorrect++;
+        lastReviewItems.push({ num: i + 1, status: "incorrect", q: qObj, chosen: chosen });
+      }
+    }
+
+    const score = (correct * 2) - (incorrect * 0.5);
+    const attempted = correct + incorrect;
+    const accuracy = attempted > 0 ? ((correct / attempted) * 100).toFixed(1) : "0.0";
+    const timeUsed = TOTAL_SECONDS - Math.max(0, remainingSeconds);
+
+    document.getElementById("resScore").textContent = score.toFixed(1) + " / " + MAX_MARKS;
+    document.getElementById("resCorrect").textContent = correct;
+    document.getElementById("resIncorrect").textContent = incorrect;
+    document.getElementById("resUnattempted").textContent = unattempted;
+    document.getElementById("resAccuracy").textContent = accuracy + "%";
+    document.getElementById("resTimeTaken").textContent =
+      "Time Taken: " + formatTime(timeUsed) + " / " + formatTime(TOTAL_SECONDS);
+
+    document.getElementById("cntAll").textContent = lastReviewItems.length;
+    document.getElementById("cntWrong").textContent = incorrect;
+    document.getElementById("cntSkip").textContent = unattempted;
+
+    const nowStr = new Date().toLocaleString();
+    saveHistory({
+      date: nowStr,
+      score: score.toFixed(1),
+      maxMarks: MAX_MARKS,
+      correct: correct,
+      incorrect: incorrect,
+      unattempted: unattempted,
+      accuracy: accuracy
+    });
+    renderHistoryTables();
+
+    currentFilter = "all";
+    document.querySelectorAll(".tab-btn").forEach(function(b) {
+      b.classList.toggle("active", b.getAttribute("data-filter") === "all");
+    });
+    renderSolutions();
+
+    examScreen.classList.add("hidden");
+    resultScreen.classList.remove("hidden");
+    window.scrollTo(0, 0);
+  }
+
+  function renderSolutions() {
+    const list = document.getElementById("solutionsList");
+    const items = lastReviewItems.filter(function(it) {
+      if (currentFilter === "all") return true;
+      return it.status === currentFilter;
+    });
+    if (lastReviewItems.length === 0) {
+      list.innerHTML = "<p style='color:var(--green); font-weight:600; padding:12px 0;'>Perfect score! You answered every question correctly, so there are no incorrect or unattempted questions to review.</p>";
+      return;
+    }
+    if (items.length === 0) {
+      list.innerHTML = "<p style='color:var(--muted); padding:10px 0;'>No questions in this filter category.</p>";
+      return;
+    }
+    list.innerHTML = items.map(function(it) {
+      const isWrong = it.status === "incorrect";
+      const tagHtml = (it.q.tag && it.q.tag.trim())
+        ? "<div class='exam-tag' style='margin-bottom:8px;'>" + escapeHtml(it.q.tag) + "</div>"
+        : "";
+      const yourHtml = isWrong
+        ? "<span class='val-wrong'>" + escapeHtml(it.chosen) + "</span>"
+        : "<span style='color:#64748b; font-weight:600;'>Not Attempted</span>";
+      const expHtml = it.q.explanation
+        ? "<div class='sol-exp'><strong>Explanation:</strong> " + escapeHtml(it.q.explanation) + "</div>"
+        : "";
+      return "<div class='sol-card " + (isWrong ? "" : "unattempted") + "'>" +
+        "<div class='sol-meta'><strong>Question " + it.num + "</strong>" +
+        "<span class='sol-status " + (isWrong ? "wrong" : "skipped") + "'>" +
+        (isWrong ? "Incorrect (&minus;0.5)" : "Unattempted (0)") + "</span></div>" +
+        "<div class='sol-q'>" + escapeHtml(it.q.q) + "</div>" +
+        tagHtml +
+        "<div class='sol-ans-row'><span class='lbl'>Your Answer: </span>" + yourHtml + "</div>" +
+        "<div class='sol-ans-row'><span class='lbl'>Correct Answer: </span><span class='val-right'>" + escapeHtml(it.q.answer) + "</span></div>" +
+        expHtml + "</div>";
+    }).join("");
+  }
+
+  // Event Listeners
+  document.getElementById("startTestBtn").addEventListener("click", function() {
+    resetExamState();
+    introScreen.classList.add("hidden");
+    resultScreen.classList.add("hidden");
+    examScreen.classList.remove("hidden");
+    enterFullscreen();
+    renderQuestion();
+    startTimer();
+  });
+
+  document.getElementById("prevBtn").addEventListener("click", function() {
+    if (currentIndex > 0) goToQuestion(currentIndex - 1);
+  });
+
+  document.getElementById("nextBtn").addEventListener("click", function() {
+    if (currentIndex < TOTAL_Q - 1) goToQuestion(currentIndex + 1);
+  });
+
+  document.getElementById("clearBtn").addEventListener("click", function() {
+    userAnswers[currentIndex] = null;
+    marked[currentIndex] = false;
+    renderQuestion();
+  });
+
+  document.getElementById("markNextBtn").addEventListener("click", function() {
+    marked[currentIndex] = true;
+    if (currentIndex < TOTAL_Q - 1) {
+      goToQuestion(currentIndex + 1);
+    } else {
+      updatePalette();
+    }
+  });
+
+  document.getElementById("pauseBtn").addEventListener("click", function() {
+    isPaused = true;
+    pauseModal.classList.remove("hidden");
+  });
+
+  document.getElementById("resumeBtn").addEventListener("click", function() {
+    isPaused = false;
+    pauseModal.classList.add("hidden");
+  });
+
+  document.getElementById("fullscreenBtn").addEventListener("click", function() {
+    if (document.fullscreenElement) exitFullscreen();
+    else enterFullscreen();
+  });
+  document.addEventListener("fullscreenchange", updateFullscreenButton);
+
+  document.getElementById("submitBtn").addEventListener("click", openSubmitModal);
+  document.getElementById("cancelSubmitBtn").addEventListener("click", function() {
+    submitModal.classList.add("hidden");
+  });
+  document.getElementById("confirmSubmitBtn").addEventListener("click", submitExam);
+
+  document.getElementById("reattemptBtn").addEventListener("click", function() {
+    resetExamState();
+    resultScreen.classList.add("hidden");
+    examScreen.classList.remove("hidden");
+    enterFullscreen();
+    renderQuestion();
+    startTimer();
+  });
+
+  document.getElementById("backIntroBtn").addEventListener("click", function() {
+    resultScreen.classList.add("hidden");
+    introScreen.classList.remove("hidden");
+    renderHistoryTables();
+  });
+
+  document.getElementById("clearHistoryBtn").addEventListener("click", function() {
+    try { window.localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+    renderHistoryTables();
+  });
+
+  document.querySelectorAll(".tab-btn").forEach(function(btn) {
+    btn.addEventListener("click", function() {
+      currentFilter = btn.getAttribute("data-filter");
+      document.querySelectorAll(".tab-btn").forEach(function(b) { b.classList.remove("active"); });
+      btn.classList.add("active");
+      renderSolutions();
+    });
+  });
+
+  initIntro();
+})();
+</script>
+</body>
+</html>

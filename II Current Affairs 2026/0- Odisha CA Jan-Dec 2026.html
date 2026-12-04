@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Odisha Current Affairs 2026 — Revision Notes (Jan–Oct 2026)</title>
+  <style>
+    :root {
+      --bg-page: #F8FAFC;
+      --bg-card: #FFFFFF;
+      --ink-primary: #0F172A;
+      --ink-secondary: #334155;
+      --ink-muted: #475569;
+      --border-subtle: #CBD5E1;
+
+      /* Section 1: Royal Blue */
+      --s1-accent: #1D4ED8;
+      --s1-dark: #1E3A8A;
+      --s1-tint: #EFF6FF;
+      --s1-border: #BFDBFE;
+
+      /* Section 2: Forest Emerald */
+      --s2-accent: #047857;
+      --s2-dark: #064E3B;
+      --s2-tint: #ECFDF5;
+      --s2-border: #A7F3D0;
+
+      /* Section 3: Warm Amber */
+      --s3-accent: #B45309;
+      --s3-dark: #78350F;
+      --s3-tint: #FFFBEB;
+      --s3-border: #FDE68A;
+
+      /* Section 4: Deep Plum */
+      --s4-accent: #6D28D9;
+      --s4-dark: #4C1D95;
+      --s4-tint: #F5F3FF;
+      --s4-border: #DDD6FE;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-page);
+      color: var(--ink-primary);
+      font-family: 'Calibri', 'Carlito', 'Segoe UI', Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .book-wrapper {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 24px 20px 48px;
+    }
+
+    /* Book Header */
+    .book-header {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-subtle);
+      border-top: 5px solid #1E3A8A;
+      border-radius: 10px;
+      padding: 22px 26px 18px;
+      margin-bottom: 18px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+    }
+
+    .book-kicker {
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #1D4ED8;
+      margin: 0 0 4px;
+    }
+
+    .book-title {
+      margin: 0 0 6px;
+      font-size: 1.95rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+      line-height: 1.2;
+    }
+
+    .book-subtitle {
+      margin: 0 0 14px;
+      font-size: 1.02rem;
+      color: var(--ink-secondary);
+    }
+
+    .section-summary-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .summary-chip {
+      border-radius: 7px;
+      padding: 8px 12px;
+      border: 1px solid var(--border-subtle);
+      background: #FFFFFF;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .summary-chip.s1 { border-left: 4px solid var(--s1-accent); background: var(--s1-tint); }
+    .summary-chip.s2 { border-left: 4px solid var(--s2-accent); background: var(--s2-tint); }
+    .summary-chip.s3 { border-left: 4px solid var(--s3-accent); background: var(--s3-tint); }
+    .summary-chip.s4 { border-left: 4px solid var(--s4-accent); background: var(--s4-tint); }
+
+    .summary-chip-title {
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--ink-primary);
+    }
+
+    .summary-chip-meta {
+      font-size: 0.84rem;
+      color: var(--ink-secondary);
+    }
+
+    /* Inline Utility Toolbar (NO sidebar / NO floating palette) */
+    .toolbar {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin-bottom: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .filter-btn {
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 6px;
+      border: 1.5px solid var(--border-subtle);
+      background: #FFFFFF;
+      color: var(--ink-primary);
+      cursor: pointer;
+      transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+    }
+
+    .filter-btn:hover {
+      background: #F1F5F9;
+    }
+
+    .filter-btn.active[data-sec="all"] { background: #1E293B; border-color: #1E293B; color: #FFFFFF; }
+    .filter-btn.active[data-sec="1"]   { background: var(--s1-accent); border-color: var(--s1-accent); color: #FFFFFF; }
+    .filter-btn.active[data-sec="2"]   { background: var(--s2-accent); border-color: var(--s2-accent); color: #FFFFFF; }
+    .filter-btn.active[data-sec="3"]   { background: var(--s3-accent); border-color: var(--s3-accent); color: #FFFFFF; }
+    .filter-btn.active[data-sec="4"]   { background: var(--s4-accent); border-color: var(--s4-accent); color: #FFFFFF; }
+
+    .controls-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .search-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-input {
+      font-family: inherit;
+      font-size: 0.92rem;
+      padding: 6px 28px 6px 10px;
+      border: 1.5px solid var(--border-subtle);
+      border-radius: 6px;
+      width: 260px;
+      color: var(--ink-primary);
+      background: #FFFFFF;
+    }
+
+    .search-input:focus {
+      outline: 2px solid #1D4ED8;
+      outline-offset: 1px;
+      border-color: #1D4ED8;
+    }
+
+    .clear-search-btn {
+      position: absolute;
+      right: 6px;
+      border: none;
+      background: transparent;
+      color: var(--ink-muted);
+      font-size: 1rem;
+      cursor: pointer;
+      padding: 2px 5px;
+      display: none;
+      line-height: 1;
+    }
+
+    .clear-search-btn.visible {
+      display: inline-block;
+    }
+
+    .action-btn {
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 6px;
+      border: 1.5px solid #334155;
+      background: #FFFFFF;
+      color: var(--ink-primary);
+      cursor: pointer;
+      transition: background-color 0.15s, color 0.15s;
+    }
+
+    .action-btn:hover {
+      background: #F1F5F9;
+    }
+
+    .action-btn.primary {
+      background: #0F172A;
+      color: #FFFFFF;
+      border-color: #0F172A;
+    }
+
+    .action-btn.primary:hover {
+      background: #1E293B;
+    }
+
+    .action-btn.quiz-active {
+      background: #FEF3C7;
+      border-color: #B45309;
+      color: #78350F;
+    }
+
+    .status-bar {
+      font-size: 0.88rem;
+      color: var(--ink-secondary);
+      margin: 0 0 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* Section Blocks */
+    .notes-section {
+      margin-bottom: 28px;
+    }
+
+    .notes-section.hidden-section {
+      display: none;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 11px 16px;
+      border-radius: 8px;
+      margin-bottom: 14px;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .notes-section[data-section="1"] .section-header {
+      background: var(--s1-tint);
+      border-color: var(--s1-border);
+      border-left: 6px solid var(--s1-accent);
+    }
+    .notes-section[data-section="2"] .section-header {
+      background: var(--s2-tint);
+      border-color: var(--s2-border);
+      border-left: 6px solid var(--s2-accent);
+    }
+    .notes-section[data-section="3"] .section-header {
+      background: var(--s3-tint);
+      border-color: var(--s3-border);
+      border-left: 6px solid var(--s3-accent);
+    }
+    .notes-section[data-section="4"] .section-header {
+      background: var(--s4-tint);
+      border-color: var(--s4-border);
+      border-left: 6px solid var(--s4-accent);
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 1.32rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    .section-subheading {
+      margin: 0;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--ink-secondary);
+    }
+
+    /* Cards & Responsive Grid */
+    .qa-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .qa-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+      transition: border-color 0.15s;
+    }
+
+    .qa-card.hidden-card {
+      display: none;
+    }
+
+    .notes-section[data-section="1"] .qa-card { border-left: 4px solid var(--s1-accent); }
+    .notes-section[data-section="2"] .qa-card { border-left: 4px solid var(--s2-accent); }
+    .notes-section[data-section="3"] .qa-card { border-left: 4px solid var(--s3-accent); }
+    .notes-section[data-section="4"] .qa-card { border-left: 4px solid var(--s4-accent); }
+
+    .qa-card-top {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .q-badge {
+      flex-shrink: 0;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 5px;
+      line-height: 1.35;
+      margin-top: 1px;
+    }
+
+    .notes-section[data-section="1"] .q-badge { background: var(--s1-tint); color: var(--s1-dark); border: 1px solid var(--s1-border); }
+    .notes-section[data-section="2"] .q-badge { background: var(--s2-tint); color: var(--s2-dark); border: 1px solid var(--s2-border); }
+    .notes-section[data-section="3"] .q-badge { background: var(--s3-tint); color: var(--s3-dark); border: 1px solid var(--s3-border); }
+    .notes-section[data-section="4"] .q-badge { background: var(--s4-tint); color: var(--s4-dark); border: 1px solid var(--s4-border); }
+
+    .qa-list {
+      margin: 0;
+      padding-left: 18px;
+      list-style-type: disc;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .qa-list li {
+      margin: 0;
+      padding: 0;
+    }
+
+    .q-text {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+      line-height: 1.4;
+    }
+
+    .a-item {
+      list-style-type: none;
+      margin-left: -18px;
+    }
+
+    .a-box {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: 6px;
+      font-size: 0.98rem;
+      color: var(--ink-primary);
+      line-height: 1.38;
+    }
+
+    .notes-section[data-section="1"] .a-box { background: var(--s1-tint); border: 1px solid var(--s1-border); }
+    .notes-section[data-section="2"] .a-box { background: var(--s2-tint); border: 1px solid var(--s2-border); }
+    .notes-section[data-section="3"] .a-box { background: var(--s3-tint); border: 1px solid var(--s3-border); }
+    .notes-section[data-section="4"] .a-box { background: var(--s4-tint); border: 1px solid var(--s4-border); }
+
+    .a-label {
+      font-weight: 700;
+      flex-shrink: 0;
+      font-size: 0.88rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .notes-section[data-section="1"] .a-label { color: var(--s1-dark); }
+    .notes-section[data-section="2"] .a-label { color: var(--s2-dark); }
+    .notes-section[data-section="3"] .a-label { color: var(--s3-dark); }
+    .notes-section[data-section="4"] .a-label { color: var(--s4-dark); }
+
+    .a-value {
+      font-weight: 700;
+      color: #000000;
+    }
+
+    /* Study / Quiz Mode */
+    body.quiz-mode .qa-card:not(.revealed) .a-value {
+      visibility: hidden;
+    }
+
+    body.quiz-mode .qa-card:not(.revealed) .a-box {
+      cursor: pointer;
+      position: relative;
+    }
+
+    body.quiz-mode .qa-card:not(.revealed) .a-box::after {
+      content: "Click to reveal answer";
+      position: absolute;
+      left: 52px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 0.88rem;
+      font-style: italic;
+      color: var(--ink-muted);
+      font-weight: 600;
+    }
+
+    body.quiz-mode .qa-card {
+      cursor: pointer;
+    }
+
+    .empty-state {
+      display: none;
+      text-align: center;
+      padding: 36px 20px;
+      background: var(--bg-card);
+      border: 1.5px dashed var(--border-subtle);
+      border-radius: 10px;
+      color: var(--ink-secondary);
+      font-size: 1.05rem;
+    }
+
+    .empty-state.visible {
+      display: block;
+    }
+
+    .book-footer {
+      margin-top: 28px;
+      padding-top: 14px;
+      border-top: 1.5px solid var(--border-subtle);
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+      text-align: center;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 900px) {
+      .section-summary-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .qa-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .book-wrapper {
+        padding: 14px 12px 32px;
+      }
+      .book-header {
+        padding: 16px 16px 14px;
+      }
+      .book-title {
+        font-size: 1.48rem;
+      }
+      .section-summary-grid {
+        grid-template-columns: 1fr;
+      }
+      .search-input {
+        width: 100%;
+      }
+      .search-box {
+        width: 100%;
+      }
+      .controls-group {
+        width: 100%;
+      }
+    }
+
+    /* Print & PDF Styles — Crisp Black Ink, Zero Cut-offs, Full Visibility */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 10mm 10mm 12mm 10mm;
+      }
+
+      html, body {
+        background: #FFFFFF !important;
+        color: #000000 !important;
+        font-family: 'Calibri', 'Carlito', 'Segoe UI', Arial, sans-serif !important;
+        font-size: 10pt !important;
+        line-height: 1.35 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      .book-wrapper {
+        max-width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+
+      .toolbar,
+      .status-bar,
+      .empty-state,
+      .no-print {
+        display: none !important;
+      }
+
+      .book-header {
+        box-shadow: none !important;
+        border: 1.2pt solid #1E3A8A !important;
+        border-top: 4pt solid #1E3A8A !important;
+        padding: 10pt 12pt !important;
+        margin-bottom: 12pt !important;
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+      }
+
+      .book-title {
+        font-size: 16pt !important;
+        color: #000000 !important;
+      }
+
+      .book-subtitle,
+      .summary-chip-meta {
+        color: #111827 !important;
+        font-size: 9pt !important;
+      }
+
+      .section-summary-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+        gap: 6pt !important;
+      }
+
+      .summary-chip {
+        padding: 5pt 7pt !important;
+        border-color: #94A3B8 !important;
+      }
+
+      /* Always print ALL sections and ALL cards & answers */
+      .notes-section,
+      .notes-section.hidden-section {
+        display: block !important;
+        margin-bottom: 14pt !important;
+      }
+
+      .section-header {
+        padding: 6pt 10pt !important;
+        margin-bottom: 8pt !important;
+        break-after: avoid !important;
+        page-break-after: avoid !important;
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+      }
+
+      .section-title {
+        font-size: 12pt !important;
+        color: #000000 !important;
+      }
+
+      .section-subheading {
+        font-size: 9pt !important;
+        color: #111827 !important;
+      }
+
+      .qa-grid {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 7pt !important;
+      }
+
+      .qa-card,
+      .qa-card.hidden-card {
+        display: flex !important;
+        box-shadow: none !important;
+        border: 0.8pt solid #64748B !important;
+        padding: 7pt 8pt !important;
+        gap: 5pt !important;
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+        background: #FFFFFF !important;
+      }
+
+      .q-text {
+        font-size: 9.6pt !important;
+        color: #000000 !important;
+      }
+
+      .a-box {
+        padding: 4pt 6pt !important;
+        font-size: 9.5pt !important;
+        color: #000000 !important;
+      }
+
+      .a-label,
+      .a-value {
+        color: #000000 !important;
+        visibility: visible !important;
+      }
+
+      body.quiz-mode .qa-card:not(.revealed) .a-value {
+        visibility: visible !important;
+      }
+
+      body.quiz-mode .qa-card:not(.revealed) .a-box::after {
+        display: none !important;
+        content: none !important;
+      }
+
+      .book-footer {
+        margin-top: 10pt !important;
+        padding-top: 6pt !important;
+        color: #111827 !important;
+        font-size: 8.5pt !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="book-wrapper">
+    <header class="book-header">
+      <p class="book-kicker">Odisha State Competitive Examination Compendium</p>
+      <h1 class="book-title">Odisha Current Affairs 2026 — Revision Notes</h1>
+      <p class="book-subtitle">January – October 2026 &bull; 209 Fact-Checked Questions &amp; Answers (Clean Book Format &bull; Print-Ready)</p>
+
+      <div class="section-summary-grid">
+        <div class="summary-chip s1">
+          <span class="summary-chip-title">Section 1</span>
+          <span class="summary-chip-meta">Questions 1 – 50 (50 Q&amp;As)</span>
+        </div>
+        <div class="summary-chip s2">
+          <span class="summary-chip-title">Section 2</span>
+          <span class="summary-chip-meta">Questions 51 – 100 (50 Q&amp;As)</span>
+        </div>
+        <div class="summary-chip s3">
+          <span class="summary-chip-title">Section 3</span>
+          <span class="summary-chip-meta">Questions 101 – 150 (50 Q&amp;As)</span>
+        </div>
+        <div class="summary-chip s4">
+          <span class="summary-chip-title">Section 4</span>
+          <span class="summary-chip-meta">Questions 151 – 209 (59 Q&amp;As)</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="toolbar no-print" role="region" aria-label="Notes Controls">
+      <div class="filter-group" id="sectionFilters">
+        <button type="button" class="filter-btn active" data-sec="all">All (209)</button>
+        <button type="button" class="filter-btn" data-sec="1">Section 1 (1–50)</button>
+        <button type="button" class="filter-btn" data-sec="2">Section 2 (51–100)</button>
+        <button type="button" class="filter-btn" data-sec="3">Section 3 (101–150)</button>
+        <button type="button" class="filter-btn" data-sec="4">Section 4 (151–209)</button>
+      </div>
+
+      <div class="controls-group">
+        <div class="search-box">
+          <input type="text" id="searchInput" class="search-input" placeholder="Search questions or answers..." aria-label="Search questions or answers" />
+          <button type="button" id="clearSearchBtn" class="clear-search-btn" aria-label="Clear search">&times;</button>
+        </div>
+        <button type="button" id="quizToggleBtn" class="action-btn">Hide Answers</button>
+        <button type="button" id="printBtn" class="action-btn primary">Print / Save PDF</button>
+      </div>
+    </div>
+
+    <div class="status-bar no-print">
+      <span id="resultCount">Showing all 209 verified current affairs questions across 4 sections.</span>
+      <span id="studyHint">Tip: Use Print / Save PDF for crisp A4 hardcopy notes.</span>
+    </div>
+
+    <main id="notesContainer"></main>
+
+    <div id="emptyState" class="empty-state">
+      No matching questions found. Try a different keyword or clear the search filter.
+    </div>
+
+    <footer class="book-footer">
+      Odisha Current Affairs 2026 (January – October 2026) &bull; Fact-Verified Question &amp; Answer Notes &bull; 4 Sections &bull; 209 Total Entries
+    </footer>
+  </div>
+
+  <script>
+    const QA_DATA = [{"id": 1, "section": 1, "q": "Which city in Odisha has recently been upgraded from a Municipality to a Municipal Corporation?", "a": "Puri"}, {"id": 2, "section": 1, "q": "Which organization successfully conducted the salvo launch of Pralay missiles off the Odisha coast?", "a": "Defence Research and Development Organisation"}, {"id": 3, "section": 1, "q": "How much fund has the Odisha government sanctioned for the statewide smart meter initiative?", "a": "₹735 crore"}, {"id": 4, "section": 1, "q": "The high-level committee formed by the Odisha government is related to the oversight of which public transport service?", "a": "Ama Bus"}, {"id": 5, "section": 1, "q": "Which department of the Odisha Government finalized the draft scope for preparing the Master Plan of the proposed New City in Bhubaneswar?", "a": "Housing and Urban Development Department"}, {"id": 6, "section": 1, "q": "How many investigations were ordered by the Odisha Vigilance Department between April and December 2025?", "a": "125"}, {"id": 7, "section": 1, "q": "Who has taken charge as the Development Commissioner of Odisha?", "a": "Deoranjan Kumar Singh"}, {"id": 8, "section": 1, "q": "Approximately how many farmers participated in Krishi Odisha 2026?", "a": "Over 15,000 farmers"}, {"id": 9, "section": 1, "q": "On the occasion of International Women's Day, from which city did CM Majhi transfer the funds for the Subhadra Yojana?", "a": "Puri"}, {"id": 10, "section": 1, "q": "Approximately how many women beneficiaries received financial assistance during the release of the 4th instalment of the Subhadra Yojana?", "a": "Over 1 crore (1,02,12,665 women beneficiaries)"}, {"id": 11, "section": 1, "q": "In which city has the construction of a new cruise terminal worth ₹1,000 crore been announced to boost Odisha's tourism infrastructure?", "a": "Puri"}, {"id": 12, "section": 1, "q": "Who is the current Director General of the Railway Protection Force (RPF) who recently held a review meeting at the East Coast Railway headquarters in Bhubaneswar?", "a": "Sonali Mishra"}, {"id": 13, "section": 1, "q": "The Odisha Government has decided to upgrade the Odisha Disaster Rapid Action Force (ODRAF) into which force?", "a": "State Disaster Response Force (SDRF)"}, {"id": 14, "section": 1, "q": "How many missing women and children were rescued by the Odisha Police between January and June 2025?", "a": "17,590"}, {"id": 15, "section": 1, "q": "According to the IIRF 2026 rankings, which medical college in Odisha secured the highest national position?", "a": "SCB Medical College and Hospital, Cuttack"}, {"id": 16, "section": 1, "q": "Odia Journalism Day is celebrated every year on which date?", "a": "August 4"}, {"id": 17, "section": 1, "q": "Who has been appointed as the new Secretary of the Odisha Sub-ordinate Staff Selection Commission (OSSSC)?", "a": "Prakash Chandra Mohanty"}, {"id": 18, "section": 1, "q": "Recently, Agni-4 was successfully test-fired from which location?", "a": "Integrated Test Range, Chandipur, Odisha"}, {"id": 19, "section": 1, "q": "Which state government launched the Bidesh Sikhyabruti scholarship scheme?", "a": "Odisha"}, {"id": 20, "section": 1, "q": "What is the total estimated outlay of the three Indian Railways multitracking projects approved by the Cabinet across five states (including Odisha)?", "a": "₹10,783 crore"}, {"id": 21, "section": 1, "q": "Who was conferred the prestigious Kalinga Ratna Award?", "a": "Justice Dipak Misra"}, {"id": 22, "section": 1, "q": "Which three organizations signed a tripartite MoU to launch the CHAYANKAN project?", "a": "NIT Rourkela, NRSC-ISRO and Tea Board India"}, {"id": 23, "section": 1, "q": "Which company commissioned India’s first-of-its-kind coke oven gas injection project?", "a": "Tata Steel"}, {"id": 24, "section": 1, "q": "Which committee approved the ₹3,406.25 crore silicon carbide semiconductor manufacturing facility in Odisha?", "a": "Unit Approval Committee of Falta SEZ"}, {"id": 25, "section": 1, "q": "Who virtually inaugurated India's 51st Doppler Weather Radar at Sambalpur, Odisha?", "a": "Dr. Jitendra Singh"}, {"id": 26, "section": 1, "q": "Which Odisha hockey players were felicitated for India's gold-medal win at the 2026 Asian Games?", "a": "Amit Rohidas and Shilanand Lakra"}, {"id": 27, "section": 1, "q": "Odisha para-swimmer Deepak Nayak crossed the English Channel as part of a relay team from which starting point?", "a": "Dover, United Kingdom"}, {"id": 28, "section": 1, "q": "Which Odisha athlete won gold in the BC4 women's individual event at the Boccia India Federation Cup 2026?", "a": "Damayanti Ojha"}, {"id": 29, "section": 1, "q": "Which two BRIC-ILS, Bhubaneswar scientists were named in the Stanford-Elsevier World's Top 2% Scientists List for 2026?", "a": "Dr. Sanjeeb Kumar Sahoo and Dr. Amaresh Chandra Panda"}, {"id": 30, "section": 1, "q": "Who won the Pride Miss India 2026 title, representing Odisha?", "a": "Shreya Panda"}, {"id": 31, "section": 1, "q": "Where was the 72nd Odisha State Weightlifting Championship held?", "a": "Kalinga Stadium"}, {"id": 32, "section": 1, "q": "Odisha has become the first state in India to implement which specific policy unveiled in 2026?", "a": "New Odisha Cooperative Policy"}, {"id": 33, "section": 1, "q": "The recently approved \"Swachha Odisha\" scheme primarily focuses on which area of the state?", "a": "Urban areas"}, {"id": 34, "section": 1, "q": "Where did Union Home Minister Amit Shah inaugurate the 'Nyaya Sanhita Exhibition' in March 2026?", "a": "Bhubaneswar"}, {"id": 35, "section": 1, "q": "What was the specific theme/format displayed at the 'Nyaya Sanhita Exhibition' in Bhubaneswar to educate the public about the legal process?", "a": "\"From the crime scene to the High Court\""}, {"id": 36, "section": 1, "q": "Who has been honored with the prestigious 'Ratna Shree award' for contributions to modern management philosophies like 'GITA GRID'?", "a": "Dr. Smruti Ranjan Nayak"}, {"id": 37, "section": 1, "q": "Which of the following dates is observed as 'Pakhala Divas' to celebrate the traditional fermented rice dish of Odisha?", "a": "20th March"}, {"id": 38, "section": 1, "q": "Who among the following celebrated their 110th birth anniversary on 5th March 2026, and is credited with the establishment of Paradip Port?", "a": "Biju Patnaik"}, {"id": 39, "section": 1, "q": "Which portal was launched by Deputy CM Pravati Parida under the Odisha Homestays Establishment Scheme-2025 to empower rural households and local entrepreneurs?", "a": "Go-Homestay Portal"}, {"id": 40, "section": 1, "q": "Which eminent Odia writer was recently honored with the fifth 'Sukubina Srashta Smruti Award' for their contribution to literature?", "a": "Pushpanjali Nayak"}, {"id": 41, "section": 1, "q": "Which body flagged the ₹6.06 crore grant sanctioned for five students to study in Australia?", "a": "Comptroller and Auditor General (CAG)"}, {"id": 42, "section": 1, "q": "Who chaired the high-level meeting to resolve the long-pending Mahanadi water-sharing dispute between Odisha and Chhattisgarh?", "a": "Amit Shah"}, {"id": 43, "section": 1, "q": "The seventh edition of Odisha Travel Bazaar will bring together foreign tour operators from how many countries?", "a": "27"}, {"id": 44, "section": 1, "q": "Who sought voluntary retirement from the post of Chief Electoral Officer (CEO) of Odisha?", "a": "R. S. Gopalan"}, {"id": 45, "section": 1, "q": "Who was the veteran Odia artist and satirist who passed away at the age of 56?", "a": "Artatrana Mishra"}, {"id": 46, "section": 1, "q": "What is the name of the awareness programme organised by the commissionerate police to encourage youths to stay away from drugs?", "a": "Jiban Jindabad 2.0"}, {"id": 47, "section": 1, "q": "How much cash reward did Odisha Chief Minister Mohan Charan Majhi announce for each player of the Indian women's hockey team for winning the Asian Games gold medal?", "a": "₹11 lakh"}, {"id": 48, "section": 1, "q": "After a gap of how many years will student union elections return to colleges and universities across Odisha?", "a": "Eight years"}, {"id": 49, "section": 1, "q": "Which state launched India’s first dedicated MICE incentive portal?", "a": "Odisha"}, {"id": 50, "section": 1, "q": "Who from Bargarh received the Sant Kabir Handloom Award 2025?", "a": "Ram Meher"}, {"id": 51, "section": 2, "q": "Who has been appointed as the new Director of Information and Public Relations (I&PR), Bhubaneswar, by the Odisha Government?", "a": "Sanjay Kumar Biswal"}, {"id": 52, "section": 2, "q": "Which district has emerged as the leading district in Odisha in rooftop solar adoption, with 16,418 installations?", "a": "Ganjam"}, {"id": 53, "section": 2, "q": "Tibetan settlers whose names were deleted from electoral rolls are seeking restoration of their voting rights in which district of Odisha?", "a": "Gajapati"}, {"id": 54, "section": 2, "q": "How many final-year agriculture and horticulture students will be deployed under the Krushi Unnata Sahayogi programme?", "a": "964"}, {"id": 55, "section": 2, "q": "Who led the high-level Odisha delegation that visited Gujarat to strengthen cooperation in disaster management?", "a": "Suresh Pujari"}, {"id": 56, "section": 2, "q": "The Odisha government reviewed measures to strengthen preparedness, prevention and response to which type of accidents?", "a": "Chemical accidents"}, {"id": 57, "section": 2, "q": "Who inaugurated the 12th National Maritime Search and Rescue Exercise (SAREX-2026)?", "a": "Sanjay Seth"}, {"id": 58, "section": 2, "q": "Which state was battered by heavy to extremely heavy rainfall triggered by Cyclone Arnab?", "a": "Odisha"}, {"id": 59, "section": 2, "q": "How many proposals were approved by the Odisha Cabinet at its 48th meeting?", "a": "16"}, {"id": 60, "section": 2, "q": "What is the total amount transferred to Odisha farmers under the 24th instalment of the PM-Kisan scheme?", "a": "₹707.85 crore"}, {"id": 61, "section": 2, "q": "How many semiconductor projects are in the pipeline in Odisha?", "a": "Five"}, {"id": 62, "section": 2, "q": "Who inaugurated the ‘Go-Adventure’ portal in Odisha?", "a": "Deputy Chief Minister Pravati Parida"}, {"id": 63, "section": 2, "q": "Which flagship digital governance initiative of the Odisha Government recently won the Technology Sabha Excellence Award in Hyderabad?", "a": "Ama Sathi WhatsApp chatbot"}, {"id": 64, "section": 2, "q": "Following the declaration of Balangir and Bargarh as 'Naxal-free', how many districts in total have been officially declared Naxal-free in Odisha?", "a": "Seven"}, {"id": 65, "section": 2, "q": "Who won the 'Best Actor Male OTT Original Film – Odia' award at the Indian Telly Streaming Awards 2026 for the film Jajabara 2.0?", "a": "Devesh Ranjan"}, {"id": 66, "section": 2, "q": "Which institution will give technical support to Odisha govt. to prepare a detailed project report (DPR) for the long-term protection of Chilika Lake and the revival of its ecosystem?", "a": "IIT Madras"}, {"id": 67, "section": 2, "q": "Which programme aims to promote the Odia language using AI and digital platforms?", "a": "Bhasha Dham"}, {"id": 68, "section": 2, "q": "Sumit Kumar Singh, who entered the Guinness Book of World Records, belongs to which state?", "a": "Odisha"}, {"id": 69, "section": 2, "q": "Who has been appointed as Odisha's first woman Chief Secretary, set to take charge from January 1, 2026?", "a": "Anu Garg"}, {"id": 70, "section": 2, "q": "The Odisha Cabinet approved the New Odisha State Data Centre 2.0 (OSDC 2.0) at an estimated cost of:", "a": "₹266.48 crore (approx. ₹266 crore)"}, {"id": 71, "section": 2, "q": "Which organization has started distributing micro-ATMs to milk cooperative societies in Odisha?", "a": "OMFED"}, {"id": 72, "section": 2, "q": "Which organization launched India's first deepwater exploratory drilling campaign in the Mahanadi offshore basin?", "a": "ONGC"}, {"id": 73, "section": 2, "q": "The Government Medical College and Hospital at Phulbani has been renamed after whom?", "a": "Swami Lakshmanananda Saraswati"}, {"id": 74, "section": 2, "q": "The Odisha Cabinet approved the Deep Sea Fishing Mission on:", "a": "1 July 2026"}, {"id": 75, "section": 2, "q": "The Odisha State Government has announced the development of the Mahalakshmi Corridor at which location?", "a": "Erabanga, Puri district"}, {"id": 76, "section": 2, "q": "Who has been appointed as the brand ambassador for Paradeep Phosphates Ltd. to promote sustainable farming in India?", "a": "Rahul Dravid"}, {"id": 77, "section": 2, "q": "How many officers from Odisha Police received the Kendriya Grihmantri Dakshata Padak?", "a": "17 officers and personnel (14 for special operations and 3 for investigation)"}, {"id": 78, "section": 2, "q": "Which state's stall was awarded the title of Best Stall at India Maritime Week (IMW) 2025?", "a": "Odisha"}, {"id": 79, "section": 2, "q": "HUDCO signed a Memorandum of Understanding (MoU) with the Odisha State Government to provide term loans of up to ₹1 lakh crore over five years. Which projects are covered under this agreement?", "a": "Urban Challenge Fund (UCF), Mukhyamantri Sahari Vikas Yojana (MSVY), and Bhubaneswar–Cuttack–Puri–Paradeep Economic Region (BCPPER)"}, {"id": 80, "section": 2, "q": "The Odisha Government has launched a special initiative to provide free professional training in which sector?", "a": "Financial Services"}, {"id": 81, "section": 2, "q": "How many new adventure tourism projects were approved by the Odisha Government in July 2026?", "a": "24"}, {"id": 82, "section": 2, "q": "Which new scheme was approved by the Odisha Cabinet to provide free education from KG to PG?", "a": "Gyanodaya – Shiksha ru Samruddhi"}, {"id": 83, "section": 2, "q": "Odisha's first skywalk is being constructed in which city?", "a": "Bhubaneswar"}, {"id": 84, "section": 2, "q": "Which state won the 11th Junior National Rugby 7s Championship (Under-18 Girls)?", "a": "Odisha"}, {"id": 85, "section": 2, "q": "What is the name of the cyber awareness campaign launched by Odisha Police during the Puri Rath Yatra 2026?", "a": "Cyber Saathi"}, {"id": 86, "section": 2, "q": "How many new Exclusive Special Courts has the Odisha Government notified under the SC/ST (Prevention of Atrocities) Act, 1989?", "a": "6"}, {"id": 87, "section": 2, "q": "Which state tops the list in disbursal of Ayushman Bharat PM-JAY cards in the country?", "a": "Odisha"}, {"id": 88, "section": 2, "q": "Which Indian state is set to launch the country's first chronic kidney disease (CKD) patient registry?", "a": "Odisha"}, {"id": 89, "section": 2, "q": "Who is the chairman of 6th state finance commission?", "a": "Dr. Arun Kumar Panda"}, {"id": 90, "section": 2, "q": "What was the total value of projects unveiled by Odisha Chief Minister Mohan Charan Majhi for strengthening road safety, modernising urban transport, and accelerating infrastructure development during National Road Safety Month 2026?", "a": "₹6,701 crore (approx. ₹6,700 crore)"}, {"id": 91, "section": 2, "q": "In which district did CM Mohan Charan Majhi inaugurate the country's first Flat Rolled Products (FRP) aluminium unit at Hindalco Industries Ltd.'s Aditya Aluminium plant at Lapanga?", "a": "Sambalpur"}, {"id": 92, "section": 2, "q": "Odisha’s tableau at the 77th Republic Day parade was titled:", "a": "Soil to Silicon: Rooted in Tradition, Rising with Innovation"}, {"id": 93, "section": 2, "q": "Which state recorded the second-highest retail inflation among major Indian states at 6.70% in September 2026?", "a": "Odisha"}, {"id": 94, "section": 2, "q": "Which Odisha-linked contestant won the Mrs India International title at the pageant held in Jaipur?", "a": "Jaya Gupta (Sahu)"}, {"id": 95, "section": 2, "q": "According to the State Finances Audit Report by the Comptroller and Auditor General (CAG), what was the range of unspent funds relative to the total budget in Odisha over the five-year period from 2020-21 to 2024-25?", "a": "17.70% to 25.98%"}, {"id": 96, "section": 2, "q": "Which system is Odisha planning to adopt to modernise land and property registration?", "a": "National Generic Document Registration System (NGDRS)"}, {"id": 97, "section": 2, "q": "How many gold medals did Odisha swimmer Pratyasa Ray win at the inaugural SFI Short Course National Swimming Championships 2026?", "a": "Four"}, {"id": 98, "section": 2, "q": "How many nations are expected to compete at Kalinga Stadium in the BIMSTEC Under-23 Athletics Championships 2026?", "a": "Seven"}, {"id": 99, "section": 2, "q": "Where did Odisha observe its 67th State-Level Police Commemoration Day on October 21, 2026?", "a": "Cuttack"}, {"id": 100, "section": 2, "q": "How many of Odisha's 13 universities did ABVP claim victory in during the students' union elections?", "a": "Eight"}, {"id": 101, "section": 3, "q": "Which Odia poet won the Saraswat Samman 2026 in the Poetry category?", "a": "Sujit Kumar Satapathy"}, {"id": 102, "section": 3, "q": "Which three Buddhist sites in Odisha have been included in India’s Tentative List for UNESCO World Heritage status?", "a": "Ratnagiri, Lalitgiri, Udaygiri"}, {"id": 103, "section": 3, "q": "Which institute topped the nation in Health Record Linkage under the Ayushman Bharat Digital Mission (ABDM)?", "a": "AIIMS Bhubaneswar"}, {"id": 104, "section": 3, "q": "How many PM-SVANidhi loans has Odisha disbursed as part of this milestone?", "a": "1,10,128"}, {"id": 105, "section": 3, "q": "Which university hosted the Indo-ASEAN International Seminar (IAIS-2026) on transdermal innovations?", "a": "Siksha ‘O’ Anusandhan (SOA) Deemed University"}, {"id": 106, "section": 3, "q": "The monthly allowance of Gram Rakshis in Odisha has been increased from:", "a": "₹1,800 to ₹2,500"}, {"id": 107, "section": 3, "q": "Who chaired Odisha’s Sixth State Finance Commission (SFC)?", "a": "Dr. Arun Kumar Panda"}, {"id": 108, "section": 3, "q": "Which two beaches in Ganjam district are set to be upgraded to the Blue Flag category?", "a": "Gopalpur-on-Sea and Biju Patnaik Beach (Nolia Nuagan)"}, {"id": 109, "section": 3, "q": "How much paddy was procured by the Odisha government during the 2024–25 Kharif season?", "a": "73.45 lakh metric tonnes"}, {"id": 110, "section": 3, "q": "Derjang Reservoir, set to be developed as an eco-tourism hub, is located in which district of Odisha?", "a": "Angul"}, {"id": 111, "section": 3, "q": "The Odisha Government scrapped the proposed Samakoi-Chakdar irrigation project located in which district?", "a": "Keonjhar"}, {"id": 112, "section": 3, "q": "Where will India's first-ever National Indoor Athletics Championships be held in January 2026?", "a": "Bhubaneswar"}, {"id": 113, "section": 3, "q": "Which Indian state earned global recognition as its Puri and Sunapur beaches received Blue Flag certification for 2025-26?", "a": "Odisha"}, {"id": 114, "section": 3, "q": "How many road accident deaths has Odisha reported in the last five years?", "a": "27,167"}, {"id": 115, "section": 3, "q": "Who has been appointed as a Member of the Odisha Human Rights Commission (OHRC) by the Governor of Odisha?", "a": "Biraja Shankar Mishra"}, {"id": 116, "section": 3, "q": "For which period has the Odisha Cabinet approved the continuation of the 'Jashoda' and 'Ashirbad' schemes?", "a": "FY 2026-27 to FY 2030–31"}, {"id": 117, "section": 3, "q": "Who is the Chairman of the National Commission for Backward Classes (NCBC)?", "a": "Hansraj Ahir"}, {"id": 118, "section": 3, "q": "Who is the Union Minister for Steel and Heavy Industries in India?", "a": "H. D. Kumaraswamy"}, {"id": 119, "section": 3, "q": "How many tehsils are currently in Odisha?", "a": "317"}, {"id": 120, "section": 3, "q": "What is Odisha's national rank on the Poshan Tracker's overall malnutrition index?", "a": "13th"}, {"id": 121, "section": 3, "q": "Which organisation released ₹29.40 lakh to the Odisha Forest Department for Red Sanders conservation under the Access and Benefit Sharing (ABS) mechanism?", "a": "National Biodiversity Authority (NBA)"}, {"id": 122, "section": 3, "q": "Which company has proposed an investment of ₹1.5 lakh crore in Odisha's clean energy sector?", "a": "Adani Group"}, {"id": 123, "section": 3, "q": "The Odisha Government has invited Expressions of Interest (EoI) for the development of a new IT Park at which location?", "a": "Damana Square, Bhubaneswar"}, {"id": 124, "section": 3, "q": "AIIMS Bhubaneswar received which prestigious award during the 16th Indian Organ Donation Day (IODD) celebrations?", "a": "Emerging Government Institution in Organ Transplantation Award"}, {"id": 125, "section": 3, "q": "The 19th Urban Mobility India (UMI) Conference & Exhibition 2026 will be held in which city?", "a": "Bhubaneswar"}, {"id": 126, "section": 3, "q": "Who has been nominated as a member of the selection committee of the Odisha Lokayukta?", "a": "Justice Gopal Ballav Patnaik"}, {"id": 127, "section": 3, "q": "In which Odisha district did the ASHA worker face a social boycott and community-imposed fine?", "a": "Gajapati"}, {"id": 128, "section": 3, "q": "The e-Zero FIR system in Odisha is specifically designed to tackle which type of offences?", "a": "High-value cyber financial frauds"}, {"id": 129, "section": 3, "q": "The Government of Odisha has introduced the 'Bidesh Sikhyabruti' scheme for which students?", "a": "SC and ST students"}, {"id": 130, "section": 3, "q": "More than how many voters were enrolled in Odisha during the three-day special registration drive conducted from October 7 to 9?", "a": "33,500"}, {"id": 131, "section": 3, "q": "What is Odisha's target for annual egg production by 2036 under its poultry development roadmap?", "a": "1,000 crore eggs"}, {"id": 132, "section": 3, "q": "Who has been appointed as the new Governor of Odisha?", "a": "Braj Mohan Ram"}, {"id": 133, "section": 3, "q": "Who is scheduled to inaugurate and lay the foundation stones for 46 industrial projects in Odisha?", "a": "Chief Minister Mohan Charan Majhi"}, {"id": 134, "section": 3, "q": "Which team defeated Odisha by 10 wickets in the Ranji Trophy match?", "a": "Gujarat"}, {"id": 135, "section": 3, "q": "Odisha Mining Corporation Ltd. (OMC) signed a Memorandum of Understanding (MoU) with which organisation to collaborate on critical mineral exploration in Odisha?", "a": "Atomic Minerals Directorate for Exploration and Research (AMD)"}, {"id": 136, "section": 3, "q": "Which edition of the Urban Mobility India (UMI) Conference and Exhibition will be held in 2026?", "a": "19th"}, {"id": 137, "section": 3, "q": "How many national honours did Odisha’s public transport initiatives receive at the 19th Urban Mobility India Conference and Exhibition 2026?", "a": "Three"}, {"id": 138, "section": 3, "q": "Odisha’s electricity demand is projected to peak at how many MW by FY 2033-34?", "a": "10,564 MW"}, {"id": 139, "section": 3, "q": "According to the Odisha Forest, Environment & Climate Change Minister, Odisha is home to how many tigers?", "a": "30"}, {"id": 140, "section": 3, "q": "Which institute/organisation will assist in developing the Bhubaneswar–Cuttack–Puri–Paradip Economic Region (BCPPER) as a major engine of growth and rapid urbanisation in Odisha?", "a": "NITI Aayog"}, {"id": 141, "section": 3, "q": "In which university is Odisha's first Artificial Intelligence (AI) and Machine Learning (ML) lab being constructed?", "a": "Sambalpur University"}, {"id": 142, "section": 3, "q": "In how many aspirational districts of Odisha, Deputy Chief Minister and Minister for Women and Child Development Pravati Parida virtually inaugurated the women's courts \"Nari Adalat\"?", "a": "10"}, {"id": 143, "section": 3, "q": "Which Indian state launched the five-year 'Aame Padhiba Aama Bhasare' scheme to promote early education in mother tongues for young children?", "a": "Odisha"}, {"id": 144, "section": 3, "q": "Which state emerged as a national leader in road safety and transport reforms?", "a": "Odisha"}, {"id": 145, "section": 3, "q": "Which folk theatre actor from Odisha is being honoured with the Padma Shri for performances of Prahlad Natak?", "a": "Seemanchal Patro"}, {"id": 146, "section": 3, "q": "Who launched 'Pragati Prabah', the mouthpiece of the Odisha Government?", "a": "Chief Minister Mohan Charan Majhi"}, {"id": 147, "section": 3, "q": "The 58th Senior National Kho Kho Championship was held in which state?", "a": "Telangana"}, {"id": 148, "section": 3, "q": "Union Minister Amit Shah unveiled how many developmental projects in Odisha during his visit, totaling a value of Rs 3,275 crore?", "a": "199 developmental projects"}, {"id": 149, "section": 3, "q": "Which state is home to India's first Silicon Carbide (SiC) semiconductor manufacturing plant?", "a": "Odisha"}, {"id": 150, "section": 3, "q": "Which city in Odisha has been upgraded from municipality to a municipal corporation in January 2026?", "a": "Puri"}, {"id": 151, "section": 4, "q": "Kapilash Wildlife Sanctuary is located in which state?", "a": "Odisha"}, {"id": 152, "section": 4, "q": "Which state government has directed all government and government-aided schools to strictly follow the Centre's new guidelines on the National Song and National Anthem?", "a": "Odisha"}, {"id": 153, "section": 4, "q": "In which city did the Chief Minister of Odisha inaugurate the state-level children's festival 'Suravi 2025'?", "a": "Bhubaneswar"}, {"id": 154, "section": 4, "q": "The Jhodia community, recently seen in the news, is primarily found in which state?", "a": "Odisha"}, {"id": 155, "section": 4, "q": "Which state has announced plans to establish India's National Unmanned Aerial Vehicle (UAV) Test and Innovation Corridor?", "a": "Odisha"}, {"id": 156, "section": 4, "q": "The innovative 'fishbone plantation' method is being successfully used in Bhitarkanika National Park to restore which specific type of ecosystem?", "a": "Mangrove Forests"}, {"id": 157, "section": 4, "q": "According to the latest crocodile census in Odisha's Similipal National Park, which river recorded the highest number of crocodiles?", "a": "Deo River"}, {"id": 158, "section": 4, "q": "Who has been appointed as the new Principal Chief Conservator of Forests (PCCF) and Head of Forest Force (HoFF) of Odisha?", "a": "K. Murugesan"}, {"id": 159, "section": 4, "q": "What is the target number of world-class model primary schools proposed to be established?", "a": "2,200"}, {"id": 160, "section": 4, "q": "The Odisha Government's Electronics and Information Technology Department signed a tripartite agreement for the implementation of which programme?", "a": "BharatNet Programme"}, {"id": 161, "section": 4, "q": "The Odisha Government has approved the Ama Similipal Yojana with a financial outlay of:", "a": "₹125 crore"}, {"id": 162, "section": 4, "q": "Researchers at the National Institute of Technology (NIT) Rourkela have developed a biodegradable and antimicrobial bio-composite film as an eco-friendly alternative to which of the following?", "a": "Plastic-based healthcare products"}, {"id": 163, "section": 4, "q": "Who won the Miss Teen Universe India 2026 title?", "a": "Prasuci Panda"}, {"id": 164, "section": 4, "q": "What is the name of the digital hundi inaugurated at the Shree Jagannath Temple Administration (SJTA) office in Puri in July 2026?", "a": "Samarpan"}, {"id": 165, "section": 4, "q": "The Performance Grading Index (PGI) 2.0 for States/UTs is published by which ministry?", "a": "Ministry of Education"}, {"id": 166, "section": 4, "q": "Odisha ranks which position nationally in forest and tree cover growth?", "a": "3rd"}, {"id": 167, "section": 4, "q": "How much central assistance did Odisha receive under the National Health Mission (NHM) during 2025-26?", "a": "₹1,760.71 crore"}, {"id": 168, "section": 4, "q": "Who takes additional charge of Vice-Chairman, Bhubaneswar Development Authority (BDA), and MD of Bhubaneswar Smart City Ltd. (BSCL)?", "a": "Chanchal Rana"}, {"id": 169, "section": 4, "q": "Where did PM Narendra Modi inaugurate the RBI Data Centre and Cybersecurity Training Institute in October 2026?", "a": "Jatani (Info Valley-II, near Bhubaneswar)"}, {"id": 170, "section": 4, "q": "Which Odisha body received the Excellence Award for the City with the Best Green Transport Initiative at UMI 2026?", "a": "Capital Region Urban Transport"}, {"id": 171, "section": 4, "q": "ORMAS received the BIRC Global Excellence Award 2026 for its contribution mainly to which sector?", "a": "Rural enterprise and rice industry"}, {"id": 172, "section": 4, "q": "What is the \"3-I\" mantra for India's future urban transport presented at UMI 2026?", "a": "Integration, Inclusiveness, Intelligence"}, {"id": 173, "section": 4, "q": "The MMDR Amendment Bill, 2026 is related to which sector?", "a": "Mining"}, {"id": 174, "section": 4, "q": "Students of which institution developed the Smart Helmet and Drone-assisted Solar Panel Cleaning System?", "a": "NIT Rourkela"}, {"id": 175, "section": 4, "q": "What is the main objective of OSWAS 3.0?", "a": "Digital transformation and good governance"}, {"id": 176, "section": 4, "q": "Which Odia-inspired restaurant in Bexleyheath, London won the 2026 English Curry Awards?", "a": "Chillika Restaurant"}, {"id": 177, "section": 4, "q": "The 13th BRICS Education Ministers' Meeting was held at:", "a": "Bhubaneswar"}, {"id": 178, "section": 4, "q": "Which institution received the \"Emerging Government Institution in Organ Transplantation\" award?", "a": "AIIMS Bhubaneswar"}, {"id": 179, "section": 4, "q": "The seven infrastructure projects inaugurated at PPA are worth a total of:", "a": "₹427.80 crore"}, {"id": 180, "section": 4, "q": "Who was sworn in as the 44th Governor of Odisha?", "a": "Brajmohan Ram"}, {"id": 181, "section": 4, "q": "How much investment is expected from the 46 industrial projects to be launched by Odisha CM in Kalinganagar?", "a": "₹39,383 crore"}, {"id": 182, "section": 4, "q": "Odia filmmaker Jitendra Mishra was selected for the international jury of which film festival?", "a": "Cinekid Film Festival"}, {"id": 183, "section": 4, "q": "The book Fish Feed Formulation with Agro-industrial Wastes and Byproducts primarily addresses which challenge?", "a": "High cost and environmental impact of conventional fish feed"}, {"id": 184, "section": 4, "q": "Who (from Odisha) secured fourth place in the national-level Mrs India competition (G2 category) in 2026?", "a": "Mamata Panda"}, {"id": 185, "section": 4, "q": "Which banks from Odisha won national awards for PMFBY implementation?", "a": "Odisha State Cooperative Bank (OSCB) and UCO Bank"}, {"id": 186, "section": 4, "q": "Under the new amendments, how many violations in a year can trigger cancellation of vehicle registration and driving licence?", "a": "5 violations"}, {"id": 187, "section": 4, "q": "What was the theme of Matsya-Prani Samabesh 2026?", "a": "“Matsya-Prani: Innovative Interventions for Viksit Odisha”"}, {"id": 188, "section": 4, "q": "Who became Odisha’s first transgender PhD scholar?", "a": "Dipti Mahapatra"}, {"id": 189, "section": 4, "q": "How many passengers did Bhubaneswar Airport handle in 2025?", "a": "5.15 million"}, {"id": 190, "section": 4, "q": "Who won the 3rd Jayanta Mahapatra National Award for Literature 2026?", "a": "Robin S. Ngangom"}, {"id": 191, "section": 4, "q": "Who received the Vyasa Kabi Fakir Mohan Odia Bhasha Samman–2021?", "a": "Dr. Nrusingha Charan Sarangi"}, {"id": 192, "section": 4, "q": "Which edition of the Kalinga Literary Festival (KLF) was held in 2026?", "a": "12th"}, {"id": 193, "section": 4, "q": "Where will Odisha first pilot the ‘Nari Adalat’?", "a": "Govindapalli gram panchayat, Malkangiri"}, {"id": 194, "section": 4, "q": "Which Nobel Laureate in Economics met Odisha leadership on February 24, 2026?", "a": "Michael Kremer"}, {"id": 195, "section": 4, "q": "Who won the National Science Seminar 2026 organised by the National Council of Science Museums?", "a": "Soumyashree Thanapati"}, {"id": 196, "section": 4, "q": "What is the revised minimum daily wage for unskilled workers in Odisha effective October 1, 2026?", "a": "₹478 per day"}, {"id": 197, "section": 4, "q": "Which Odia entrepreneur was named among the UK's Top 50 Most Ambitious Business Leaders for 2026?", "a": "Capt. Arun Kar (Retd.)"}, {"id": 198, "section": 4, "q": "Who heads the Odisha commission constituted to study SEBC representation in local self-government institutions?", "a": "Justice Pramath Patnaik"}, {"id": 199, "section": 4, "q": "Under which initiative did Jajpur Police hand over 200 recovered mobile phones to their rightful owners?", "a": "Operation Reconnect"}, {"id": 200, "section": 4, "q": "Which HAL facility in Odisha will receive a second manufacturing line for Shakti helicopter engines?", "a": "HAL Koraput"}, {"id": 201, "section": 4, "q": "Where was Wings India 2026, Asia's largest civil aviation event, organised?", "a": "Hyderabad"}, {"id": 202, "section": 4, "q": "What is the amount of the annual budget presented by the Bhubaneswar Municipal Corporation (BMC) for FY 2026–27?", "a": "₹1,050 crore"}, {"id": 203, "section": 4, "q": "How many crocodiles were recorded in the annual census at Bhitarkanika National Park in January 2026?", "a": "1,858"}, {"id": 204, "section": 4, "q": "Which state has India's largest population of saltwater crocodiles in natural habitat?", "a": "Odisha"}, {"id": 205, "section": 4, "q": "According to the latest crocodile census report, what is the number of crocodiles in Similipal National Park?", "a": "84"}, {"id": 206, "section": 4, "q": "In how many phases will the Odisha Census be conducted?", "a": "2 phases"}, {"id": 207, "section": 4, "q": "How many villages in Cuttack district have become Odisha's first fully solar-powered settlements?", "a": "2 villages (Olaba and Kandakela Devabhumi)"}, {"id": 208, "section": 4, "q": "Which edition of the Kalinga Literary Festival (KLF) 2026 started in Bhubaneswar?", "a": "12th"}, {"id": 209, "section": 4, "q": "The Utei-Raul Irrigation Project (₹3,325 crore) is located in which district of Odisha?", "a": "Kalahandi"}];
+
+    const SECTIONS = [
+      { id: 1, title: "Section 1: Odisha Current Affairs (Q1 – Q50)", subheading: "50 Questions • Governance, Schemes, Defence, Sports & Culture" },
+      { id: 2, title: "Section 2: Odisha Current Affairs (Q51 – Q100)", subheading: "50 Questions • Economy, Infrastructure, Health, Energy & Awards" },
+      { id: 3, title: "Section 3: Odisha Current Affairs (Q101 – Q150)", subheading: "50 Questions • Environment, Heritage, Policy, Industry & Sports" },
+      { id: 4, title: "Section 4: Odisha Current Affairs (Q151 – Q209)", subheading: "59 Questions • Wildlife, Education, Digital Initiatives, Aviation & Honours" }
+    ];
+
+    const state = {
+      activeSection: "all",
+      searchQuery: "",
+      quizMode: false
+    };
+
+    const notesContainer = document.getElementById("notesContainer");
+    const sectionFilters = document.getElementById("sectionFilters");
+    const searchInput = document.getElementById("searchInput");
+    const clearSearchBtn = document.getElementById("clearSearchBtn");
+    const quizToggleBtn = document.getElementById("quizToggleBtn");
+    const printBtn = document.getElementById("printBtn");
+    const resultCount = document.getElementById("resultCount");
+    const studyHint = document.getElementById("studyHint");
+    const emptyState = document.getElementById("emptyState");
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function buildNotesDOM() {
+      const frag = document.createDocumentFragment();
+
+      SECTIONS.forEach((sec) => {
+        const items = QA_DATA.filter((item) => item.section === sec.id);
+        const sectionEl = document.createElement("section");
+        sectionEl.className = "notes-section";
+        sectionEl.dataset.section = String(sec.id);
+
+        const headerEl = document.createElement("div");
+        headerEl.className = "section-header";
+        headerEl.innerHTML = `
+          <h2 class="section-title">${escapeHtml(sec.title)}</h2>
+          <p class="section-subheading">${escapeHtml(sec.subheading)}</p>
+        `;
+
+        const gridEl = document.createElement("div");
+        gridEl.className = "qa-grid";
+
+        items.forEach((item) => {
+          const card = document.createElement("article");
+          card.className = "qa-card";
+          card.dataset.id = String(item.id);
+          card.dataset.section = String(item.section);
+          card.dataset.search = (item.q + " " + item.a + " q" + item.id).toLowerCase();
+
+          card.innerHTML = `
+            <div class="qa-card-top">
+              <span class="q-badge">Q${item.id}</span>
+              <ul class="qa-list">
+                <li class="q-text">${escapeHtml(item.q)}</li>
+                <li class="a-item">
+                  <div class="a-box">
+                    <span class="a-label">Ans:</span>
+                    <span class="a-value">${escapeHtml(item.a)}</span>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          `;
+
+          card.addEventListener("click", () => {
+            if (state.quizMode) {
+              card.classList.toggle("revealed");
+            }
+          });
+
+          gridEl.appendChild(card);
+        });
+
+        sectionEl.appendChild(headerEl);
+        sectionEl.appendChild(gridEl);
+        frag.appendChild(sectionEl);
+      });
+
+      notesContainer.innerHTML = "";
+      notesContainer.appendChild(frag);
+    }
+
+    function applyFilters() {
+      const q = state.searchQuery.trim().toLowerCase();
+      const secFilter = state.activeSection;
+      let totalVisible = 0;
+
+      const sectionEls = notesContainer.querySelectorAll(".notes-section");
+      sectionEls.forEach((secEl) => {
+        const secId = secEl.dataset.section;
+        const secAllowed = secFilter === "all" || secFilter === secId;
+
+        if (!secAllowed) {
+          secEl.classList.add("hidden-section");
+          return;
+        }
+
+        let secVisibleCount = 0;
+        const cards = secEl.querySelectorAll(".qa-card");
+        cards.forEach((card) => {
+          const matches = !q || card.dataset.search.includes(q);
+          if (matches) {
+            card.classList.remove("hidden-card");
+            secVisibleCount++;
+            totalVisible++;
+          } else {
+            card.classList.add("hidden-card");
+          }
+        });
+
+        if (secVisibleCount === 0) {
+          secEl.classList.add("hidden-section");
+        } else {
+          secEl.classList.remove("hidden-section");
+        }
+      });
+
+      if (totalVisible === 0) {
+        emptyState.classList.add("visible");
+      } else {
+        emptyState.classList.remove("visible");
+      }
+
+      if (q) {
+        resultCount.textContent = `Showing ${totalVisible} matching question${totalVisible === 1 ? "" : "s"} for "${state.searchQuery.trim()}".`;
+      } else if (secFilter === "all") {
+        resultCount.textContent = `Showing all ${totalVisible} verified current affairs questions across 4 sections.`;
+      } else {
+        resultCount.textContent = `Showing ${totalVisible} verified questions in Section ${secFilter}.`;
+      }
+
+      clearSearchBtn.classList.toggle("visible", q.length > 0);
+    }
+
+    sectionFilters.addEventListener("click", (e) => {
+      const btn = e.target.closest(".filter-btn");
+      if (!btn) return;
+      state.activeSection = btn.dataset.sec;
+      sectionFilters.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      applyFilters();
+    });
+
+    searchInput.addEventListener("input", (e) => {
+      state.searchQuery = e.target.value;
+      applyFilters();
+    });
+
+    clearSearchBtn.addEventListener("click", () => {
+      searchInput.value = "";
+      state.searchQuery = "";
+      applyFilters();
+      searchInput.focus();
+    });
+
+    quizToggleBtn.addEventListener("click", () => {
+      state.quizMode = !state.quizMode;
+      document.body.classList.toggle("quiz-mode", state.quizMode);
+      quizToggleBtn.classList.toggle("quiz-active", state.quizMode);
+      quizToggleBtn.textContent = state.quizMode ? "Show All Answers" : "Hide Answers";
+      studyHint.textContent = state.quizMode
+        ? "Quiz Mode ON: Click any card to reveal or hide its answer."
+        : "Tip: Use Print / Save PDF for crisp A4 hardcopy notes.";
+      if (!state.quizMode) {
+        notesContainer.querySelectorAll(".qa-card.revealed").forEach((c) => c.classList.remove("revealed"));
+      }
+    });
+
+    printBtn.addEventListener("click", () => {
+      window.print();
+    });
+
+    buildNotesDOM();
+    applyFilters();
+  </script>
+</body>
+</html>

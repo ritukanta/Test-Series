@@ -1,0 +1,2946 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>July 2026 Current Affairs Mock Test — SSC / Railway Exam Interface</title>
+  <style>
+    :root {
+      --tcs-blue: #1f4e8c;
+      --tcs-blue-dark: #163b6b;
+      --tcs-blue-light: #e8f0fa;
+      --tcs-accent: #2b6cb0;
+      --bg-page: #f2f5f9;
+      --bg-surface: #ffffff;
+      --border-color: #d5dde8;
+      --text-primary: #1a2332;
+      --text-secondary: #4a5568;
+      --text-muted: #6b778c;
+      --st-answered: #2e8b57;
+      --st-not-answered: #d63638;
+      --st-not-visited: #e4e8ef;
+      --st-marked: #6f42c1;
+      --warn-amber: #b7791f;
+      --danger-red: #c53030;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: 1px solid transparent;
+      border-radius: 4px;
+      font-size: 13px;
+      font-weight: 600;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    button:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+    }
+
+    /* ==================== INTRO VIEW ==================== */
+    #intro-view {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .top-banner {
+      background: var(--tcs-blue);
+      color: #ffffff;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 3px solid var(--tcs-blue-dark);
+    }
+
+    .top-banner h1 {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+    }
+
+    .top-banner .subtitle {
+      font-size: 12px;
+      color: #d6e4f7;
+      margin-top: 2px;
+    }
+
+    .intro-container {
+      max-width: 960px;
+      width: 100%;
+      margin: 24px auto;
+      padding: 0 16px 32px;
+      flex: 1;
+    }
+
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      padding: 22px 24px;
+      margin-bottom: 18px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+    }
+
+    .card-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--tcs-blue-dark);
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+
+    .meta-box {
+      background: #f8fafc;
+      border: 1px solid var(--border-color);
+      border-radius: 5px;
+      padding: 12px 14px;
+      text-align: center;
+    }
+
+    .meta-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .meta-value {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--tcs-blue);
+      margin-top: 4px;
+    }
+
+    .meta-sub {
+      font-size: 11px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .instructions-list {
+      padding-left: 20px;
+      color: var(--text-secondary);
+      font-size: 14px;
+    }
+
+    .instructions-list li {
+      margin-bottom: 8px;
+    }
+
+    .legend-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px 16px;
+      margin-top: 12px;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .palette-icon {
+      width: 28px;
+      height: 26px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 700;
+      flex-shrink: 0;
+      position: relative;
+      border: 1px solid #cbd5e1;
+      border-radius: 4px;
+    }
+
+    .st-not-visited {
+      background: var(--st-not-visited);
+      color: #334155;
+      border-color: #cbd5e1;
+    }
+
+    .st-not-answered {
+      background: var(--st-not-answered);
+      color: #ffffff;
+      border-color: #b91c1c;
+      border-radius: 4px 4px 12px 4px;
+    }
+
+    .st-answered {
+      background: var(--st-answered);
+      color: #ffffff;
+      border-color: #216e43;
+      border-radius: 12px 4px 4px 4px;
+    }
+
+    .st-marked {
+      background: var(--st-marked);
+      color: #ffffff;
+      border-color: #553098;
+      border-radius: 50%;
+    }
+
+    .st-answered-marked {
+      background: var(--st-marked);
+      color: #ffffff;
+      border-color: #553098;
+      border-radius: 50%;
+    }
+
+    .st-answered-marked::after {
+      content: "";
+      position: absolute;
+      width: 9px;
+      height: 9px;
+      background: #22c55e;
+      border: 1.5px solid #ffffff;
+      border-radius: 50%;
+      bottom: -2px;
+      right: -2px;
+    }
+
+    .start-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .declaration-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--text-primary);
+      cursor: pointer;
+    }
+
+    .declaration-label input {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--tcs-blue);
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--tcs-blue);
+      color: #ffffff;
+      padding: 10px 22px;
+      font-size: 14px;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--tcs-blue-dark);
+    }
+
+    .btn-secondary {
+      background: #ffffff;
+      color: var(--text-primary);
+      border-color: #b8c4d4;
+      padding: 8px 14px;
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: #eef2f7;
+    }
+
+    .btn-purple {
+      background: #6f42c1;
+      color: #ffffff;
+      padding: 8px 14px;
+    }
+
+    .btn-purple:hover:not(:disabled) {
+      background: #59339d;
+    }
+
+    .btn-success {
+      background: #2e8b57;
+      color: #ffffff;
+      padding: 8px 16px;
+    }
+
+    .btn-success:hover:not(:disabled) {
+      background: #236f45;
+    }
+
+    .btn-danger {
+      background: #c53030;
+      color: #ffffff;
+      padding: 8px 14px;
+    }
+
+    .btn-danger:hover:not(:disabled) {
+      background: #9b2c2c;
+    }
+
+    /* History table */
+    .history-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .history-header h2 {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--tcs-blue-dark);
+    }
+
+    .history-table-wrap {
+      overflow-x: auto;
+    }
+
+    .history-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    .history-table th, .history-table td {
+      text-align: left;
+      padding: 9px 10px;
+      border-bottom: 1px solid #e6ecf2;
+    }
+
+    .history-table th {
+      background: #f8fafc;
+      color: var(--text-secondary);
+      font-weight: 600;
+      font-size: 12px;
+    }
+
+    .empty-history {
+      font-size: 13px;
+      color: var(--text-muted);
+      padding: 6px 0;
+    }
+
+    /* ==================== EXAM VIEW (TCS / EDUQUITY) ==================== */
+    #exam-view {
+      height: 100dvh;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      background: #ffffff;
+    }
+
+    .exam-header {
+      background: var(--tcs-blue);
+      color: #ffffff;
+      height: 52px;
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-shrink: 0;
+      border-bottom: 2px solid var(--tcs-blue-dark);
+    }
+
+    .exam-title-bar {
+      font-size: 15px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .exam-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .timer-badge {
+      background: #ffffff;
+      color: var(--tcs-blue-dark);
+      padding: 5px 12px;
+      border-radius: 4px;
+      font-size: 14px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      border: 1px solid #cbd5e1;
+      white-space: nowrap;
+    }
+
+    .timer-badge.timer-warning {
+      background: #fff5f5;
+      color: var(--danger-red);
+      border-color: #feb2b2;
+    }
+
+    .hdr-btn {
+      background: rgba(255, 255, 255, 0.15);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 6px 11px;
+      font-size: 12px;
+      white-space: nowrap;
+    }
+
+    .hdr-btn:hover {
+      background: rgba(255, 255, 255, 0.26);
+    }
+
+    .hdr-btn-submit {
+      background: #2e8b57;
+      border-color: #216e43;
+      color: #ffffff;
+      padding: 6px 13px;
+      font-size: 12px;
+      white-space: nowrap;
+    }
+
+    .hdr-btn-submit:hover {
+      background: #236f45;
+    }
+
+    .exam-workspace {
+      flex: 1;
+      display: flex;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    /* Main Question Column */
+    .question-pane {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      min-height: 0;
+      background: #ffffff;
+    }
+
+    .q-subheader {
+      background: #f4f7fb;
+      border-bottom: 1px solid var(--border-color);
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+
+    .q-number-label {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--tcs-blue-dark);
+    }
+
+    .q-marks-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .q-marks-pos {
+      color: #2e8b57;
+    }
+
+    .q-marks-neg {
+      color: #c53030;
+    }
+
+    .q-scroll-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 24px 28px;
+      min-height: 0;
+    }
+
+    .q-stem {
+      font-size: 17px;
+      font-weight: 500;
+      color: #111827;
+      margin-bottom: 22px;
+      line-height: 1.6;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      max-width: 780px;
+    }
+
+    .option-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px 16px;
+      border: 1.5px solid var(--border-color);
+      border-radius: 5px;
+      background: #ffffff;
+      cursor: pointer;
+      transition: background-color 0.12s ease, border-color 0.12s ease;
+    }
+
+    .option-row:hover {
+      background: #f5f9ff;
+      border-color: #93b4e0;
+    }
+
+    .option-row.selected {
+      background: var(--tcs-blue-light);
+      border-color: var(--tcs-blue);
+    }
+
+    .option-row input[type="radio"] {
+      margin-top: 3px;
+      width: 16px;
+      height: 16px;
+      accent-color: var(--tcs-blue);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .option-letter {
+      font-weight: 700;
+      color: var(--tcs-blue-dark);
+      min-width: 20px;
+      font-size: 14px;
+    }
+
+    .option-text {
+      font-size: 15px;
+      color: var(--text-primary);
+      line-height: 1.45;
+    }
+
+    .q-footer {
+      background: #f4f7fb;
+      border-top: 1px solid var(--border-color);
+      padding: 11px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      flex-shrink: 0;
+    }
+
+    .footer-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Right Question Number Palette */
+    .palette-sidebar {
+      width: 272px;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      background: #f8fafd;
+      border-left: 1px solid var(--border-color);
+    }
+
+    .palette-summary {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border-color);
+      background: #ffffff;
+      flex-shrink: 0;
+    }
+
+    .palette-summary-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px 8px;
+      font-size: 11px;
+      color: var(--text-secondary);
+    }
+
+    .p-stat {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .p-stat-full {
+      grid-column: 1 / -1;
+    }
+
+    .p-stat .palette-icon {
+      width: 22px;
+      height: 20px;
+      font-size: 10px;
+    }
+
+    .palette-section-title {
+      background: #dbe8f8;
+      color: var(--tcs-blue-dark);
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      border-bottom: 1px solid #c3d7f0;
+      flex-shrink: 0;
+    }
+
+    .palette-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 10px 12px;
+      min-height: 0;
+    }
+
+    .palette-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+    }
+
+    .p-btn {
+      height: 30px;
+      width: 100%;
+      padding: 0;
+      font-size: 11px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      border: 1px solid #cbd5e1;
+      border-radius: 4px;
+    }
+
+    .p-btn.current-q {
+      outline: 2px solid #1f4e8c;
+      outline-offset: 1px;
+      z-index: 1;
+    }
+
+    .palette-footer {
+      padding: 10px 12px;
+      border-top: 1px solid var(--border-color);
+      background: #ffffff;
+      flex-shrink: 0;
+    }
+
+    .palette-footer .btn-success {
+      width: 100%;
+      padding: 9px 12px;
+      font-size: 13px;
+    }
+
+    /* ==================== OVERLAYS & MODALS ==================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 1000;
+    }
+
+    .pause-backdrop {
+      position: fixed;
+      inset: 0;
+      background: #f2f5f9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 1100;
+    }
+
+    .modal-box {
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      max-width: 460px;
+      width: 100%;
+      padding: 22px 24px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.16);
+    }
+
+    .modal-box h3 {
+      font-size: 17px;
+      color: var(--tcs-blue-dark);
+      margin-bottom: 10px;
+    }
+
+    .modal-box p {
+      font-size: 14px;
+      color: var(--text-secondary);
+      margin-bottom: 14px;
+    }
+
+    .summary-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      margin-bottom: 18px;
+    }
+
+    .summary-table td {
+      padding: 7px 10px;
+      border: 1px solid var(--border-color);
+    }
+
+    .summary-table td:last-child {
+      font-weight: 700;
+      text-align: right;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    /* ==================== RESULT VIEW ==================== */
+    #result-view {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .result-container {
+      max-width: 980px;
+      width: 100%;
+      margin: 22px auto;
+      padding: 0 16px 40px;
+    }
+
+    .score-hero {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .score-tile {
+      background: #f8fafc;
+      border: 1px solid var(--border-color);
+      border-radius: 5px;
+      padding: 14px;
+      text-align: center;
+    }
+
+    .score-tile.primary-tile {
+      background: var(--tcs-blue-light);
+      border-color: #9ec0ea;
+    }
+
+    .score-tile .s-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .score-tile .s-val {
+      font-size: 22px;
+      font-weight: 700;
+      margin-top: 4px;
+      color: var(--text-primary);
+    }
+
+    .score-tile.primary-tile .s-val {
+      color: var(--tcs-blue-dark);
+    }
+
+    .score-tile .s-sub {
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .val-green { color: #2e8b57 !important; }
+    .val-red { color: #c53030 !important; }
+    .val-slate { color: #475569 !important; }
+
+    .breakdown-bar {
+      height: 14px;
+      border-radius: 7px;
+      overflow: hidden;
+      display: flex;
+      background: #e2e8f0;
+      margin: 12px 0 8px;
+    }
+
+    .bar-correct { background: #2e8b57; }
+    .bar-incorrect { background: #d63638; }
+    .bar-unattempted { background: #cbd5e1; }
+
+    .bar-legend {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .result-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 16px;
+    }
+
+    .filter-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .filter-tab {
+      background: #f1f5f9;
+      color: var(--text-secondary);
+      border: 1px solid var(--border-color);
+      padding: 7px 14px;
+      font-size: 13px;
+    }
+
+    .filter-tab.active {
+      background: var(--tcs-blue);
+      color: #ffffff;
+      border-color: var(--tcs-blue);
+    }
+
+    .review-item {
+      border: 1px solid var(--border-color);
+      border-left: 4px solid #64748b;
+      border-radius: 5px;
+      padding: 15px 18px;
+      margin-bottom: 12px;
+      background: #ffffff;
+    }
+
+    .review-item.rev-incorrect {
+      border-left-color: #d63638;
+    }
+
+    .review-item.rev-unattempted {
+      border-left-color: #64748b;
+    }
+
+    .rev-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .rev-qnum {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--tcs-blue-dark);
+    }
+
+    .rev-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 12px;
+    }
+
+    .badge-incorrect {
+      background: #fee2e2;
+      color: #b91c1c;
+    }
+
+    .badge-unattempted {
+      background: #e2e8f0;
+      color: #334155;
+    }
+
+    .rev-qtext {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 10px;
+    }
+
+    .rev-ans-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 24px;
+      font-size: 13px;
+      margin-bottom: 10px;
+    }
+
+    .rev-your-ans {
+      color: #b91c1c;
+      font-weight: 600;
+    }
+
+    .rev-correct-ans {
+      color: #1e7e4c;
+      font-weight: 700;
+    }
+
+    .rev-explanation {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 4px;
+      padding: 10px 12px;
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
+    /* ==================== RESPONSIVE (MOBILE) ==================== */
+    @media (max-width: 768px) {
+      .meta-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      /* Hide right-side question palette on mobile phone interface */
+      .palette-sidebar {
+        display: none !important;
+      }
+
+      .exam-header {
+        padding: 0 10px;
+        gap: 6px;
+      }
+
+      .exam-title-bar {
+        font-size: 13px;
+        max-width: 110px;
+      }
+
+      .timer-badge {
+        padding: 4px 8px;
+        font-size: 12px;
+      }
+
+      .hdr-btn, .hdr-btn-submit {
+        padding: 5px 8px;
+        font-size: 11px;
+      }
+
+      .q-scroll-body {
+        padding: 16px;
+      }
+
+      .q-stem {
+        font-size: 15px;
+      }
+
+      .q-footer {
+        padding: 9px 12px;
+      }
+
+      .q-footer button {
+        padding: 7px 10px;
+        font-size: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== 1. INTRODUCTORY INTERFACE ==================== -->
+  <div id="intro-view">
+    <header class="top-banner">
+      <div>
+        <h1>July 2026 Monthly Current Affairs — Mock Test</h1>
+        <div class="subtitle">SSC &amp; Railway Computer-Based Test (TCS / Eduquity Interface)</div>
+      </div>
+    </header>
+
+    <main class="intro-container">
+      <section class="card">
+        <div class="card-title">Exam Overview</div>
+        <div class="meta-grid">
+          <div class="meta-box">
+            <div class="meta-label">Total Questions</div>
+            <div class="meta-value" id="intro-total-q">135</div>
+            <div class="meta-sub">Main Current Affairs MCQs</div>
+          </div>
+          <div class="meta-box">
+            <div class="meta-label">Duration</div>
+            <div class="meta-value" id="intro-duration">81 Min</div>
+            <div class="meta-sub">36 seconds / question</div>
+          </div>
+          <div class="meta-box">
+            <div class="meta-label">Maximum Marks</div>
+            <div class="meta-value" id="intro-max-marks">270</div>
+            <div class="meta-sub">English Medium Only</div>
+          </div>
+          <div class="meta-box">
+            <div class="meta-label">Marking Scheme</div>
+            <div class="meta-value">+2 / -0.5</div>
+            <div class="meta-sub">0 for unattempted</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-title">General Instructions</div>
+        <ol class="instructions-list">
+          <li>The test contains <strong>135 fact-checked multiple-choice questions</strong> covering July 2026 Current Affairs. Each question has four options with one correct answer.</li>
+          <li>Questions appear in a fixed sequence from 1 to 135. The four answer options are randomized on every page refresh and new attempt.</li>
+          <li>The strict countdown timer is set at <strong>36 seconds per question (81 minutes total)</strong>. The test submits automatically when the timer reaches 00:00:00.</li>
+          <li><strong>Marking Scheme:</strong> +2 marks are awarded for each correct response and 0.5 marks are deducted for each incorrect response. Unattempted questions carry 0 marks.</li>
+          <li>No answers or hints are shown during the exam. Detailed solutions are displayed on submission for <strong>incorrect and unattempted questions only</strong>.</li>
+          <li>The test enters fullscreen mode automatically upon starting. You can exit fullscreen or pause the test anytime using the top toolbar.</li>
+        </ol>
+
+        <div class="legend-grid">
+          <div class="legend-item">
+            <span class="palette-icon st-not-visited">1</span>
+            <span>Not Visited</span>
+          </div>
+          <div class="legend-item">
+            <span class="palette-icon st-not-answered">2</span>
+            <span>Not Answered</span>
+          </div>
+          <div class="legend-item">
+            <span class="palette-icon st-answered">3</span>
+            <span>Answered</span>
+          </div>
+          <div class="legend-item">
+            <span class="palette-icon st-marked">4</span>
+            <span>Marked for Review</span>
+          </div>
+          <div class="legend-item">
+            <span class="palette-icon st-answered-marked">5</span>
+            <span>Answered &amp; Marked for Review (evaluated)</span>
+          </div>
+        </div>
+
+        <div class="start-row">
+          <label class="declaration-label">
+            <input type="checkbox" id="agree-checkbox" checked>
+            <span>I have read and understood the exam instructions.</span>
+          </label>
+          <button type="button" id="start-test-btn" class="btn-primary">Start Mock Test</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="history-header">
+          <h2>Saved Attempts (Browser Storage)</h2>
+          <button type="button" id="clear-history-btn" class="btn-secondary hidden">Clear History</button>
+        </div>
+        <div id="history-container"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ==================== 2. MAIN EXAM INTERFACE ==================== -->
+  <div id="exam-view" class="hidden">
+    <header class="exam-header">
+      <div class="exam-title-bar">July 2026 Current Affairs Mock Test</div>
+      <div class="exam-controls">
+        <div id="timer-display" class="timer-badge" aria-live="polite">01:21:00</div>
+        <button type="button" id="pause-btn" class="hdr-btn">Pause</button>
+        <button type="button" id="fullscreen-btn" class="hdr-btn">Exit Fullscreen</button>
+        <button type="button" id="header-submit-btn" class="hdr-btn-submit">Submit</button>
+      </div>
+    </header>
+
+    <div class="exam-workspace">
+      <section class="question-pane">
+        <div class="q-subheader">
+          <div id="q-number-label" class="q-number-label">Question No. 1 of 135</div>
+          <div class="q-marks-label">
+            Correct: <span class="q-marks-pos">+2.0</span> &nbsp;|&nbsp; Wrong: <span class="q-marks-neg">-0.5</span>
+          </div>
+        </div>
+
+        <div id="q-scroll-body" class="q-scroll-body">
+          <div id="q-stem" class="q-stem"></div>
+          <div id="options-list" class="options-list" role="radiogroup" aria-label="Answer Options"></div>
+        </div>
+
+        <footer class="q-footer">
+          <div class="footer-group">
+            <button type="button" id="mark-next-btn" class="btn-purple">Mark for Review &amp; Next</button>
+            <button type="button" id="clear-btn" class="btn-secondary">Clear</button>
+          </div>
+          <div class="footer-group">
+            <button type="button" id="prev-btn" class="btn-secondary">Previous</button>
+            <button type="button" id="next-btn" class="btn-primary">Next</button>
+          </div>
+        </footer>
+      </section>
+
+      <aside class="palette-sidebar" aria-label="Question Number Palette">
+        <div class="palette-summary">
+          <div class="palette-summary-grid">
+            <div class="p-stat">
+              <span class="palette-icon st-answered" id="cnt-answered">0</span>
+              <span>Answered</span>
+            </div>
+            <div class="p-stat">
+              <span class="palette-icon st-not-answered" id="cnt-not-answered">0</span>
+              <span>Not Answered</span>
+            </div>
+            <div class="p-stat">
+              <span class="palette-icon st-not-visited" id="cnt-not-visited">135</span>
+              <span>Not Visited</span>
+            </div>
+            <div class="p-stat">
+              <span class="palette-icon st-marked" id="cnt-marked">0</span>
+              <span>Marked</span>
+            </div>
+            <div class="p-stat p-stat-full">
+              <span class="palette-icon st-answered-marked" id="cnt-answered-marked">0</span>
+              <span>Answered &amp; Marked for Review</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="palette-section-title">Question Palette</div>
+        <div class="palette-scroll">
+          <div id="palette-grid" class="palette-grid"></div>
+        </div>
+
+        <div class="palette-footer">
+          <button type="button" id="sidebar-submit-btn" class="btn-success">Submit</button>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- ==================== 3. RESULT & ANALYSIS VIEW ==================== -->
+  <div id="result-view" class="hidden">
+    <header class="top-banner">
+      <div>
+        <h1>Test Summary &amp; Analysis</h1>
+        <div class="subtitle" id="result-subtitle">July 2026 Monthly Current Affairs Mock Test</div>
+      </div>
+    </header>
+
+    <main class="result-container">
+      <section class="card">
+        <div class="card-title">Performance Scorecard</div>
+        <div class="score-hero">
+          <div class="score-tile primary-tile">
+            <div class="s-label">Total Score</div>
+            <div class="s-val" id="res-score">0 / 270</div>
+            <div class="s-sub" id="res-percent">0.0%</div>
+          </div>
+          <div class="score-tile">
+            <div class="s-label">Correct (+2.0)</div>
+            <div class="s-val val-green" id="res-correct">0</div>
+            <div class="s-sub" id="res-pos-marks">+0.0 marks</div>
+          </div>
+          <div class="score-tile">
+            <div class="s-label">Incorrect (-0.5)</div>
+            <div class="s-val val-red" id="res-incorrect">0</div>
+            <div class="s-sub" id="res-neg-marks">-0.0 marks</div>
+          </div>
+          <div class="score-tile">
+            <div class="s-label">Unattempted</div>
+            <div class="s-val val-slate" id="res-unattempted">0</div>
+            <div class="s-sub">0 marks</div>
+          </div>
+          <div class="score-tile">
+            <div class="s-label">Accuracy</div>
+            <div class="s-val" id="res-accuracy">0.0%</div>
+            <div class="s-sub" id="res-time">Time: 00:00</div>
+          </div>
+        </div>
+
+        <div class="breakdown-bar">
+          <div id="bar-correct" class="bar-correct" style="width: 0%"></div>
+          <div id="bar-incorrect" class="bar-incorrect" style="width: 0%"></div>
+          <div id="bar-unattempted" class="bar-unattempted" style="width: 100%"></div>
+        </div>
+        <div class="bar-legend">
+          <span><strong>Green:</strong> Correct</span>
+          <span><strong>Red:</strong> Incorrect</span>
+          <span><strong>Grey:</strong> Unattempted</span>
+        </div>
+
+        <div class="result-actions">
+          <button type="button" id="retake-btn" class="btn-primary">Retake Mock Test</button>
+          <button type="button" id="back-home-btn" class="btn-secondary">Back to Home</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-title">Solutions — Incorrect &amp; Unattempted Questions Only</div>
+        <div class="filter-tabs" role="tablist">
+          <button type="button" class="filter-tab active" data-filter="all" id="tab-all">All Incorrect &amp; Unattempted (0)</button>
+          <button type="button" class="filter-tab" data-filter="incorrect" id="tab-incorrect">Incorrect Only (0)</button>
+          <button type="button" class="filter-tab" data-filter="unattempted" id="tab-unattempted">Unattempted Only (0)</button>
+        </div>
+        <div id="review-list"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ==================== PAUSE OVERLAY ==================== -->
+  <div id="pause-overlay" class="pause-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="pause-heading">
+    <div class="modal-box" style="text-align: center;">
+      <h3 id="pause-heading">Test Paused</h3>
+      <p>Your countdown timer is paused and the exam screen is hidden. Click below to continue where you left off.</p>
+      <p style="font-weight: 700; color: var(--tcs-blue-dark);" id="pause-time-left">Remaining Time: 01:21:00</p>
+      <button type="button" id="resume-btn" class="btn-primary">Resume Test</button>
+    </div>
+  </div>
+
+  <!-- ==================== SUBMIT CONFIRMATION MODAL ==================== -->
+  <div id="submit-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="submit-heading">
+    <div class="modal-box">
+      <h3 id="submit-heading">Confirm Test Submission</h3>
+      <p>Are you sure you want to submit the mock test? Once submitted, you cannot modify your responses.</p>
+      <table class="summary-table">
+        <tbody>
+          <tr><td>Total Questions</td><td id="mod-total">135</td></tr>
+          <tr><td>Answered</td><td id="mod-answered">0</td></tr>
+          <tr><td>Not Answered</td><td id="mod-not-answered">0</td></tr>
+          <tr><td>Marked for Review (Unanswered)</td><td id="mod-marked">0</td></tr>
+          <tr><td>Answered &amp; Marked for Review</td><td id="mod-ans-marked">0</td></tr>
+          <tr><td>Not Visited</td><td id="mod-not-visited">0</td></tr>
+        </tbody>
+      </table>
+      <div class="modal-actions">
+        <button type="button" id="cancel-submit-btn" class="btn-secondary">Cancel</button>
+        <button type="button" id="confirm-submit-btn" class="btn-success">Confirm Submit</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== CLEAR HISTORY MODAL ==================== -->
+  <div id="clear-history-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="clear-hist-heading">
+    <div class="modal-box">
+      <h3 id="clear-hist-heading">Clear Saved Attempts?</h3>
+      <p>This will permanently remove all saved mock test scores and analysis records from your browser's local storage.</p>
+      <div class="modal-actions">
+        <button type="button" id="cancel-clear-hist-btn" class="btn-secondary">Cancel</button>
+        <button type="button" id="confirm-clear-hist-btn" class="btn-danger">Clear History</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const STORAGE_KEY = "ca_mock_july2026_history_v1";
+      const SECONDS_PER_QUESTION = 36;
+      const POSITIVE_MARK = 2.0;
+      const NEGATIVE_MARK = 0.5;
+
+      const RAW_QUESTIONS = [
+        {
+          id: 1,
+          q: "Sarnath, which became India's 45th UNESCO World Heritage Site in July 2026, is located in which state?",
+          options: ["Uttar Pradesh", "Bihar", "Madhya Pradesh", "Maharashtra"],
+          answer: "Uttar Pradesh",
+          explanation: "The Ancient Buddhist Site of Sarnath, located in Varanasi district of Uttar Pradesh, was inscribed as India's 45th UNESCO World Heritage Site during the 48th Session of the World Heritage Committee in Busan, South Korea, in July 2026. It is revered as the place where Gautama Buddha delivered his first sermon in the 6th century BCE."
+        },
+        {
+          id: 2,
+          q: "Which country won the FIFA World Cup 2026 title?",
+          options: ["Argentina", "France", "Spain", "Brazil"],
+          answer: "Spain",
+          explanation: "Spain won the 23rd FIFA World Cup in July 2026, defeating Argentina 1-0 in extra time in the final at MetLife Stadium in East Rutherford, New Jersey, USA. The 48-team tournament was co-hosted by the United States, Canada, and Mexico."
+        },
+        {
+          id: 3,
+          q: "Which film won the Best Feature Film award at the 72nd National Film Awards 2026?",
+          options: ["Kalki 2898 AD", "Amaran", "Article 370", "Srikanth"],
+          answer: "Article 370",
+          explanation: "The Hindi political action-thriller Article 370, directed by Aditya Suhas Jambhale, won the Golden Lotus Award for Best Feature Film at the 72nd National Film Awards announced in July 2026 for 2024 Indian cinema."
+        },
+        {
+          id: 4,
+          q: "What is India's rank in the Environmental Performance Index (EPI) 2026?",
+          options: ["172nd", "176th", "168th", "177th"],
+          answer: "176th",
+          explanation: "India ranked 176th out of 177 countries in the Environmental Performance Index (EPI) 2026 with a score of 22.46, placing second from the bottom ahead of Laos. Prepared by Yale and Columbia Universities, the index was topped by Estonia."
+        },
+        {
+          id: 5,
+          q: "What is the total financial outlay of the BHAVYA Rasayan Scheme approved by the Union Cabinet in July 2026?",
+          options: ["₹3,030 crore", "₹1,500 crore", "₹330 crore", "₹5,000 crore"],
+          answer: "₹3,030 crore",
+          explanation: "The Union Cabinet approved the Bharat Audyogik Vikas Yojana Rasayan (BHAVYA Rasayan) Scheme with a total financial outlay of ₹3,030 crore over five years (FY 2026-27 to FY 2030-31) to establish three dedicated Chemical Parks."
+        },
+        {
+          id: 6,
+          q: "Who has been appointed as the new Chief Executive Officer (CEO) of NITI Aayog?",
+          options: ["Anurag Jain", "B. V. R. Subrahmanyam", "Suman Bery", "Ashok Kumar Lahiri"],
+          answer: "Anurag Jain",
+          explanation: "Anurag Jain, a 1989-batch IAS officer of the Madhya Pradesh cadre, was appointed as the new CEO of NITI Aayog and assumed charge in August 2026. NITI Aayog is the Government of India's premier policy think tank."
+        },
+        {
+          id: 7,
+          q: "Which state became the fourth state in India to pass the Uniform Civil Code (UCC) Bill?",
+          options: ["Rajasthan", "Uttar Pradesh", "Madhya Pradesh", "Haryana"],
+          answer: "Madhya Pradesh",
+          explanation: "In July 2026, the Madhya Pradesh Legislative Assembly passed the Uniform Civil Code (UCC) Bill, making it the fourth Indian state after Uttarakhand, Gujarat, and Assam to do so. Scheduled Tribes are exempted from the ambit of the law."
+        },
+        {
+          id: 8,
+          q: "Who was conferred the Lokmanya Tilak National Award 2026?",
+          options: ["S. Jaishankar", "Rajnath Singh", "Nitin Gadkari", "Ajit Doval"],
+          answer: "Ajit Doval",
+          explanation: "National Security Advisor Ajit Doval received the Lokmanya Tilak National Award 2026 in Pune in recognition of his contributions to India's national security. Instituted in 1983 by the Lokmanya Tilak Smarak Trust, the award carries a cash prize of ₹1 lakh."
+        },
+        {
+          id: 9,
+          q: "Which team won the ICC Women's T20 World Cup 2026?",
+          options: ["England", "India", "New Zealand", "Australia"],
+          answer: "Australia",
+          explanation: "Australia won the ICC Women's T20 World Cup 2026 by defeating host England by 7 wickets in the final at Lord's Cricket Ground, London, on 5 July 2026. This marked Australia's seventh Women's T20 World Cup title."
+        },
+        {
+          id: 10,
+          q: "What is the theme of the 10th edition of the India Mobile Congress (IMC) 2026?",
+          options: ["Innovate to Transform", "The Future is Now", "Scale Without Boundaries", "Digital India Unlimited"],
+          answer: "Scale Without Boundaries",
+          explanation: "Union Minister of Communications Jyotiraditya M. Scindia unveiled 'Scale Without Boundaries' as the theme for the 10th edition of India Mobile Congress (IMC) 2026, organized by DoT and COAI at Yashobhoomi, New Delhi."
+        },
+        {
+          id: 11,
+          q: "Who won the Men's Singles title at the 2026 Wimbledon Championships?",
+          options: ["Carlos Alcaraz", "Novak Djokovic", "Alexander Zverev", "Jannik Sinner"],
+          answer: "Jannik Sinner",
+          explanation: "Italy's Jannik Sinner won the 2026 Wimbledon Men's Singles title by defeating Germany's Alexander Zverev in four sets in the final on 12 July 2026."
+        },
+        {
+          id: 12,
+          q: "Who won the Women's Singles title at the 2026 Wimbledon Championships?",
+          options: ["Karolína Muchová", "Linda Nosková", "Aryna Sabalenka", "Iga Świątek"],
+          answer: "Linda Nosková",
+          explanation: "Czech tennis player Linda Nosková won the 2026 Wimbledon Women's Singles championship, defeating compatriot Karolína Muchová in three sets in the final on 11 July 2026."
+        },
+        {
+          id: 13,
+          q: "What is the name of India's first privately developed orbital rocket?",
+          options: ["Vikram-1", "Vikram-S", "Agnibaan", "Prarambh-1"],
+          answer: "Vikram-1",
+          explanation: "Vikram-1, developed by Hyderabad-based startup Skyroot Aerospace under Mission Aagaman, is India's first privately developed orbital launch vehicle capable of placing up to 350 kg into Low Earth Orbit."
+        },
+        {
+          id: 14,
+          q: "Who won the Women's Singles title at the Japan Open 2026 badminton tournament?",
+          options: ["P. V. Sindhu", "Akane Yamaguchi", "Chen Yufei", "An Se-young"],
+          answer: "P. V. Sindhu",
+          explanation: "India's P. V. Sindhu won the Women's Singles title at the Japan Open 2026 badminton tournament in Tokyo, defeating Japan's Akane Yamaguchi 21-17, 21-17 in the final on 19 July 2026."
+        },
+        {
+          id: 15,
+          q: "Borjuli Biodiversity Heritage Site, notified for conserving wild rice, is located in which state?",
+          options: ["Meghalaya", "Assam", "Arunachal Pradesh", "Manipur"],
+          answer: "Assam",
+          explanation: "The Borjuli Wetland in Sonitpur district of Assam was notified as a Biodiversity Heritage Site by the National Biodiversity Authority in July 2026 to protect the in-situ genetic habitat of wild rice (Oryza rufipogon)."
+        },
+        {
+          id: 16,
+          q: "Who became the first Chinese woman to win the Fields Medal in 2026?",
+          options: ["Hong Wang", "Maryna Viazovska", "Maryam Mirzakhani", "Yitang Zhang"],
+          answer: "Hong Wang",
+          explanation: "Mathematician Hong Wang became the first Chinese woman—and only the third woman ever—to win the Fields Medal in July 2026 for her breakthroughs in Fourier analysis and the three-dimensional Kakeya conjecture."
+        },
+        {
+          id: 17,
+          q: "Who became India's first-ever World Junior Squash Champion in 2026?",
+          options: ["Anahat Singh", "Joshna Chinappa", "Dipika Pallikal", "Akanksha Salunkhe"],
+          answer: "Anahat Singh",
+          explanation: "Anahat Singh from New Delhi became the first Indian player to win the World Junior Squash Championship, claiming the Women's Singles gold medal at the 2026 tournament in Canada by defeating Egypt's Ruqayya Salem."
+        },
+        {
+          id: 18,
+          q: "India's first eVTOL air taxi prototype was developed by which startup?",
+          options: ["Sarla Aviation", "The ePlane Company", "Garuda Aerospace", "ideaForge"],
+          answer: "The ePlane Company",
+          explanation: "The ePlane Company, an IIT Madras-incubated startup, unveiled India's first Electric Vertical Take-Off and Landing (eVTOL) air taxi prototype in July 2026, advancing urban Advanced Air Mobility in India."
+        },
+        {
+          id: 19,
+          q: "What is the name of India's first approved dengue vaccine?",
+          options: ["Dengvaxia", "DengiAll", "Butantan-DV", "Qdenga (TAK-003)"],
+          answer: "Qdenga (TAK-003)",
+          explanation: "In July 2026, CDSCO granted marketing authorisation to Qdenga (TAK-003), a live attenuated tetravalent dengue vaccine developed by Takeda, approved for individuals aged 4 to 60 years."
+        },
+        {
+          id: 20,
+          q: "What is the name of India's first hydrogen-powered passenger train?",
+          options: ["Namo Green Rail", "Vande Hydrogen Express", "Amrit Harit Rail", "Bharat Hydro Express"],
+          answer: "Namo Green Rail",
+          explanation: "Namo Green Rail, India's first indigenous hydrogen fuel-cell passenger train developed by ICF Chennai, was flagged off by PM Narendra Modi on 17 July 2026 on the 89-km Jind-Sonipat section in Haryana."
+        },
+        {
+          id: 21,
+          q: "Which state topped the Investment Friendliness Index 2026 released by NITI Aayog among the larger states?",
+          options: ["Gujarat", "Maharashtra", "Tamil Nadu", "Karnataka"],
+          answer: "Gujarat",
+          explanation: "Gujarat ranked first among larger states (and overall) in NITI Aayog's inaugural Investment Friendliness Index 2026, followed by Maharashtra and Tamil Nadu."
+        },
+        {
+          id: 22,
+          q: "The Prevention of Insults to National Honour (Amendment) Bill, 2026 extends legal protection to which of the following?",
+          options: ["National Emblem", "Vande Mataram", "National Pledge", "Constitution Preamble"],
+          answer: "Vande Mataram",
+          explanation: "The Prevention of Insults to National Honour (Amendment) Bill, 2026 amends Section 3 of the 1971 Act to grant the National Song, Vande Mataram, the same legal protection as the National Anthem, Jana Gana Mana."
+        },
+        {
+          id: 23,
+          q: "INS Malvan, commissioned into the Indian Navy in July 2026, belongs to which class of warships?",
+          options: ["Arnala-class", "Kamorta-class", "Mahe-class", "Nilgiri-class"],
+          answer: "Mahe-class",
+          explanation: "INS Malvan is the second of eight indigenously designed Mahe-class Anti-Submarine Warfare Shallow Water Craft (ASW-SWC) built by Cochin Shipyard Limited and commissioned at Karwar, Karnataka on 22 July 2026."
+        },
+        {
+          id: 24,
+          q: "Andy Burnham became the new Prime Minister of which country in July 2026?",
+          options: ["Ireland", "Australia", "United Kingdom", "New Zealand"],
+          answer: "United Kingdom",
+          explanation: "Labour Party politician and former Mayor of Greater Manchester Andy Burnham assumed office as Prime Minister of the United Kingdom on 20 July 2026, succeeding Keir Starmer."
+        },
+        {
+          id: 25,
+          q: "Which country became the third foreign buyer of India's BrahMos supersonic cruise missile system?",
+          options: ["Philippines", "Vietnam", "Indonesia", "Malaysia"],
+          answer: "Indonesia",
+          explanation: "Indonesia became the third foreign buyer of the BrahMos supersonic cruise missile system in July 2026, following the Philippines and Vietnam. BrahMos is developed by BrahMos Aerospace, an India-Russia joint venture."
+        },
+        {
+          id: 26,
+          q: "What is India's rank in the Global Passport Index 2026 published by Global Citizen Solutions?",
+          options: ["124th", "125th", "127th", "130th"],
+          answer: "125th",
+          explanation: "India ranked 125th out of 197 countries and territories in the Global Passport Index 2026 released by Global Citizen Solutions, with visa-free access to 26 countries and an overall composite score of 45.1."
+        },
+        {
+          id: 27,
+          q: "The I-2SEA undersea cable system will connect which of the following three countries?",
+          options: ["India, Thailand, and Indonesia", "India, Sri Lanka, and Singapore", "India, Vietnam, and Malaysia", "India, Malaysia, and Singapore"],
+          answer: "India, Malaysia, and Singapore",
+          explanation: "The I-2SEA (India-Southeast Asia) submarine cable system is a roughly 3,600 km undersea fiber project connecting India's east coast with Malaysia and Singapore, led by Lightstorm with partners Microsoft, Singtel, and Tata Communications."
+        },
+        {
+          id: 28,
+          q: "GAGAN (GPS Aided GEO Augmented Navigation) was jointly developed by ISRO and which organization?",
+          options: ["Defence Research and Development Organisation (DRDO)", "Airports Authority of India (AAI)", "Hindustan Aeronautics Limited (HAL)", "Directorate General of Civil Aviation (DGCA)"],
+          answer: "Airports Authority of India (AAI)",
+          explanation: "GAGAN is India's indigenous Satellite-Based Augmentation System jointly developed by ISRO and the Airports Authority of India (AAI) to enhance GPS accuracy and integrity for aviation."
+        },
+        {
+          id: 29,
+          q: "With what total budget outlay was the Mobile Phone Manufacturing Scheme (MPMS) approved by the Union Cabinet in July 2026?",
+          options: ["₹45,000 crore", "₹50,000 crore", "₹62,500 crore", "₹76,000 crore"],
+          answer: "₹62,500 crore",
+          explanation: "On July 15, 2026, the Union Cabinet approved the Mobile Phone Manufacturing Scheme (MPMS) with a budget outlay of ₹62,500 crore for five years (FY 2026-27 to FY 2030-31) to deepen domestic value addition."
+        },
+        {
+          id: 30,
+          q: "Who won the men's singles title at the 22nd Commonwealth Table Tennis Championships 2026?",
+          options: ["Manush Shah", "Ankur Bhattacharjee", "Sathiyan Gnanasekaran", "Sharath Kamal"],
+          answer: "Ankur Bhattacharjee",
+          explanation: "Indian paddler Ankur Bhattacharjee won the men's singles gold medal at the 22nd Commonwealth Table Tennis Championships 2026 held at Thyagraj Stadium in New Delhi."
+        },
+        {
+          id: 31,
+          q: "Who was selected for the Ustad Bismillah Khan Yuva Puraskar 2025 for preserving Haveli Sangeet?",
+          options: ["Pandit Sanjeev Abhyankar", "Acharya Ranchhodlal Goswami", "Ustad Shujaat Khan", "Pandit Ulhas Kashalkar"],
+          answer: "Acharya Ranchhodlal Goswami",
+          explanation: "Acharya Ranchhodlal Goswami of Ahmedabad was selected by the Sangeet Natak Akademi for the Ustad Bismillah Khan Yuva Puraskar 2025 for preserving and promoting Haveli Sangeet."
+        },
+        {
+          id: 32,
+          q: "In which Indian state is the world's oldest scientifically dated banyan tree located?",
+          options: ["Bihar", "West Bengal", "Uttar Pradesh", "Andhra Pradesh"],
+          answer: "Bihar",
+          explanation: "Scientists from the Birbal Sahni Institute of Palaeosciences (BSIP), Lucknow, used radiocarbon (C-14) dating to establish that a banyan tree (Ficus benghalensis) in Munger district, Bihar, is approximately 700 years old."
+        },
+        {
+          id: 33,
+          q: "Who was appointed as the new Executive Director of the Reserve Bank of India (RBI) in July 2026?",
+          options: ["Ajay Kumar Choudhary", "Ravi Shankar", "Neeraj Nigam", "Charulatha S. Kar"],
+          answer: "Ravi Shankar",
+          explanation: "The Reserve Bank of India appointed Ravi Shankar as its new Executive Director with effect from July 1, 2026."
+        },
+        {
+          id: 34,
+          q: "Who was reappointed as the Chairman of the Central Board of Direct Taxes (CBDT) in 2026?",
+          options: ["Nitin Gupta", "Sanjay Kumar Agarwal", "Ravi Agrawal", "J. B. Mohapatra"],
+          answer: "Ravi Agrawal",
+          explanation: "The Appointments Committee of the Cabinet approved the reappointment of Ravi Agrawal as Chairman of the Central Board of Direct Taxes (CBDT) on a contract basis until December 31, 2026."
+        },
+        {
+          id: 35,
+          q: "When is International Tiger Day celebrated every year?",
+          options: ["29 July", "22 July", "19 July", "12 August"],
+          answer: "29 July",
+          explanation: "International Tiger Day (Global Tiger Day) is observed annually on 29 July to raise awareness about tiger conservation and habitat protection, established in 2010 at the Saint Petersburg Tiger Summit."
+        },
+        {
+          id: 36,
+          q: "Which Union Ministry organised the Viksit Bharat Yuva Connect Programme (VBYCP) 2026?",
+          options: ["Ministry of Education", "Ministry of Youth Affairs and Sports", "Ministry of Social Justice and Empowerment", "Ministry of Health and Family Welfare"],
+          answer: "Ministry of Youth Affairs and Sports",
+          explanation: "The Ministry of Youth Affairs and Sports, through MY Bharat (Mera Yuva Bharat), organised the nationwide Viksit Bharat Yuva Connect Programme 2026 under the theme 'Nasha Mukt Yuva for Viksit Bharat'."
+        },
+        {
+          id: 37,
+          q: "In which city is India's first Telecom Manufacturing Zone (TMZ) being set up?",
+          options: ["Noida", "Bengaluru", "Jaipur", "Gwalior"],
+          answer: "Gwalior",
+          explanation: "India's first Telecom Manufacturing Zone (TMZ) is being developed in Gwalior, Madhya Pradesh, through a collaboration between the Department of Telecommunications (DoT) and the Government of Madhya Pradesh."
+        },
+        {
+          id: 38,
+          q: "Who became the new Union Minister of Education in July 2026?",
+          options: ["Ashwini Vaishnaw", "Bhupender Yadav", "Mansukh Mandaviya", "Pralhad Joshi"],
+          answer: "Pralhad Joshi",
+          explanation: "On July 25, 2026, Cabinet Minister Pralhad Joshi was assigned charge of the Ministry of Education following the resignation of Dharmendra Pradhan."
+        },
+        {
+          id: 39,
+          q: "Who introduced the Public Examinations (Prevention of Unfair Means) Amendment Bill, 2026 in the Lok Sabha?",
+          options: ["Amit Shah", "Arjun Ram Meghwal", "Dr. Jitendra Singh", "Pralhad Joshi"],
+          answer: "Dr. Jitendra Singh",
+          explanation: "Union Minister of State for Personnel, Public Grievances and Pensions Dr. Jitendra Singh introduced the Public Examinations (Prevention of Unfair Means) Amendment Bill, 2026 in the Lok Sabha to strengthen penalties against paper leaks."
+        },
+        {
+          id: 40,
+          q: "Who flagged in the all-women tri-service circumnavigation sailing expedition 'Samudra Pradakshina' in July 2026?",
+          options: ["General Anil Chauhan", "Admiral Dinesh K. Tripathi", "Narendra Modi", "Rajnath Singh"],
+          answer: "Rajnath Singh",
+          explanation: "Defence Minister Rajnath Singh virtually flagged in 'Samudra Pradakshina' in Mumbai on July 22, 2026, marking the return of India's first tri-service all-women circumnavigation expedition onboard IASV Triveni after a 314-day voyage."
+        },
+        {
+          id: 41,
+          q: "In which state is India's first AI-powered bird sanctuary being developed?",
+          options: ["Gujarat", "Maharashtra", "Kerala", "Rajasthan"],
+          answer: "Maharashtra",
+          explanation: "India's first AI-powered bird sanctuary is being developed at the Thane Creek Flamingo Sanctuary near Mumbai in Maharashtra using automated image and sound recognition technology."
+        },
+        {
+          id: 42,
+          q: "Unjha Cumin and Unjha Fennel, which received Geographical Indication (GI) tags in 2026, belong to which state?",
+          options: ["Rajasthan", "Gujarat", "Madhya Pradesh", "Maharashtra"],
+          answer: "Gujarat",
+          explanation: "Unjha Cumin and Unjha Fennel from Mehsana district in Gujarat received GI tags in July 2026, taking Gujarat's total GI-tagged products to 31."
+        },
+        {
+          id: 43,
+          q: "Under which initiative was the NIDAR 2.0 drone challenge launched by MeitY and the Drone Federation India?",
+          options: ["SwaYaan", "Digital India RISC-V", "Namo Drone Didi", "Atal Innovation Mission"],
+          answer: "SwaYaan",
+          explanation: "MeitY and Drone Federation India launched the National Innovation Challenge for Drone Application and Research (NIDAR 2.0) under the SwaYaan capacity-building initiative in July 2026."
+        },
+        {
+          id: 44,
+          q: "Which Santali-language film became the first to win a National Film Award at the 72nd National Film Awards in 2026?",
+          options: ["Angen", "Sagen", "Hul", "Baha"],
+          answer: "Angen",
+          explanation: "Directed by Ravi Raj Murmu, the Santali short film 'Angen' became the first Santali-language film to win a National Film Award, winning Best Debut Film of a Director (Non-Feature) at the 72nd National Film Awards."
+        },
+        {
+          id: 45,
+          q: "Which city was ranked as India's happiest city (and 6th globally) in Time Out's World's Happiest Cities 2026 survey?",
+          options: ["Jaipur", "Udaipur", "Bengaluru", "Chandigarh"],
+          answer: "Jaipur",
+          explanation: "Jaipur was ranked 6th globally in Time Out's World's Happiest Cities 2026 survey, making it India's highest-ranked city and the only Indian city in the global top 10."
+        },
+        {
+          id: 46,
+          q: "What has the International Booker Prize been renamed as following a 10-year funding partnership announced in July 2026?",
+          options: ["The Man International Booker Prize", "The Bukhman International Booker Prize", "The Crankstart International Booker Prize", "The Bloomsbury International Booker Prize"],
+          answer: "The Bukhman International Booker Prize",
+          explanation: "In July 2026, the International Booker Prize was renamed the Bukhman International Booker Prize after Bukhman Philanthropies committed to funding the award for 10 years, doubling the winning prize fund to £100,000."
+        },
+        {
+          id: 47,
+          q: "Which country became the first international buyer of India's indigenous Astra Mk-1 air-to-air missile?",
+          options: ["Indonesia", "Philippines", "Vietnam", "Armenia"],
+          answer: "Indonesia",
+          explanation: "Indonesia became the first foreign buyer of India's indigenous Astra Mk-1 Beyond Visual Range (BVR) air-to-air missile (developed by DRDO and manufactured by BDL) during PM Narendra Modi's state visit to Jakarta in July 2026."
+        },
+        {
+          id: 48,
+          q: "In which state are India's first air-filled rubber dams using South Korean technology being built?",
+          options: ["Gujarat", "Andhra Pradesh", "Maharashtra", "Tamil Nadu"],
+          answer: "Gujarat",
+          explanation: "Gujarat is constructing India's first two air-filled rubber dams using South Korean rubber bladder technology across the Heran River (Chhota Udepur) and Ambika River (Tapi) at a cost of over ₹162 crore."
+        },
+        {
+          id: 49,
+          q: "Prime Minister Narendra Modi was conferred 'Bintang Adipurna', the highest civilian honour of which country, in July 2026?",
+          options: ["Malaysia", "Singapore", "Brunei", "Indonesia"],
+          answer: "Indonesia",
+          explanation: "On July 7, 2026, Indonesian President Prabowo Subianto conferred the 'Bintang Adipurna of the Republic of Indonesia'—Indonesia's highest civilian honour—on Prime Minister Narendra Modi in Jakarta."
+        },
+        {
+          id: 50,
+          q: "When is National Flag Day observed in India every year?",
+          options: ["15 August", "26 January", "14 July", "22 July"],
+          answer: "22 July",
+          explanation: "India observes National Flag Day on 22 July each year to commemorate the Constituent Assembly's adoption of the Indian National Flag on 22 July 1947."
+        },
+        {
+          id: 51,
+          q: "When is World Hepatitis Day celebrated every year?",
+          options: ["28 July", "18 July", "24 July", "1 August"],
+          answer: "28 July",
+          explanation: "World Hepatitis Day is observed globally on 28 July to mark the birthday of Nobel Prize-winning scientist Dr. Baruch Blumberg, who discovered the hepatitis B virus. The 2026 WHO theme was 'Hepatitis: Let's Break It Down'."
+        },
+        {
+          id: 52,
+          q: "When is Goods and Services Tax (GST) Day observed every year in India?",
+          options: ["1 July", "1 April", "15 July", "29 June"],
+          answer: "1 July",
+          explanation: "Goods and Services Tax (GST) Day is observed annually on 1 July to commemorate the rollout of India's unified indirect tax regime on 1 July 2017."
+        },
+        {
+          id: 53,
+          q: "On which date is Kargil Vijay Diwas celebrated every year?",
+          options: ["26 July", "16 December", "15 January", "23 July"],
+          answer: "26 July",
+          explanation: "Kargil Vijay Diwas is observed every year on 26 July to commemorate India's victory over Pakistan in the 1999 Kargil War (Operation Vijay) in Ladakh."
+        },
+        {
+          id: 54,
+          q: "On which date is National Doctors' Day celebrated in India?",
+          options: ["1 July", "7 April", "11 July", "12 May"],
+          answer: "1 July",
+          explanation: "National Doctors' Day is celebrated across India on 1 July to honour the birth and death anniversary of renowned physician and second Chief Minister of West Bengal Dr. Bidhan Chandra Roy."
+        },
+        {
+          id: 55,
+          q: "Which organisation launched the world's first commercial nuclear-powered satellite (BOHR) in July 2026?",
+          options: ["NASA", "ISRO", "Blue Origin", "SpaceX"],
+          answer: "SpaceX",
+          explanation: "On July 7, 2026, SpaceX launched the world's first commercial nuclear-powered satellite, BOHR (developed by City Labs), aboard its Falcon 9 Transporter-17 rideshare mission."
+        },
+        {
+          id: 56,
+          q: "Who has been honoured with the 35th Saraswati Samman 2025?",
+          options: ["Prabha Varma", "Sivasankari", "Bhadreshdas Swami", "Dr. Ramkumar Mukhopadhyay"],
+          answer: "Dr. Ramkumar Mukhopadhyay",
+          explanation: "Eminent Bengali writer Dr. Ramkumar Mukhopadhyay was selected for the 35th Saraswati Samman 2025 for his Bengali novel 'Hara Parbati Katha'. Instituted by the K. K. Birla Foundation, it carries a cash prize of ₹15 lakh."
+        },
+        {
+          id: 57,
+          q: "Which city hosted the 2nd Bharat Green Hydrogen Summit 2026?",
+          options: ["Mumbai", "Gandhinagar", "Bengaluru", "New Delhi"],
+          answer: "New Delhi",
+          explanation: "The 2nd edition of the Bharat Green Hydrogen Summit was held on July 23, 2026, at FICCI Federation House in New Delhi, organised by FICCI."
+        },
+        {
+          id: 58,
+          q: "Which centrally sponsored scheme was launched to modernize 1,000 government Industrial Training Institutes (ITIs) across India?",
+          options: ["PM Vishwakarma Scheme", "PM-SETU Scheme", "PM Kaushal Vikas Yojana 4.0", "PM SHRI Scheme"],
+          answer: "PM-SETU Scheme",
+          explanation: "PM-SETU (Pradhan Mantri Skilling and Employability Transformation through Upgraded ITIs) aims to modernize 1,000 government ITIs across India through a hub-and-spoke model with a total outlay of ₹60,000 crore."
+        },
+        {
+          id: 59,
+          q: "Who won India's first gold medal at the 2026 Commonwealth Games in Glasgow?",
+          options: ["Jeremy Lalrinnunga", "Bindyarani Devi", "Lovlina Borgohain", "Mirabai Chanu"],
+          answer: "Mirabai Chanu",
+          explanation: "Indian weightlifter Saikhom Mirabai Chanu won India's first gold medal at the Glasgow 2026 Commonwealth Games on July 26, 2026, in the women's 48 kg category with a total lift of 190 kg."
+        },
+        {
+          id: 60,
+          q: "What is the official mascot of the 2026 Commonwealth Games?",
+          options: ["Finnie", "Clyde", "Perry", "Borobi"],
+          answer: "Finnie",
+          explanation: "Finnie, a Scottish unicorn wearing a traffic cone as a horn and named after Glasgow's Finnieston Crane, is the official mascot of the 2026 Commonwealth Games held in Glasgow, Scotland."
+        },
+        {
+          id: 61,
+          q: "India's first indigenous expendable turbojet engine (350 kg thrust class) was developed by which organization?",
+          options: ["ISRO", "DRDO", "HAL", "BEL"],
+          answer: "DRDO",
+          explanation: "DRDO's Gas Turbine Research Establishment (GTRE) designed and developed India's first indigenous 350 kg thrust-class expendable turbojet engine for single-mission use, manufactured by Azad Engineering."
+        },
+        {
+          id: 62,
+          q: "Lokmanya Tilak Jayanti is observed annually on which date?",
+          options: ["18 July", "23 July", "26 July", "1 August"],
+          answer: "23 July",
+          explanation: "Lokmanya Bal Gangadhar Tilak Jayanti is observed every year on 23 July to mark his birth on 23 July 1856 in Ratnagiri, Maharashtra. The year 2026 marked his 170th birth anniversary."
+        },
+        {
+          id: 63,
+          q: "Who became the United Kingdom's first dedicated cabinet-level Minister for Artificial Intelligence?",
+          options: ["Kanishka Narayan", "Rishi Sunak", "Lisa Nandy", "Peter Kyle"],
+          answer: "Kanishka Narayan",
+          explanation: "Indian-origin Labour MP Kanishka Narayan (born in Muzaffarpur, Bihar) was promoted on 20 July 2026 to become the UK's first cabinet-attending Minister for Artificial Intelligence."
+        },
+        {
+          id: 64,
+          q: "The Semicon 2.0 scheme was approved by the Union Cabinet with a total budget outlay of how much?",
+          options: ["₹76,000 crore", "₹1,05,000 crore", "₹1,27,500 crore", "₹1,50,000 crore"],
+          answer: "₹1,27,500 crore",
+          explanation: "On 15 July 2026, the Union Cabinet approved Semicon 2.0 with a total budget outlay of ₹1,27,500 crore to accelerate India's semiconductor design, equipment, materials, and fabrication ecosystem."
+        },
+        {
+          id: 65,
+          q: "Which state announced India's first government-backed Artificial Intelligence (AI) University?",
+          options: ["Telangana", "Tamil Nadu", "Karnataka", "Maharashtra"],
+          answer: "Karnataka",
+          explanation: "Karnataka announced India's first government-backed AI University, with the state Cabinet clearing the Karnataka Artificial Intelligence University Bill, 2026."
+        },
+        {
+          id: 66,
+          q: "INS Mahendragiri was commissioned into the Indian Navy at which place?",
+          options: ["Visakhapatnam, Andhra Pradesh", "Mumbai, Maharashtra", "Kochi, Kerala", "Karwar, Karnataka"],
+          answer: "Visakhapatnam, Andhra Pradesh",
+          explanation: "INS Mahendragiri, a Nilgiri-class stealth guided-missile frigate built by Mazagon Dock Shipbuilders Limited under Project 17A, was commissioned into the Indian Navy at Visakhapatnam on 11 July 2026."
+        },
+        {
+          id: 67,
+          q: "Which ministry released the All India Survey on Higher Education (AISHE) Report 2023-24?",
+          options: ["Ministry of Skill Development and Entrepreneurship", "Ministry of Education", "Ministry of Statistics and Programme Implementation", "Ministry of Science and Technology"],
+          answer: "Ministry of Education",
+          explanation: "The Department of Higher Education under the Ministry of Education released the AISHE 2023-24 report in July 2026, showing total higher education enrolment reaching 4.5 crore students."
+        },
+        {
+          id: 68,
+          q: "What is the full form of SOLVE, whose solid motor was recently ground-tested by ISRO?",
+          options: ["Sub-Orbital Launch Vehicle for Experiments", "Small Orbital Launch Vehicle for Exploration", "Solar Orbital Launch Vehicle for Endurance", "Solid-stage Orbital Launch Vehicle Engine"],
+          answer: "Sub-Orbital Launch Vehicle for Experiments",
+          explanation: "SOLVE stands for Sub-Orbital Launch Vehicle for Experiments, a solid-motor test platform developed by ISRO for Integrated Parachute Tests of the Gaganyaan Crew Module, ground-tested at Sriharikota on 3 July 2026."
+        },
+        {
+          id: 69,
+          q: "Which country chaired the 9th session of UNCTAD's Intergovernmental Group of Experts on Consumer Protection Law and Policy in 2026?",
+          options: ["India", "Switzerland", "Brazil", "Germany"],
+          answer: "India",
+          explanation: "India chaired the 9th session of UNCTAD's Intergovernmental Group of Experts on Consumer Protection Law and Policy held in Geneva, Switzerland in July 2026, with Consumer Affairs Secretary Nidhi Khare presiding."
+        },
+        {
+          id: 70,
+          q: "Kinnauri Apple, which recently received a Geographical Indication (GI) tag, belongs to which state?",
+          options: ["Uttarakhand", "Himachal Pradesh", "Jammu and Kashmir", "Arunachal Pradesh"],
+          answer: "Himachal Pradesh",
+          explanation: "Kinnauri Apple was among eight traditional products from Himachal Pradesh registered with GI tags in July 2026, alongside Spiti Seabuckthorn, Kinnauri Topi, and Chamba Metal Art."
+        },
+        {
+          id: 71,
+          q: "Who assumed charge as the 51st Vice Chief of the Air Staff (VCAS) in July 2026?",
+          options: ["Air Marshal Nagesh Kapoor", "Air Marshal Tejinder Singh", "Air Marshal Ashutosh Dixit", "Air Marshal Amar Preet Singh"],
+          answer: "Air Marshal Ashutosh Dixit",
+          explanation: "Air Marshal Ashutosh Dixit assumed charge as the 51st Vice Chief of the Air Staff on 1 July 2026 (before subsequently assuming office as the 29th Chief of the Air Staff later in 2026)."
+        },
+        {
+          id: 72,
+          q: "Who assumed charge as the 50th Vice Chief of the Army Staff (VCOAS)?",
+          options: ["Lieutenant General Rajesh Pushkar", "Lieutenant General Sandeep Jain", "Lieutenant General Upendra Dwivedi", "Lieutenant General N. S. Raja Subramani"],
+          answer: "Lieutenant General Sandeep Jain",
+          explanation: "Lieutenant General Sandeep Jain assumed charge as the 50th Vice Chief of the Army Staff on 1 July 2026, succeeding Dhiraj Seth."
+        },
+        {
+          id: 73,
+          q: "Who assumed charge as the 31st Chief of the Army Staff (COAS)?",
+          options: ["General Dhiraj Seth", "General Upendra Dwivedi", "General Manoj Pande", "General Sandeep Jain"],
+          answer: "General Dhiraj Seth",
+          explanation: "General Dhiraj Seth assumed charge as the 31st Chief of the Army Staff of the Indian Army effective 30 June 2026, succeeding General Upendra Dwivedi."
+        },
+        {
+          id: 74,
+          q: "According to the National Statistical Office's (NSO) Periodic Labour Force Survey (PLFS) 2025, India's overall unemployment rate declined to what level in 2025?",
+          options: ["3.8%", "3.5%", "3.3%", "3.1%"],
+          answer: "3.1%",
+          explanation: "According to the NSO's PLFS Annual Report 2025, India's overall unemployment rate in usual status (ps+ss) for persons aged 15 years and above stood at 3.1% in 2025."
+        },
+        {
+          id: 75,
+          q: "India's first and deepest geothermal wells were commissioned in which location?",
+          options: ["Manikaran, Himachal Pradesh", "Tattapani, Chhattisgarh", "Puga Valley, Ladakh", "Tapovan, Uttarakhand"],
+          answer: "Puga Valley, Ladakh",
+          explanation: "In July 2026, the ONGC Energy Centre commissioned India's first two 1,000-metre-deep geothermal wells in Puga Valley, eastern Ladakh, paving the way for the country's first 1 MW demonstration geothermal power project."
+        },
+        {
+          id: 76,
+          q: "Awiqli (insulin icodec), the world's first once-weekly basal insulin, was introduced in which country in July 2026?",
+          options: ["India", "Japan", "Brazil", "Australia"],
+          answer: "India",
+          explanation: "Danish pharmaceutical company Novo Nordisk launched Awiqli (insulin icodec), the world's first once-weekly basal insulin for adults with diabetes, in India in July 2026."
+        },
+        {
+          id: 77,
+          q: "India's first Made-in-India export-import (EXIM) shipping container was unveiled in which state?",
+          options: ["Uttar Pradesh", "Gujarat", "Maharashtra", "Tamil Nadu"],
+          answer: "Uttar Pradesh",
+          explanation: "On 3 July 2026, Union Minister Sarbananda Sonowal unveiled India's first domestically manufactured EXIM shipping container for Maersk at the Inland Container Depot in Dadri, Uttar Pradesh."
+        },
+        {
+          id: 78,
+          q: "Rashtrapati Bhavan auctions selected gifts presented to the President and former Presidents of India through which online portal?",
+          options: ["E-Sankalan", "E-Upahaar", "E-Bhet", "E-Kosh"],
+          answer: "E-Upahaar",
+          explanation: "Rashtrapati Bhavan uses the E-Upahaar online portal to auction curated gifts received by the President and former Presidents; its third edition was launched in July 2026."
+        },
+        {
+          id: 79,
+          q: "Baaz Battalions, dedicated military drone units, are being raised by which force?",
+          options: ["Indian Army", "Indian Air Force", "Border Security Force", "Indian Navy"],
+          answer: "Indian Army",
+          explanation: "The Indian Army is raising dedicated drone units called Baaz Battalions for aerial surveillance and drone operations, with the Vajra Corps operationalizing the first unit in Punjab."
+        },
+        {
+          id: 80,
+          q: "What is India's rank in the 2023 Market Distortions Performance Index (MDPI) released by the Competere Foundation?",
+          options: ["48th", "57th", "64th", "82nd"],
+          answer: "57th",
+          explanation: "In the Competere Foundation's July 2026 report 'India's Next Growth Frontier', India ranked 57th in the 2023 Market Distortions Performance Index, rising 25 places from 82nd in 2010."
+        },
+        {
+          id: 81,
+          q: "DWEEPTI Yojana has been launched by which state government?",
+          options: ["Madhya Pradesh", "Odisha", "Jharkhand", "Chhattisgarh"],
+          answer: "Chhattisgarh",
+          explanation: "Chhattisgarh launched the DWEEPTI Yojana (Decentralised Women Empowerment on Energy and Policy for Transformative Inclusion) to train women Self-Help Group members as 'Solar Didis'."
+        },
+        {
+          id: 82,
+          q: "Which bank was named the 'World's Best Corporate Bank' by Global Finance in 2026?",
+          options: ["DBS Bank", "HSBC", "JPMorgan Chase", "Standard Chartered"],
+          answer: "DBS Bank",
+          explanation: "Singapore-headquartered DBS Bank was named World's Best Corporate Bank at Global Finance's 2026 Global Bank Awards, becoming the first Southeast Asian bank to win the title."
+        },
+        {
+          id: 83,
+          q: "India's first direct commercial container cargo train to Nepal operated from which Indian port?",
+          options: ["Haldia Port", "Paradip Port", "Visakhapatnam Port", "Kolkata Port"],
+          answer: "Kolkata Port",
+          explanation: "Under the revised India-Nepal Rail Transit Protocol, a 40-wagon commercial freight train ran directly from Kolkata Port to Biratnagar in Nepal without border transshipment."
+        },
+        {
+          id: 84,
+          q: "How much has the Central Government allocated for rural employment under the VB-G RAM G Act, 2025 for FY 2026-27?",
+          options: ["₹86,000 crore", "₹90,450 crore", "₹95,692 crore", "₹1,02,500 crore"],
+          answer: "₹95,692 crore",
+          explanation: "The Government of India allocated ₹95,692 crore for FY 2026-27 under the Viksit Bharat - Guarantee for Rozgar and Aajeevika Mission (Gramin) (VB-G RAM G) Act, 2025, which replaced MGNREGA."
+        },
+        {
+          id: 85,
+          q: "Under the Delhi Lakshmi Yojana, how much monthly financial assistance is provided to eligible women?",
+          options: ["₹1,500", "₹2,000", "₹2,500", "₹3,000"],
+          answer: "₹2,500",
+          explanation: "The Delhi Lakshmi Yojana provides monthly financial assistance of ₹2,500 to eligible eldest female members (aged 21-60) of qualifying families in Delhi."
+        },
+        {
+          id: 86,
+          q: "Esha Singh won which medal at the ISSF World Cup 2026 in Hangzhou, China?",
+          options: ["Gold", "Silver", "Bronze", "None of these"],
+          answer: "Gold",
+          explanation: "Indian shooter Esha Singh won the gold medal in the Women's 25m Pistol event at the ISSF World Cup in Hangzhou, China on 27 July 2026 with 40 hits, while Manu Bhaker won bronze."
+        },
+        {
+          id: 87,
+          q: "Who was appointed to lead the High-Powered Task Force on Examination Reforms constituted in July 2026?",
+          options: ["K. Radhakrishnan", "K. Kasturirangan", "Nandan Nilekani", "N. R. Narayana Murthy"],
+          answer: "Nandan Nilekani",
+          explanation: "On 26 July 2026, Prime Minister Narendra Modi announced the constitution of a High-Powered Task Force on Examination Reforms under the leadership of Infosys co-founder Nandan Nilekani."
+        },
+        {
+          id: 88,
+          q: "The 48th session of the UNESCO World Heritage Committee was held in which city?",
+          options: ["Paris, France", "New Delhi, India", "Busan, South Korea", "Riyadh, Saudi Arabia"],
+          answer: "Busan, South Korea",
+          explanation: "UNESCO's World Heritage Committee held its 48th session in Busan, Republic of Korea, from 19 to 29 July 2026."
+        },
+        {
+          id: 89,
+          q: "The International Type-1 Diabetes Summit 2026 was held in which city?",
+          options: ["New Delhi", "Bengaluru", "Jaipur", "Jodhpur"],
+          answer: "Jodhpur",
+          explanation: "The International Type-1 Diabetes Summit 2026 was held in Jodhpur, Rajasthan, from 30 July to 1 August 2026, organized by The Friends of Mewar in collaboration with Breakthrough T1D."
+        },
+        {
+          id: 90,
+          q: "Who became the youngest player to score a half-century (50) in T20 International cricket?",
+          options: ["Yashasvi Jaiswal", "Vaibhav Sooryavanshi", "Ayush Mhatre", "Abhishek Sharma"],
+          answer: "Vaibhav Sooryavanshi",
+          explanation: "Vaibhav Sooryavanshi became the youngest player ever to score a fifty in international cricket when he hit a 19-ball half-century against Zimbabwe in a T20I on 23 July 2026 at age 15."
+        },
+        {
+          id: 91,
+          q: "Where was the first flight test of DRDO's 'Kusha' missile conducted?",
+          options: ["Pokhran Field Firing Range, Rajasthan", "Sriharikota, Andhra Pradesh", "Dr. APJ Abdul Kalam Island, Odisha", "Chandipur Integrated Test Range, Odisha"],
+          answer: "Dr. APJ Abdul Kalam Island, Odisha",
+          explanation: "On 23 July 2026, DRDO successfully conducted the maiden flight-test of the indigenous 'Kusha' Long-Range Surface-to-Air Missile (LR-SAM) from Dr. APJ Abdul Kalam Island off the coast of Odisha."
+        },
+        {
+          id: 92,
+          q: "Who unveiled the bust of Mahatma Gandhi in Skopje, North Macedonia in July 2026?",
+          options: ["President Droupadi Murmu", "Prime Minister Narendra Modi", "External Affairs Minister S. Jaishankar", "Vice President Jagdeep Dhankhar"],
+          answer: "President Droupadi Murmu",
+          explanation: "President Droupadi Murmu, alongside North Macedonian President Gordana Siljanovska-Davkova, unveiled a bust of Mahatma Gandhi at the Museum of the City of Skopje, North Macedonia on 22 July 2026."
+        },
+        {
+          id: 93,
+          q: "What is India's global rank in railway electrification (percentage of broad-gauge network electrified)?",
+          options: ["1st", "2nd", "3rd", "4th"],
+          answer: "2nd",
+          explanation: "With 99.6% of its broad-gauge network electrified as of July 2026, India ranks 2nd globally in railway electrification, behind only Switzerland (100%)."
+        },
+        {
+          id: 94,
+          q: "Who became the first Indian batter to score an ODI century at Lord's Cricket Ground, London?",
+          options: ["Virat Kohli", "Shubman Gill", "Rohit Sharma", "KL Rahul"],
+          answer: "Rohit Sharma",
+          explanation: "Rohit Sharma became the first Indian batter to score an ODI century at Lord's on 19 July 2026 against England, also becoming the oldest Indian to score an international century."
+        },
+        {
+          id: 95,
+          q: "Which village became Tamil Nadu's first fully operational climate-resilient village?",
+          options: ["Killai", "Dhanushkodi", "Poompuhar", "Vedaranyam"],
+          answer: "Killai",
+          explanation: "Killai, a coastal village in Cuddalore district near the Pichavaram mangroves, became Tamil Nadu's first fully operational climate-resilient village in July 2026."
+        },
+        {
+          id: 96,
+          q: "Mini Nandini Krishak Samriddhi Yojana has been launched by which state government?",
+          options: ["Rajasthan", "Haryana", "Uttar Pradesh", "Bihar"],
+          answer: "Uttar Pradesh",
+          explanation: "Launched by the Uttar Pradesh Government under the Nand Baba Dudh Mission, the Mini Nandini Krishak Samriddhi Yojana offers a 50% subsidy on 10-cow units of indigenous cattle breeds like Sahiwal and Gir."
+        },
+        {
+          id: 97,
+          q: "Which state/UT government approved the implementation of the PARIVARTAN Scheme in July 2026 to replace old commercial vehicles with BS-VI and electric vehicles?",
+          options: ["Maharashtra", "Haryana", "Uttar Pradesh", "Delhi"],
+          answer: "Delhi",
+          explanation: "In July 2026, the Delhi Cabinet approved the implementation of the Centre's PARIVARTAN scheme to replace old BS-IV and older commercial trucks and buses with BS-VI or electric vehicles."
+        },
+        {
+          id: 98,
+          q: "India's first immersive language museum, 'Shabdalok', is located in which city?",
+          options: ["New Delhi", "Kolkata", "Varanasi", "Mysuru"],
+          answer: "Kolkata",
+          explanation: "Shabdalok (Museum of Word), established by the Ministry of Culture celebrating India's 22 official languages through interactive galleries, was inaugurated at the National Library campus in Kolkata in July 2026."
+        },
+        {
+          id: 99,
+          q: "Who has been appointed as the new Chairperson of the National Commission for Minorities (NCM)?",
+          options: ["Iqbal Singh Lalpura", "Harjeet Singh Grewal", "S. Munawari Begum", "Manjit Singh GK"],
+          answer: "Harjeet Singh Grewal",
+          explanation: "Harjeet Singh Grewal was appointed Chairperson of the National Commission for Minorities (NCM) on July 21, 2026, alongside S. Munawari Begum as Vice-Chairperson."
+        },
+        {
+          id: 100,
+          q: "The 'VISHWAS 2026' initiative for the settlement of damages and penalty-related cases has been launched by which organization?",
+          options: ["Employees' Provident Fund Organisation (EPFO)", "Securities and Exchange Board of India (SEBI)", "Reserve Bank of India (RBI)", "Employees' State Insurance Corporation (ESIC)"],
+          answer: "Employees' Provident Fund Organisation (EPFO)",
+          explanation: "The Employees' Provident Fund Organisation (EPFO) launched VISHWAS 2026 to help employers settle pending damages and penalty cases for delayed provident fund deposits at reduced slab rates."
+        },
+        {
+          id: 101,
+          q: "Which state launched the 'Kaushal Setu' and 'Kaushal Sarathi' digital portals?",
+          options: ["Madhya Pradesh", "Rajasthan", "Maharashtra", "Uttar Pradesh"],
+          answer: "Uttar Pradesh",
+          explanation: "The Uttar Pradesh government launched the Kaushal Setu and Kaushal Sarathi portals in July 2026 under the Uttar Pradesh Skill Development Mission (UPSDM) to make training partner registration and course access transparent and paperless."
+        },
+        {
+          id: 102,
+          q: "Where was 'Operation Southern Readiness 2026' hosted?",
+          options: ["Kochi, Kerala", "Visakhapatnam, Andhra Pradesh", "Mumbai, Maharashtra", "Karwar, Karnataka"],
+          answer: "Kochi, Kerala",
+          explanation: "The Indian Navy hosted Operation Southern Readiness 26-2 at the Southern Naval Command in Kochi, Kerala, from July 20 to 23, 2026, in partnership with the Combined Maritime Forces (CMF)."
+        },
+        {
+          id: 103,
+          q: "Who has been appointed as the Secretary of the Ministry of Earth Sciences?",
+          options: ["Dr. M. Ravichandran", "Dr. Srinivasa Kumar Tummala", "Dr. Rajesh Gokhale", "Dr. Abhay Karandikar"],
+          answer: "Dr. Srinivasa Kumar Tummala",
+          explanation: "On July 16, 2026, oceanographer Dr. Srinivasa Kumar Tummala was appointed Secretary of the Ministry of Earth Sciences for a two-year tenure."
+        },
+        {
+          id: 104,
+          q: "In which Indian state is the Jagannath Rath Yatra primarily celebrated?",
+          options: ["West Bengal", "Andhra Pradesh", "Jharkhand", "Odisha"],
+          answer: "Odisha",
+          explanation: "The annual Jagannath Rath Yatra is primarily celebrated in Puri, Odisha, featuring the procession of Lord Jagannath, Lord Balabhadra, and Devi Subhadra from the Jagannath Temple to the Gundicha Temple."
+        },
+        {
+          id: 105,
+          q: "Who has been awarded the 60th Jnanpith Award for 2025?",
+          options: ["R. Vairamuthu", "Vinod Kumar Shukla", "Gulzar", "Perumal Murugan"],
+          answer: "R. Vairamuthu",
+          explanation: "Noted Tamil poet and lyricist R. Vairamuthu was conferred the 60th Jnanpith Award for 2025 in July 2026, becoming the third Tamil literary figure to receive India's highest literary honor (carrying a ₹11 lakh cash prize)."
+        },
+        {
+          id: 106,
+          q: "India's first monthly Index of Services Production (ISP) was introduced by which ministry?",
+          options: ["Ministry of Finance", "Ministry of Statistics and Programme Implementation (MoSPI)", "Ministry of Commerce and Industry", "Ministry of Corporate Affairs"],
+          answer: "Ministry of Statistics and Programme Implementation (MoSPI)",
+          explanation: "The Ministry of Statistics and Programme Implementation (MoSPI) initiated the monthly compilation of India's trial Index of Services Production (ISP) in July 2026 with 2024-25 as the base year."
+        },
+        {
+          id: 107,
+          q: "Which ministry released the second edition of the 'Digital Threat Report 2025-26'?",
+          options: ["Ministry of Electronics and Information Technology (MeitY)", "Ministry of Home Affairs", "Ministry of Finance", "Ministry of Communications"],
+          answer: "Ministry of Electronics and Information Technology (MeitY)",
+          explanation: "On July 13, 2026, MeitY, along with CERT-In, CSIRT-Fin, and SISA, released the second edition of the Digital Threat Report 2025-26 focusing on cyber threats and resilience in India's BFSI and digital payments sector."
+        },
+        {
+          id: 108,
+          q: "The Delhi Government renamed the 'Mahila Samriddhi Yojana' as which scheme?",
+          options: ["Delhi Shakti Yojana", "Mukhyamantri Mahila Samman Yojana", "Delhi Subhadra Yojana", "Delhi Lakshmi Yojana"],
+          answer: "Delhi Lakshmi Yojana",
+          explanation: "In July 2026, the Delhi Government led by Chief Minister Rekha Gupta officially renamed the Mahila Samriddhi Yojana as the Delhi Lakshmi Yojana, providing ₹2,500 per month to eligible women."
+        },
+        {
+          id: 109,
+          q: "The 'Amnesty Scheme 2026' for regularizing eligible provident fund trusts has been launched by which organization?",
+          options: ["Pension Fund Regulatory and Development Authority (PFRDA)", "Central Board of Direct Taxes (CBDT)", "Employees' Provident Fund Organisation (EPFO)", "Insurance Regulatory and Development Authority of India (IRDAI)"],
+          answer: "Employees' Provident Fund Organisation (EPFO)",
+          explanation: "EPFO's Amnesty Scheme 2026 is a six-month, one-time regularization window enabling employers operating eligible provident fund trusts without statutory exemption to regularize compliance."
+        },
+        {
+          id: 110,
+          q: "Which state decided to observe August 16 as 'Ayushman Divas' instead of 'Khela Hobe Divas'?",
+          options: ["Assam", "West Bengal", "Tripura", "Odisha"],
+          answer: "West Bengal",
+          explanation: "In July 2026, West Bengal Chief Minister Suvendu Adhikari announced that the state government will observe August 16 as 'Ayushman Divas' instead of 'Khela Hobe Divas'."
+        },
+        {
+          id: 111,
+          q: "Former Emir Sheikh Hamad bin Khalifa Al Thani, who passed away in July 2026, belonged to which country?",
+          options: ["Qatar", "Kuwait", "Bahrain", "Oman"],
+          answer: "Qatar",
+          explanation: "Sheikh Hamad bin Khalifa Al Thani, who served as the Emir of Qatar from 1995 until 2013, passed away on July 12, 2026, in Doha at the age of 74."
+        },
+        {
+          id: 112,
+          q: "India and New Zealand launched which long-term bilateral framework in July 2026?",
+          options: ["Indo-Pacific Trade Vision 2035", "Strategic Partnership: Roadmap to 2030", "Comprehensive Maritime Pact 2030", "Bilateral Innovation Charter 2030"],
+          answer: "Strategic Partnership: Roadmap to 2030",
+          explanation: "Launched in Auckland on July 11, 2026, the 'India-New Zealand Strategic Partnership: Roadmap to 2030' sets a goal of doubling bilateral trade to NZ$7 billion (₹35,000 crore) by 2030."
+        },
+        {
+          id: 113,
+          q: "What is the rank of the Indian Air Force in the WDMMA Global Air Powers Ranking 2026?",
+          options: ["2nd", "3rd", "4th", "5th"],
+          answer: "3rd",
+          explanation: "The Indian Air Force (IAF) secured 3rd position in the 2026 Global Air Powers Ranking published by the World Directory of Modern Military Aircraft (WDMMA), behind the United States and Russia and ahead of China."
+        },
+        {
+          id: 114,
+          q: "India inaugurated the 'Manas and Mahabharata' International Centre for Civilizational Studies in collaboration with which country?",
+          options: ["Kazakhstan", "Uzbekistan", "Tajikistan", "Kyrgyzstan"],
+          answer: "Kyrgyzstan",
+          explanation: "The International Centre for Civilizational Studies 'Manas and Mahabharata' was inaugurated in Kyrgyzstan in July 2026 by the Manas National Academy and CSIR, New Delhi."
+        },
+        {
+          id: 115,
+          q: "Which former Indian men's captain became the 12th Indian cricketer to be inducted into the ICC Hall of Fame in July 2026?",
+          options: ["Yuvraj Singh", "Sourav Ganguly", "Zaheer Khan", "Harbhajan Singh"],
+          answer: "Sourav Ganguly",
+          explanation: "Former India men's captain Sourav Ganguly was inducted into the ICC Cricket Hall of Fame on July 11, 2026, in Edinburgh alongside former India women's captain Anjum Chopra and England's Kevin Pietersen."
+        },
+        {
+          id: 116,
+          q: "The 'TribeX' digital learning initiative was launched by which ministry?",
+          options: ["Ministry of Culture", "Ministry of Education", "Ministry of Skill Development and Entrepreneurship", "Ministry of Tribal Affairs"],
+          answer: "Ministry of Tribal Affairs",
+          explanation: "Union Tribal Affairs Minister Jual Oram launched TribeX on July 7, 2026, in Bhubaneswar, Odisha, to preserve and promote tribal arts, culture, languages, and skill development."
+        },
+        {
+          id: 117,
+          q: "India signed 14 strategic agreements and MoUs with which country in July 2026?",
+          options: ["Vietnam", "Indonesia", "Malaysia", "Philippines"],
+          answer: "Indonesia",
+          explanation: "During PM Narendra Modi's State Visit to Jakarta from July 6 to 8, 2026, India and Indonesia exchanged 14 bilateral agreements and MoUs spanning outer space, defence, maritime security, and critical minerals."
+        },
+        {
+          id: 118,
+          q: "Kamarajar Port, which became India's second major port with an 18-metre operational draft capability, is located in which state?",
+          options: ["Andhra Pradesh", "Kerala", "Odisha", "Tamil Nadu"],
+          answer: "Tamil Nadu",
+          explanation: "Located at Ennore near Chennai in Tamil Nadu, Kamarajar Port achieved an 18-metre operational draft in July 2026 after completing the ₹440 crore Capital Dredging Phase VI project."
+        },
+        {
+          id: 119,
+          q: "Which state's Natural History Museum became India's 21st Designated Repository under the Biological Diversity Act, 2002?",
+          options: ["Meghalaya", "Sikkim", "Arunachal Pradesh", "Mizoram"],
+          answer: "Mizoram",
+          explanation: "In July 2026, the Ministry of Environment, Forest and Climate Change notified the Natural History Museum under Mizoram University as India's 21st Designated Repository under the Biological Diversity Act, 2002."
+        },
+        {
+          id: 120,
+          q: "Who has been appointed as the Director of the National Crime Records Bureau (NCRB)?",
+          options: ["Alok Ranjan", "Amit Garg", "Vivek Gogia", "Praveen Sood"],
+          answer: "Amit Garg",
+          explanation: "In July 2026, 1993-batch IPS officer Amit Garg was appointed Director of the National Crime Records Bureau (NCRB), which operates under the Ministry of Home Affairs."
+        },
+        {
+          id: 121,
+          q: "Sanjeev Jain has been appointed as India's next Ambassador to which country?",
+          options: ["South Korea", "North Korea", "Mongolia", "Vietnam"],
+          answer: "North Korea",
+          explanation: "On July 6, 2026, the Ministry of External Affairs appointed Sanjeev Jain as the next Ambassador of India to the Democratic People's Republic of Korea (North Korea)."
+        },
+        {
+          id: 122,
+          q: "'Sirsa Kinnow', which recently received a Geographical Indication (GI) tag, belongs to which state?",
+          options: ["Punjab", "Rajasthan", "Haryana", "Himachal Pradesh"],
+          answer: "Haryana",
+          explanation: "Sirsa Kinnow received a Geographical Indication (GI) tag from the GI Registry in Chennai, becoming the first fruit from Haryana to earn GI recognition."
+        },
+        {
+          id: 123,
+          q: "Which state government recently approved the implementation of the 'PM Cha Shramik Protsahan Yojana'?",
+          options: ["Assam", "West Bengal", "Himachal Pradesh", "Tamil Nadu"],
+          answer: "West Bengal",
+          explanation: "The West Bengal government approved the implementation of the centrally funded PM Cha Shramik Protsahan Yojana (PMCSPY) with an allocation of ₹313 crore to improve welfare for tea garden workers."
+        },
+        {
+          id: 124,
+          q: "Jalalabad town in Uttar Pradesh's Shahjahanpur district has been renamed as what?",
+          options: ["Vishwanathpuri", "Madhavnagar", "Ramnagar", "Parshurampuri"],
+          answer: "Parshurampuri",
+          explanation: "On July 6, 2026, the Uttar Pradesh Cabinet approved renaming Jalalabad in Shahjahanpur district—traditionally revered as the birthplace of Bhagwan Parshuram—to 'Parshurampuri'."
+        },
+        {
+          id: 125,
+          q: "'Mission Kayakalp' was launched by which state or union territory government to modernize government schools?",
+          options: ["Delhi", "Uttar Pradesh", "Haryana", "Chandigarh"],
+          answer: "Delhi",
+          explanation: "In July 2026, the Delhi Government launched Mission Kayakalp to upgrade infrastructure in government schools by modernizing laboratories, libraries, sanitation, and RO water facilities."
+        },
+        {
+          id: 126,
+          q: "Who became India's youngest international cricketer at the age of 15 years and 99 days?",
+          options: ["Ayush Mhatre", "Vaibhav Sooryavanshi", "Musheer Khan", "Angkrish Raghuvanshi"],
+          answer: "Vaibhav Sooryavanshi",
+          explanation: "Vaibhav Sooryavanshi became the youngest player to represent India in international cricket when he made his T20I debut against England on July 4, 2026, at the age of 15 years and 99 days."
+        },
+        {
+          id: 127,
+          q: "Which state received GI tags for Jalbhara Sandesh, Janai Manohara, and Balagarh traditional boats?",
+          options: ["Odisha", "Assam", "Bihar", "West Bengal"],
+          answer: "West Bengal",
+          explanation: "In July 2026, three heritage products from Hooghly district in West Bengal—Chandannagar's Jalbhara Sandesh, Janai's Manohara sweet, and Balagarh's traditional wooden dingi boats—were granted GI tags."
+        },
+        {
+          id: 128,
+          q: "Which state government implements the 'Rashtriya Parivarik Labh Yojana' (National Family Benefit Scheme) providing ₹30,000 one-time financial assistance to BPL families?",
+          options: ["Bihar", "Uttar Pradesh", "Madhya Pradesh", "Uttarakhand"],
+          answer: "Uttar Pradesh",
+          explanation: "Under the Uttar Pradesh government's Rashtriya Parivarik Labh Yojana, eligible BPL families receive a one-time lump-sum grant of ₹30,000 upon the death of the primary breadwinner aged 18 to 60."
+        },
+        {
+          id: 129,
+          q: "When is the International Day of Cooperatives observed every year?",
+          options: ["First Sunday of July", "First Saturday of July", "Second Saturday of July", "First Monday of July"],
+          answer: "First Saturday of July",
+          explanation: "The United Nations International Day of Cooperatives is observed annually on the first Saturday of July (July 4 in 2026) under the 2026 theme 'Cooperatives for a peaceful world!'."
+        },
+        {
+          id: 130,
+          q: "Which state launched the 'Operation Surakshit Cyberspace' campaign?",
+          options: ["Gujarat", "Maharashtra", "Telangana", "Karnataka"],
+          answer: "Gujarat",
+          explanation: "Gujarat Police launched 'Operation Surakshit Cyberspace' on July 1, 2026, as a 28-day statewide campaign to protect women and children from cyber threats."
+        },
+        {
+          id: 131,
+          q: "Who was honored with the 2026 US-India Strategic Partnership Forum (USISPF) Leadership Award?",
+          options: ["Mukesh Ambani", "N. Chandrasekaran", "Kumar Mangalam Birla", "Sunil Bharti Mittal"],
+          answer: "Sunil Bharti Mittal",
+          explanation: "Bharti Enterprises Founder and Chairman Sunil Bharti Mittal was honored with the 2026 USISPF Global Leadership Award in Washington, D.C., for transforming India's telecom sector and India-US economic ties."
+        },
+        {
+          id: 132,
+          q: "The National Payments Corporation of India (NPCI) partnered with which two global banking institutions to enable real-time foreign exchange settlement for international UPI payments?",
+          options: ["HSBC India and J.P. Morgan Payments", "Citibank and Standard Chartered", "Barclays and Deutsche Bank", "DBS Bank and Bank of America"],
+          answer: "HSBC India and J.P. Morgan Payments",
+          explanation: "In July 2026, NPCI partnered with HSBC India and J.P. Morgan Payments to provide real-time foreign exchange pricing and settlement for cross-border UPI transactions."
+        },
+        {
+          id: 133,
+          q: "Which public sector enterprise was recently granted Miniratna Category-I status by the Ministry of Steel?",
+          options: ["MOIL Limited", "MECON Limited", "KIOCL Limited", "MSTC Limited"],
+          answer: "MECON Limited",
+          explanation: "On July 1, 2026, the Ministry of Steel granted Miniratna Category-I status to Ranchi-headquartered MECON Limited after three consecutive profitable years and a net worth exceeding ₹535 crore."
+        },
+        {
+          id: 134,
+          q: "The Ministry of Tourism signed an MoU with which company to digitally promote India's tourism?",
+          options: ["Meta India", "Google India", "Microsoft India", "Amazon India"],
+          answer: "Google India",
+          explanation: "On June 30, 2026, the Ministry of Tourism signed an MoU with Google India Pvt. Ltd. in New Delhi to strengthen the digital promotion of Indian tourism destinations using AI and data analytics."
+        },
+        {
+          id: 135,
+          q: "When is the World Day Against Trafficking in Persons observed every year?",
+          options: ["30 July", "28 July", "26 July", "1 August"],
+          answer: "30 July",
+          explanation: "The United Nations World Day Against Trafficking in Persons is observed annually on July 30. The 2026 UNODC theme was 'Trapped behind the scam'."
+        }
+      ];
+
+      /* ==================== STATE ==================== */
+      let questions = [];
+      let currentIndex = 0;
+      let responses = {};     // id -> selected option string
+      let visited = {};       // id -> boolean
+      let marked = {};        // id -> boolean
+      let totalSeconds = RAW_QUESTIONS.length * SECONDS_PER_QUESTION;
+      let remainingSeconds = totalSeconds;
+      let timerInterval = null;
+      let isPaused = false;
+      let testSubmitted = false;
+      let activeReviewItems = [];
+      let activeFilter = "all";
+
+      /* ==================== DOM REFERENCES ==================== */
+      const introView = document.getElementById("intro-view");
+      const examView = document.getElementById("exam-view");
+      const resultView = document.getElementById("result-view");
+
+      const introTotalQ = document.getElementById("intro-total-q");
+      const introDuration = document.getElementById("intro-duration");
+      const introMaxMarks = document.getElementById("intro-max-marks");
+      const agreeCheckbox = document.getElementById("agree-checkbox");
+      const startTestBtn = document.getElementById("start-test-btn");
+      const historyContainer = document.getElementById("history-container");
+      const clearHistoryBtn = document.getElementById("clear-history-btn");
+
+      const timerDisplay = document.getElementById("timer-display");
+      const pauseBtn = document.getElementById("pause-btn");
+      const fullscreenBtn = document.getElementById("fullscreen-btn");
+      const headerSubmitBtn = document.getElementById("header-submit-btn");
+      const sidebarSubmitBtn = document.getElementById("sidebar-submit-btn");
+
+      const qNumberLabel = document.getElementById("q-number-label");
+      const qScrollBody = document.getElementById("q-scroll-body");
+      const qStem = document.getElementById("q-stem");
+      const optionsList = document.getElementById("options-list");
+
+      const prevBtn = document.getElementById("prev-btn");
+      const nextBtn = document.getElementById("next-btn");
+      const clearBtn = document.getElementById("clear-btn");
+      const markNextBtn = document.getElementById("mark-next-btn");
+
+      const paletteGrid = document.getElementById("palette-grid");
+      const cntAnswered = document.getElementById("cnt-answered");
+      const cntNotAnswered = document.getElementById("cnt-not-answered");
+      const cntNotVisited = document.getElementById("cnt-not-visited");
+      const cntMarked = document.getElementById("cnt-marked");
+      const cntAnsweredMarked = document.getElementById("cnt-answered-marked");
+
+      const pauseOverlay = document.getElementById("pause-overlay");
+      const pauseTimeLeft = document.getElementById("pause-time-left");
+      const resumeBtn = document.getElementById("resume-btn");
+
+      const submitModal = document.getElementById("submit-modal");
+      const cancelSubmitBtn = document.getElementById("cancel-submit-btn");
+      const confirmSubmitBtn = document.getElementById("confirm-submit-btn");
+      const modTotal = document.getElementById("mod-total");
+      const modAnswered = document.getElementById("mod-answered");
+      const modNotAnswered = document.getElementById("mod-not-answered");
+      const modMarked = document.getElementById("mod-marked");
+      const modAnsMarked = document.getElementById("mod-ans-marked");
+      const modNotVisited = document.getElementById("mod-not-visited");
+
+      const clearHistoryModal = document.getElementById("clear-history-modal");
+      const cancelClearHistBtn = document.getElementById("cancel-clear-hist-btn");
+      const confirmClearHistBtn = document.getElementById("confirm-clear-hist-btn");
+
+      const resultSubtitle = document.getElementById("result-subtitle");
+      const resScore = document.getElementById("res-score");
+      const resPercent = document.getElementById("res-percent");
+      const resCorrect = document.getElementById("res-correct");
+      const resPosMarks = document.getElementById("res-pos-marks");
+      const resIncorrect = document.getElementById("res-incorrect");
+      const resNegMarks = document.getElementById("res-neg-marks");
+      const resUnattempted = document.getElementById("res-unattempted");
+      const resAccuracy = document.getElementById("res-accuracy");
+      const resTime = document.getElementById("res-time");
+      const barCorrect = document.getElementById("bar-correct");
+      const barIncorrect = document.getElementById("bar-incorrect");
+      const barUnattempted = document.getElementById("bar-unattempted");
+      const retakeBtn = document.getElementById("retake-btn");
+      const backHomeBtn = document.getElementById("back-home-btn");
+
+      const tabAll = document.getElementById("tab-all");
+      const tabIncorrect = document.getElementById("tab-incorrect");
+      const tabUnattempted = document.getElementById("tab-unattempted");
+      const reviewList = document.getElementById("review-list");
+
+      /* ==================== HELPERS ==================== */
+      function shuffleArray(arr) {
+        const copy = arr.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const temp = copy[i];
+          copy[i] = copy[j];
+          copy[j] = temp;
+        }
+        return copy;
+      }
+
+      function formatTime(sec) {
+        const s = Math.max(0, Math.floor(sec));
+        const hrs = Math.floor(s / 3600);
+        const mins = Math.floor((s % 3600) / 60);
+        const rem = s % 60;
+        const pad = (n) => (n < 10 ? "0" + n : "" + n);
+        return pad(hrs) + ":" + pad(mins) + ":" + pad(rem);
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function loadHistory() {
+        try {
+          const raw = window.localStorage.getItem(STORAGE_KEY);
+          if (!raw) return [];
+          const parsed = JSON.parse(raw);
+          return Array.isArray(parsed) ? parsed : [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function saveHistory(list) {
+        try {
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+        } catch (e) {
+          // Storage unavailable in restricted browser context
+        }
+      }
+
+      function enterFullscreenSafe() {
+        try {
+          const el = document.documentElement;
+          if (el.requestFullscreen) {
+            const p = el.requestFullscreen();
+            if (p && typeof p.catch === "function") p.catch(() => {});
+          } else if (el.webkitRequestFullscreen) {
+            el.webkitRequestFullscreen();
+          }
+        } catch (e) {
+          // Fullscreen blocked by browser policy
+        }
+      }
+
+      function exitFullscreenSafe() {
+        try {
+          if (document.fullscreenElement && document.exitFullscreen) {
+            const p = document.exitFullscreen();
+            if (p && typeof p.catch === "function") p.catch(() => {});
+          } else if (document.webkitFullscreenElement && document.webkitExitFullscreen) {
+            document.webkitExitFullscreen();
+          }
+        } catch (e) {
+          // Ignore exit errors
+        }
+      }
+
+      function syncFullscreenButton() {
+        const isFs = Boolean(document.fullscreenElement || document.webkitFullscreenElement);
+        fullscreenBtn.textContent = isFs ? "Exit Fullscreen" : "Enter Fullscreen";
+      }
+
+      /* ==================== INITIALIZE QUESTIONS ==================== */
+      function prepareAttemptQuestions() {
+        // Keep questions in fixed order (1..135); randomize ONLY the 4 options per question
+        questions = RAW_QUESTIONS.map((item) => ({
+          id: item.id,
+          q: item.q,
+          options: shuffleArray(item.options),
+          answer: item.answer,
+          explanation: item.explanation
+        }));
+      }
+
+      /* ==================== INTRO HISTORY RENDER ==================== */
+      function renderHistory() {
+        const history = loadHistory();
+        if (history.length === 0) {
+          clearHistoryBtn.classList.add("hidden");
+          historyContainer.innerHTML = '<div class="empty-history">No saved attempts yet. Complete the mock test to record your score and analysis here.</div>';
+          return;
+        }
+        clearHistoryBtn.classList.remove("hidden");
+        let rows = "";
+        history.forEach((item, idx) => {
+          rows += `
+            <tr>
+              <td>#${history.length - idx}</td>
+              <td>${escapeHtml(item.dateLabel)}</td>
+              <td><strong>${item.score.toFixed(1)}</strong> / ${item.maxMarks}</td>
+              <td>${item.correct} / ${item.incorrect} / ${item.unattempted}</td>
+              <td>${item.accuracy.toFixed(1)}%</td>
+              <td>${formatTime(item.timeTakenSec)}</td>
+              <td><button type="button" class="btn-secondary view-attempt-btn" data-index="${idx}" style="padding:4px 10px;font-size:12px;">View Analysis</button></td>
+            </tr>
+          `;
+        });
+        historyContainer.innerHTML = `
+          <div class="history-table-wrap">
+            <table class="history-table">
+              <thead>
+                <tr>
+                  <th>Attempt</th>
+                  <th>Submitted On</th>
+                  <th>Score</th>
+                  <th>C / W / U</th>
+                  <th>Accuracy</th>
+                  <th>Time Taken</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody>${rows}</tbody>
+            </table>
+          </div>
+        `;
+      }
+
+      /* ==================== EXAM LIFECYCLE ==================== */
+      function startNewTest() {
+        prepareAttemptQuestions();
+        currentIndex = 0;
+        responses = {};
+        visited = {};
+        marked = {};
+        totalSeconds = questions.length * SECONDS_PER_QUESTION;
+        remainingSeconds = totalSeconds;
+        isPaused = false;
+        testSubmitted = false;
+
+        visited[questions[0].id] = true;
+
+        introView.classList.add("hidden");
+        resultView.classList.add("hidden");
+        pauseOverlay.classList.add("hidden");
+        submitModal.classList.add("hidden");
+        examView.classList.remove("hidden");
+
+        buildPalette();
+        renderQuestion();
+        updatePaletteStates();
+        updateTimerUI();
+        startTimer();
+        enterFullscreenSafe();
+        setTimeout(syncFullscreenButton, 200);
+      }
+
+      function startTimer() {
+        if (timerInterval) {
+          clearInterval(timerInterval);
+          timerInterval = null;
+        }
+        timerInterval = setInterval(() => {
+          if (isPaused || testSubmitted) return;
+          remainingSeconds -= 1;
+          updateTimerUI();
+          if (remainingSeconds <= 0) {
+            remainingSeconds = 0;
+            updateTimerUI();
+            finalizeSubmission(true);
+          }
+        }, 1000);
+      }
+
+      function updateTimerUI() {
+        timerDisplay.textContent = formatTime(remainingSeconds);
+        if (remainingSeconds <= 300) {
+          timerDisplay.classList.add("timer-warning");
+        } else {
+          timerDisplay.classList.remove("timer-warning");
+        }
+      }
+
+      /* ==================== QUESTION & PALETTE RENDERING ==================== */
+      function getQuestionStatus(qId) {
+        const isVis = Boolean(visited[qId]);
+        const hasAns = Object.prototype.hasOwnProperty.call(responses, qId);
+        const isMrk = Boolean(marked[qId]);
+        if (!isVis) return "not-visited";
+        if (hasAns && isMrk) return "answered-marked";
+        if (isMrk) return "marked";
+        if (hasAns) return "answered";
+        return "not-answered";
+      }
+
+      function computeStatusCounts() {
+        let answered = 0;
+        let notAnswered = 0;
+        let notVisited = 0;
+        let markedOnly = 0;
+        let ansMarked = 0;
+        for (let i = 0; i < questions.length; i++) {
+          const st = getQuestionStatus(questions[i].id);
+          if (st === "answered") answered++;
+          else if (st === "not-answered") notAnswered++;
+          else if (st === "not-visited") notVisited++;
+          else if (st === "marked") markedOnly++;
+          else if (st === "answered-marked") ansMarked++;
+        }
+        return { answered, notAnswered, notVisited, markedOnly, ansMarked };
+      }
+
+      function buildPalette() {
+        const frag = document.createDocumentFragment();
+        paletteGrid.innerHTML = "";
+        questions.forEach((qObj, idx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "p-btn st-not-visited";
+          btn.textContent = String(idx + 1);
+          btn.dataset.qindex = String(idx);
+          btn.setAttribute("aria-label", "Go to Question " + (idx + 1));
+          frag.appendChild(btn);
+        });
+        paletteGrid.appendChild(frag);
+      }
+
+      function updatePaletteStates() {
+        const buttons = paletteGrid.children;
+        for (let i = 0; i < questions.length; i++) {
+          const btn = buttons[i];
+          if (!btn) continue;
+          const st = getQuestionStatus(questions[i].id);
+          btn.className = "p-btn st-" + st + (i === currentIndex ? " current-q" : "");
+        }
+        const counts = computeStatusCounts();
+        cntAnswered.textContent = String(counts.answered);
+        cntNotAnswered.textContent = String(counts.notAnswered);
+        cntNotVisited.textContent = String(counts.notVisited);
+        cntMarked.textContent = String(counts.markedOnly);
+        cntAnsweredMarked.textContent = String(counts.ansMarked);
+      }
+
+      function renderQuestion() {
+        const qObj = questions[currentIndex];
+        visited[qObj.id] = true;
+
+        qNumberLabel.textContent = "Question No. " + (currentIndex + 1) + " of " + questions.length;
+        qStem.textContent = qObj.q;
+
+        const selectedVal = responses[qObj.id];
+        const letters = ["A", "B", "C", "D"];
+        optionsList.innerHTML = "";
+
+        qObj.options.forEach((optText, idx) => {
+          const label = document.createElement("label");
+          const isSelected = selectedVal === optText;
+          label.className = "option-row" + (isSelected ? " selected" : "");
+
+          const radio = document.createElement("input");
+          radio.type = "radio";
+          radio.name = "mcq-option";
+          radio.value = optText;
+          radio.checked = isSelected;
+
+          const letterSpan = document.createElement("span");
+          letterSpan.className = "option-letter";
+          letterSpan.textContent = letters[idx] + ".";
+
+          const textSpan = document.createElement("span");
+          textSpan.className = "option-text";
+          textSpan.textContent = optText;
+
+          radio.addEventListener("change", () => {
+            if (isPaused || testSubmitted) return;
+            responses[qObj.id] = optText;
+            // Highlight selected option without revealing correctness and without auto-jumping
+            const rows = optionsList.querySelectorAll(".option-row");
+            rows.forEach((row) => row.classList.remove("selected"));
+            label.classList.add("selected");
+            updatePaletteStates();
+          });
+
+          label.appendChild(radio);
+          label.appendChild(letterSpan);
+          label.appendChild(textSpan);
+          optionsList.appendChild(label);
+        });
+
+        prevBtn.disabled = currentIndex === 0;
+        nextBtn.textContent = currentIndex === questions.length - 1 ? "Save" : "Next";
+        qScrollBody.scrollTop = 0;
+
+        // Keep active button visible inside the scrollable question palette
+        const activePaletteBtn = paletteGrid.children[currentIndex];
+        if (activePaletteBtn && typeof activePaletteBtn.scrollIntoView === "function") {
+          activePaletteBtn.scrollIntoView({ block: "nearest" });
+        }
+      }
+
+      function goToQuestion(idx) {
+        if (idx < 0 || idx >= questions.length) return;
+        currentIndex = idx;
+        renderQuestion();
+        updatePaletteStates();
+      }
+
+      /* ==================== SUBMISSION & ANALYSIS ==================== */
+      function openSubmitModal() {
+        const counts = computeStatusCounts();
+        modTotal.textContent = String(questions.length);
+        modAnswered.textContent = String(counts.answered);
+        modNotAnswered.textContent = String(counts.notAnswered);
+        modMarked.textContent = String(counts.markedOnly);
+        modAnsMarked.textContent = String(counts.ansMarked);
+        modNotVisited.textContent = String(counts.notVisited);
+        submitModal.classList.remove("hidden");
+      }
+
+      function finalizeSubmission(autoSubmitted) {
+        if (testSubmitted) return;
+        testSubmitted = true;
+        if (timerInterval) {
+          clearInterval(timerInterval);
+          timerInterval = null;
+        }
+        submitModal.classList.add("hidden");
+        pauseOverlay.classList.add("hidden");
+        exitFullscreenSafe();
+
+        let correct = 0;
+        let incorrect = 0;
+        let unattempted = 0;
+        const reviewItems = [];
+
+        questions.forEach((qObj, idx) => {
+          const hasAns = Object.prototype.hasOwnProperty.call(responses, qObj.id);
+          if (!hasAns) {
+            unattempted++;
+            reviewItems.push({
+              qNum: idx + 1,
+              status: "unattempted",
+              q: qObj.q,
+              userAnswer: null,
+              correctAnswer: qObj.answer,
+              explanation: qObj.explanation
+            });
+          } else if (responses[qObj.id] === qObj.answer) {
+            correct++;
+          } else {
+            incorrect++;
+            reviewItems.push({
+              qNum: idx + 1,
+              status: "incorrect",
+              q: qObj.q,
+              userAnswer: responses[qObj.id],
+              correctAnswer: qObj.answer,
+              explanation: qObj.explanation
+            });
+          }
+        });
+
+        const maxMarks = questions.length * POSITIVE_MARK;
+        const score = (correct * POSITIVE_MARK) - (incorrect * NEGATIVE_MARK);
+        const attempted = correct + incorrect;
+        const accuracy = attempted > 0 ? (correct / attempted) * 100 : 0;
+        const timeTakenSec = totalSeconds - remainingSeconds;
+
+        const now = new Date();
+        const dateLabel = now.toLocaleString(undefined, {
+          year: "numeric",
+          month: "short",
+          day: "2-digit",
+          hour: "2-digit",
+          minute: "2-digit"
+        });
+
+        const record = {
+          dateLabel,
+          autoSubmitted: Boolean(autoSubmitted),
+          totalQuestions: questions.length,
+          maxMarks,
+          score,
+          correct,
+          incorrect,
+          unattempted,
+          accuracy,
+          timeTakenSec,
+          reviewItems
+        };
+
+        const history = loadHistory();
+        history.unshift(record);
+        if (history.length > 20) history.length = 20;
+        saveHistory(history);
+
+        showResultScreen(record);
+      }
+
+      function showResultScreen(record) {
+        introView.classList.add("hidden");
+        examView.classList.add("hidden");
+        resultView.classList.remove("hidden");
+
+        const totalQ = record.totalQuestions || RAW_QUESTIONS.length;
+        const pct = record.maxMarks > 0 ? (record.score / record.maxMarks) * 100 : 0;
+
+        resultSubtitle.textContent = record.autoSubmitted
+          ? "Submitted automatically on timer completion — " + record.dateLabel
+          : "Submitted on " + record.dateLabel;
+
+        resScore.textContent = record.score.toFixed(1) + " / " + record.maxMarks;
+        resPercent.textContent = pct.toFixed(1) + "%";
+        resCorrect.textContent = String(record.correct);
+        resPosMarks.textContent = "+" + (record.correct * POSITIVE_MARK).toFixed(1) + " marks";
+        resIncorrect.textContent = String(record.incorrect);
+        resNegMarks.textContent = "-" + (record.incorrect * NEGATIVE_MARK).toFixed(1) + " marks";
+        resUnattempted.textContent = String(record.unattempted);
+        resAccuracy.textContent = record.accuracy.toFixed(1) + "%";
+        resTime.textContent = "Time: " + formatTime(record.timeTakenSec);
+
+        const cPct = (record.correct / totalQ) * 100;
+        const iPct = (record.incorrect / totalQ) * 100;
+        const uPct = (record.unattempted / totalQ) * 100;
+        barCorrect.style.width = cPct + "%";
+        barIncorrect.style.width = iPct + "%";
+        barUnattempted.style.width = uPct + "%";
+
+        activeReviewItems = Array.isArray(record.reviewItems) ? record.reviewItems : [];
+        const incCount = activeReviewItems.filter((x) => x.status === "incorrect").length;
+        const unaCount = activeReviewItems.filter((x) => x.status === "unattempted").length;
+
+        tabAll.textContent = "All Incorrect & Unattempted (" + activeReviewItems.length + ")";
+        tabIncorrect.textContent = "Incorrect Only (" + incCount + ")";
+        tabUnattempted.textContent = "Unattempted Only (" + unaCount + ")";
+
+        activeFilter = "all";
+        updateFilterTabs();
+        renderReviewList();
+        window.scrollTo({ top: 0, behavior: "instant" });
+      }
+
+      function updateFilterTabs() {
+        [tabAll, tabIncorrect, tabUnattempted].forEach((tab) => {
+          tab.classList.toggle("active", tab.dataset.filter === activeFilter);
+        });
+      }
+
+      function renderReviewList() {
+        const filtered = activeReviewItems.filter((item) => {
+          if (activeFilter === "all") return true;
+          return item.status === activeFilter;
+        });
+
+        if (activeReviewItems.length === 0) {
+          reviewList.innerHTML = '<div class="empty-history">Excellent work — you answered every question correctly. There are no incorrect or unattempted questions to review.</div>';
+          return;
+        }
+
+        if (filtered.length === 0) {
+          reviewList.innerHTML = '<div class="empty-history">No questions in this category.</div>';
+          return;
+        }
+
+        let html = "";
+        filtered.forEach((item) => {
+          const isInc = item.status === "incorrect";
+          html += `
+            <article class="review-item ${isInc ? "rev-incorrect" : "rev-unattempted"}">
+              <div class="rev-top">
+                <span class="rev-qnum">Question No. ${item.qNum}</span>
+                <span class="rev-badge ${isInc ? "badge-incorrect" : "badge-unattempted"}">
+                  ${isInc ? "Incorrect (-0.5)" : "Unattempted (0)"}
+                </span>
+              </div>
+              <div class="rev-qtext">${escapeHtml(item.q)}</div>
+              <div class="rev-ans-grid">
+                ${isInc ? `<div class="rev-your-ans">Your Answer: ${escapeHtml(item.userAnswer)}</div>` : ""}
+                <div class="rev-correct-ans">Correct Answer: ${escapeHtml(item.correctAnswer)}</div>
+              </div>
+              <div class="rev-explanation"><strong>Solution:</strong> ${escapeHtml(item.explanation)}</div>
+            </article>
+          `;
+        });
+        reviewList.innerHTML = html;
+      }
+
+      /* ==================== EVENT LISTENERS ==================== */
+      agreeCheckbox.addEventListener("change", () => {
+        startTestBtn.disabled = !agreeCheckbox.checked;
+      });
+
+      startTestBtn.addEventListener("click", () => {
+        if (!agreeCheckbox.checked) return;
+        startNewTest();
+      });
+
+      prevBtn.addEventListener("click", () => {
+        if (currentIndex > 0) goToQuestion(currentIndex - 1);
+      });
+
+      nextBtn.addEventListener("click", () => {
+        // Save & Next (unmarks review flag when saving normally only if user prefers; standard TCS keeps or moves next)
+        const qId = questions[currentIndex].id;
+        if (Object.prototype.hasOwnProperty.call(responses, qId)) {
+          marked[qId] = false;
+        }
+        if (currentIndex < questions.length - 1) {
+          goToQuestion(currentIndex + 1);
+        } else {
+          updatePaletteStates();
+        }
+      });
+
+      clearBtn.addEventListener("click", () => {
+        const qId = questions[currentIndex].id;
+        delete responses[qId];
+        marked[qId] = false;
+        renderQuestion();
+        updatePaletteStates();
+      });
+
+      markNextBtn.addEventListener("click", () => {
+        const qId = questions[currentIndex].id;
+        marked[qId] = true;
+        if (currentIndex < questions.length - 1) {
+          goToQuestion(currentIndex + 1);
+        } else {
+          updatePaletteStates();
+        }
+      });
+
+      paletteGrid.addEventListener("click", (e) => {
+        const btn = e.target.closest(".p-btn");
+        if (!btn) return;
+        const idx = parseInt(btn.dataset.qindex, 10);
+        if (!Number.isNaN(idx)) goToQuestion(idx);
+      });
+
+      pauseBtn.addEventListener("click", () => {
+        if (testSubmitted) return;
+        isPaused = true;
+        pauseTimeLeft.textContent = "Remaining Time: " + formatTime(remainingSeconds);
+        pauseOverlay.classList.remove("hidden");
+      });
+
+      resumeBtn.addEventListener("click", () => {
+        isPaused = false;
+        pauseOverlay.classList.add("hidden");
+      });
+
+      fullscreenBtn.addEventListener("click", () => {
+        const isFs = Boolean(document.fullscreenElement || document.webkitFullscreenElement);
+        if (isFs) {
+          exitFullscreenSafe();
+        } else {
+          enterFullscreenSafe();
+        }
+        setTimeout(syncFullscreenButton, 150);
+      });
+
+      document.addEventListener("fullscreenchange", syncFullscreenButton);
+      document.addEventListener("webkitfullscreenchange", syncFullscreenButton);
+
+      headerSubmitBtn.addEventListener("click", openSubmitModal);
+      sidebarSubmitBtn.addEventListener("click", openSubmitModal);
+
+      cancelSubmitBtn.addEventListener("click", () => {
+        submitModal.classList.add("hidden");
+      });
+
+      confirmSubmitBtn.addEventListener("click", () => {
+        finalizeSubmission(false);
+      });
+
+      retakeBtn.addEventListener("click", () => {
+        startNewTest();
+      });
+
+      backHomeBtn.addEventListener("click", () => {
+        resultView.classList.add("hidden");
+        examView.classList.add("hidden");
+        introView.classList.remove("hidden");
+        renderHistory();
+      });
+
+      [tabAll, tabIncorrect, tabUnattempted].forEach((tab) => {
+        tab.addEventListener("click", () => {
+          activeFilter = tab.dataset.filter;
+          updateFilterTabs();
+          renderReviewList();
+        });
+      });
+
+      historyContainer.addEventListener("click", (e) => {
+        const btn = e.target.closest(".view-attempt-btn");
+        if (!btn) return;
+        const idx = parseInt(btn.dataset.index, 10);
+        const history = loadHistory();
+        if (!Number.isNaN(idx) && history[idx]) {
+          showResultScreen(history[idx]);
+        }
+      });
+
+      clearHistoryBtn.addEventListener("click", () => {
+        clearHistoryModal.classList.remove("hidden");
+      });
+
+      cancelClearHistBtn.addEventListener("click", () => {
+        clearHistoryModal.classList.add("hidden");
+      });
+
+      confirmClearHistBtn.addEventListener("click", () => {
+        saveHistory([]);
+        clearHistoryModal.classList.add("hidden");
+        renderHistory();
+      });
+
+      /* ==================== BOOTSTRAP ==================== */
+      introTotalQ.textContent = String(RAW_QUESTIONS.length);
+      introDuration.textContent = Math.round((RAW_QUESTIONS.length * SECONDS_PER_QUESTION) / 60) + " Min";
+      introMaxMarks.textContent = String(RAW_QUESTIONS.length * POSITIVE_MARK);
+      renderHistory();
+    })();
+  </script>
+</body>
+</html>
