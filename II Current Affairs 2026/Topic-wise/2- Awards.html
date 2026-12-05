@@ -1,0 +1,3006 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Awards &amp; Honours 2026 — 9-Test Mock Dashboard (85 Questions)</title>
+<style>
+  :root {
+    --navy: #1e4e79;
+    --navy-dark: #15395b;
+    --blue: #0b66c3;
+    --blue-hover: #09529c;
+    --bg: #f4f6f9;
+    --surface: #ffffff;
+    --border: #d1d9e2;
+    --text: #1f2937;
+    --muted: #5b6777;
+    --green: #1e8e3e;
+    --green-bg: #e6f4ea;
+    --red: #d93025;
+    --red-bg: #fce8e6;
+    --purple: #6f42c1;
+    --purple-bg: #f3ecff;
+    --amber: #b06000;
+    --amber-bg: #fef7e0;
+    --gray-btn: #e5e9ef;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html, body {
+    height: 100%;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.5;
+  }
+
+  button {
+    font-family: inherit;
+    cursor: pointer;
+  }
+
+  .hidden {
+    display: none !important;
+  }
+
+  /* ================= SHARED HEADER & CONTAINERS ================= */
+  #dashboard-screen,
+  #intro-screen,
+  #result-screen {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: var(--bg);
+  }
+
+  .top-banner {
+    background: var(--navy);
+    color: #ffffff;
+    padding: 14px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  }
+
+  .top-banner h1 {
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: 0.2px;
+  }
+
+  .top-banner .badge {
+    background: rgba(255, 255, 255, 0.16);
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 500;
+  }
+
+  .banner-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .main-container {
+    max-width: 1040px;
+    width: 100%;
+    margin: 22px auto;
+    padding: 0 16px 36px;
+    flex: 1;
+  }
+
+  .intro-container {
+    max-width: 960px;
+    width: 100%;
+    margin: 24px auto;
+    padding: 0 16px 32px;
+    flex: 1;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 20px 22px;
+    margin-bottom: 18px;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+  }
+
+  .card h2 {
+    font-size: 17px;
+    color: var(--navy-dark);
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .card-header-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 14px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .card-header-row h2 {
+    border: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .meta-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+
+  .meta-box {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 12px 14px;
+    text-align: center;
+  }
+
+  .meta-box .val {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--navy);
+  }
+
+  .meta-box .lbl {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  /* ================= DASHBOARD TEST GRID ================= */
+  .tests-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+  }
+
+  .test-card {
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 12px;
+    transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s;
+  }
+
+  .test-card:hover {
+    border-color: #93b8e0;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+  }
+
+  .test-card.completed {
+    border-top: 3px solid var(--green);
+  }
+
+  .test-card.not-started {
+    border-top: 3px solid var(--navy);
+  }
+
+  .tc-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .tc-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--navy-dark);
+  }
+
+  .tc-range {
+    background: #e6eef7;
+    color: var(--navy-dark);
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 12px;
+    white-space: nowrap;
+  }
+
+  .tc-meta {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    background: #f8fafc;
+    border: 1px solid #e5e9ef;
+    border-radius: 5px;
+    padding: 8px 6px;
+    text-align: center;
+  }
+
+  .tc-meta-item .m-val {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .tc-meta-item .m-lbl {
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  .tc-status {
+    font-size: 12.5px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    min-height: 22px;
+  }
+
+  .badge-status {
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-size: 11.5px;
+    font-weight: 600;
+  }
+
+  .badge-done {
+    background: var(--green-bg);
+    color: var(--green);
+  }
+
+  .badge-pending {
+    background: #eef1f5;
+    color: var(--muted);
+  }
+
+  .tc-best {
+    font-size: 12px;
+    color: var(--navy-dark);
+    font-weight: 600;
+  }
+
+  .tc-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 2px;
+  }
+
+  .tc-actions .btn {
+    flex: 1;
+    text-align: center;
+    padding: 8px 10px;
+    font-size: 13px;
+  }
+
+  .filter-select {
+    font-family: inherit;
+    font-size: 13px;
+    padding: 5px 10px;
+    border: 1px solid #b8c2cc;
+    border-radius: 4px;
+    background: #ffffff;
+    color: var(--text);
+  }
+
+  /* ================= INTRO SCREEN DETAILS ================= */
+  .instr-list {
+    padding-left: 20px;
+    font-size: 14px;
+    color: var(--text);
+  }
+
+  .instr-list li {
+    margin-bottom: 7px;
+  }
+
+  .legend-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 10px;
+    margin-top: 12px;
+  }
+
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    color: var(--text);
+  }
+
+  .sym {
+    width: 26px;
+    height: 26px;
+    border-radius: 4px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 600;
+    flex-shrink: 0;
+    position: relative;
+  }
+
+  .sym-not-visited {
+    background: #eef1f5;
+    border: 1px solid #b8c2cc;
+    color: #374151;
+  }
+
+  .sym-not-answered {
+    background: var(--red);
+    color: #ffffff;
+    border-radius: 4px 4px 12px 4px;
+  }
+
+  .sym-answered {
+    background: var(--green);
+    color: #ffffff;
+    border-radius: 12px 4px 4px 4px;
+  }
+
+  .sym-marked {
+    background: var(--purple);
+    color: #ffffff;
+    border-radius: 50%;
+  }
+
+  .sym-answered-marked {
+    background: var(--purple);
+    color: #ffffff;
+    border-radius: 50%;
+  }
+
+  .sym-answered-marked::after {
+    content: "";
+    position: absolute;
+    bottom: -1px;
+    right: -1px;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #22c55e;
+    border: 1.5px solid #ffffff;
+  }
+
+  .declaration-box {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 12px 14px;
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    margin: 16px 0;
+    font-size: 14px;
+    cursor: pointer;
+  }
+
+  .declaration-box input {
+    margin-top: 3px;
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+  }
+
+  .intro-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  /* ================= BUTTONS ================= */
+  .btn {
+    padding: 9px 16px;
+    border-radius: 4px;
+    font-size: 14px;
+    font-weight: 600;
+    border: 1px solid transparent;
+    transition: background 0.15s, border-color 0.15s, opacity 0.15s;
+  }
+
+  .btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .btn-primary {
+    background: var(--blue);
+    color: #ffffff;
+  }
+
+  .btn-primary:hover:not(:disabled) {
+    background: var(--blue-hover);
+  }
+
+  .btn-success {
+    background: var(--green);
+    color: #ffffff;
+  }
+
+  .btn-success:hover:not(:disabled) {
+    background: #177232;
+  }
+
+  .btn-secondary {
+    background: #ffffff;
+    color: var(--text);
+    border-color: #b8c2cc;
+  }
+
+  .btn-secondary:hover:not(:disabled) {
+    background: #f1f5f9;
+  }
+
+  .btn-purple {
+    background: var(--purple);
+    color: #ffffff;
+  }
+
+  .btn-purple:hover:not(:disabled) {
+    background: #5b34a3;
+  }
+
+  .btn-danger {
+    background: var(--red);
+    color: #ffffff;
+  }
+
+  .btn-danger:hover:not(:disabled) {
+    background: #b9231a;
+  }
+
+  .btn-header {
+    background: rgba(255, 255, 255, 0.14);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    padding: 6px 12px;
+    font-size: 13px;
+    font-weight: 500;
+    border-radius: 4px;
+  }
+
+  .btn-header:hover {
+    background: rgba(255, 255, 255, 0.24);
+  }
+
+  .btn-header-submit {
+    background: #1e8e3e;
+    color: #ffffff;
+    border: 1px solid #166f30;
+    padding: 6px 14px;
+    font-size: 13px;
+    font-weight: 600;
+    border-radius: 4px;
+  }
+
+  .btn-header-submit:hover {
+    background: #177232;
+  }
+
+  .btn-sm {
+    padding: 4px 10px;
+    font-size: 12px;
+    border-radius: 4px;
+  }
+
+  /* History Table */
+  .history-table-wrap {
+    overflow-x: auto;
+  }
+
+  .history-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+
+  .history-table th, .history-table td {
+    padding: 9px 10px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+    white-space: nowrap;
+  }
+
+  .history-table th {
+    background: #f8fafc;
+    color: var(--navy-dark);
+    font-weight: 600;
+  }
+
+  /* ================= EXAM SCREEN (TCS/EDUQUITY) ================= */
+  #exam-screen {
+    height: 100vh;
+    width: 100vw;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: var(--surface);
+  }
+
+  .exam-header {
+    background: var(--navy);
+    color: #ffffff;
+    height: 54px;
+    padding: 0 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-shrink: 0;
+  }
+
+  .exam-title-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+
+  .exam-title-group .title {
+    font-size: 15px;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .exam-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .timer-pill {
+    background: #ffffff;
+    color: var(--navy-dark);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    padding: 5px 12px;
+    border-radius: 4px;
+    font-size: 14px;
+    letter-spacing: 0.5px;
+    min-width: 96px;
+    text-align: center;
+  }
+
+  .timer-pill.warning {
+    background: #fef3c7;
+    color: #92400e;
+  }
+
+  .timer-pill.danger {
+    background: #fee2e2;
+    color: #b91c1c;
+  }
+
+  .exam-body {
+    flex: 1;
+    display: flex;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  /* Left Question Area */
+  .question-panel {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+    background: var(--surface);
+  }
+
+  .question-bar {
+    background: #f8fafc;
+    border-bottom: 1px solid var(--border);
+    padding: 10px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 14px;
+    flex-shrink: 0;
+  }
+
+  .question-bar .q-num {
+    font-weight: 700;
+    color: var(--navy-dark);
+  }
+
+  .question-bar .q-bank-ref {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--muted);
+    margin-left: 8px;
+  }
+
+  .question-bar .q-marks {
+    font-size: 12.5px;
+    color: var(--muted);
+    font-weight: 500;
+  }
+
+  .question-bar .q-marks .pos {
+    color: var(--green);
+    font-weight: 600;
+  }
+
+  .question-bar .q-marks .neg {
+    color: var(--red);
+    font-weight: 600;
+  }
+
+  .question-scroll {
+    flex: 1;
+    overflow-y: auto;
+    padding: 24px 28px;
+  }
+
+  .question-text {
+    font-size: 16.5px;
+    font-weight: 500;
+    color: #111827;
+    margin-bottom: 20px;
+    line-height: 1.6;
+  }
+
+  .options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    max-width: 760px;
+  }
+
+  .option-label {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px 16px;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    background: #ffffff;
+    cursor: pointer;
+    transition: background 0.12s, border-color 0.12s;
+    font-size: 15px;
+    color: #1f2937;
+  }
+
+  .option-label:hover {
+    background: #f4f8fd;
+    border-color: #93b8e0;
+  }
+
+  .option-label.selected {
+    background: #eaf3fc;
+    border-color: var(--blue);
+  }
+
+  .option-label input[type="radio"] {
+    margin-top: 3px;
+    width: 16px;
+    height: 16px;
+    accent-color: var(--blue);
+    flex-shrink: 0;
+  }
+
+  .opt-prefix {
+    font-weight: 600;
+    color: var(--navy);
+    min-width: 20px;
+  }
+
+  .exam-footer {
+    background: #f8fafc;
+    border-top: 1px solid var(--border);
+    padding: 11px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+
+  .footer-left, .footer-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  /* Right Palette Panel */
+  .palette-panel {
+    width: 268px;
+    border-left: 1px solid var(--border);
+    background: #f8fafc;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    flex-shrink: 0;
+  }
+
+  .palette-stats {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border);
+    background: #ffffff;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px 8px;
+    font-size: 11.5px;
+    color: #374151;
+    flex-shrink: 0;
+  }
+
+  .p-stat {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .p-stat .sym {
+    width: 20px;
+    height: 20px;
+    font-size: 10.5px;
+  }
+
+  .palette-title {
+    background: #e6eef7;
+    color: var(--navy-dark);
+    padding: 7px 12px;
+    font-size: 12.5px;
+    font-weight: 700;
+    border-bottom: 1px solid var(--border);
+    flex-shrink: 0;
+  }
+
+  .palette-grid-wrap {
+    flex: 1;
+    overflow-y: auto;
+    padding: 12px;
+  }
+
+  .palette-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+  }
+
+  .p-btn {
+    height: 36px;
+    border: 1px solid #b8c2cc;
+    background: #eef1f5;
+    color: #374151;
+    font-size: 13px;
+    font-weight: 600;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+
+  .p-btn:hover {
+    filter: brightness(0.95);
+  }
+
+  .p-btn.not-answered {
+    background: var(--red);
+    border-color: var(--red);
+    color: #ffffff;
+    border-radius: 4px 4px 12px 4px;
+  }
+
+  .p-btn.answered {
+    background: var(--green);
+    border-color: var(--green);
+    color: #ffffff;
+    border-radius: 12px 4px 4px 4px;
+  }
+
+  .p-btn.marked {
+    background: var(--purple);
+    border-color: var(--purple);
+    color: #ffffff;
+    border-radius: 50%;
+  }
+
+  .p-btn.answered-marked {
+    background: var(--purple);
+    border-color: var(--purple);
+    color: #ffffff;
+    border-radius: 50%;
+  }
+
+  .p-btn.answered-marked::after {
+    content: "";
+    position: absolute;
+    bottom: -1px;
+    right: -1px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #22c55e;
+    border: 1.5px solid #ffffff;
+  }
+
+  .p-btn.current {
+    outline: 2.5px solid var(--blue);
+    outline-offset: 1px;
+  }
+
+  /* ================= MODALS ================= */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    padding: 16px;
+  }
+
+  .modal-box {
+    background: #ffffff;
+    border-radius: 6px;
+    max-width: 480px;
+    width: 100%;
+    padding: 22px 24px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.22);
+    border: 1px solid var(--border);
+  }
+
+  .modal-box h3 {
+    font-size: 17px;
+    color: var(--navy-dark);
+    margin-bottom: 10px;
+  }
+
+  .modal-box p {
+    font-size: 14px;
+    color: var(--muted);
+    margin-bottom: 14px;
+  }
+
+  .summary-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 18px;
+    font-size: 13.5px;
+  }
+
+  .summary-table td {
+    padding: 7px 10px;
+    border: 1px solid var(--border);
+  }
+
+  .summary-table td:last-child {
+    font-weight: 700;
+    text-align: right;
+  }
+
+  .modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+  }
+
+  /* ================= RESULTS SCREEN ================= */
+  .result-container {
+    max-width: 980px;
+    width: 100%;
+    margin: 22px auto;
+    padding: 0 16px 40px;
+  }
+
+  .score-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+
+  .score-card {
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 14px 12px;
+    text-align: center;
+  }
+
+  .score-card .s-val {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--navy-dark);
+  }
+
+  .score-card .s-lbl {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 3px;
+  }
+
+  .score-card.c-green .s-val { color: var(--green); }
+  .score-card.c-red .s-val { color: var(--red); }
+  .score-card.c-amber .s-val { color: var(--amber); }
+
+  .filter-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .filter-tabs {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .filter-tab {
+    padding: 6px 12px;
+    border: 1px solid var(--border);
+    background: #ffffff;
+    border-radius: 4px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .filter-tab.active {
+    background: var(--navy);
+    color: #ffffff;
+    border-color: var(--navy);
+  }
+
+  .sol-card {
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--red);
+    border-radius: 6px;
+    padding: 16px 18px;
+    margin-bottom: 12px;
+  }
+
+  .sol-card.unattempted {
+    border-left-color: #d97706;
+  }
+
+  .sol-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+    font-size: 13px;
+  }
+
+  .sol-qno {
+    font-weight: 700;
+    color: var(--navy-dark);
+  }
+
+  .status-pill {
+    padding: 2px 9px;
+    border-radius: 12px;
+    font-size: 11.5px;
+    font-weight: 600;
+  }
+
+  .pill-wrong {
+    background: var(--red-bg);
+    color: var(--red);
+  }
+
+  .pill-skip {
+    background: var(--amber-bg);
+    color: var(--amber);
+  }
+
+  .sol-qtext {
+    font-size: 15px;
+    font-weight: 500;
+    margin-bottom: 10px;
+    color: #111827;
+  }
+
+  .sol-answers {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 13.5px;
+    margin-bottom: 8px;
+  }
+
+  .ans-row {
+    padding: 7px 10px;
+    border-radius: 4px;
+  }
+
+  .ans-wrong {
+    background: var(--red-bg);
+    color: #991b1b;
+  }
+
+  .ans-correct {
+    background: var(--green-bg);
+    color: #14532d;
+  }
+
+  .sol-exp {
+    font-size: 13px;
+    color: #374151;
+    background: #f8fafc;
+    border: 1px solid #e5e9ef;
+    padding: 8px 12px;
+    border-radius: 4px;
+  }
+
+  .perfect-box {
+    background: var(--green-bg);
+    border: 1px solid #a7f3d0;
+    color: #14532d;
+    padding: 20px;
+    border-radius: 6px;
+    text-align: center;
+    font-weight: 600;
+  }
+
+  /* ================= RESPONSIVE ================= */
+  @media (max-width: 900px) {
+    .tests-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 768px) {
+    .meta-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .tests-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .palette-panel {
+      display: none !important;
+    }
+
+    .exam-header {
+      height: auto;
+      padding: 8px 10px;
+      flex-wrap: wrap;
+    }
+
+    .exam-title-group .title {
+      font-size: 13.5px;
+    }
+
+    .timer-pill {
+      font-size: 13px;
+      min-width: 84px;
+      padding: 4px 8px;
+    }
+
+    .btn-header, .btn-header-submit {
+      padding: 5px 8px;
+      font-size: 12px;
+    }
+
+    .question-scroll {
+      padding: 16px 14px;
+    }
+
+    .question-text {
+      font-size: 15px;
+    }
+
+    .exam-footer {
+      padding: 8px 10px;
+    }
+
+    .exam-footer .btn {
+      padding: 7px 10px;
+      font-size: 12.5px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- ==================== 0. DASHBOARD SCREEN (ALL 9 TESTS) ==================== -->
+<section id="dashboard-screen">
+  <header class="top-banner">
+    <h1>Awards &amp; Honours 2026 — Mock Test Dashboard</h1>
+    <span class="badge">9 Distinct CBT Tests &bull; 85 MCQs Total</span>
+  </header>
+
+  <main class="main-container">
+    <div class="card">
+      <h2>Dashboard Overview</h2>
+      <div class="meta-grid" style="margin-bottom: 0;">
+        <div class="meta-box">
+          <div id="dash-completed" class="val">0 / 9</div>
+          <div class="lbl">Tests Attempted</div>
+        </div>
+        <div class="meta-box">
+          <div class="val">85</div>
+          <div class="lbl">Total Questions (8&times;10 + 5)</div>
+        </div>
+        <div class="meta-box">
+          <div class="val">+2 / -0.5</div>
+          <div class="lbl">Marking Scheme (36s / Q)</div>
+        </div>
+        <div class="meta-box">
+          <div id="dash-avg-acc" class="val">&mdash;</div>
+          <div class="lbl">Average Accuracy</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header-row">
+        <h2>Select a Mock Test (Tests 1 – 9)</h2>
+        <span style="font-size: 12.5px; color: var(--muted);">Each test features full CBT controls, strict timer, randomized options &amp; local history.</span>
+      </div>
+      <div id="tests-grid" class="tests-grid"></div>
+    </div>
+
+    <div id="dash-history-card" class="card hidden">
+      <div class="card-header-row">
+        <h2>Saved Test Attempts</h2>
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+          <select id="history-filter" class="filter-select" aria-label="Filter history by test">
+            <option value="all">All Tests</option>
+          </select>
+          <button id="clear-history-btn" class="btn btn-secondary btn-sm" type="button">Clear History</button>
+        </div>
+      </div>
+      <div class="history-table-wrap">
+        <table class="history-table">
+          <thead>
+            <tr>
+              <th>Test</th>
+              <th>Date &amp; Time</th>
+              <th>Score</th>
+              <th>Correct</th>
+              <th>Incorrect</th>
+              <th>Unattempted</th>
+              <th>Accuracy</th>
+              <th>Time Taken</th>
+              <th>Analysis</th>
+            </tr>
+          </thead>
+          <tbody id="dash-history-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+</section>
+
+<!-- ==================== 1. TEST INSTRUCTIONS SCREEN ==================== -->
+<section id="intro-screen" class="hidden">
+  <header class="top-banner">
+    <h1 id="intro-banner-title">Test 1 — Awards &amp; Honours 2026</h1>
+    <div class="banner-actions">
+      <span class="badge">SSC / Railway CBT Interface</span>
+      <button id="intro-back-btn" class="btn-header" type="button">&larr; Back to Dashboard</button>
+    </div>
+  </header>
+
+  <main class="intro-container">
+    <div class="card">
+      <h2>Exam Overview</h2>
+      <div class="meta-grid">
+        <div class="meta-box">
+          <div id="intro-q-count" class="val">10</div>
+          <div class="lbl">Total Questions</div>
+        </div>
+        <div class="meta-box">
+          <div id="intro-duration" class="val">6 Min</div>
+          <div class="lbl">Strict Timer (36s / Q)</div>
+        </div>
+        <div class="meta-box">
+          <div id="intro-max-marks" class="val">20</div>
+          <div class="lbl">Maximum Marks</div>
+        </div>
+        <div class="meta-box">
+          <div class="val">+2 / -0.5</div>
+          <div class="lbl">Marking Scheme</div>
+        </div>
+      </div>
+
+      <h2>General Instructions</h2>
+      <ol class="instr-list">
+        <li>This mock test (<strong id="intro-test-label">Test 1</strong>) contains <strong id="intro-instr-qcount">10 multiple-choice questions</strong> (Question Bank <strong id="intro-instr-range">Q1 – Q10</strong>) covering 2026 Awards &amp; Honours current affairs, with <strong>4 options</strong> per question.</li>
+        <li>Total duration is strictly <strong id="intro-instr-dur">6 minutes</strong> (36 seconds per question). The test will <strong>submit automatically</strong> once the countdown timer reaches 00:00.</li>
+        <li><strong>Marking Scheme:</strong> <strong>+2 marks</strong> for every correct answer, <strong>-0.5 marks</strong> negative marking for every incorrect answer, and <strong>0 marks</strong> for unattempted questions.</li>
+        <li>Options are randomized on every new attempt, while question numbering (<strong id="intro-instr-num">1 to 10</strong>) remains fixed.</li>
+        <li>Selecting an option does not reveal the answer or automatically move to the next question. Use <strong>Next</strong>, <strong>Previous</strong>, <strong>Clear</strong>, or <strong>Mark for Review &amp; Next</strong> to navigate.</li>
+        <li>The test enters <strong>Fullscreen mode</strong> automatically upon starting. You may exit fullscreen or pause the test anytime from the top bar.</li>
+        <li>Score analysis and solutions (exclusively for <strong>incorrect and unattempted</strong> questions) are shown only after submitting the test and are saved in your browser's local storage.</li>
+      </ol>
+
+      <div class="legend-grid">
+        <div class="legend-item"><span class="sym sym-not-visited">1</span> Not Visited</div>
+        <div class="legend-item"><span class="sym sym-not-answered">2</span> Not Answered</div>
+        <div class="legend-item"><span class="sym sym-answered">3</span> Answered</div>
+        <div class="legend-item"><span class="sym sym-marked">4</span> Marked for Review</div>
+        <div class="legend-item"><span class="sym sym-answered-marked">5</span> Answered &amp; Marked for Review</div>
+      </div>
+
+      <label class="declaration-box" for="agree-checkbox">
+        <input type="checkbox" id="agree-checkbox" />
+        <span id="intro-agree-text">I have read and understood all instructions. I am ready to begin Test 1.</span>
+      </label>
+
+      <div class="intro-actions">
+        <span style="font-size: 13px; color: var(--muted);">Tip: Use desktop view to access the right-side Question Number Palette.</span>
+        <button id="start-test-btn" class="btn btn-primary" type="button" disabled>Start Test</button>
+      </div>
+    </div>
+
+    <div id="intro-history-card" class="card hidden">
+      <div class="card-header-row">
+        <h2 id="intro-history-title">Previous Attempts for This Test</h2>
+      </div>
+      <div class="history-table-wrap">
+        <table class="history-table">
+          <thead>
+            <tr>
+              <th>Date &amp; Time</th>
+              <th>Score</th>
+              <th>Correct</th>
+              <th>Incorrect</th>
+              <th>Unattempted</th>
+              <th>Accuracy</th>
+              <th>Time Taken</th>
+              <th>Analysis</th>
+            </tr>
+          </thead>
+          <tbody id="intro-history-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+</section>
+
+<!-- ==================== 2. MAIN EXAM INTERFACE ==================== -->
+<section id="exam-screen" class="hidden">
+  <header class="exam-header">
+    <div class="exam-title-group">
+      <span id="exam-header-title" class="title">Test 1 — Awards &amp; Honours 2026</span>
+    </div>
+    <div class="exam-controls">
+      <div id="timer-display" class="timer-pill">06:00</div>
+      <button id="pause-btn" class="btn-header" type="button">Pause</button>
+      <button id="fullscreen-btn" class="btn-header" type="button">Exit Fullscreen</button>
+      <button id="submit-btn" class="btn-header-submit" type="button">Submit</button>
+    </div>
+  </header>
+
+  <div class="exam-body">
+    <!-- Main Question Area -->
+    <div class="question-panel">
+      <div class="question-bar">
+        <div>
+          <span id="q-counter" class="q-num">Question No. 1 of 10</span>
+          <span id="q-bank-ref" class="q-bank-ref">(Bank Q#1)</span>
+        </div>
+        <span class="q-marks">Marks: <span class="pos">+2.0</span> | <span class="neg">-0.5</span></span>
+      </div>
+
+      <div class="question-scroll">
+        <div id="question-text" class="question-text"></div>
+        <div id="options-container" class="options-list"></div>
+      </div>
+
+      <footer class="exam-footer">
+        <div class="footer-left">
+          <button id="prev-btn" class="btn btn-secondary" type="button">Previous</button>
+          <button id="clear-btn" class="btn btn-secondary" type="button">Clear</button>
+          <button id="mark-next-btn" class="btn btn-purple" type="button">Mark for Review &amp; Next</button>
+        </div>
+        <div class="footer-right">
+          <button id="next-btn" class="btn btn-primary" type="button">Next</button>
+        </div>
+      </footer>
+    </div>
+
+    <!-- Right-side Question Number Palette (Hidden on Mobile) -->
+    <aside class="palette-panel" aria-label="Question Palette">
+      <div class="palette-stats">
+        <div class="p-stat"><span id="stat-answered" class="sym sym-answered">0</span> Answered</div>
+        <div class="p-stat"><span id="stat-not-answered" class="sym sym-not-answered">0</span> Not Answered</div>
+        <div class="p-stat"><span id="stat-marked" class="sym sym-marked">0</span> Marked</div>
+        <div class="p-stat"><span id="stat-ans-marked" class="sym sym-answered-marked">0</span> Ans &amp; Marked</div>
+        <div class="p-stat" style="grid-column: span 2;"><span id="stat-not-visited" class="sym sym-not-visited">10</span> Not Visited</div>
+      </div>
+      <div id="palette-title" class="palette-title">Question Palette (1 – 10)</div>
+      <div class="palette-grid-wrap">
+        <div id="palette-grid" class="palette-grid"></div>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- ==================== 3. RESULTS & ANALYSIS SCREEN ==================== -->
+<section id="result-screen" class="hidden">
+  <header class="top-banner">
+    <h1 id="result-banner-title">Test 1 — Submission &amp; Score Analysis</h1>
+    <div class="banner-actions">
+      <button id="retake-btn" class="btn-header" type="button">Retake Test</button>
+      <button id="next-test-btn" class="btn-header hidden" type="button">Next Test &rarr;</button>
+      <button id="home-btn" class="btn-header" type="button">Back to Dashboard</button>
+    </div>
+  </header>
+
+  <main class="result-container">
+    <div class="card">
+      <div class="card-header-row">
+        <h2 id="result-summary-heading">Performance Summary</h2>
+        <span id="result-timestamp" style="font-size:12.5px; color:var(--muted);"></span>
+      </div>
+
+      <div class="score-grid">
+        <div class="score-card">
+          <div id="res-score" class="s-val">0 / 20</div>
+          <div class="s-lbl">Total Score</div>
+        </div>
+        <div class="score-card">
+          <div id="res-accuracy" class="s-val">0%</div>
+          <div class="s-lbl">Accuracy</div>
+        </div>
+        <div class="score-card c-green">
+          <div id="res-correct" class="s-val">0</div>
+          <div class="s-lbl">Correct (+2)</div>
+        </div>
+        <div class="score-card c-red">
+          <div id="res-incorrect" class="s-val">0</div>
+          <div class="s-lbl">Incorrect (-0.5)</div>
+        </div>
+        <div class="score-card c-amber">
+          <div id="res-unattempted" class="s-val">0</div>
+          <div class="s-lbl">Unattempted (0)</div>
+        </div>
+        <div class="score-card">
+          <div id="res-time" class="s-val">00:00</div>
+          <div class="s-lbl">Time Taken</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="filter-bar">
+        <h2 style="border:none; margin:0; padding:0;">Solutions (Incorrect &amp; Unattempted Questions Only)</h2>
+        <div class="filter-tabs">
+          <button id="tab-all" class="filter-tab active" type="button">All (0)</button>
+          <button id="tab-wrong" class="filter-tab" type="button">Incorrect (0)</button>
+          <button id="tab-skip" class="filter-tab" type="button">Unattempted (0)</button>
+        </div>
+      </div>
+      <div id="solutions-list"></div>
+    </div>
+  </main>
+</section>
+
+<!-- ==================== MODALS ==================== -->
+<div id="pause-modal" class="modal-backdrop hidden">
+  <div class="modal-box" style="text-align:center;">
+    <h3>Test Paused</h3>
+    <p>The countdown timer has been paused and the current question is hidden. Click Resume whenever you are ready to continue.</p>
+    <p style="font-weight:600; color:var(--navy-dark);">Time Remaining: <span id="pause-time-left">06:00</span></p>
+    <div class="modal-actions" style="justify-content:center;">
+      <button id="resume-btn" class="btn btn-primary" type="button">Resume Test</button>
+    </div>
+  </div>
+</div>
+
+<div id="submit-modal" class="modal-backdrop hidden">
+  <div class="modal-box">
+    <h3>Confirm Test Submission</h3>
+    <p>Are you sure you want to submit your test? Once submitted, you cannot change your answers.</p>
+    <table class="summary-table">
+      <tr><td>Total Questions</td><td id="m-total">10</td></tr>
+      <tr><td>Answered</td><td id="m-answered">0</td></tr>
+      <tr><td>Not Answered</td><td id="m-not-answered">0</td></tr>
+      <tr><td>Marked for Review (Unanswered)</td><td id="m-marked">0</td></tr>
+      <tr><td>Answered &amp; Marked for Review (Evaluated)</td><td id="m-ans-marked">0</td></tr>
+      <tr><td>Not Visited</td><td id="m-not-visited">0</td></tr>
+    </table>
+    <div class="modal-actions">
+      <button id="cancel-submit-btn" class="btn btn-secondary" type="button">Cancel</button>
+      <button id="confirm-submit-btn" class="btn btn-success" type="button">Yes, Submit Test</button>
+    </div>
+  </div>
+</div>
+
+<div id="clear-history-modal" class="modal-backdrop hidden">
+  <div class="modal-box">
+    <h3>Clear All Saved Attempts?</h3>
+    <p>This will permanently remove all saved scores and solution histories across all 9 tests from your browser.</p>
+    <div class="modal-actions">
+      <button id="cancel-clear-btn" class="btn btn-secondary" type="button">Cancel</button>
+      <button id="confirm-clear-btn" class="btn btn-danger" type="button">Yes, Clear History</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  const STORAGE_KEY = "awards_honours_2026_9tests_history_v1";
+  const SECONDS_PER_QUESTION = 36;
+
+  const RAW_QUESTIONS = [
+    {
+      id: 1,
+      q: "Who has been awarded the 2026 Nobel Prize in Literature?",
+      options: ["Anne Carson", "Han Kang", "Jon Fosse", "Margaret Atwood"],
+      ans: "Anne Carson",
+      exp: "Canadian poet and classicist Anne Carson won the 2026 Nobel Prize in Literature for her bold and inventive oeuvre in dialogue with the classical tradition."
+    },
+    {
+      id: 2,
+      q: "Which author has won the Booker Prize 2026 for the novel 'The End of Everything'?",
+      options: ["M. John Harrison", "David Szalay", "Samantha Harvey", "Paul Lynch"],
+      ans: "M. John Harrison",
+      exp: "M. John Harrison won the 2026 Booker Prize for 'The End of Everything', becoming the oldest author to win the prize."
+    },
+    {
+      id: 3,
+      q: "Who won the prestigious National Book Award for Fiction for the year 2026 for the novel 'Paradiso 17'?",
+      options: ["Hannah Lillith Assadi", "Percival Everett", "Justin Torres", "Salman Rushdie"],
+      ans: "Hannah Lillith Assadi",
+      exp: "Hannah Lillith Assadi won the 2026 US National Book Award for Fiction for her novel 'Paradiso 17'."
+    },
+    {
+      id: 4,
+      q: "Which organization has received the prestigious Sakharov Prize 2026 for Freedom of Thought?",
+      options: ["International Criminal Court (ICC)", "Amnesty International", "Doctors Without Borders", "International Court of Justice (ICJ)"],
+      ans: "International Criminal Court (ICC)",
+      exp: "The European Parliament awarded the 2026 Sakharov Prize for Freedom of Thought to the International Criminal Court (ICC)."
+    },
+    {
+      id: 5,
+      q: "Who have been honored with the prestigious Ramon Magsaysay Award for the year 2026?",
+      options: [
+        "Tommy Koh, Bo Kyi, and Runa Khan",
+        "Educate Girls, Shahina Ali, and Flaviano Antonio",
+        "Hayao Miyazaki, Karma Phuntsho, and Nguyen Thi Ngoc Phuong",
+        "Ravi Kannan, Korvi Rakshand, and Eugenio Lemos"
+      ],
+      ans: "Tommy Koh, Bo Kyi, and Runa Khan",
+      exp: "Tommy Koh (Singapore), Bo Kyi (Myanmar), and Runa Khan (Bangladesh) were honored with the 2026 Ramon Magsaysay Award."
+    },
+    {
+      id: 6,
+      q: "Who has become the youngest scientist to win the Stockholm Water Prize 2026?",
+      options: ["Kaveh Madani", "Taikan Oki", "Andrea Rinaldo", "Wilfried Brutsaert"],
+      ans: "Kaveh Madani",
+      exp: "At age 44, Kaveh Madani became the youngest scientist to win the Stockholm Water Prize 2026, recognized for pioneering 'water diplomacy'."
+    },
+    {
+      id: 7,
+      q: "Who have won the International Booker Prize 2026 for the novel 'Taiwan Travelogue'?",
+      options: [
+        "Yáng Shuāng-zǐ and Lin King",
+        "Banu Mushtaq and Deepa Bhasthi",
+        "Jenny Erpenbeck and Michael Hofmann",
+        "Geetanjali Shree and Daisy Rockwell"
+      ],
+      ans: "Yáng Shuāng-zǐ and Lin King",
+      exp: "Author Yáng Shuāng-zǐ and translator Lin King jointly won the 2026 International Booker Prize for 'Taiwan Travelogue'."
+    },
+    {
+      id: 8,
+      q: "Which city has secured the first position in the country in the Super Swachh League category at the 10th edition of Swachh Survekshan 2025-26?",
+      options: ["Navi Mumbai", "Surat", "Vijayawada", "Indore"],
+      ans: "Navi Mumbai",
+      exp: "Navi Mumbai secured first place in the Super Swachh League in Swachh Survekshan 2025-26, followed by Surat and Vijayawada."
+    },
+    {
+      id: 9,
+      q: "Who has been honored with the 60th Jnanpith Award for the year 2025?",
+      options: ["R. Vairamuthu", "Vinod Kumar Shukla", "Gulzar", "Jagadguru Rambhadracharya"],
+      ans: "R. Vairamuthu",
+      exp: "Renowned Tamil poet and lyricist R. Vairamuthu was honored with the 60th Jnanpith Award (2025), becoming the third Tamil recipient."
+    },
+    {
+      id: 10,
+      q: "Who has been awarded the Abel Prize 2026, often referred to as the Nobel Prize of Mathematics?",
+      options: ["Gerd Faltings", "Masaki Kashiwara", "Michel Talagrand", "Luis Caffarelli"],
+      ans: "Gerd Faltings",
+      exp: "German mathematician Gerd Faltings was awarded the 2026 Abel Prize for his foundational contributions to arithmetic geometry."
+    },
+    {
+      id: 11,
+      q: "To whom has the 15th UNESCO-Madanjeet Singh Prize for the year 2026 been awarded?",
+      options: ["Samoa Victim Support Group", "Franca Ma-ih Sulem Yong", "Manon Barbeau", "Centre for Resolution of Social Conflicts"],
+      ans: "Samoa Victim Support Group",
+      exp: "The 15th UNESCO-Madanjeet Singh Prize for the Promotion of Tolerance and Non-Violence (2026) was awarded to the Samoa Victim Support Group."
+    },
+    {
+      id: 12,
+      q: "Which ministry was awarded the PM Surya Ghar Excellence Award in November 2026?",
+      options: ["Ministry of Railways", "Ministry of Power", "Ministry of New and Renewable Energy", "Ministry of Defence"],
+      ans: "Ministry of Railways",
+      exp: "The Ministry of Railways received the PM Surya Ghar Excellence Award in November 2026 for maximum solarization of buildings among central ministries."
+    },
+    {
+      id: 13,
+      q: "Who has been honored with the inaugural Bharat Ratna Dr. Bhupen Hazarika National Award 2026?",
+      options: ["Usha Mangeshkar", "Asha Bhosle", "Kavita Krishnamurthy", "Shreya Ghoshal"],
+      ans: "Usha Mangeshkar",
+      exp: "Playback singer Usha Mangeshkar received the inaugural Bharat Ratna Dr. Bhupen Hazarika National Award 2026."
+    },
+    {
+      id: 14,
+      q: "Who has become the first Indian physicist to be awarded the prestigious Oskar Klein Medal 2026?",
+      options: ["Prof. Ashoke Sen", "Prof. Deepak Dhar", "Prof. Rohini Godbole", "Prof. Jayant Narlikar"],
+      ans: "Prof. Ashoke Sen",
+      exp: "Theoretical physicist Prof. Ashoke Sen became the first Indian physicist to receive the Oskar Klein Medal (2026) for his pioneering work in string theory."
+    },
+    {
+      id: 15,
+      q: "Which Indian photographer won the award in the 'Behaviour: Invertebrates' category at the Wildlife Photographer of the Year 2026 competition?",
+      options: ["Sitaram Dinkar Raul", "Vihaan Talya Vikas", "Shreyovi Mehta", "Rathika Ramasamy"],
+      ans: "Sitaram Dinkar Raul",
+      exp: "Sitaram Dinkar Raul won the 'Behaviour: Invertebrates' category at Wildlife Photographer of the Year 2026 for his photograph 'Shifting Sand'."
+    },
+    {
+      id: 16,
+      q: "Which South African jurist of Indian Tamil origin has been awarded the Nobel Peace Prize 2026?",
+      options: ["Navanethem \"Navi\" Pillay", "Albie Sachs", "Thuli Madonsela", "Dikgang Moseneke"],
+      ans: "Navanethem \"Navi\" Pillay",
+      exp: "Former UN High Commissioner for Human Rights Navanethem 'Navi' Pillay won the 2026 Nobel Peace Prize for her efforts to promote peace and international law."
+    },
+    {
+      id: 17,
+      q: "Who has been awarded the prestigious Ramanujan Prize 2026 for significant contributions to mathematics?",
+      options: ["Mahesh Kakde", "Neena Gupta", "Ruochuan Liu", "Daniela Kühn"],
+      ans: "Mahesh Kakde",
+      exp: "Indian mathematician Mahesh Kakde was awarded the 2026 Ramanujan Prize for his significant contributions to mathematics."
+    },
+    {
+      id: 18,
+      q: "Who won the title of 73rd Miss World 2026 in September 2026?",
+      options: ["Joheirry Mola", "Opal Suchata Chuangsri", "Krystyna Pyszková", "Elisabeth Reynés"],
+      ans: "Joheirry Mola",
+      exp: "Joheirry Mola of the Dominican Republic won the 73rd Miss World 2026 title held in Vietnam."
+    },
+    {
+      id: 19,
+      q: "Who has been honored with the Kalinga Ratna Award 2026 by the Sarala Sahitya Sansad in September 2026?",
+      options: ["Justice Dipak Misra", "Dharmendra Pradhan", "Biswabhusan Harichandan", "Justice D. Y. Chandrachud"],
+      ans: "Justice Dipak Misra",
+      exp: "Former Chief Justice of India Justice Dipak Misra was honored with the Kalinga Ratna Award 2026 by Sarala Sahitya Sansad."
+    },
+    {
+      id: 20,
+      q: "Who has been awarded the SASTRA Ramanujan Prize for the year 2026 for contributions to the field of mathematics?",
+      options: ["Sarah Peluse", "Alexander Smith", "Alexander Dunn", "Ruixiang Zhang"],
+      ans: "Sarah Peluse",
+      exp: "Mathematician Sarah Peluse was selected for the 2026 SASTRA Ramanujan Prize for her contributions to mathematics."
+    },
+    {
+      id: 21,
+      q: "Who has been honored with the 35th Saraswati Samman 2025 for the work titled 'Hara Parbati Katha'?",
+      options: ["Ramkumar Mukhopadhyay", "Prabha Varma", "Sivasankari", "Bhadreshdas Swami"],
+      ans: "Ramkumar Mukhopadhyay",
+      exp: "Bengali author Ramkumar Mukhopadhyay was honored with the 35th Saraswati Samman (2025) by the K. K. Birla Foundation for 'Hara Parbati Katha'."
+    },
+    {
+      id: 22,
+      q: "Who has been honored with the 56th Dadasaheb Phalke Award (for 2024) in September 2026?",
+      options: ["Anant Nag", "Mithun Chakraborty", "Waheeda Rehman", "Mohanlal"],
+      ans: "Anant Nag",
+      exp: "Veteran Kannada actor Anant Nag was honored with the 56th Dadasaheb Phalke Award (for 2024) in September 2026."
+    },
+    {
+      id: 23,
+      q: "Who has been awarded the Nobel Prize in Physics for the year 2026?",
+      options: ["Francis Halzen", "John Clarke", "Geoffrey Hinton", "Pierre Agostini"],
+      ans: "Francis Halzen",
+      exp: "Francis Halzen won the 2026 Nobel Prize in Physics for decisive contributions to the IceCube Neutrino Observatory and the discovery of high-energy astrophysical neutrinos."
+    },
+    {
+      id: 24,
+      q: "Who has been honored with the Indira Gandhi Peace Prize 2025?",
+      options: ["Graça Machel", "Michelle Bachelet", "Daniel Barenboim", "Ali Abu Awwad"],
+      ans: "Graça Machel",
+      exp: "Mozambican human rights activist Graça Machel was honored with the Indira Gandhi Prize for Peace, Disarmament and Development 2025."
+    },
+    {
+      id: 25,
+      q: "Who won the James Dyson Global Sustainability Award 2026 in November 2026?",
+      options: ["Aldrei Ong", "Carvey Ehren Maigue", "Eoin McNally", "Filippo Messori"],
+      ans: "Aldrei Ong",
+      exp: "Filipino structural engineer Aldrei Ong won the 2026 James Dyson Global Sustainability Award for his self-sensing concrete sensor invention 'Sentinel'."
+    },
+    {
+      id: 26,
+      q: "Which Indian author won the Sharjah Award 2026 for Best International Non-Fiction Book for her work 'The Tamils: A Portrait of a Community'?",
+      options: ["Nirmala Lakshman", "Arundhati Roy", "William Dalrymple", "Ramachandra Guha"],
+      ans: "Nirmala Lakshman",
+      exp: "Indian author and journalist Nirmala Lakshman won the Sharjah Award 2026 for Best International Non-Fiction Book at the 45th Sharjah International Book Fair."
+    },
+    {
+      id: 27,
+      q: "Who has been awarded the 5th Rohini Nayyar Award 2026 for outstanding contribution to rural development?",
+      options: ["Prashant Choudhary", "Anil Pradhan", "Deenanath Rajput", "Sethrichem Sangtam"],
+      ans: "Prashant Choudhary",
+      exp: "Prashant Choudhary, founder of CodeYogi, received the 5th Rohini Nayyar Prize 2026 for his contribution to rural development."
+    },
+    {
+      id: 28,
+      q: "Who has been honored with Kerala's highest literary award, the 34th Ezhuthachan Award for the year 2026?",
+      options: ["Methil Radhakrishnan", "N. S. Madhavan", "S. K. Vasanthan", "K. G. Sankara Pillai"],
+      ans: "Methil Radhakrishnan",
+      exp: "Malayalam writer Methil Radhakrishnan received Kerala's highest literary honour, the 34th Ezhuthachan Award 2026."
+    },
+    {
+      id: 29,
+      q: "Which beaches in Maharashtra have received the International Blue Flag Certification for the year 2026-27?",
+      options: [
+        "Ladghar Beach, Guhagar Beach, and Shrivardhan Beach",
+        "Juhu Beach, Alibaug Beach, and Ganpatipule Beach",
+        "Tarkarli Beach, Diveagar Beach, and Kashid Beach",
+        "Murud Beach, Dapoli Beach, and Velas Beach"
+      ],
+      ans: "Ladghar Beach, Guhagar Beach, and Shrivardhan Beach",
+      exp: "Ladghar Beach, Guhagar Beach, and Shrivardhan Beach in Maharashtra all received the International Blue Flag Certification for 2026-27."
+    },
+    {
+      id: 30,
+      q: "Which Indian NGO has become the first from India to receive the 2026 Kochon Prize for its contribution to the fight against tuberculosis?",
+      options: ["REACH", "Pratham", "Goonj", "Smile Foundation"],
+      ans: "REACH",
+      exp: "REACH (Resource Group for Education and Advocacy for Community Health) became the first Indian NGO to receive the 2026 Kochon Prize."
+    },
+    {
+      id: 31,
+      q: "Which Indian scientist received the Infosys Prize 2026 in the field of Mathematical Sciences in November 2026?",
+      options: ["Prof. Riddhipratim Basu", "Prof. Karthik Sastry", "Prof. Gautam Bhatia", "Prof. Manoj Kumar Joshi"],
+      ans: "Prof. Riddhipratim Basu",
+      exp: "Prof. Riddhipratim Basu of ICTS-TIFR Bengaluru won the Infosys Prize 2026 in Mathematical Sciences."
+    },
+    {
+      id: 32,
+      q: "Which aerospace scientist has been selected for the IISc Distinguished Alumnus Award 2026 in November 2026?",
+      options: ["Maruthi R. Akella", "S. Somanath", "V. Narayanan", "Tessy Thomas"],
+      ans: "Maruthi R. Akella",
+      exp: "Aerospace scientist Maruthi R. Akella was selected for the IISc Distinguished Alumnus Award 2026 in November 2026."
+    },
+    {
+      id: 33,
+      q: "In November 2026, the Bibi Fatima Women's Self-Help Group and farmer Ishwargouda Patil from which state were honored with the National Plant Genome Saviour Award?",
+      options: ["Karnataka", "Maharashtra", "Tamil Nadu", "Andhra Pradesh"],
+      ans: "Karnataka",
+      exp: "Both the Bibi Fatima Women's Self-Help Group and farmer Ishwargouda Patil from Karnataka received the National Plant Genome Saviour Award."
+    },
+    {
+      id: 34,
+      q: "The short documentary film 'Mothers of Courage' from which Indian state has been honored with the United Nations SDG Action Award 2026?",
+      options: ["Bihar", "Uttar Pradesh", "Rajasthan", "Jharkhand"],
+      ans: "Bihar",
+      exp: "The short documentary 'Mothers of Courage' from Bihar won the UN SDG Action Award 2026 in the Creativity category in Rome, Italy."
+    },
+    {
+      id: 35,
+      q: "Who has become the first individual footballer to be honored with Spain's highest sports award, the Princess of Asturias Award for Sports 2026?",
+      options: ["Lionel Messi", "Cristiano Ronaldo", "Kylian Mbappé", "Lamine Yamal"],
+      ans: "Lionel Messi",
+      exp: "Lionel Messi became the first individual footballer to win the Princess of Asturias Award for Sports in 2026."
+    },
+    {
+      id: 36,
+      q: "On November 6, 2026, which state police force was awarded the prestigious President's Colours by Union Home Minister Amit Shah?",
+      options: ["Uttarakhand Police", "Himachal Pradesh Police", "Gujarat Police", "Assam Police"],
+      ans: "Uttarakhand Police",
+      exp: "Uttarakhand Police received the President's Colours in Dehradun on November 6, 2026, becoming the 16th state police force to receive this honour."
+    },
+    {
+      id: 37,
+      q: "Who has won the prestigious Baillie Gifford Prize for Non-Fiction 2026 for the biography 'Alexander: God, King, Man'?",
+      options: ["Edmund Richardson", "Richard Flanagan", "John Vaillant", "Katherine Rundell"],
+      ans: "Edmund Richardson",
+      exp: "Historian Edmund Richardson won the 2026 Baillie Gifford Prize for Non-Fiction for his biography of Alexander the Great, 'Alexander: God, King, Man'."
+    },
+    {
+      id: 38,
+      q: "Which prominent Indian cardiologist was awarded France's second-highest national honour, the Knight of the National Order of Merit, in November 2026?",
+      options: ["Dr. Devi Prasad Shetty", "Dr. Naresh Trehan", "Dr. Ramakanta Panda", "Dr. Randeep Guleria"],
+      ans: "Dr. Devi Prasad Shetty",
+      exp: "Narayana Health founder Dr. Devi Prasad Shetty was conferred France's Knight of the National Order of Merit in November 2026."
+    },
+    {
+      id: 39,
+      q: "Which country has honored Indian pilot Captain Smit Machchhar with its top civilian bravery award, the First Class Order of Zayed II?",
+      options: ["United Arab Emirates (UAE)", "Saudi Arabia", "Qatar", "Oman"],
+      ans: "United Arab Emirates (UAE)",
+      exp: "The United Arab Emirates honored Indian Flydubai pilot Captain Smit Machchhar with the First Class Order of Zayed II for foiling a hijack attempt."
+    },
+    {
+      id: 40,
+      q: "Which Indian social activist was honored with the Hillary Rodham Clinton Award 2026 in October 2026?",
+      options: ["Reema Nanavaty", "Medha Patkar", "Aruna Roy", "Sunita Narain"],
+      ans: "Reema Nanavaty",
+      exp: "SEWA leader and social activist Reema Nanavaty was honored with the Hillary Rodham Clinton Award 2026 in October 2026."
+    },
+    {
+      id: 41,
+      q: "Who have been honored with the Nobel Prize in Economic Sciences for the year 2026?",
+      options: [
+        "Michael Woodford and Robert E. Hall",
+        "Joel Mokyr, Philippe Aghion, and Peter Howitt",
+        "Daron Acemoglu, Simon Johnson, and James A. Robinson",
+        "Ben Bernanke, Douglas Diamond, and Philip Dybvig"
+      ],
+      ans: "Michael Woodford and Robert E. Hall",
+      exp: "Robert E. Hall and Michael Woodford won the 2026 Sveriges Riksbank Prize in Economic Sciences for microeconomic foundations of macroeconomic stabilisation."
+    },
+    {
+      id: 42,
+      q: "Who has been honored with the 44th Lokmanya Tilak National Award in the year 2026?",
+      options: ["Ajit Doval", "Sudha Murty", "Nitin Gadkari", "S. Jaishankar"],
+      ans: "Ajit Doval",
+      exp: "National Security Advisor Ajit Doval was honored with the 44th Lokmanya Tilak National Award 2026."
+    },
+    {
+      id: 43,
+      q: "Which Indian military contingent won a Gold Medal at Exercise Cambrian Patrol 2026 held in Wales, United Kingdom in October 2026?",
+      options: ["Assam Regiment", "Gorkha Rifles", "Sikh Regiment", "Naga Regiment"],
+      ans: "Assam Regiment",
+      exp: "The Assam Regiment contingent of the Indian Army won the Gold Medal at Exercise Cambrian Patrol 2026 in Wales, UK."
+    },
+    {
+      id: 44,
+      q: "Who has won the Young Wildlife Photographer of the Year Award for the year 2026?",
+      options: ["Oscar Whitfield", "Alexis Tinker-Tsavalas", "Carmel Bechler", "Katanyou Wuttichaitanakorn"],
+      ans: "Oscar Whitfield",
+      exp: "14-year-old British photographer Oscar Whitfield won Young Wildlife Photographer of the Year 2026 for his photograph 'Labour of Love'."
+    },
+    {
+      id: 45,
+      q: "Who has been honored with the 47th Sarala Puraskar 2026 for the Odia poetry collection 'Bishwas De Pruthwi'?",
+      options: ["Dr. Ashutosh Parida", "Pratibha Ray", "Bhim Prusty", "Gourahari Das"],
+      ans: "Dr. Ashutosh Parida",
+      exp: "Odia poet and former CSIR-IMMT scientist Dr. Ashutosh Parida received the 47th Sarala Puraskar 2026 for 'Bishwas De Pruthwi'."
+    },
+    {
+      id: 46,
+      q: "Who won the Best Actor Award at the 98th Academy Awards (Oscars 2026)?",
+      options: ["Michael B. Jordan", "Timothée Chalamet", "Leonardo DiCaprio", "Wagner Moura"],
+      ans: "Michael B. Jordan",
+      exp: "Michael B. Jordan won the Best Actor Oscar at the 98th Academy Awards for his performance in 'Sinners'."
+    },
+    {
+      id: 47,
+      q: "Who have been awarded the Nobel Prize 2026 in the field of Physiology or Medicine?",
+      options: [
+        "Karl Deisseroth, Peter Hegemann, and Georg Nagel",
+        "Mary E. Brunkow, Fred Ramsdell, and Shimon Sakaguchi",
+        "Victor Ambros and Gary Ruvkun",
+        "Katalin Karikó and Drew Weissman"
+      ],
+      ans: "Karl Deisseroth, Peter Hegemann, and Georg Nagel",
+      exp: "Karl Deisseroth, Peter Hegemann, and Georg Nagel won the 2026 Nobel Prize in Physiology or Medicine for discoveries concerning light-gated ion channels and optogenetics."
+    },
+    {
+      id: 48,
+      q: "Which state's tableau won the first prize at the Republic Day 2026 Parade?",
+      options: ["Maharashtra", "Uttar Pradesh", "Odisha", "Gujarat"],
+      ans: "Maharashtra",
+      exp: "Maharashtra's tableau secured the first prize among states at the Republic Day 2026 Parade."
+    },
+    {
+      id: 49,
+      q: "Who has been honored with the prestigious Breakthrough Prize 2026 in the field of Mathematics?",
+      options: ["Frank Merle", "Dennis Gaitsgory", "Simon Brendle", "Daniel Spielman"],
+      ans: "Frank Merle",
+      exp: "French mathematician Frank Merle was awarded the 2026 Breakthrough Prize in Mathematics."
+    },
+    {
+      id: 50,
+      q: "Which woman from the Asian region has been honored with the Goldman Environmental Prize 2026?",
+      options: ["Borim Kim", "Alok Shukla", "Batmunkh Luvsandash", "Zafer Kizilkaya"],
+      ans: "Borim Kim",
+      exp: "Borim Kim from South Korea was honored as the Asia region recipient of the 2026 Goldman Environmental Prize."
+    },
+    {
+      id: 51,
+      q: "Who have been awarded the Nobel Prize 2026 in the field of Chemistry?",
+      options: [
+        "Henri B. Kagan and Kenso Soai",
+        "Susumu Kitagawa, Richard Robson, and Omar M. Yaghi",
+        "David Baker, Demis Hassabis, and John Jumper",
+        "Benjamin List and David W. C. MacMillan"
+      ],
+      ans: "Henri B. Kagan and Kenso Soai",
+      exp: "Henri B. Kagan and Kenso Soai won the 2026 Nobel Prize in Chemistry for discovering non-linear effects and autocatalysis in asymmetric organic synthesis."
+    },
+    {
+      id: 52,
+      q: "Which Indian-origin computer scientist was honored with the prestigious Arthur M. Bueche Award 2026 in September 2026?",
+      options: ["Sethuraman Panchanathan", "Arati Prabhakar", "Subra Suresh", "Raj Reddy"],
+      ans: "Sethuraman Panchanathan",
+      exp: "Indian-origin computer scientist Sethuraman Panchanathan received the 2026 Arthur M. Bueche Award in September 2026."
+    },
+    {
+      id: 53,
+      q: "How many sportspersons in total were announced to be honored with the Arjuna Award (Regular) for the year 2025?",
+      options: ["17", "26", "32", "15"],
+      ans: "17",
+      exp: "A total of 17 sportspersons were selected for the Arjuna Award 2025 (with 1 additional Lifetime recipient, I. Arumainayagam)."
+    },
+    {
+      id: 54,
+      q: "Which Indian women have been honored with the prestigious Whitley Award 2026 for the conservation of endangered species?",
+      options: [
+        "Parveen Shaikh and Barkha Subba",
+        "Purnima Devi Barman and Krithi Karanth",
+        "Bittu Sahgal and Latika Nath",
+        "Neha Sinha and Kartick Satyanarayan"
+      ],
+      ans: "Parveen Shaikh and Barkha Subba",
+      exp: "Indian conservationists Parveen Shaikh and Barkha Subba both won the prestigious Whitley Award 2026."
+    },
+    {
+      id: 55,
+      q: "Which renowned Indian violinist and composer was honored with Sri Lanka's highest state award in August 2026?",
+      options: ["L. Subramaniam", "N. Rajam", "Kala Ramnath", "Ilaiyaraaja"],
+      ans: "L. Subramaniam",
+      exp: "Renowned violinist and composer L. Subramaniam was conferred Sri Lanka's highest state honour in August 2026."
+    },
+    {
+      id: 56,
+      q: "Who has become the second woman of Indian origin to be inducted into the prestigious National Women's Hall of Fame in the United States in October 2026?",
+      options: ["Sharmila Mona Sinha", "Indra Nooyi", "Kalpana Chawla", "Reshma Saujani"],
+      ans: "Sharmila Mona Sinha",
+      exp: "Equality Now CEO Sharmila Mona Sinha became the second woman of Indian origin inducted into the US National Women's Hall of Fame in October 2026."
+    },
+    {
+      id: 57,
+      q: "Who has been honored with the Sahitya Akademi Award 2025 for the Hindi memoir 'Jeete Ji Allahabad'?",
+      options: ["Mamta Kalia", "Gagan Gill", "Sanjeev", "Badri Narayan"],
+      ans: "Mamta Kalia",
+      exp: "Noted Hindi writer Mamta Kalia won the Sahitya Akademi Award 2025 in Hindi for her memoir 'Jeete Ji Allahabad'."
+    },
+    {
+      id: 58,
+      q: "Who has become the first Indian to win the prestigious Annual Ramsar Award for 2025 in the 'Wetland Wise Use' category?",
+      options: ["Jayshree Vencatesan", "Sunita Narain", "Vandana Shiva", "Ritesh Kumar"],
+      ans: "Jayshree Vencatesan",
+      exp: "Jayshree Vencatesan became the first Indian to win the Annual Ramsar Award (2025) in the 'Wetland Wise Use' category."
+    },
+    {
+      id: 59,
+      q: "Which Indian journalists have been honored with the prestigious Pulitzer Prize 2026?",
+      options: [
+        "Suparna Sharma and Anand RK",
+        "Danish Siddiqui and Adnan Abidi",
+        "Megha Rajagopalan and Sanna Irshad Mattoo",
+        "Ravish Kumar and P. Sainath"
+      ],
+      ans: "Suparna Sharma and Anand RK",
+      exp: "Indian journalists Suparna Sharma and Anand RK (alongside Natalie Obiko Pearson of Bloomberg) won the 2026 Pulitzer Prize for Illustrated Reporting and Commentary."
+    },
+    {
+      id: 60,
+      q: "How many Padma Awards were conferred in total for the year 2026?",
+      options: ["131", "139", "132", "106"],
+      ans: "131",
+      exp: "President Droupadi Murmu approved 131 Padma Awards for 2026: 5 Padma Vibhushan, 13 Padma Bhushan, and 113 Padma Shri."
+    },
+    {
+      id: 61,
+      q: "Who became the first Indian physicist to be awarded the prestigious Dirac Medal in August 2026 for outstanding contributions to statistical physics?",
+      options: ["Prof. Deepak Dhar", "Prof. Ashoke Sen", "Prof. C. N. R. Rao", "Prof. Rajesh Gopakumar"],
+      ans: "Prof. Deepak Dhar",
+      exp: "Statistical physicist Prof. Deepak Dhar became the first Indian physicist to receive the Dirac Medal in August 2026."
+    },
+    {
+      id: 62,
+      q: "Who has won the 2026 Men's Ballon d'Or Award?",
+      options: ["Harry Kane", "Lamine Yamal", "Rodri", "Vinícius Júnior"],
+      ans: "Harry Kane",
+      exp: "England and Bayern Munich striker Harry Kane won the 2026 Men's Ballon d'Or Award (Alexia Putellas won the Women's Ballon d'Or)."
+    },
+    {
+      id: 63,
+      q: "Which Indian pilot did Israeli President Isaac Herzog announce would be awarded the Presidential Award for Civilian Heroism?",
+      options: ["Captain Smit Machchhar", "Captain Zoya Agarwal", "Captain Abhilash Tomy", "Captain Varun Singh"],
+      ans: "Captain Smit Machchhar",
+      exp: "Israeli President Isaac Herzog announced the Presidential Award for Civilian Heroism for Flydubai pilot Captain Smit Machchhar."
+    },
+    {
+      id: 64,
+      q: "Which Indian pilot has the Gujarat Government announced it will honor with the Vishisht Gujarat Garima Award in October 2026?",
+      options: ["Captain Smit Machchhar", "Captain Rajeev Sharma", "Captain Vikramaditya Sen", "Captain Rohit Mehta"],
+      ans: "Captain Smit Machchhar",
+      exp: "The Gujarat Government announced the Vishisht Gujarat Garima Award in October 2026 for Captain Smit Machchhar."
+    },
+    {
+      id: 65,
+      q: "Which film won the Best Feature Film Award at the 72nd National Film Awards (for 2024)?",
+      options: ["Article 370", "Kalki 2898 AD", "Captain Miller", "12th Fail"],
+      ans: "Article 370",
+      exp: "'Article 370' won Best Feature Film at the 72nd National Film Awards (for 2024), with Yami Gautam winning Best Actress."
+    },
+    {
+      id: 66,
+      q: "Who has been awarded the prestigious Lata Deenanath Mangeshkar Award for the year 2026?",
+      options: ["Kailash Satyarthi", "Amitabh Bachchan", "A. R. Rahman", "Kumar Mangalam Birla"],
+      ans: "Kailash Satyarthi",
+      exp: "Nobel Peace Laureate Kailash Satyarthi was awarded the Lata Deenanath Mangeshkar Award for 2026."
+    },
+    {
+      id: 67,
+      q: "Who won the Best Male Athlete of the Year Award at the inaugural Indian Athletics Awards Ceremony 2025?",
+      options: ["Neeraj Chopra", "Avinash Sable", "Tejaswin Shankar", "Kishore Jena"],
+      ans: "Neeraj Chopra",
+      exp: "Javelin champion Neeraj Chopra won Best Male Athlete of the Year (and Parul Chaudhary won Best Female Athlete) at the inaugural Indian Athletics Awards 2025."
+    },
+    {
+      id: 68,
+      q: "Who has won the title of 61st Femina Miss India 2026?",
+      options: ["Sadhvi Sail", "Rajnandini Pawar", "Nikita Porwal", "Nandini Gupta"],
+      ans: "Sadhvi Sail",
+      exp: "Sadhvi Sail (Sadhvi Satish Sail) was crowned Femina Miss India 2026."
+    },
+    {
+      id: 69,
+      q: "Who has become the first Indian writer to be honored with the Lifetime Libertarian Award in August 2026?",
+      options: ["Gurcharan Das", "Vikram Seth", "Shashi Tharoor", "Amitav Ghosh"],
+      ans: "Gurcharan Das",
+      exp: "Author Gurcharan Das became the first Indian writer to receive Liberty International's Lifetime Libertarian Award in August 2026."
+    },
+    {
+      id: 70,
+      q: "Who has been conferred with the Vigyan Ratna Award 2025 by President Droupadi Murmu?",
+      options: ["Prof. Jayant Vishnu Narlikar", "Prof. Govindarajan Padmanabhan", "Prof. C. N. R. Rao", "Dr. K. Kasturirangan"],
+      ans: "Prof. Jayant Vishnu Narlikar",
+      exp: "Astrophysicist Prof. Jayant Vishnu Narlikar was conferred the Vigyan Ratna Award 2025 by President Droupadi Murmu."
+    },
+    {
+      id: 71,
+      q: "In August 2026, Prime Minister Narendra Modi was awarded which country's highest state honour, the 'Order of Oliy Darajali Do'stlik'?",
+      options: ["Uzbekistan", "Kazakhstan", "Kyrgyzstan", "Turkmenistan"],
+      ans: "Uzbekistan",
+      exp: "Uzbekistan President Shavkat Mirziyoyev conferred the 'Oliy Darajali Do'stlik' (Order of Highest Friendship) on PM Modi in Tashkent in August 2026."
+    },
+    {
+      id: 72,
+      q: "Who was honored with the Dr. APJ Abdul Kalam Janseva Puraskar in September 2026?",
+      options: ["Kishore Makwana", "Kailash Satyarthi", "S. Somanath", "Tessy Thomas"],
+      ans: "Kishore Makwana",
+      exp: "Kishore Makwana was honored with the Dr. APJ Abdul Kalam Janseva Puraskar in September 2026."
+    },
+    {
+      id: 73,
+      q: "Who became the third female mathematician in history to win the prestigious Fields Medal in July 2026 after solving the Kakeya problem?",
+      options: ["Hong Wang", "Maryna Viazovska", "Maryam Mirzakhani", "Sarah Peluse"],
+      ans: "Hong Wang",
+      exp: "Hong Wang became the third female Fields Medalist in history in July 2026 for solving the 3D Kakeya conjecture."
+    },
+    {
+      id: 74,
+      q: "In May 2026, Prime Minister Narendra Modi received which country's prestigious 'Royal Order of the Polar Star (Commander Grand Cross)'?",
+      options: ["Sweden", "Norway", "Denmark", "Finland"],
+      ans: "Sweden",
+      exp: "Crown Princess Victoria of Sweden conferred the Royal Order of the Polar Star (Commander Grand Cross) on PM Narendra Modi in May 2026."
+    },
+    {
+      id: 75,
+      q: "Which film won the Best Film Award at the 26th IIFA Awards 2026?",
+      options: ["Dhurandhar", "Saiyaara", "Jolly LLB 3", "Chhaava"],
+      ans: "Dhurandhar",
+      exp: "Aditya Dhar's 'Dhurandhar' swept the 26th IIFA Awards 2026, winning Best Film along with Best Director and Best Actor (Ranveer Singh)."
+    },
+    {
+      id: 76,
+      q: "In May 2026, Prime Minister Narendra Modi was conferred with the prestigious Agricola Medal, the highest honour of which United Nations agency, in Rome, Italy?",
+      options: [
+        "Food and Agriculture Organization (FAO)",
+        "World Food Programme (WFP)",
+        "United Nations Environment Programme (UNEP)",
+        "International Fund for Agricultural Development (IFAD)"
+      ],
+      ans: "Food and Agriculture Organization (FAO)",
+      exp: "PM Narendra Modi received the Agricola Medal from the UN Food and Agriculture Organization (FAO) in Rome in May 2026."
+    },
+    {
+      id: 77,
+      q: "Who won the Best Actress (Drama) Award at the 83rd Golden Globe Awards 2026?",
+      options: ["Jessie Buckley", "Emma Stone", "Renate Reinsve", "Rose Byrne"],
+      ans: "Jessie Buckley",
+      exp: "Jessie Buckley won Best Actress in a Motion Picture (Drama) at the 83rd Golden Globe Awards 2026 for 'Hamnet'."
+    },
+    {
+      id: 78,
+      q: "In October 2026, the State Disaster Response Force (SDRF) of which state became the first disaster response force in India to receive ISO 9001:2015 certification for its Quality Management System?",
+      options: ["Uttarakhand", "Odisha", "Kerala", "Maharashtra"],
+      ans: "Uttarakhand",
+      exp: "Uttarakhand SDRF became the first disaster response force in India to receive ISO 9001:2015 certification in October 2026."
+    },
+    {
+      id: 79,
+      q: "Who won the Balbir Singh Sr. Award in the Men's and Women's categories at the Hockey India Annual Awards 2025?",
+      options: [
+        "Hardik Singh and Navneet Kaur",
+        "Harmanpreet Singh and Savita Punia",
+        "Manpreet Singh and Vandana Katariya",
+        "PR Sreejesh and Salima Tete"
+      ],
+      ans: "Hardik Singh and Navneet Kaur",
+      exp: "Hardik Singh (Men's) and Navneet Kaur (Women's) won the Balbir Singh Sr. Player of the Year Awards at the Hockey India Annual Awards 2025."
+    },
+    {
+      id: 80,
+      q: "Which Indian woman was honored with the KISS Humanitarian Award by the Kalinga Institute of Social Sciences?",
+      options: ["Nita Ambani", "Sudha Murty", "Roshni Nadar", "Kiran Mazumdar-Shaw"],
+      ans: "Nita Ambani",
+      exp: "Philanthropist Nita Ambani was honored with the KISS Humanitarian Award by the Kalinga Institute of Social Sciences."
+    },
+    {
+      id: 81,
+      q: "Which famous Bharatanatyam exponent was announced as the recipient of the Saroja Vaidyanathan Excellence Award in September 2026?",
+      options: ["Dr. Vasundhara Doraswamy", "Padma Subrahmanyam", "Alarmel Valli", "Mallika Sarabhai"],
+      ans: "Dr. Vasundhara Doraswamy",
+      exp: "Renowned Bharatanatyam exponent Dr. Vasundhara Doraswamy was announced as the recipient of the Saroja Vaidyanathan Excellence Award 2026."
+    },
+    {
+      id: 82,
+      q: "Who won the Miss Universe India 2026 title?",
+      options: ["Kaziah Liz Mejo", "Rhea Singha", "Manika Vishwakarma", "Sadhvi Sail"],
+      ans: "Kaziah Liz Mejo",
+      exp: "Kaziah Liz Mejo from Kerala won the Miss Universe India 2026 crown in Jaipur."
+    },
+    {
+      id: 83,
+      q: "Who became the first Indian sand artist to win the prestigious Russia Grand Sand Master Cup in June 2026?",
+      options: ["Sudarsan Pattnaik", "Manas Kumar Sahoo", "Nitish Bharti", "Rahul Arya"],
+      ans: "Sudarsan Pattnaik",
+      exp: "Padma Shri sand artist Sudarsan Pattnaik became the first Indian to win the Russia Grand Sand Master Cup in June 2026."
+    },
+    {
+      id: 84,
+      q: "In June 2026, Prime Minister Narendra Modi was awarded which country's highest national honour, the 'Order of the White Double Cross'?",
+      options: ["Slovakia", "Czech Republic", "Poland", "Austria"],
+      ans: "Slovakia",
+      exp: "Slovak President Peter Pellegrini conferred the Order of the White Double Cross (1st Class), Slovakia's highest state honour, on PM Modi in June 2026."
+    },
+    {
+      id: 85,
+      q: "Which ministry secured first place in the Rajbhasha Kirti Puraskar for outstanding implementation of the official language Hindi for the year 2025-26?",
+      options: ["Ministry of Defence", "Ministry of Home Affairs", "Ministry of Railways", "Ministry of Finance"],
+      ans: "Ministry of Defence",
+      exp: "The Ministry of Defence secured first place in the Rajbhasha Kirti Puraskar for 2025-26 for outstanding implementation of Hindi."
+    }
+  ];
+
+  // Build 9 distinct tests: 8 tests of 10 questions each + 1 test of 5 questions = 85 MCQs
+  const TESTS = [];
+  for (let t = 0; t < 9; t++) {
+    const startIdx = t * 10;
+    const count = t < 8 ? 10 : 5;
+    const endIdx = startIdx + count;
+    const slice = RAW_QUESTIONS.slice(startIdx, endIdx);
+    const durationSec = count * SECONDS_PER_QUESTION;
+    TESTS.push({
+      id: t + 1,
+      name: "Test " + (t + 1),
+      rangeLabel: "Q" + (startIdx + 1) + " – Q" + endIdx,
+      count: count,
+      durationSec: durationSec,
+      durationMin: durationSec / 60,
+      maxMarks: count * 2,
+      rawQuestions: slice
+    });
+  }
+
+  // App State
+  let activeTest = null;
+  let questions = [];
+  let currentIdx = 0;
+  let answers = {};      // { qIndex: selectedOptionString }
+  let visited = {};      // { qIndex: true }
+  let marked = {};       // { qIndex: true }
+  let remainingSec = 0;
+  let timerId = null;
+  let isPaused = false;
+  let isSubmitted = false;
+  let currentReviewRecords = [];
+  let activeFilter = "all";
+
+  // DOM Elements
+  const dashboardScreen = document.getElementById("dashboard-screen");
+  const introScreen = document.getElementById("intro-screen");
+  const examScreen = document.getElementById("exam-screen");
+  const resultScreen = document.getElementById("result-screen");
+
+  const dashCompleted = document.getElementById("dash-completed");
+  const dashAvgAcc = document.getElementById("dash-avg-acc");
+  const testsGrid = document.getElementById("tests-grid");
+  const dashHistoryCard = document.getElementById("dash-history-card");
+  const dashHistoryTbody = document.getElementById("dash-history-tbody");
+  const historyFilter = document.getElementById("history-filter");
+  const clearHistoryBtn = document.getElementById("clear-history-btn");
+
+  const introBannerTitle = document.getElementById("intro-banner-title");
+  const introBackBtn = document.getElementById("intro-back-btn");
+  const introQCount = document.getElementById("intro-q-count");
+  const introDuration = document.getElementById("intro-duration");
+  const introMaxMarks = document.getElementById("intro-max-marks");
+  const introTestLabel = document.getElementById("intro-test-label");
+  const introInstrQCount = document.getElementById("intro-instr-qcount");
+  const introInstrRange = document.getElementById("intro-instr-range");
+  const introInstrDur = document.getElementById("intro-instr-dur");
+  const introInstrNum = document.getElementById("intro-instr-num");
+  const introAgreeText = document.getElementById("intro-agree-text");
+  const agreeCheckbox = document.getElementById("agree-checkbox");
+  const startTestBtn = document.getElementById("start-test-btn");
+  const introHistoryCard = document.getElementById("intro-history-card");
+  const introHistoryTitle = document.getElementById("intro-history-title");
+  const introHistoryTbody = document.getElementById("intro-history-tbody");
+
+  const examHeaderTitle = document.getElementById("exam-header-title");
+  const timerDisplay = document.getElementById("timer-display");
+  const pauseBtn = document.getElementById("pause-btn");
+  const fullscreenBtn = document.getElementById("fullscreen-btn");
+  const submitBtn = document.getElementById("submit-btn");
+
+  const qCounter = document.getElementById("q-counter");
+  const qBankRef = document.getElementById("q-bank-ref");
+  const questionText = document.getElementById("question-text");
+  const optionsContainer = document.getElementById("options-container");
+
+  const prevBtn = document.getElementById("prev-btn");
+  const clearBtn = document.getElementById("clear-btn");
+  const markNextBtn = document.getElementById("mark-next-btn");
+  const nextBtn = document.getElementById("next-btn");
+
+  const paletteTitle = document.getElementById("palette-title");
+  const paletteGrid = document.getElementById("palette-grid");
+  const statAnswered = document.getElementById("stat-answered");
+  const statNotAnswered = document.getElementById("stat-not-answered");
+  const statMarked = document.getElementById("stat-marked");
+  const statAnsMarked = document.getElementById("stat-ans-marked");
+  const statNotVisited = document.getElementById("stat-not-visited");
+
+  const pauseModal = document.getElementById("pause-modal");
+  const pauseTimeLeft = document.getElementById("pause-time-left");
+  const resumeBtn = document.getElementById("resume-btn");
+
+  const submitModal = document.getElementById("submit-modal");
+  const cancelSubmitBtn = document.getElementById("cancel-submit-btn");
+  const confirmSubmitBtn = document.getElementById("confirm-submit-btn");
+
+  const clearHistoryModal = document.getElementById("clear-history-modal");
+  const cancelClearBtn = document.getElementById("cancel-clear-btn");
+  const confirmClearBtn = document.getElementById("confirm-clear-btn");
+
+  const resultBannerTitle = document.getElementById("result-banner-title");
+  const resultSummaryHeading = document.getElementById("result-summary-heading");
+  const retakeBtn = document.getElementById("retake-btn");
+  const nextTestBtn = document.getElementById("next-test-btn");
+  const homeBtn = document.getElementById("home-btn");
+  const tabAll = document.getElementById("tab-all");
+  const tabWrong = document.getElementById("tab-wrong");
+  const tabSkip = document.getElementById("tab-skip");
+  const solutionsList = document.getElementById("solutions-list");
+
+  // Utilities
+  function shuffleArray(arr) {
+    const copy = arr.slice();
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const tmp = copy[i];
+      copy[i] = copy[j];
+      copy[j] = tmp;
+    }
+    return copy;
+  }
+
+  function formatTime(sec) {
+    const s = Math.max(0, Math.floor(sec));
+    const mins = Math.floor(s / 60);
+    const secs = s % 60;
+    return String(mins).padStart(2, "0") + ":" + String(secs).padStart(2, "0");
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function getTestById(id) {
+    return TESTS.find(function (t) { return t.id === id; }) || TESTS[0];
+  }
+
+  // LocalStorage helpers
+  function loadHistory() {
+    try {
+      const raw = window.localStorage.getItem(STORAGE_KEY);
+      if (!raw) return [];
+      const parsed = JSON.parse(raw);
+      return Array.isArray(parsed) ? parsed : [];
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function saveHistoryRecord(record) {
+    try {
+      const list = loadHistory();
+      list.unshift(record);
+      const trimmed = list.slice(0, 60);
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(trimmed));
+    } catch (e) {
+      // Ignore storage quota or sandbox restrictions gracefully
+    }
+  }
+
+  function clearHistory() {
+    try {
+      window.localStorage.removeItem(STORAGE_KEY);
+    } catch (e) {
+      // Ignore
+    }
+    renderDashboard();
+  }
+
+  // Fullscreen helpers
+  function enterFullscreen() {
+    try {
+      const el = document.documentElement;
+      if (el.requestFullscreen) {
+        const p = el.requestFullscreen();
+        if (p && typeof p.catch === "function") p.catch(function () {});
+      } else if (el.webkitRequestFullscreen) {
+        el.webkitRequestFullscreen();
+      }
+    } catch (e) {
+      // Ignore if blocked by browser/iframe
+    }
+    updateFullscreenBtnLabel();
+  }
+
+  function exitFullscreen() {
+    try {
+      if (document.fullscreenElement && document.exitFullscreen) {
+        const p = document.exitFullscreen();
+        if (p && typeof p.catch === "function") p.catch(function () {});
+      } else if (document.webkitFullscreenElement && document.webkitExitFullscreen) {
+        document.webkitExitFullscreen();
+      }
+    } catch (e) {
+      // Ignore
+    }
+    updateFullscreenBtnLabel();
+  }
+
+  function isFullscreenActive() {
+    return Boolean(document.fullscreenElement || document.webkitFullscreenElement);
+  }
+
+  function updateFullscreenBtnLabel() {
+    fullscreenBtn.textContent = isFullscreenActive() ? "Exit Fullscreen" : "Enter Fullscreen";
+  }
+
+  // Screen Navigation
+  function showScreen(screenEl) {
+    dashboardScreen.classList.add("hidden");
+    introScreen.classList.add("hidden");
+    examScreen.classList.add("hidden");
+    resultScreen.classList.add("hidden");
+    screenEl.classList.remove("hidden");
+  }
+
+  // Populate History Filter Dropdown once
+  function initHistoryFilter() {
+    let opts = "<option value='all'>All Tests</option>";
+    TESTS.forEach(function (t) {
+      opts += "<option value='" + t.id + "'>" + escapeHtml(t.name) + " (" + escapeHtml(t.rangeLabel) + ")</option>";
+    });
+    historyFilter.innerHTML = opts;
+  }
+
+  // Render Main Dashboard (All 9 Tests)
+  function renderDashboard() {
+    const history = loadHistory();
+
+    // Per-test stats map
+    const bestByTest = {};
+    const latestIdxByTest = {};
+    let totalAcc = 0;
+
+    history.forEach(function (rec, idx) {
+      const tid = rec.testId;
+      if (!Object.prototype.hasOwnProperty.call(latestIdxByTest, tid)) {
+        latestIdxByTest[tid] = idx;
+      }
+      const numScore = parseFloat(rec.score);
+      if (!Object.prototype.hasOwnProperty.call(bestByTest, tid) || numScore > bestByTest[tid].numScore) {
+        bestByTest[tid] = { numScore: numScore, score: rec.score, maxScore: rec.maxScore };
+      }
+      totalAcc += parseFloat(rec.accuracy) || 0;
+    });
+
+    const completedCount = Object.keys(bestByTest).length;
+    dashCompleted.textContent = completedCount + " / " + TESTS.length;
+    dashAvgAcc.textContent = history.length > 0 ? (totalAcc / history.length).toFixed(1) + "%" : "—";
+
+    testsGrid.innerHTML = TESTS.map(function (t) {
+      const hasAttempt = Object.prototype.hasOwnProperty.call(bestByTest, t.id);
+      const best = bestByTest[t.id];
+      const latestIdx = latestIdxByTest[t.id];
+
+      return (
+        "<div class='test-card " + (hasAttempt ? "completed" : "not-started") + "'>" +
+        "  <div>" +
+        "    <div class='tc-top'>" +
+        "      <div class='tc-title'>" + escapeHtml(t.name) + "</div>" +
+        "      <span class='tc-range'>" + escapeHtml(t.rangeLabel) + "</span>" +
+        "    </div>" +
+        "    <div class='tc-meta' style='margin-top:10px;'>" +
+        "      <div class='tc-meta-item'><div class='m-val'>" + t.count + "</div><div class='m-lbl'>Questions</div></div>" +
+        "      <div class='tc-meta-item'><div class='m-val'>" + t.durationMin + " Min</div><div class='m-lbl'>Timer</div></div>" +
+        "      <div class='tc-meta-item'><div class='m-val'>" + t.maxMarks + "</div><div class='m-lbl'>Max Marks</div></div>" +
+        "    </div>" +
+        "  </div>" +
+        "  <div class='tc-status'>" +
+        (hasAttempt
+          ? "<span class='badge-status badge-done'>Attempted</span><span class='tc-best'>Best: " + escapeHtml(best.score) + " / " + escapeHtml(best.maxScore) + "</span>"
+          : "<span class='badge-status badge-pending'>Not Attempted</span><span class='tc-best' style='color:var(--muted);font-weight:500;'>+2 / -0.5</span>") +
+        "  </div>" +
+        "  <div class='tc-actions'>" +
+        "    <button type='button' class='btn btn-primary open-test-btn' data-tid='" + t.id + "'>" + (hasAttempt ? "Retake Test" : "Open Test") + "</button>" +
+        (hasAttempt
+          ? "<button type='button' class='btn btn-secondary view-dash-hist-btn' data-idx='" + latestIdx + "'>Analysis</button>"
+          : "") +
+        "  </div>" +
+        "</div>"
+      );
+    }).join("");
+
+    renderDashboardHistory();
+  }
+
+  function renderDashboardHistory() {
+    const history = loadHistory();
+    if (!history.length) {
+      dashHistoryCard.classList.add("hidden");
+      dashHistoryTbody.innerHTML = "";
+      return;
+    }
+
+    dashHistoryCard.classList.remove("hidden");
+    const filterVal = historyFilter.value;
+    const rows = [];
+
+    history.forEach(function (item, origIdx) {
+      if (filterVal !== "all" && String(item.testId) !== filterVal) return;
+      rows.push(
+        "<tr>" +
+        "<td><strong>" + escapeHtml(item.testName) + "</strong> <span style='color:var(--muted);font-size:11.5px;'>(" + escapeHtml(item.rangeLabel) + ")</span></td>" +
+        "<td>" + escapeHtml(item.timestamp) + "</td>" +
+        "<td><strong>" + escapeHtml(item.score) + " / " + escapeHtml(item.maxScore) + "</strong></td>" +
+        "<td style='color:var(--green);font-weight:600;'>" + escapeHtml(item.correct) + "</td>" +
+        "<td style='color:var(--red);font-weight:600;'>" + escapeHtml(item.incorrect) + "</td>" +
+        "<td style='color:var(--amber);font-weight:600;'>" + escapeHtml(item.unattempted) + "</td>" +
+        "<td>" + escapeHtml(item.accuracy) + "%</td>" +
+        "<td>" + escapeHtml(formatTime(item.timeTakenSec)) + "</td>" +
+        "<td><button type='button' class='btn btn-secondary btn-sm view-dash-hist-btn' data-idx='" + origIdx + "'>View Analysis</button></td>" +
+        "</tr>"
+      );
+    });
+
+    if (!rows.length) {
+      dashHistoryTbody.innerHTML = "<tr><td colspan='9' style='text-align:center;color:var(--muted);padding:16px;'>No attempts recorded for this test yet.</td></tr>";
+    } else {
+      dashHistoryTbody.innerHTML = rows.join("");
+    }
+  }
+
+  // Open Test Instructions Screen for a specific Test (1-9)
+  function openTestIntro(testId) {
+    activeTest = getTestById(testId);
+
+    introBannerTitle.textContent = activeTest.name + " (" + activeTest.rangeLabel + ") — Awards & Honours 2026";
+    introQCount.textContent = activeTest.count;
+    introDuration.textContent = activeTest.durationMin + " Min";
+    introMaxMarks.textContent = activeTest.maxMarks;
+
+    introTestLabel.textContent = activeTest.name;
+    introInstrQCount.textContent = activeTest.count + " multiple-choice questions";
+    introInstrRange.textContent = activeTest.rangeLabel;
+    introInstrDur.textContent = activeTest.durationMin + " minutes";
+    introInstrNum.textContent = "1 to " + activeTest.count;
+    introAgreeText.textContent = "I have read and understood all instructions. I am ready to begin " + activeTest.name + " (" + activeTest.count + " questions, " + activeTest.durationMin + " minutes).";
+
+    agreeCheckbox.checked = false;
+    startTestBtn.disabled = true;
+
+    renderIntroHistory(activeTest.id);
+    showScreen(introScreen);
+    window.scrollTo(0, 0);
+  }
+
+  function renderIntroHistory(testId) {
+    const history = loadHistory();
+    const matching = [];
+    history.forEach(function (item, origIdx) {
+      if (item.testId === testId) {
+        matching.push({ item: item, origIdx: origIdx });
+      }
+    });
+
+    if (!matching.length) {
+      introHistoryCard.classList.add("hidden");
+      introHistoryTbody.innerHTML = "";
+      return;
+    }
+
+    introHistoryCard.classList.remove("hidden");
+    introHistoryTitle.textContent = "Previous Attempts — " + activeTest.name + " (" + activeTest.rangeLabel + ")";
+    introHistoryTbody.innerHTML = matching.map(function (entry) {
+      const item = entry.item;
+      return (
+        "<tr>" +
+        "<td>" + escapeHtml(item.timestamp) + "</td>" +
+        "<td><strong>" + escapeHtml(item.score) + " / " + escapeHtml(item.maxScore) + "</strong></td>" +
+        "<td style='color:var(--green);font-weight:600;'>" + escapeHtml(item.correct) + "</td>" +
+        "<td style='color:var(--red);font-weight:600;'>" + escapeHtml(item.incorrect) + "</td>" +
+        "<td style='color:var(--amber);font-weight:600;'>" + escapeHtml(item.unattempted) + "</td>" +
+        "<td>" + escapeHtml(item.accuracy) + "%</td>" +
+        "<td>" + escapeHtml(formatTime(item.timeTakenSec)) + "</td>" +
+        "<td><button type='button' class='btn btn-secondary btn-sm view-intro-hist-btn' data-idx='" + entry.origIdx + "'>View Analysis</button></td>" +
+        "</tr>"
+      );
+    }).join("");
+  }
+
+  // Prepare fresh attempt for activeTest (fixed question order, randomized options)
+  function prepareQuestions() {
+    questions = activeTest.rawQuestions.map(function (item) {
+      return {
+        id: item.id,
+        q: item.q,
+        options: shuffleArray(item.options),
+        ans: item.ans,
+        exp: item.exp
+      };
+    });
+  }
+
+  function startActiveTest() {
+    if (!activeTest) return;
+    prepareQuestions();
+    currentIdx = 0;
+    answers = {};
+    visited = { 0: true };
+    marked = {};
+    remainingSec = activeTest.durationSec;
+    isPaused = false;
+    isSubmitted = false;
+
+    examHeaderTitle.textContent = activeTest.name + " (" + activeTest.rangeLabel + ") — Awards & Honours 2026";
+    paletteTitle.textContent = "Question Palette (1 – " + activeTest.count + ")";
+
+    pauseModal.classList.add("hidden");
+    submitModal.classList.add("hidden");
+    showScreen(examScreen);
+
+    buildPalette();
+    renderQuestion();
+    updatePaletteAndStats();
+    startTimer();
+    enterFullscreen();
+  }
+
+  function startTimer() {
+    if (timerId !== null) {
+      clearInterval(timerId);
+      timerId = null;
+    }
+    updateTimerUI();
+    timerId = setInterval(function () {
+      if (isPaused || isSubmitted) return;
+      remainingSec -= 1;
+      updateTimerUI();
+      if (remainingSec <= 0) {
+        remainingSec = 0;
+        updateTimerUI();
+        finalizeSubmission();
+      }
+    }, 1000);
+  }
+
+  function updateTimerUI() {
+    timerDisplay.textContent = formatTime(remainingSec);
+    timerDisplay.classList.remove("warning", "danger");
+    if (remainingSec <= 30) {
+      timerDisplay.classList.add("danger");
+    } else if (remainingSec <= 60) {
+      timerDisplay.classList.add("warning");
+    }
+  }
+
+  function buildPalette() {
+    let html = "";
+    for (let i = 0; i < questions.length; i++) {
+      html += "<button type='button' class='p-btn' data-qidx='" + i + "'>" + (i + 1) + "</button>";
+    }
+    paletteGrid.innerHTML = html;
+  }
+
+  function getQuestionStatus(idx) {
+    const isVis = Boolean(visited[idx]);
+    const hasAns = Object.prototype.hasOwnProperty.call(answers, idx);
+    const isMrk = Boolean(marked[idx]);
+
+    if (!isVis) return "not-visited";
+    if (hasAns && isMrk) return "answered-marked";
+    if (isMrk) return "marked";
+    if (hasAns) return "answered";
+    return "not-answered";
+  }
+
+  function computeCounts() {
+    let cAns = 0, cNotAns = 0, cMrk = 0, cAnsMrk = 0, cNotVis = 0;
+    for (let i = 0; i < questions.length; i++) {
+      const st = getQuestionStatus(i);
+      if (st === "answered") cAns++;
+      else if (st === "not-answered") cNotAns++;
+      else if (st === "marked") cMrk++;
+      else if (st === "answered-marked") cAnsMrk++;
+      else cNotVis++;
+    }
+    return { cAns, cNotAns, cMrk, cAnsMrk, cNotVis };
+  }
+
+  function updatePaletteAndStats() {
+    const counts = computeCounts();
+    statAnswered.textContent = counts.cAns;
+    statNotAnswered.textContent = counts.cNotAns;
+    statMarked.textContent = counts.cMrk;
+    statAnsMarked.textContent = counts.cAnsMrk;
+    statNotVisited.textContent = counts.cNotVis;
+
+    const btns = paletteGrid.querySelectorAll(".p-btn");
+    for (let i = 0; i < btns.length; i++) {
+      const st = getQuestionStatus(i);
+      btns[i].className = "p-btn " + st + (i === currentIdx ? " current" : "");
+    }
+  }
+
+  function renderQuestion() {
+    visited[currentIdx] = true;
+    const item = questions[currentIdx];
+    const selected = answers[currentIdx];
+
+    qCounter.textContent = "Question No. " + (currentIdx + 1) + " of " + questions.length;
+    qBankRef.textContent = "(Bank Q#" + item.id + ")";
+    questionText.textContent = item.q;
+
+    const labels = ["A", "B", "C", "D"];
+    optionsContainer.innerHTML = item.options.map(function (opt, idx) {
+      const isChecked = selected === opt;
+      return (
+        "<label class='option-label" + (isChecked ? " selected" : "") + "'>" +
+        "<input type='radio' name='mcq-option' value='" + idx + "'" + (isChecked ? " checked" : "") + " />" +
+        "<span class='opt-prefix'>(" + labels[idx] + ")</span>" +
+        "<span>" + escapeHtml(opt) + "</span>" +
+        "</label>"
+      );
+    }).join("");
+
+    prevBtn.disabled = currentIdx === 0;
+    nextBtn.textContent = currentIdx === questions.length - 1 ? "Save" : "Next";
+    updatePaletteAndStats();
+  }
+
+  function goToQuestion(idx) {
+    if (idx < 0 || idx >= questions.length) return;
+    currentIdx = idx;
+    renderQuestion();
+  }
+
+  function openSubmitModal() {
+    const c = computeCounts();
+    document.getElementById("m-total").textContent = questions.length;
+    document.getElementById("m-answered").textContent = c.cAns;
+    document.getElementById("m-not-answered").textContent = c.cNotAns;
+    document.getElementById("m-marked").textContent = c.cMrk;
+    document.getElementById("m-ans-marked").textContent = c.cAnsMrk;
+    document.getElementById("m-not-visited").textContent = c.cNotVis;
+    submitModal.classList.remove("hidden");
+  }
+
+  function finalizeSubmission() {
+    if (isSubmitted || !activeTest) return;
+    isSubmitted = true;
+
+    if (timerId !== null) {
+      clearInterval(timerId);
+      timerId = null;
+    }
+
+    submitModal.classList.add("hidden");
+    pauseModal.classList.add("hidden");
+    if (isFullscreenActive()) {
+      exitFullscreen();
+    }
+
+    let correct = 0;
+    let incorrect = 0;
+    let unattempted = 0;
+    const reviewItems = [];
+
+    for (let i = 0; i < questions.length; i++) {
+      const qObj = questions[i];
+      const userAns = Object.prototype.hasOwnProperty.call(answers, i) ? answers[i] : null;
+      if (userAns === null) {
+        unattempted++;
+        reviewItems.push({
+          qNo: i + 1,
+          bankId: qObj.id,
+          status: "unattempted",
+          q: qObj.q,
+          userAns: null,
+          correctAns: qObj.ans,
+          exp: qObj.exp
+        });
+      } else if (userAns === qObj.ans) {
+        correct++;
+      } else {
+        incorrect++;
+        reviewItems.push({
+          qNo: i + 1,
+          bankId: qObj.id,
+          status: "incorrect",
+          q: qObj.q,
+          userAns: userAns,
+          correctAns: qObj.ans,
+          exp: qObj.exp
+        });
+      }
+    }
+
+    const rawScore = correct * 2 - incorrect * 0.5;
+    const scoreStr = Number.isInteger(rawScore) ? String(rawScore) : rawScore.toFixed(1);
+    const attempted = correct + incorrect;
+    const accuracy = attempted > 0 ? ((correct / attempted) * 100).toFixed(1) : "0.0";
+    const timeTakenSec = activeTest.durationSec - remainingSec;
+    const timestamp = new Date().toLocaleString();
+
+    const record = {
+      testId: activeTest.id,
+      testName: activeTest.name,
+      rangeLabel: activeTest.rangeLabel,
+      totalQuestions: activeTest.count,
+      timestamp: timestamp,
+      score: scoreStr,
+      maxScore: activeTest.maxMarks,
+      correct: correct,
+      incorrect: incorrect,
+      unattempted: unattempted,
+      accuracy: accuracy,
+      timeTakenSec: timeTakenSec,
+      reviewItems: reviewItems
+    };
+
+    saveHistoryRecord(record);
+    renderDashboard();
+    showResultScreen(record);
+  }
+
+  function showResultScreen(record) {
+    activeTest = getTestById(record.testId);
+    showScreen(resultScreen);
+
+    resultBannerTitle.textContent = record.testName + " (" + record.rangeLabel + ") — Score Analysis";
+    resultSummaryHeading.textContent = "Performance Summary — " + record.testName;
+
+    if (activeTest.id < TESTS.length) {
+      nextTestBtn.textContent = "Next: Test " + (activeTest.id + 1) + " →";
+      nextTestBtn.classList.remove("hidden");
+    } else {
+      nextTestBtn.classList.add("hidden");
+    }
+
+    document.getElementById("result-timestamp").textContent = "Attempted on: " + record.timestamp;
+    document.getElementById("res-score").textContent = record.score + " / " + record.maxScore;
+    document.getElementById("res-accuracy").textContent = record.accuracy + "%";
+    document.getElementById("res-correct").textContent = record.correct;
+    document.getElementById("res-incorrect").textContent = record.incorrect;
+    document.getElementById("res-unattempted").textContent = record.unattempted;
+    document.getElementById("res-time").textContent = formatTime(record.timeTakenSec);
+
+    currentReviewRecords = Array.isArray(record.reviewItems) ? record.reviewItems : [];
+    const wrongCount = currentReviewRecords.filter(function (r) { return r.status === "incorrect"; }).length;
+    const skipCount = currentReviewRecords.filter(function (r) { return r.status === "unattempted"; }).length;
+
+    tabAll.textContent = "All (" + currentReviewRecords.length + ")";
+    tabWrong.textContent = "Incorrect (" + wrongCount + ")";
+    tabSkip.textContent = "Unattempted (" + skipCount + ")";
+
+    activeFilter = "all";
+    updateFilterTabs();
+    renderSolutions(record.totalQuestions || activeTest.count);
+    window.scrollTo(0, 0);
+  }
+
+  function updateFilterTabs() {
+    tabAll.classList.toggle("active", activeFilter === "all");
+    tabWrong.classList.toggle("active", activeFilter === "incorrect");
+    tabSkip.classList.toggle("active", activeFilter === "unattempted");
+  }
+
+  function renderSolutions(totalQ) {
+    const qTotal = totalQ || (activeTest ? activeTest.count : 10);
+    if (currentReviewRecords.length === 0) {
+      solutionsList.innerHTML = "<div class='perfect-box'>All " + qTotal + " questions in " + escapeHtml(activeTest.name) + " were answered correctly! There are no incorrect or unattempted questions to review.</div>";
+      return;
+    }
+
+    const filtered = currentReviewRecords.filter(function (item) {
+      if (activeFilter === "all") return true;
+      return item.status === activeFilter;
+    });
+
+    if (filtered.length === 0) {
+      solutionsList.innerHTML = "<p style='color:var(--muted); padding:12px 0;'>No questions in this category.</p>";
+      return;
+    }
+
+    solutionsList.innerHTML = filtered.map(function (item) {
+      const isWrong = item.status === "incorrect";
+      const bankNote = item.bankId ? " <span style='font-weight:400;color:var(--muted);'>(Bank Q#" + item.bankId + ")</span>" : "";
+      return (
+        "<div class='sol-card " + (isWrong ? "incorrect" : "unattempted") + "'>" +
+        "<div class='sol-head'>" +
+        "<span class='sol-qno'>Question No. " + item.qNo + bankNote + "</span>" +
+        "<span class='status-pill " + (isWrong ? "pill-wrong" : "pill-skip") + "'>" +
+        (isWrong ? "Incorrect (-0.5)" : "Unattempted (0)") +
+        "</span>" +
+        "</div>" +
+        "<div class='sol-qtext'>" + escapeHtml(item.q) + "</div>" +
+        "<div class='sol-answers'>" +
+        (isWrong
+          ? "<div class='ans-row ans-wrong'><strong>Your Answer:</strong> " + escapeHtml(item.userAns) + "</div>"
+          : "") +
+        "<div class='ans-row ans-correct'><strong>Correct Answer:</strong> " + escapeHtml(item.correctAns) + "</div>" +
+        "</div>" +
+        "<div class='sol-exp'><strong>Explanation:</strong> " + escapeHtml(item.exp) + "</div>" +
+        "</div>"
+      );
+    }).join("");
+  }
+
+  // Event Listeners — Dashboard
+  testsGrid.addEventListener("click", function (e) {
+    const openBtn = e.target.closest(".open-test-btn");
+    if (openBtn) {
+      const tid = parseInt(openBtn.getAttribute("data-tid"), 10);
+      if (!isNaN(tid)) openTestIntro(tid);
+      return;
+    }
+    const histBtn = e.target.closest(".view-dash-hist-btn");
+    if (histBtn) {
+      const idx = parseInt(histBtn.getAttribute("data-idx"), 10);
+      const list = loadHistory();
+      if (!isNaN(idx) && list[idx]) showResultScreen(list[idx]);
+    }
+  });
+
+  historyFilter.addEventListener("change", function () {
+    renderDashboardHistory();
+  });
+
+  dashHistoryTbody.addEventListener("click", function (e) {
+    const btn = e.target.closest(".view-dash-hist-btn");
+    if (!btn) return;
+    const idx = parseInt(btn.getAttribute("data-idx"), 10);
+    const list = loadHistory();
+    if (!isNaN(idx) && list[idx]) showResultScreen(list[idx]);
+  });
+
+  clearHistoryBtn.addEventListener("click", function () {
+    clearHistoryModal.classList.remove("hidden");
+  });
+
+  cancelClearBtn.addEventListener("click", function () {
+    clearHistoryModal.classList.add("hidden");
+  });
+
+  confirmClearBtn.addEventListener("click", function () {
+    clearHistoryModal.classList.add("hidden");
+    clearHistory();
+  });
+
+  // Event Listeners — Intro Screen
+  introBackBtn.addEventListener("click", function () {
+    renderDashboard();
+    showScreen(dashboardScreen);
+    window.scrollTo(0, 0);
+  });
+
+  agreeCheckbox.addEventListener("change", function () {
+    startTestBtn.disabled = !agreeCheckbox.checked;
+  });
+
+  startTestBtn.addEventListener("click", function () {
+    if (!agreeCheckbox.checked) return;
+    startActiveTest();
+  });
+
+  introHistoryTbody.addEventListener("click", function (e) {
+    const btn = e.target.closest(".view-intro-hist-btn");
+    if (!btn) return;
+    const idx = parseInt(btn.getAttribute("data-idx"), 10);
+    const list = loadHistory();
+    if (!isNaN(idx) && list[idx]) showResultScreen(list[idx]);
+  });
+
+  // Event Listeners — Exam Screen
+  optionsContainer.addEventListener("change", function (e) {
+    if (e.target && e.target.name === "mcq-option") {
+      const optIdx = parseInt(e.target.value, 10);
+      if (!isNaN(optIdx) && questions[currentIdx] && questions[currentIdx].options[optIdx] !== undefined) {
+        answers[currentIdx] = questions[currentIdx].options[optIdx];
+        const labels = optionsContainer.querySelectorAll(".option-label");
+        labels.forEach(function (lbl, i) {
+          lbl.classList.toggle("selected", i === optIdx);
+        });
+        updatePaletteAndStats();
+      }
+    }
+  });
+
+  prevBtn.addEventListener("click", function () {
+    if (currentIdx > 0) goToQuestion(currentIdx - 1);
+  });
+
+  nextBtn.addEventListener("click", function () {
+    delete marked[currentIdx];
+    if (currentIdx < questions.length - 1) {
+      goToQuestion(currentIdx + 1);
+    } else {
+      updatePaletteAndStats();
+    }
+  });
+
+  clearBtn.addEventListener("click", function () {
+    delete answers[currentIdx];
+    delete marked[currentIdx];
+    renderQuestion();
+  });
+
+  markNextBtn.addEventListener("click", function () {
+    marked[currentIdx] = true;
+    if (currentIdx < questions.length - 1) {
+      goToQuestion(currentIdx + 1);
+    } else {
+      updatePaletteAndStats();
+    }
+  });
+
+  paletteGrid.addEventListener("click", function (e) {
+    const btn = e.target.closest(".p-btn");
+    if (!btn) return;
+    const idx = parseInt(btn.getAttribute("data-qidx"), 10);
+    if (!isNaN(idx)) goToQuestion(idx);
+  });
+
+  pauseBtn.addEventListener("click", function () {
+    if (isSubmitted) return;
+    isPaused = true;
+    pauseTimeLeft.textContent = formatTime(remainingSec);
+    pauseModal.classList.remove("hidden");
+  });
+
+  resumeBtn.addEventListener("click", function () {
+    isPaused = false;
+    pauseModal.classList.add("hidden");
+  });
+
+  fullscreenBtn.addEventListener("click", function () {
+    if (isFullscreenActive()) {
+      exitFullscreen();
+    } else {
+      enterFullscreen();
+    }
+  });
+
+  document.addEventListener("fullscreenchange", updateFullscreenBtnLabel);
+  document.addEventListener("webkitfullscreenchange", updateFullscreenBtnLabel);
+
+  submitBtn.addEventListener("click", function () {
+    if (!isSubmitted) openSubmitModal();
+  });
+
+  cancelSubmitBtn.addEventListener("click", function () {
+    submitModal.classList.add("hidden");
+  });
+
+  confirmSubmitBtn.addEventListener("click", function () {
+    finalizeSubmission();
+  });
+
+  // Event Listeners — Result Screen
+  retakeBtn.addEventListener("click", function () {
+    if (activeTest) startActiveTest();
+  });
+
+  nextTestBtn.addEventListener("click", function () {
+    if (activeTest && activeTest.id < TESTS.length) {
+      openTestIntro(activeTest.id + 1);
+    }
+  });
+
+  homeBtn.addEventListener("click", function () {
+    renderDashboard();
+    showScreen(dashboardScreen);
+    window.scrollTo(0, 0);
+  });
+
+  tabAll.addEventListener("click", function () {
+    activeFilter = "all";
+    updateFilterTabs();
+    renderSolutions();
+  });
+
+  tabWrong.addEventListener("click", function () {
+    activeFilter = "incorrect";
+    updateFilterTabs();
+    renderSolutions();
+  });
+
+  tabSkip.addEventListener("click", function () {
+    activeFilter = "unattempted";
+    updateFilterTabs();
+    renderSolutions();
+  });
+
+  // Initial Load
+  initHistoryFilter();
+  renderDashboard();
+})();
+</script>
+</body>
+</html>
