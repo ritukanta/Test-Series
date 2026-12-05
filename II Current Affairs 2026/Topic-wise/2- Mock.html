@@ -1,0 +1,2101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Awards &amp; Honours 2026 — 8 Monthly CBT Mock Tests (TCS / Eduquity Interface)</title>
+  <style>
+    :root {
+      --bg-page: #f3f5f9;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f8fafc;
+      --border-light: #d1d5db;
+      --border-strong: #9ca3af;
+      --text-main: #111827;
+      --text-muted: #4b5563;
+      --tcs-navy: #1b365d;
+      --tcs-blue: #1d4ed8;
+      --tcs-blue-hover: #1e40af;
+      --tcs-blue-soft: #eff6ff;
+      --green: #15803d;
+      --green-bg: #dcfce7;
+      --red: #dc2626;
+      --red-bg: #fee2e2;
+      --purple: #7c3aed;
+      --purple-bg: #f3e8ff;
+      --amber: #b45309;
+      --amber-bg: #fef3c7;
+      --gray-pill: #e5e7eb;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      font-size: 15px;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    /* ================= DASHBOARD VIEW ================= */
+    .dash-wrapper {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 20px 18px 40px;
+    }
+
+    .dash-header {
+      background: var(--tcs-navy);
+      color: #ffffff;
+      border-radius: 8px;
+      padding: 20px 24px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.12);
+    }
+
+    .dash-header-text h1 {
+      margin: 0 0 4px;
+      font-size: 1.55rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .dash-header-text p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: #dbeafe;
+    }
+
+    .exam-tags {
+      margin-top: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .exam-tag {
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 3px;
+      background: rgba(255, 255, 255, 0.14);
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .btn-outline-light {
+      background: transparent;
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      padding: 8px 14px;
+      border-radius: 5px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: background 0.15s;
+    }
+
+    .btn-outline-light:hover {
+      background: rgba(255, 255, 255, 0.14);
+    }
+
+    .dash-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .kpi-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: 7px;
+      padding: 13px 16px;
+      border-top: 3px solid var(--tcs-blue);
+    }
+
+    .kpi-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .kpi-value {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .kpi-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .tests-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .test-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: 8px;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .test-card:hover {
+      border-color: #93c5fd;
+      box-shadow: 0 4px 12px rgba(29, 78, 216, 0.08);
+    }
+
+    .test-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .test-section-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--tcs-blue);
+      letter-spacing: 0.04em;
+      margin-bottom: 2px;
+    }
+
+    .test-card h2 {
+      margin: 0;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .priority-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+      border: 1px solid transparent;
+    }
+
+    .priority-high { background: #fee2e2; color: #991b1b; border-color: #fca5a5; }
+    .priority-core { background: #e0f2fe; color: #075985; border-color: #7dd3fc; }
+    .priority-special { background: #fef3c7; color: #92400e; border-color: #fcd34d; }
+
+    .test-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      background: var(--bg-subtle);
+      border: 1px solid #e5e7eb;
+      border-radius: 5px;
+      padding: 7px 10px;
+    }
+
+    .test-meta-row strong {
+      color: var(--text-main);
+    }
+
+    .test-highlights {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    .saved-score-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-radius: 5px;
+      padding: 7px 10px;
+      font-size: 0.82rem;
+      color: #14532d;
+    }
+
+    .saved-score-bar.unattempted {
+      background: #f8fafc;
+      border-color: #e2e8f0;
+      color: #64748b;
+    }
+
+    .test-card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 2px;
+    }
+
+    .btn-primary {
+      background: var(--tcs-blue);
+      color: #ffffff;
+      border: 1px solid var(--tcs-blue);
+      padding: 8px 16px;
+      border-radius: 5px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      transition: background 0.15s;
+    }
+
+    .btn-primary:hover {
+      background: var(--tcs-blue-hover);
+    }
+
+    .btn-primary:disabled {
+      background: #93c5fd;
+      border-color: #93c5fd;
+      cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      background: #ffffff;
+      color: var(--text-main);
+      border: 1px solid var(--border-strong);
+      padding: 8px 14px;
+      border-radius: 5px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      transition: background 0.15s;
+    }
+
+    .btn-secondary:hover {
+      background: #f3f4f6;
+    }
+
+    .btn-danger {
+      background: var(--red);
+      color: #ffffff;
+      border: 1px solid var(--red);
+      padding: 8px 14px;
+      border-radius: 5px;
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+
+    .btn-danger:hover {
+      background: #b91c1c;
+    }
+
+    /* ================= INTRO / INSTRUCTIONS VIEW ================= */
+    .intro-wrapper {
+      max-width: 900px;
+      margin: 22px auto 40px;
+      padding: 0 16px;
+    }
+
+    .intro-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.08);
+    }
+
+    .intro-header {
+      background: var(--tcs-navy);
+      color: #ffffff;
+      padding: 16px 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .intro-header h2 {
+      margin: 0;
+      font-size: 1.2rem;
+    }
+
+    .intro-body {
+      padding: 20px 24px;
+    }
+
+    .intro-summary-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .intro-stat {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: 6px;
+      padding: 10px 12px;
+      text-align: center;
+    }
+
+    .intro-stat-val {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--tcs-navy);
+    }
+
+    .intro-stat-lbl {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .intro-section-title {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--tcs-navy);
+      margin: 14px 0 8px;
+      border-bottom: 1px solid #e5e7eb;
+      padding-bottom: 4px;
+    }
+
+    .intro-list {
+      margin: 0 0 14px;
+      padding-left: 20px;
+      font-size: 0.9rem;
+      color: #1f2937;
+    }
+
+    .intro-list li {
+      margin-bottom: 6px;
+    }
+
+    .legend-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin: 10px 0 18px;
+      background: #f8fafc;
+      border: 1px solid #e5e7eb;
+      border-radius: 6px;
+      padding: 12px 14px;
+      font-size: 0.85rem;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .pal-sample {
+      width: 28px;
+      height: 28px;
+      border-radius: 4px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.78rem;
+      font-weight: 700;
+      flex-shrink: 0;
+      position: relative;
+    }
+
+    .st-not-visited { background: #f3f4f6; color: #374151; border: 1px solid #9ca3af; }
+    .st-not-answered { background: var(--red); color: #ffffff; border: 1px solid var(--red); }
+    .st-answered { background: #16a34a; color: #ffffff; border: 1px solid #16a34a; }
+    .st-marked { background: var(--purple); color: #ffffff; border: 1px solid var(--purple); border-radius: 50%; }
+    .st-answered-marked { background: var(--purple); color: #ffffff; border: 1px solid var(--purple); border-radius: 50%; }
+    .st-answered-marked::after {
+      content: "";
+      position: absolute;
+      bottom: -2px;
+      right: -2px;
+      width: 9px;
+      height: 9px;
+      background: #22c55e;
+      border: 1.5px solid #ffffff;
+      border-radius: 50%;
+    }
+
+    .declaration-box {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 6px;
+      padding: 12px 14px;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    .declaration-box input {
+      margin-top: 3px;
+      width: 16px;
+      height: 16px;
+      cursor: pointer;
+    }
+
+    .intro-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid #e5e7eb;
+    }
+
+    /* ================= TCS / EDUQUITY EXAM INTERFACE ================= */
+    #view-exam {
+      height: 100vh;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      background: #ffffff;
+      overflow: hidden;
+    }
+
+    .exam-topbar {
+      background: var(--tcs-navy);
+      color: #ffffff;
+      padding: 8px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+      border-bottom: 2px solid #0f2340;
+    }
+
+    .exam-title-block {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .exam-title-main {
+      font-size: 0.98rem;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .exam-title-sub {
+      font-size: 0.74rem;
+      color: #cbd5e1;
+    }
+
+    .exam-topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .timer-box {
+      background: #0f172a;
+      color: #ffffff;
+      border: 1px solid #475569;
+      padding: 5px 12px;
+      border-radius: 4px;
+      font-family: 'Consolas', 'Courier New', monospace;
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .timer-box.timer-warn {
+      background: #991b1b;
+      border-color: #fca5a5;
+      animation: pulseWarn 1s infinite;
+    }
+
+    @keyframes pulseWarn {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.82; }
+    }
+
+    .top-btn {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 6px 11px;
+      border-radius: 4px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .top-btn:hover {
+      background: rgba(255, 255, 255, 0.24);
+    }
+
+    .top-btn-submit {
+      background: #16a34a;
+      border-color: #16a34a;
+      color: #ffffff;
+    }
+
+    .top-btn-submit:hover {
+      background: #15803d;
+    }
+
+    .exam-workspace {
+      flex: 1;
+      display: flex;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    /* Left Question Panel */
+    .exam-main-pane {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      min-height: 0;
+      background: #ffffff;
+    }
+
+    .q-header-strip {
+      background: #f1f5f9;
+      border-bottom: 1px solid var(--border-light);
+      padding: 8px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-shrink: 0;
+      font-size: 0.88rem;
+    }
+
+    .q-num-title {
+      font-weight: 700;
+      color: var(--tcs-navy);
+      font-size: 0.96rem;
+    }
+
+    .q-marks-pill {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #374151;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      padding: 2px 9px;
+      border-radius: 4px;
+    }
+
+    .q-marks-pill .pos { color: var(--green); font-weight: 700; }
+    .q-marks-pill .neg { color: var(--red); font-weight: 700; }
+
+    .q-scroll-area {
+      flex: 1;
+      overflow-y: auto;
+      padding: 20px 24px;
+    }
+
+    .q-text {
+      font-size: 1.03rem;
+      font-weight: 500;
+      color: #0f172a;
+      margin: 0 0 20px;
+      white-space: pre-line;
+      line-height: 1.55;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-width: 820px;
+    }
+
+    .option-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 11px 14px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 6px;
+      background: #ffffff;
+      cursor: pointer;
+      transition: background 0.12s, border-color 0.12s;
+      user-select: none;
+    }
+
+    .option-card:hover {
+      background: #f8fafc;
+      border-color: #94a3b8;
+    }
+
+    .option-card.selected {
+      background: var(--tcs-blue-soft);
+      border-color: var(--tcs-blue);
+    }
+
+    .option-radio {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 2px solid #64748b;
+      margin-top: 2px;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .option-card.selected .option-radio {
+      border-color: var(--tcs-blue);
+    }
+
+    .option-card.selected .option-radio::after {
+      content: "";
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--tcs-blue);
+    }
+
+    .option-letter {
+      font-weight: 700;
+      color: var(--tcs-navy);
+      min-width: 22px;
+    }
+
+    .option-label-text {
+      font-size: 0.96rem;
+      color: #111827;
+      line-height: 1.4;
+    }
+
+    /* Fixed Bottom Exam Action Bar */
+    .exam-bottom-bar {
+      background: #f8fafc;
+      border-top: 1px solid var(--border-light);
+      padding: 10px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .exam-bottom-left,
+    .exam-bottom-right {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .exam-btn {
+      padding: 8px 14px;
+      border-radius: 4px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      border: 1px solid #94a3b8;
+      background: #ffffff;
+      color: #111827;
+      transition: background 0.12s;
+    }
+
+    .exam-btn:hover { background: #e2e8f0; }
+    .exam-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .exam-btn-review {
+      background: #f3e8ff;
+      border-color: #a855f7;
+      color: #581c87;
+    }
+    .exam-btn-review:hover { background: #e9d5ff; }
+
+    .exam-btn-next {
+      background: var(--tcs-blue);
+      border-color: var(--tcs-blue);
+      color: #ffffff;
+    }
+    .exam-btn-next:hover { background: var(--tcs-blue-hover); }
+
+    .exam-btn-submit {
+      background: #16a34a;
+      border-color: #16a34a;
+      color: #ffffff;
+    }
+    .exam-btn-submit:hover { background: #15803d; }
+
+    /* Right Question Palette Sidebar (Independently Scrollable; Hidden on Mobile) */
+    .exam-palette-pane {
+      width: 276px;
+      flex-shrink: 0;
+      border-left: 1px solid var(--border-light);
+      background: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .palette-header {
+      background: #e2e8f0;
+      padding: 8px 12px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--tcs-navy);
+      border-bottom: 1px solid var(--border-light);
+      flex-shrink: 0;
+    }
+
+    .palette-stats {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+      padding: 10px 10px 8px;
+      border-bottom: 1px solid var(--border-light);
+      background: #ffffff;
+      flex-shrink: 0;
+      font-size: 0.75rem;
+    }
+
+    .pstat-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: #374151;
+    }
+
+    .pstat-badge {
+      width: 22px;
+      height: 22px;
+      border-radius: 4px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.72rem;
+      flex-shrink: 0;
+      position: relative;
+    }
+
+    .palette-grid-wrap {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px;
+    }
+
+    .palette-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 7px;
+    }
+
+    .pal-btn {
+      height: 34px;
+      border-radius: 4px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      transition: transform 0.08s;
+    }
+
+    .pal-btn:hover {
+      transform: scale(1.05);
+    }
+
+    .pal-btn.current-q {
+      outline: 2.5px solid #1d4ed8;
+      outline-offset: 1px;
+    }
+
+    .palette-footer {
+      padding: 10px 12px;
+      border-top: 1px solid var(--border-light);
+      background: #ffffff;
+      flex-shrink: 0;
+    }
+
+    .palette-footer button {
+      width: 100%;
+    }
+
+    /* ================= RESULT & ANALYSIS VIEW ================= */
+    .result-wrapper {
+      max-width: 1020px;
+      margin: 20px auto 44px;
+      padding: 0 16px;
+    }
+
+    .result-header {
+      background: var(--tcs-navy);
+      color: #ffffff;
+      border-radius: 8px 8px 0 0;
+      padding: 18px 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .result-header h2 {
+      margin: 0 0 3px;
+      font-size: 1.25rem;
+    }
+
+    .result-header p {
+      margin: 0;
+      font-size: 0.84rem;
+      color: #dbeafe;
+    }
+
+    .result-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-top: none;
+      border-radius: 0 0 8px 8px;
+      padding: 20px 22px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+    }
+
+    .score-grid {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .score-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: 6px;
+      padding: 11px 10px;
+      text-align: center;
+    }
+
+    .score-box-val {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .score-box-lbl {
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .score-box.c-blue { border-top: 3px solid var(--tcs-blue); }
+    .score-box.c-green { border-top: 3px solid #16a34a; }
+    .score-box.c-red { border-top: 3px solid var(--red); }
+    .score-box.c-gray { border-top: 3px solid #6b7280; }
+
+    .result-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .analysis-header-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .analysis-header-bar h3 {
+      margin: 0;
+      font-size: 1.08rem;
+      color: var(--tcs-navy);
+    }
+
+    .filter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .filter-tab {
+      padding: 6px 12px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      border-radius: 5px;
+      border: 1px solid var(--border-strong);
+      background: #ffffff;
+      color: #374151;
+    }
+
+    .filter-tab.active {
+      background: var(--tcs-navy);
+      border-color: var(--tcs-navy);
+      color: #ffffff;
+    }
+
+    .review-card {
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      border-left: 4px solid var(--red);
+      border-radius: 6px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+    }
+
+    .review-card.is-unattempted {
+      border-left-color: #6b7280;
+    }
+
+    .review-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-size: 0.82rem;
+    }
+
+    .review-qnum {
+      font-weight: 700;
+      color: var(--tcs-navy);
+    }
+
+    .status-pill {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .pill-incorrect { background: var(--red-bg); color: #991b1b; }
+    .pill-unattempted { background: var(--gray-pill); color: #374151; }
+
+    .review-qtext {
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: #111827;
+      margin: 0 0 10px;
+      white-space: pre-line;
+    }
+
+    .review-ans-row {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 0.88rem;
+      margin-bottom: 10px;
+    }
+
+    .ans-wrong { color: #b91c1c; font-weight: 600; }
+    .ans-right { color: #15803d; font-weight: 600; }
+
+    .review-solution {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 5px;
+      padding: 9px 12px;
+      font-size: 0.86rem;
+      color: #1f2937;
+    }
+
+    .perfect-banner {
+      background: #f0fdf4;
+      border: 1px solid #86efac;
+      color: #14532d;
+      border-radius: 8px;
+      padding: 24px 18px;
+      text-align: center;
+      font-size: 0.98rem;
+      font-weight: 600;
+    }
+
+    /* ================= IN-PAGE MODALS ================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.72);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 1000;
+    }
+
+    .modal-box {
+      background: #ffffff;
+      border-radius: 8px;
+      max-width: 460px;
+      width: 100%;
+      padding: 20px 22px;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.25);
+    }
+
+    .modal-box h3 {
+      margin: 0 0 8px;
+      font-size: 1.1rem;
+      color: var(--tcs-navy);
+    }
+
+    .modal-box p {
+      margin: 0 0 14px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .modal-summary-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 16px;
+      font-size: 0.86rem;
+    }
+
+    .modal-summary-table td {
+      border: 1px solid #e5e7eb;
+      padding: 6px 10px;
+    }
+
+    .modal-summary-table td:last-child {
+      font-weight: 700;
+      text-align: right;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    /* ================= RESPONSIVE BREAKPOINTS ================= */
+    @media (max-width: 900px) {
+      .dash-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .tests-grid { grid-template-columns: 1fr; }
+      .score-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .intro-summary-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 768px) {
+      /* Requirement: Hide right-side question palette for mobile phone interface */
+      .exam-palette-pane {
+        display: none !important;
+      }
+      .exam-topbar {
+        padding: 8px 10px;
+      }
+      .exam-title-sub {
+        display: none;
+      }
+      .q-scroll-area {
+        padding: 14px 14px;
+      }
+      .exam-bottom-bar {
+        padding: 8px 10px;
+      }
+      .exam-btn {
+        padding: 7px 10px;
+        font-size: 0.8rem;
+      }
+      .legend-grid {
+        grid-template-columns: 1fr;
+      }
+      .score-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== VIEW 1: DASHBOARD ==================== -->
+  <div id="view-dashboard" class="dash-wrapper">
+    <header class="dash-header">
+      <div class="dash-header-text">
+        <h1>Awards &amp; Honours 2026 — CBT Mock Test Dashboard</h1>
+        <p>8 Separate Monthly Mock Tests (160 Verified Questions) &middot; TCS / Eduquity Exam Pattern</p>
+        <div class="exam-tags">
+          <span class="exam-tag">SSC CGL / CHSL</span>
+          <span class="exam-tag">Railway (RRB NTPC / Group D)</span>
+          <span class="exam-tag">NDA &amp; CDS</span>
+          <span class="exam-tag">State PSC</span>
+        </div>
+      </div>
+      <button type="button" id="btnResetHistory" class="btn-outline-light">Clear Saved Scores</button>
+    </header>
+
+    <section class="dash-kpi-grid" aria-label="Overall Performance Summary">
+      <div class="kpi-card">
+        <div class="kpi-label">Tests Completed</div>
+        <div class="kpi-value" id="kpiCompleted">0 / 8</div>
+        <div class="kpi-sub">Separate monthly mock tests</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Total Question Bank</div>
+        <div class="kpi-value">160 MCQs</div>
+        <div class="kpi-sub">36 sec / question &middot; +2 / -0.5</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Average Score %</div>
+        <div class="kpi-value" id="kpiAvgPct">--</div>
+        <div class="kpi-sub">Across completed tests</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Overall Accuracy</div>
+        <div class="kpi-value" id="kpiAvgAcc">--</div>
+        <div class="kpi-sub">Saved in browser localStorage</div>
+      </div>
+    </section>
+
+    <section class="tests-grid" id="testsGrid" aria-label="List of 8 Monthly Mock Tests"></section>
+  </div>
+
+  <!-- ==================== VIEW 2: INTRODUCTORY INSTRUCTIONS ==================== -->
+  <div id="view-intro" class="intro-wrapper hidden">
+    <div class="intro-card">
+      <div class="intro-header">
+        <div>
+          <div style="font-size:0.78rem; color:#bfdbfe; font-weight:600;" id="introSectionTag">SECTION</div>
+          <h2 id="introTestTitle">Mock Test Title</h2>
+        </div>
+        <button type="button" id="btnIntroBackTop" class="btn-outline-light">Back to Dashboard</button>
+      </div>
+      <div class="intro-body">
+        <div class="intro-summary-strip">
+          <div class="intro-stat">
+            <div class="intro-stat-val" id="introQCount">24</div>
+            <div class="intro-stat-lbl">Total Questions</div>
+          </div>
+          <div class="intro-stat">
+            <div class="intro-stat-val" id="introDuration">14m 24s</div>
+            <div class="intro-stat-lbl">Strict Timer (36s / Q)</div>
+          </div>
+          <div class="intro-stat">
+            <div class="intro-stat-val" id="introMaxMarks">48</div>
+            <div class="intro-stat-lbl">Maximum Marks</div>
+          </div>
+          <div class="intro-stat">
+            <div class="intro-stat-val">+2 / -0.5</div>
+            <div class="intro-stat-lbl">Marking Scheme</div>
+          </div>
+        </div>
+
+        <div class="intro-section-title">General Examination Instructions</div>
+        <ul class="intro-list">
+          <li>Each question carries <strong>+2 marks</strong> for a correct answer and a negative marking of <strong>-0.5 marks</strong> for every incorrect answer. Unattempted questions carry <strong>0 marks</strong>.</li>
+          <li>The countdown timer is strictly set at <strong>36 seconds per question</strong>. When the timer reaches 00:00, the test will submit automatically.</li>
+          <li>Questions appear in fixed order, while the <strong>four options are randomized</strong> on every attempt/refresh. Selecting an option will not auto-advance or reveal the answer.</li>
+          <li>The test enters <strong>Fullscreen mode</strong> automatically upon starting. You can use the <strong>Exit Fullscreen</strong> or <strong>Pause</strong> button on the top bar anytime.</li>
+          <li>Upon submission, your score and analysis are saved in browser <strong>localStorage</strong>, and solutions are displayed strictly for <strong>incorrect and unattempted questions</strong>.</li>
+        </ul>
+
+        <div class="intro-section-title">Question Palette Status Legend (TCS / Eduquity Pattern)</div>
+        <div class="legend-grid">
+          <div class="legend-item"><span class="pal-sample st-not-visited">1</span><span>You have not visited the question yet.</span></div>
+          <div class="legend-item"><span class="pal-sample st-not-answered">2</span><span>You have visited but not answered the question.</span></div>
+          <div class="legend-item"><span class="pal-sample st-answered">3</span><span>You have answered the question.</span></div>
+          <div class="legend-item"><span class="pal-sample st-marked">4</span><span>Marked for Review (not answered).</span></div>
+          <div class="legend-item"><span class="pal-sample st-answered-marked">5</span><span>Answered &amp; Marked for Review (will be evaluated).</span></div>
+        </div>
+
+        <label class="declaration-box">
+          <input type="checkbox" id="chkDeclaration" />
+          <span>I have read and understood all instructions above. I understand that the countdown timer will begin immediately once I start the test.</span>
+        </label>
+
+        <div class="intro-footer">
+          <button type="button" id="btnIntroBack" class="btn-secondary">Back to Dashboard</button>
+          <button type="button" id="btnStartExam" class="btn-primary" disabled>I am ready to begin &rarr;</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== VIEW 3: EXAM INTERFACE ==================== -->
+  <div id="view-exam" class="hidden">
+    <header class="exam-topbar">
+      <div class="exam-title-block">
+        <span class="exam-title-main" id="examHeaderTitle">Mock Test</span>
+        <span class="exam-title-sub">Awards &amp; Honours 2026 &middot; CBT Mode</span>
+      </div>
+      <div class="exam-topbar-right">
+        <div class="timer-box" id="timerDisplay" aria-live="polite">Time Left: 00:00</div>
+        <button type="button" id="btnPause" class="top-btn">Pause</button>
+        <button type="button" id="btnFullscreen" class="top-btn">Exit Fullscreen</button>
+        <button type="button" id="btnTopSubmit" class="top-btn top-btn-submit">Submit</button>
+      </div>
+    </header>
+
+    <div class="exam-workspace">
+      <main class="exam-main-pane">
+        <div class="q-header-strip">
+          <span class="q-num-title" id="qNumTitle">Question No. 1 of 24</span>
+          <span class="q-marks-pill">Marks: <span class="pos">+2.0</span> | <span class="neg">-0.5</span></span>
+        </div>
+
+        <div class="q-scroll-area" id="qScrollArea">
+          <p class="q-text" id="qText"></p>
+          <div class="options-list" id="optionsList" role="radiogroup" aria-label="Answer Options"></div>
+        </div>
+
+        <footer class="exam-bottom-bar">
+          <div class="exam-bottom-left">
+            <button type="button" id="btnPrev" class="exam-btn">Previous</button>
+            <button type="button" id="btnClear" class="exam-btn">Clear</button>
+            <button type="button" id="btnMarkReview" class="exam-btn exam-btn-review">Mark for Review &amp; Next</button>
+          </div>
+          <div class="exam-bottom-right">
+            <button type="button" id="btnNext" class="exam-btn exam-btn-next">Next</button>
+            <button type="button" id="btnBottomSubmit" class="exam-btn exam-btn-submit">Submit</button>
+          </div>
+        </footer>
+      </main>
+
+      <aside class="exam-palette-pane" aria-label="Question Number Palette">
+        <div class="palette-header">Question Palette</div>
+        <div class="palette-stats">
+          <div class="pstat-item"><span class="pstat-badge st-answered" id="cntAnswered">0</span><span>Answered</span></div>
+          <div class="pstat-item"><span class="pstat-badge st-not-answered" id="cntNotAnswered">0</span><span>Not Answered</span></div>
+          <div class="pstat-item"><span class="pstat-badge st-not-visited" id="cntNotVisited">0</span><span>Not Visited</span></div>
+          <div class="pstat-item"><span class="pstat-badge st-marked" id="cntMarked">0</span><span>Marked</span></div>
+          <div class="pstat-item" style="grid-column: span 2;"><span class="pstat-badge st-answered-marked" id="cntAnsMarked">0</span><span>Answered &amp; Marked</span></div>
+        </div>
+        <div class="palette-grid-wrap">
+          <div class="palette-grid" id="paletteGrid"></div>
+        </div>
+        <div class="palette-footer">
+          <button type="button" id="btnPaletteSubmit" class="exam-btn exam-btn-submit">Submit Test</button>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- ==================== VIEW 4: RESULT & ANALYSIS ==================== -->
+  <div id="view-result" class="result-wrapper hidden">
+    <div class="result-header">
+      <div>
+        <h2 id="resTestTitle">Test Analysis</h2>
+        <p id="resSubtitle">Completed on --</p>
+      </div>
+      <div class="result-actions">
+        <button type="button" id="btnRetakeTest" class="btn-outline-light">Retake Test</button>
+        <button type="button" id="btnResDashboard" class="btn-primary" style="background:#ffffff; color:#1b365d; border-color:#ffffff;">Back to Dashboard</button>
+      </div>
+    </div>
+
+    <div class="result-card">
+      <div class="score-grid">
+        <div class="score-box c-blue">
+          <div class="score-box-val" id="resScore">0 / 0</div>
+          <div class="score-box-lbl">Total Score</div>
+        </div>
+        <div class="score-box c-blue">
+          <div class="score-box-val" id="resPercent">0%</div>
+          <div class="score-box-lbl">Score %</div>
+        </div>
+        <div class="score-box c-green">
+          <div class="score-box-val" id="resCorrect">0</div>
+          <div class="score-box-lbl">Correct (+2)</div>
+        </div>
+        <div class="score-box c-red">
+          <div class="score-box-val" id="resIncorrect">0</div>
+          <div class="score-box-lbl">Incorrect (-0.5)</div>
+        </div>
+        <div class="score-box c-gray">
+          <div class="score-box-val" id="resUnattempted">0</div>
+          <div class="score-box-lbl">Unattempted (0)</div>
+        </div>
+        <div class="score-box c-blue">
+          <div class="score-box-val" id="resAccuracy">0%</div>
+          <div class="score-box-lbl" id="resTimeTaken">Accuracy</div>
+        </div>
+      </div>
+
+      <div class="analysis-header-bar">
+        <h3>Solutions for Incorrect &amp; Unattempted Questions Only</h3>
+        <div class="filter-tabs" id="reviewFilterTabs">
+          <button type="button" class="filter-tab active" data-filter="all">All (<span id="tabAllCnt">0</span>)</button>
+          <button type="button" class="filter-tab" data-filter="incorrect">Incorrect (<span id="tabIncCnt">0</span>)</button>
+          <button type="button" class="filter-tab" data-filter="unattempted">Unattempted (<span id="tabUnaCnt">0</span>)</button>
+        </div>
+      </div>
+
+      <div id="reviewContainer"></div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: PAUSE OVERLAY ==================== -->
+  <div id="modal-pause" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="pauseTitle">
+    <div class="modal-box">
+      <h3 id="pauseTitle">Test Paused</h3>
+      <p>The countdown timer has been paused and the question screen is hidden. Click <strong>Resume Test</strong> whenever you are ready to continue.</p>
+      <div class="modal-actions">
+        <button type="button" id="btnPauseQuit" class="btn-secondary">Exit to Dashboard</button>
+        <button type="button" id="btnResumeExam" class="btn-primary">Resume Test</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: SUBMIT CONFIRMATION ==================== -->
+  <div id="modal-submit" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="submitModalTitle">
+    <div class="modal-box">
+      <h3 id="submitModalTitle">Confirm Test Submission</h3>
+      <p>Please review your attempt summary before submitting:</p>
+      <table class="modal-summary-table">
+        <tr><td>Total Questions</td><td id="subTotal">0</td></tr>
+        <tr><td>Answered</td><td id="subAnswered">0</td></tr>
+        <tr><td>Not Answered</td><td id="subNotAnswered">0</td></tr>
+        <tr><td>Marked for Review (Unanswered)</td><td id="subMarked">0</td></tr>
+        <tr><td>Answered &amp; Marked for Review</td><td id="subAnsMarked">0</td></tr>
+        <tr><td>Not Visited</td><td id="subNotVisited">0</td></tr>
+      </table>
+      <div class="modal-actions">
+        <button type="button" id="btnCancelSubmit" class="btn-secondary">Back to Test</button>
+        <button type="button" id="btnConfirmSubmit" class="btn-primary" style="background:#16a34a; border-color:#16a34a;">Submit Final Test</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: RESET HISTORY CONFIRMATION ==================== -->
+  <div id="modal-reset" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="resetModalTitle">
+    <div class="modal-box">
+      <h3 id="resetModalTitle">Clear All Saved Scores?</h3>
+      <p>This will permanently remove your saved test scores and analysis records from browser localStorage across all 8 mock tests.</p>
+      <div class="modal-actions">
+        <button type="button" id="btnCancelReset" class="btn-secondary">Cancel</button>
+        <button type="button" id="btnConfirmReset" class="btn-danger">Clear History</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const TESTS = [{"id": "nov-2026", "section": "Section 1", "title": "Mock Test 1: November 2026", "shortTitle": "November 2026", "priority": "High Priority", "priorityClass": "high", "highlights": "57th IFFI, Booker Prize 2026, Indira Gandhi Peace Prize, Infosys Prize, National Sports Awards, 10th Swachh Survekshan, Earthshot Prize", "questions": [{"q": "Consider the following statements regarding the 57th International Film Festival of India (IFFI) 2026:\n1. The Golden Peacock Award was won by the film 'Aquí', directed by Tiago Guedes.\n2. Rishab Shetty won the Silver Peacock for Best Actor (Male) for 'Kantara: A Legend – Chapter 1'.\n\nWhich of the above statements is/are correct?", "options": ["Only 1", "Only 2", "Both 1 and 2", "Neither 1 nor 2"], "answer": "Both 1 and 2", "explanation": "At the 57th IFFI 2026, 'Aquí' (directed by Tiago Guedes) won the Golden Peacock Award, while Rishab Shetty won the Silver Peacock for Best Actor (Male) for 'Kantara: A Legend – Chapter 1'."}, {"q": "Who won the Booker Prize 2026 for the novel 'The End of Everything'?", "options": ["M. John Harrison", "David Szalay", "Sam Dalrymple", "Edmund Richardson"], "answer": "M. John Harrison", "explanation": "British author M. John Harrison won the Booker Prize 2026 for his novel 'The End of Everything'."}, {"q": "Who was conferred the Indira Gandhi Prize for Peace, Disarmament and Development 2025 in November 2026?", "options": ["Graça Machel", "Navanethem 'Navi' Pillay", "Runa Khan", "Jalila Haider"], "answer": "Graça Machel", "explanation": "Graça Machel of Mozambique was conferred the Indira Gandhi Prize for Peace, Disarmament and Development 2025 in November 2026 for her peace and humanitarian work."}, {"q": "Which of the following groups of scholars received the Infosys Prize 2026?", "options": ["Karthik Sastry, Swarun Kumar, Gautam Bhatia, Isha Jain, Riddhipratim Basu & Manoj Kumar Joshi", "Lakshminarayana Rao, Amol Kulkarni, Colin Jamora, Mahesh Kakde, Ashoke Sen & Deepak Dhar", "Karl Deisseroth, Peter Hegemann, Georg Nagel, Francis Halzen, Henri B. Kagan & Kenso Soai", "Yu Deng, Hong Wang, John Pardon, Jacob Tsimerman, Sarah Peluse & Gautam Dey"], "answer": "Karthik Sastry, Swarun Kumar, Gautam Bhatia, Isha Jain, Riddhipratim Basu & Manoj Kumar Joshi", "explanation": "The Infosys Prize 2026 was awarded to Karthik Sastry, Swarun Kumar, Gautam Bhatia, Isha Jain, Riddhipratim Basu, and Manoj Kumar Joshi in Science & Research."}, {"q": "Consider the following statements about the National Sports Awards 2025 (conferred in November 2026):\n1. A total of 17 athletes received the Arjuna Award, including Tejaswin Shankar, Divya Deshmukh, and Vidit Gujrathi.\n2. I. Arumainayagam (Football) received the Arjuna Award (Lifetime).\n\nWhich of the above statements is/are correct?", "options": ["Only 1", "Only 2", "Both 1 and 2", "Neither 1 nor 2"], "answer": "Both 1 and 2", "explanation": "17 athletes (including Tejaswin Shankar, Divya Deshmukh, Vidit Gujrathi, Lalremsiami, Treesa Jolly, and Pullela Gayatri Gopichand) received the Arjuna Award, and I. Arumainayagam (Football) received the Arjuna Award (Lifetime)."}, {"q": "Which institution received the Rashtriya Khel Protsahan Puraskar (RKPP) at the National Sports Awards 2025 conferred in November 2026?", "options": ["Army Paralympic Node, Pune", "Sports Authority of India, Bengaluru", "Odisha Naval Tata Hockey Academy", "National Centre of Excellence, Patiala"], "answer": "Army Paralympic Node, Pune", "explanation": "Army Paralympic Node, Pune won the Rashtriya Khel Protsahan Puraskar; Parveer Singh, Chhote Lal Yadav & Neha Chavan won Dronacharya (Regular), and Dharmendra Singh Yadav & Virender Kumar won Dronacharya (Lifetime)."}, {"q": "Under the 10th Swachh Survekshan Awards 2025–26, which three cities were recognized in the 'Super Swachh League'?", "options": ["Navi Mumbai, Surat & Vijayawada", "Visakhapatnam, Jabalpur & Lucknow", "Ahmedabad, Indore & Tirupati", "Bhopal, Mysuru & Chandigarh"], "answer": "Navi Mumbai, Surat & Vijayawada", "explanation": "In the 10th Swachh Survekshan Awards 2025–26, Navi Mumbai, Surat & Vijayawada were placed in the Super Swachh League; Ahmedabad–Sanand, Indore–Depalpur & Tirupati–Kuppam won Swachh Shehar Jodi; and Visakhapatnam, Jabalpur & Lucknow led the Million Plus category."}, {"q": "Which Indian company was among the winners of The Earthshot Prize 2026?", "options": ["Mahindra Last Mile Mobility", "Tata Power Renewable Energy", "Ola Electric Mobility", "Ather Energy"], "answer": "Mahindra Last Mile Mobility", "explanation": "The Earthshot Prize 2026 winners were Bhutan, Mahindra Last Mile Mobility (India), Niue Ocean Wide Trust, PFAS-Free France, and Ørsted."}, {"q": "Who among the following were the three recipients of the Tata Transformation Prize 2026?", "options": ["Lakshminarayana Rao, Amol Kulkarni & Colin Jamora", "Karthik Sastry, Swarun Kumar & Gautam Bhatia", "Roxy Mathew Koll, Neelima Satyam & Karim Maredia", "Deepak Dhar, Mahesh Kakde & Ashoke Sen"], "answer": "Lakshminarayana Rao, Amol Kulkarni & Colin Jamora", "explanation": "Lakshminarayana Rao (IISc), Amol Kulkarni (CSIR-NCL), and Colin Jamora (Shiv Nadar Institution of Eminence) won the Tata Transformation Prize 2026."}, {"q": "Sam Dalrymple won the Kamaladevi Chattopadhyay NIF Book Prize 2026 for which book?", "options": ["Shattered Lands: Five Partitions and the Making of Modern Asia", "Alexander: God, King, Man", "The End of Everything", "Taiwan Travelogue"], "answer": "Shattered Lands: Five Partitions and the Making of Modern Asia", "explanation": "Sam Dalrymple won the Kamaladevi Chattopadhyay NIF Book Prize 2026 for 'Shattered Lands: Five Partitions and the Making of Modern Asia'."}, {"q": "Who was crowned the 75th Miss Universe 2026?", "options": ["Jennifer Barreto (Puerto Rico)", "Joheirry Mola (Dominican Republic)", "Kaziah Liz Mejo (India)", "Victoria Kjær Theilvig (Denmark)"], "answer": "Jennifer Barreto (Puerto Rico)", "explanation": "Jennifer Barreto of Puerto Rico won the 75th Miss Universe 2026 title."}, {"q": "At the 54th International Emmy Awards 2026, which series won the award for Best Drama Series?", "options": ["Carême", "The Pitt", "Widow's Bay", "DTF St Louis"], "answer": "Carême", "explanation": "At the 54th International Emmy Awards 2026, 'Carême' won Best Drama Series, Bobby Schofield won Best Actor, and Mona Mina Leon won Best Actress."}, {"q": "Who received the inaugural Bharat Ratna Dr. Bhupen Hazarika National Award in November 2026?", "options": ["Usha Mangeshkar", "Alka Yagnik", "Shantanu Moitra", "Asha Bhosle"], "answer": "Usha Mangeshkar", "explanation": "Playback singer Usha Mangeshkar was honoured with the inaugural Bharat Ratna Dr. Bhupen Hazarika National Award."}, {"q": "Who won the First Prize in the Best Dairy Farmer (Non-NER) category at the National Gopal Ratna Awards (NGRA) 2026?", "options": ["Muralidharan Nair", "Sudhesh Kumar", "Eshwaragouda Patil", "Prashant Chaudhary"], "answer": "Muralidharan Nair", "explanation": "Muralidharan Nair won 1st prize (Best Dairy Farmer Non-NER), while Sudhesh Kumar received the Special Award (NER/Himalayan) at NGRA 2026."}, {"q": "Which three states were recognised as the Leading States at the SVANidhi Samman Awards 2026?", "options": ["Madhya Pradesh, Uttar Pradesh & Andhra Pradesh", "Gujarat, Maharashtra & Karnataka", "Odisha, Rajasthan & Tamil Nadu", "Bihar, Kerala & Telangana"], "answer": "Madhya Pradesh, Uttar Pradesh & Andhra Pradesh", "explanation": "Madhya Pradesh, Uttar Pradesh & Andhra Pradesh were named Leading States, and SBI, Bank of Baroda, PNB & Union Bank were honoured among Lending Institutions at SVANidhi Samman Awards 2026."}, {"q": "Which police force became the 16th State Police Force in India to receive the President's Colour in November 2026?", "options": ["Uttarakhand Police", "Sikkim Police", "Goa Police", "Himachal Pradesh Police"], "answer": "Uttarakhand Police", "explanation": "Uttarakhand Police received the President's Colour in November 2026, becoming the 16th State Police Force to receive the honour."}, {"q": "Which Union Territory police force was presented the President's Colour on its 60th Raising Day in November 2026?", "options": ["Chandigarh Police", "Delhi Police", "Puducherry Police", "Ladakh Police"], "answer": "Chandigarh Police", "explanation": "Chandigarh Police was awarded the President's Colour (UT Police) on its 60th Raising Day in November 2026."}, {"q": "Which Union Ministry won the PM Surya Ghar Excellence Award 2026 for achieving the maximum number of solarized buildings?", "options": ["Ministry of Railways", "Ministry of New and Renewable Energy", "Ministry of Housing and Urban Affairs", "Ministry of Defence"], "answer": "Ministry of Railways", "explanation": "The Ministry of Railways won the PM Surya Ghar Excellence Award 2026 for maximum buildings solarized."}, {"q": "Which renowned Indian healthcare leader was conferred France's Chevalier de l'Ordre national du Mérite (National Order of Merit) in November 2026?", "options": ["Dr. Devi Prasad Shetty", "Sunil Bharti Mittal", "Dr. Nori Dattatreyudu", "Dr. Chandrakant Lahariya"], "answer": "Dr. Devi Prasad Shetty", "explanation": "Dr. Devi Prasad Shetty (Founder & Chairman, Narayana Health) received France's Chevalier de l'Ordre national du Mérite in November 2026."}, {"q": "Consider the following statements regarding the Plant Genome Saviour Awards 2026 (PPVFRA):\n1. Bibi Fathima Self-Help Group and Desi Seed Producers Company Ltd. won in the Community category.\n2. Eshwaragouda Patil won in the Farmer category.\n\nWhich of the above statements is/are correct?", "options": ["Only 1", "Only 2", "Both 1 and 2", "Neither 1 nor 2"], "answer": "Both 1 and 2", "explanation": "Both statements are correct: Bibi Fathima Self-Help Group and Desi Seed Producers Company Ltd. received the Community awards, and Eshwaragouda Patil received the Farmer award under PPVFRA 2026."}, {"q": "Which Indian museum won the Red Dot: Best of the Best Award 2026 in Exhibition Design?", "options": ["Anant Anadi Vadnagar Archaeological Experiential Museum, Gujarat", "National Maritime Heritage Complex, Lothal", "Pradhanmantri Sangrahalaya, New Delhi", "Bihar Museum, Patna"], "answer": "Anant Anadi Vadnagar Archaeological Experiential Museum, Gujarat", "explanation": "The Anant Anadi Vadnagar Archaeological Experiential Museum in Gujarat won the Red Dot: Best of the Best Award 2026 in Exhibition Design."}, {"q": "Who won the Fiction and Nonfiction categories respectively at the 77th National Book Awards 2026 (USA)?", "options": ["Hannah Lillith Assadi (Paradiso 17) & Abdelrahman ElGendy (Huna)", "Daniel Kraus (Angel Down) & Brian Goldstone", "M. John Harrison & Edmund Richardson", "Alix E. Harrow & Jacqueline Rose"], "answer": "Hannah Lillith Assadi (Paradiso 17) & Abdelrahman ElGendy (Huna)", "explanation": "At the 77th National Book Awards 2026 (USA), Hannah Lillith Assadi won Fiction for 'Paradiso 17' and Abdelrahman ElGendy won Nonfiction for 'Huna'."}, {"q": "Who won the 2026 Baillie Gifford Prize for Nonfiction for the book 'Alexander: God, King, Man'?", "options": ["Edmund Richardson", "Sam Dalrymple", "Jill Lepore", "Brian Goldstone"], "answer": "Edmund Richardson", "explanation": "Edmund Richardson won the 2026 Baillie Gifford Prize for Nonfiction for 'Alexander: God, King, Man'."}, {"q": "Who were named the ICC Players of the Month for October 2026 (announced in November 2026)?", "options": ["Deepti Sharma (India) & Marco Jansen (South Africa)", "Shafali Verma (India) & Shubman Gill (India)", "Danni Wyatt-Hodge (England) & Nathan Smith (New Zealand)", "Harmanpreet Kaur (India) & Rohit Sharma (India)"], "answer": "Deepti Sharma (India) & Marco Jansen (South Africa)", "explanation": "Deepti Sharma (Women's, India) and Marco Jansen (Men's, South Africa) were named ICC Players of the Month for October 2026."}]}, {"id": "oct-2026", "section": "Section 2", "title": "Mock Test 2: October 2026", "shortTitle": "October 2026", "priority": "High Priority", "priorityClass": "high", "highlights": "All 6 Nobel Prizes 2026, Sakharov Prize, 70th Ballon d'Or, World Food Prize, Oskar Klein Medal (Ashoke Sen), ICTP–IMU Ramanujan Prize", "questions": [{"q": "Who were jointly awarded the Nobel Prize in Physiology or Medicine 2026?", "options": ["Karl Deisseroth, Peter Hegemann & Georg Nagel", "Emmanuel Mignot, Masashi Yanagisawa & Gautam Dey", "Anne Dejean, Hugues de Thé & Zhu Chen", "Christine Holt, Kelsey Martin & Erin Schuman"], "answer": "Karl Deisseroth, Peter Hegemann & Georg Nagel", "explanation": "Karl Deisseroth, Peter Hegemann, and Georg Nagel jointly won the 2026 Nobel Prize in Physiology or Medicine."}, {"q": "Who won the Nobel Prize in Physics 2026?", "options": ["Francis Halzen", "Ashoke Sen", "Jainendra K. Jain", "Deepak Dhar"], "answer": "Francis Halzen", "explanation": "Francis Halzen was awarded the Nobel Prize in Physics 2026."}, {"q": "The Nobel Prize in Chemistry 2026 was jointly awarded to which pair of scientists?", "options": ["Henri B. Kagan & Kenso Soai", "Robert E. Hall & Michael Woodford", "Ken'ichi Nomoto & Stanford Woosley", "Camillo De Lellis & Emmanuel Candès"], "answer": "Henri B. Kagan & Kenso Soai", "explanation": "Henri B. Kagan and Kenso Soai jointly received the Nobel Prize in Chemistry 2026."}, {"q": "Canadian writer Anne Carson was awarded which Nobel Prize in October 2026?", "options": ["Nobel Prize in Literature 2026", "Nobel Peace Prize 2026", "Sveriges Riksbank Prize in Economic Sciences 2026", "Nobel Prize in Physiology or Medicine 2026"], "answer": "Nobel Prize in Literature 2026", "explanation": "Anne Carson of Canada won the Nobel Prize in Literature 2026."}, {"q": "Who was awarded the Nobel Peace Prize 2026 for her contributions to peace and international law?", "options": ["Navanethem 'Navi' Pillay (South Africa)", "Graça Machel (Mozambique)", "Jalila Haider (Pakistan)", "Reema Nanavaty (India)"], "answer": "Navanethem 'Navi' Pillay (South Africa)", "explanation": "South African jurist Navanethem 'Navi' Pillay won the Nobel Peace Prize 2026."}, {"q": "Who won the 2026 Sveriges Riksbank Prize in Economic Sciences in Memory of Alfred Nobel?", "options": ["Robert E. Hall & Michael Woodford", "Henri B. Kagan & Kenso Soai", "Emmanuel Mignot & Masashi Yanagisawa", "Bernard Derrida & Marc Mézard"], "answer": "Robert E. Hall & Michael Woodford", "explanation": "Robert E. Hall and Michael Woodford jointly won the 2026 Sveriges Riksbank Prize in Economic Sciences (Nobel Memorial Prize)."}, {"q": "Which international body and its officials received the 2026 Sakharov Prize for Freedom of Thought?", "options": ["International Criminal Court (ICC)", "International Court of Justice (ICJ)", "Sudanese Journalists Syndicate", "Georgian Young Lawyers' Association (GYLA)"], "answer": "International Criminal Court (ICC)", "explanation": "The International Criminal Court (ICC) and its officials were awarded the 2026 Sakharov Prize for Freedom of Thought."}, {"q": "Who won the Men's and Women's awards respectively at the 70th Ballon d'Or 2026?", "options": ["Harry Kane (England) & Alexia Putellas (Spain)", "Rodri (Spain) & Aitana Bonmatí (Spain)", "Kylian Mbappé (France) & Alexia Putellas (Spain)", "Lionel Messi (Argentina) & Sam Kerr (Australia)"], "answer": "Harry Kane (England) & Alexia Putellas (Spain)", "explanation": "Harry Kane (Men's, England) and Alexia Putellas (Women's, Spain) won the 70th Ballon d'Or 2026."}, {"q": "Which English footballer received the 2026 Sócrates Award for humanitarian work?", "options": ["Bukayo Saka", "Harry Kane", "Jude Bellingham", "Marcus Rashford"], "answer": "Bukayo Saka", "explanation": "Bukayo Saka (England) won the 2026 Sócrates Award in Sports & Humanitarian Work."}, {"q": "Who became the 57th Laureate of the World Food Prize in 2026?", "options": ["Dr. Huub Lelieveld (Netherlands)", "Prof. Kaveh Madani (Iran)", "Dr. Toby Kiers (Netherlands)", "Karim Maredia (USA)"], "answer": "Dr. Huub Lelieveld (Netherlands)", "explanation": "Dr. Huub Lelieveld of the Netherlands was named the 57th Laureate of the 2026 World Food Prize in Agriculture & Food Safety."}, {"q": "Who became the first Indian physicist to win the 2026 Oskar Klein Medal?", "options": ["Prof. Ashoke Sen", "Prof. Deepak Dhar", "Prof. Jainendra K. Jain", "Prof. Mahesh Kakde"], "answer": "Prof. Ashoke Sen", "explanation": "Prof. Ashoke Sen won the 2026 Oskar Klein Medal, becoming the first Indian physicist to receive the honour."}, {"q": "Who was awarded the 2026 ICTP–IMU Ramanujan Prize for Young Mathematicians?", "options": ["Prof. Mahesh Kakde (IISc Bengaluru)", "Sarah Peluse (Stanford University)", "Riddhipratim Basu (ICTS Bengaluru)", "Yu Deng (University of Chicago)"], "answer": "Prof. Mahesh Kakde (IISc Bengaluru)", "explanation": "Prof. Mahesh Kakde of IISc Bengaluru won the 2026 ICTP–IMU Ramanujan Prize for Young Mathematicians."}, {"q": "Which Indian industrialist was conferred France's Chevalier de l'Ordre national de la Légion d'honneur (Legion of Honour) in October 2026?", "options": ["Sunil Bharti Mittal", "Dr. Devi Prasad Shetty", "Uday Kotak", "Shrinivas Dempo"], "answer": "Sunil Bharti Mittal", "explanation": "Sunil Bharti Mittal (Founder & Chairman, Bharti Enterprises) received France's Legion of Honour (Chevalier de l'Ordre national de la Légion d'honneur) in October 2026."}, {"q": "Which Indian women's empowerment leader (Director, SEWA India) received the 2026 Hillary Rodham Clinton Award alongside Tory Burch and Muhammad Yunus?", "options": ["Reema Nanavaty", "Nita Ambani", "Dr. Nandini Azad", "Soma Mandal"], "answer": "Reema Nanavaty", "explanation": "Reema Nanavaty (Director, SEWA India) received the 2026 Hillary Rodham Clinton Award from GIWPS along with Tory Burch and Muhammad Yunus."}, {"q": "Which Indian pilot was honoured with the State of Israel's Presidential Award for Civilian Heroism in October 2026?", "options": ["Captain Smit Machchhar", "Group Captain Shubhanshu Shukla", "Group Captain Prasanth Balakrishnan Nair", "Lieutenant Commander Suraj Prashar"], "answer": "Captain Smit Machchhar", "explanation": "Indian pilot Captain Smit Machchhar received the State of Israel's Presidential Award for Civilian Heroism."}, {"q": "Which bank was named both World's Best Consumer Bank 2026 and Best Bank in India 2026 by Global Finance?", "options": ["State Bank of India (SBI)", "DBS Bank Limited", "HDFC Bank", "Jammu & Kashmir Bank Limited"], "answer": "State Bank of India (SBI)", "explanation": "State Bank of India (SBI) won Global Finance's World's Best Consumer Bank 2026 and Best Bank in India 2026 awards."}, {"q": "Consider the following statements regarding the Kendriya Grihmantri Dakshata Padak 2026:\n1. It was awarded to 490 police, security, intelligence, and forensic personnel.\n2. The CRPF led all forces with 114 awardees.\n\nWhich of the above statements is/are correct?", "options": ["Only 1", "Only 2", "Both 1 and 2", "Neither 1 nor 2"], "answer": "Both 1 and 2", "explanation": "A total of 490 personnel received the Kendriya Grihmantri Dakshata Padak 2026, with CRPF leading with 114 awardees."}, {"q": "Who won the 5th Rohini Nayyar Prize 2026 for rural development and education?", "options": ["Prashant Chaudhary (Founder, CodeYogi Foundation)", "Soma Mandal (GD Goenka Public School)", "Kishor Makwana (Chairman, NCSC)", "Prem K. Vora"], "answer": "Prashant Chaudhary (Founder, CodeYogi Foundation)", "explanation": "Prashant Chaudhary, Founder of CodeYogi Foundation, won the 5th Rohini Nayyar Prize 2026."}, {"q": "How many young performing artists were conferred the Ustad Bismillah Khan Yuva Puraskar 2024 & 2025 by the Sangeet Natak Akademi in October 2026?", "options": ["106", "82", "108", "113"], "answer": "106", "explanation": "The Sangeet Natak Akademi conferred the Ustad Bismillah Khan Yuva Puraskar 2024 & 2025 on 106 young performing artists in October 2026."}, {"q": "At the 62nd Wildlife Photographer of the Year 2026, Federico Veronesi won the Overall title. Which Indian photographer won in the 'Behaviour: Invertebrates' category for 'Shifting Sand'?", "options": ["Sitaram Raul", "Radhakrishnan M.S.", "Theja Rio", "Damodar Behera"], "answer": "Sitaram Raul", "explanation": "Sitaram Raul of India won the Behaviour: Invertebrates category for 'Shifting Sand', while Federico Veronesi won Overall at the 62nd Wildlife Photographer of the Year 2026."}, {"q": "Which two urban transit bodies won the Best Passenger Service honour at the 19th Urban Mobility India (UMI) Awards 2026?", "options": ["NCRTC (Namo Bharat) & Chennai Metro Rail Ltd.", "Delhi Metro Rail Corporation & Kochi Metro", "Mumbai Metro Rail Corporation & Bengaluru Metro", "Hyderabad Metro & Kolkata Metro"], "answer": "NCRTC (Namo Bharat) & Chennai Metro Rail Ltd.", "explanation": "National Capital Region Transport Corporation (NCRTC, Namo Bharat) and Chennai Metro Rail Ltd. won Best Passenger Service at the 19th UMI Awards 2026."}, {"q": "Which Indian cricketing duo swept the ICC Players of the Month awards for September 2026 (announced in October 2026)?", "options": ["Shubman Gill & Shafali Verma", "Rohit Sharma & Harmanpreet Kaur", "Jasprit Bumrah & Deepti Sharma", "Yashasvi Jaiswal & Smriti Mandhana"], "answer": "Shubman Gill & Shafali Verma", "explanation": "Shubman Gill (Men's, India) and Shafali Verma (Women's, India) were named ICC Players of the Month for September 2026."}, {"q": "Who was conferred 'Asom Vaibhab', the highest state civilian honour, under the Assam State Civilian Awards 2025 (announced in October 2026)?", "options": ["Dr. Harsha Bhattacharjee", "Dr. Kushal Konwar Sarma", "Purnima Devi Barman", "Nuruddin Ahmed"], "answer": "Dr. Harsha Bhattacharjee", "explanation": "Dr. Harsha Bhattacharjee received Asom Vaibhab; Dr. Kushal Konwar Sarma, Nuruddin Ahmed, Pulak Banerjee & Purnima Devi Barman received Asom Saurabh; and 10 individuals & 2 organisations received Asom Gaurav."}, {"q": "Who won the 28th Charles Correa Gold Medal 2026 in Architecture for 'Energy Commons'?", "options": ["Radhakrishnan M.S.", "Sitaram Raul", "Amol Kulkarni", "Piyush Pandey"], "answer": "Radhakrishnan M.S.", "explanation": "Radhakrishnan M.S. won the 28th Charles Correa Gold Medal 2026 for the architectural project 'Energy Commons'."}]}, {"id": "sep-2026", "section": "Section 3", "title": "Mock Test 3: September 2026", "shortTitle": "September 2026", "priority": "High Priority", "priorityClass": "high", "highlights": "56th Dadasaheb Phalke (Anant Nag), 72nd National Film Awards, National Teachers' Awards, Primetime Emmys, Right Livelihood, 5th Swachh Vayu", "questions": [{"q": "Who was conferred the 56th Dadasaheb Phalke Award (for 2024) in September 2026?", "options": ["Anant Nag", "Mammootty", "Rekha", "Prosenjit Chatterjee"], "answer": "Anant Nag", "explanation": "Veteran Kannada actor Anant Nag was conferred the 56th Dadasaheb Phalke Award (for 2024) in September 2026."}, {"q": "Consider the following statements regarding the 72nd National Film Awards (for 2024, conferred in September 2026 at Ekta Nagar, Gujarat):\n1. 'Article 370' won Best Feature Film and Yami Gautam won Best Actress for the same film.\n2. Mammootty ('Bramayugam') and Kartik Aaryan ('Chandu Champion') shared the Best Actor award.\n3. 'Kalki 2898 AD' won Best Popular Film and Rajkumar Periasamy won Best Direction for 'Amaran'.\n\nWhich of the above statements are correct?", "options": ["1 and 2 only", "2 and 3 only", "1 and 3 only", "1, 2 and 3"], "answer": "1, 2 and 3", "explanation": "All three statements are correct regarding the 72nd National Film Awards conferred at Ekta Nagar, Gujarat."}, {"q": "How many educators in total received the National Teachers' Awards 2026 across school, higher education/polytechnic, and skill development categories?", "options": ["82 educators", "75 educators", "100 educators", "64 educators"], "answer": "82 educators", "explanation": "A total of 82 educators (48 school teachers, 21 higher education & polytechnic faculty, and 13 skill development trainers) received the National Teachers' Awards 2026."}, {"q": "At the Primetime Emmy Awards 2026, which show won Best Drama Series?", "options": ["The Pitt", "Widow's Bay", "DTF St Louis", "Carême"], "answer": "The Pitt", "explanation": "'The Pitt' won Best Drama Series (with Noah Wyle winning Lead Actor and Rhea Seehorn winning Lead Actress – Drama), while 'Widow's Bay' won Best Comedy Series and 'DTF St Louis' won Best Limited Series."}, {"q": "Which of the following is NOT among the laureates of the Right Livelihood Award 2026 ('Alternative Nobel Prize')?", "options": ["Runa Khan (Bangladesh)", "Jalila Haider (Pakistan)", "Timnit Gebru (USA)", "Georgian Young Lawyers' Association (GYLA)"], "answer": "Runa Khan (Bangladesh)", "explanation": "The 2026 Right Livelihood Award laureates were Jalila Haider (Pakistan), Timnit Gebru (USA), Rural Women's Assembly (Southern Africa), and Georgian Young Lawyers' Association (GYLA). Runa Khan won the 68th Ramon Magsaysay Award."}, {"q": "Who was crowned the 73rd Miss World 2026?", "options": ["Joheirry Mola (Dominican Republic)", "Jennifer Barreto (Puerto Rico)", "Kaziah Liz Mejo (India)", "Krystyna Pyszková (Czech Republic)"], "answer": "Joheirry Mola (Dominican Republic)", "explanation": "Joheirry Mola of the Dominican Republic won the 73rd Miss World 2026 crown."}, {"q": "Who won the SASTRA–Ramanujan Prize 2026 in Mathematics?", "options": ["Sarah Peluse (Stanford University)", "Prof. Mahesh Kakde (IISc Bengaluru)", "Hong Wang", "Jacob Tsimerman"], "answer": "Sarah Peluse (Stanford University)", "explanation": "Sarah Peluse of Stanford University won the SASTRA–Ramanujan Prize 2026."}, {"q": "Who jointly received the Albert Lasker Basic Medical Research Award 2026?", "options": ["Emmanuel Mignot & Masashi Yanagisawa", "Karl Deisseroth & Peter Hegemann", "Gautam Dey & Omaya Dudin", "Christine Holt & Kelsey Martin"], "answer": "Emmanuel Mignot & Masashi Yanagisawa", "explanation": "Emmanuel Mignot and Masashi Yanagisawa won the Albert Lasker Basic Medical Research Award 2026."}, {"q": "Who was conferred the Arthur M. Bueche Award 2026 by the National Academy of Engineering?", "options": ["Sethuraman Panchanathan", "Jensen Huang", "Lakshminarayana Rao", "Ashoke Sen"], "answer": "Sethuraman Panchanathan", "explanation": "Sethuraman Panchanathan received the Arthur M. Bueche Award 2026 from the National Academy of Engineering."}, {"q": "Which two Indian climate scientists won the American Geophysical Union (AGU) 2026 Awards (Pavel S. Molchanov Prize and Devendra Lal Memorial Medal respectively)?", "options": ["Roxy Mathew Koll & Neelima Satyam", "Annapurni Subramaniam & Deepak Dhar", "Sanchari Banerjee & Subramanian Ramaswamy", "Amol Kulkarni & Colin Jamora"], "answer": "Roxy Mathew Koll & Neelima Satyam", "explanation": "Roxy Mathew Koll won the Pavel S. Molchanov Climate Communications Prize and Neelima Satyam won the Devendra Lal Memorial Medal at the AGU 2026 Awards."}, {"q": "Who received the Borlaug CAST Communication Award (BCCA) 2026 in Agriculture & Science Communication?", "options": ["Karim Maredia", "Dr. Huub Lelieveld", "Prof. Kaveh Madani", "Dr. Toby Kiers"], "answer": "Karim Maredia", "explanation": "Karim Maredia won the Borlaug CAST Communication Award (BCCA) 2026."}, {"q": "Consider the following pairs regarding the Tenzing Norgay National Adventure Awards 2024 (announced September 2026):\n1. Land Adventure — Baljeet Kaur & Skalzang Rigzin\n2. Water Adventure — Rimo Saha\n3. Lifetime Achievement — Shiv Prasad Chamoli\n\nHow many of the above pairs are correctly matched?", "options": ["Only one", "Only two", "All three", "None"], "answer": "All three", "explanation": "All three pairs are correctly matched for the Tenzing Norgay National Adventure Awards 2024 announced in September 2026."}, {"q": "Which three cities topped the three population categories (>10 lakh, 3–10 lakh, and <3 lakh) at the 5th Swachh Vayu Sarvekshan Awards 2026?", "options": ["Lucknow, Rourkela & Kalinganagar", "Indore, Surat & Tirupati", "Visakhapatnam, Jabalpur & Navi Mumbai", "Bhopal, Bhubaneswar & Cuttack"], "answer": "Lucknow, Rourkela & Kalinganagar", "explanation": "At the 5th Swachh Vayu Sarvekshan Awards 2026, Lucknow (>10 lakh), Rourkela (3–10 lakh), and Kalinganagar (<3 lakh) secured top honours."}, {"q": "Which department won the First Prize in the Rajbhasha Kirti Puraskar 2025–26 (<300 personnel category)?", "options": ["Department of Financial Services (DFS), Ministry of Finance", "Department of Telecommunications (DoT), Ministry of Communications", "Department of School Education & Literacy", "Department of Space (ISRO)"], "answer": "Department of Financial Services (DFS), Ministry of Finance", "explanation": "The Department of Financial Services (DFS), Ministry of Finance won First Prize in the <300 personnel category of Rajbhasha Kirti Puraskar 2025–26."}, {"q": "At the 16th Sansad Ratna Awards 2026, how many Members of Parliament (MPs) and Parliamentary Standing Committees were honoured?", "options": ["12 MPs & 4 Parliamentary Standing Committees", "15 MPs & 2 Parliamentary Standing Committees", "10 MPs & 5 Parliamentary Standing Committees", "8 MPs & 3 Parliamentary Standing Committees"], "answer": "12 MPs & 4 Parliamentary Standing Committees", "explanation": "12 MPs (including P. P. Chaudhary, Jagdambika Pal, Nishikant Dubey, Dr. Shrikant Eknath Shinde, Dr. Medha Vishram Kulkarni & Narhari Amin) and 4 Parliamentary Standing Committees were honoured at the 16th Sansad Ratna Awards 2026."}, {"q": "Who was conferred the Dr. APJ Abdul Kalam Jan Seva Puraskar 2026?", "options": ["Kishor Makwana (Chairman, National Commission for Scheduled Castes)", "Ajit Doval (National Security Adviser)", "Justice K. T. Thomas", "Bhagat Singh Koshyari"], "answer": "Kishor Makwana (Chairman, National Commission for Scheduled Castes)", "explanation": "Kishor Makwana, Chairman of the National Commission for Scheduled Castes, received the Dr. APJ Abdul Kalam Jan Seva Puraskar 2026."}, {"q": "Which state police force was presented with the President's Colour (Nishan) in September 2026?", "options": ["Goa Police", "Uttarakhand Police", "Sikkim Police", "Chandigarh Police"], "answer": "Goa Police", "explanation": "Goa Police received the President's Colour (Nishan) in September 2026."}, {"q": "The UNESCO International Literacy Prizes 2026 honoured six initiatives from which group of countries?", "options": ["Colombia, Netherlands, Nigeria, Lebanon, Mexico & Thailand", "India, Brazil, Kenya, Egypt, Peru & Vietnam", "France, Germany, Japan, Canada, Chile & Morocco", "Bangladesh, Myanmar, Singapore, Nepal, Sri Lanka & Bhutan"], "answer": "Colombia, Netherlands, Nigeria, Lebanon, Mexico & Thailand", "explanation": "The UNESCO International Literacy Prizes 2026 honoured six initiatives from Colombia (Escuelas LEO), Netherlands (Language Friendly School), Nigeria (Project PAL), Lebanon, Mexico, and Thailand (Language for Life)."}, {"q": "Who was honoured with the National Lata Mangeshkar Award 2026?", "options": ["Shantanu Moitra", "Usha Mangeshkar", "Alka Yagnik", "A. R. Rahman"], "answer": "Shantanu Moitra", "explanation": "Music composer Shantanu Moitra received the National Lata Mangeshkar Award 2026."}, {"q": "Which film won the Golden Lion at the 83rd Venice International Film Festival 2026?", "options": ["Woman Unknown (dir. May el-Toukhy)", "Fjord (dir. Cristian Mungiu)", "Aquí (dir. Tiago Guedes)", "You Don't Belong Here (dir. Florin Șerban)"], "answer": "Woman Unknown (dir. May el-Toukhy)", "explanation": "'Woman Unknown', directed by May el-Toukhy, won the Golden Lion at the 83rd Venice International Film Festival 2026."}, {"q": "Which Indian film from Nagaland, directed by Theja Rio, won the Platform Prize at the Toronto International Film Festival (TIFF) 2026?", "options": ["Angh", "Bramayugam", "Lokah Chapter 1: Chandra", "Kantara: A Legend – Chapter 1"], "answer": "Angh", "explanation": "'Angh', directed by Theja Rio from Nagaland, India, won the Platform Prize at TIFF 2026."}, {"q": "Which Indian research team won the Chemistry Prize at the 36th Ig Nobel Prize 2026?", "options": ["Sanchari Banerjee, Subramanian Ramaswamy & team", "Lakshminarayana Rao, Amol Kulkarni & team", "Gautam Dey, Omaya Dudin & team", "Roxy Mathew Koll, Neelima Satyam & team"], "answer": "Sanchari Banerjee, Subramanian Ramaswamy & team", "explanation": "Sanchari Banerjee, Subramanian Ramaswamy & team won the Chemistry Prize at the 36th Ig Nobel Prize 2026 (among 10 global winning teams)."}]}, {"id": "aug-2026", "section": "Section 4", "title": "Mock Test 4: August 2026", "shortTitle": "August 2026", "priority": "High Priority", "priorityClass": "high", "highlights": "68th Ramon Magsaysay, PM's Uzbekistan Honour, Independence Day Gallantry Awards, Lokmanya Tilak Award, ICTP Dirac Medal, Stockholm Water Prize", "questions": [{"q": "Who were the three laureates of the 68th Ramon Magsaysay Award 2026?", "options": ["Tommy Koh (Singapore), Runa Khan (Bangladesh) & Bo Kyi (Myanmar)", "Jalila Haider (Pakistan), Timnit Gebru (USA) & Graça Machel (Mozambique)", "Tommy Koh (Singapore), Reema Nanavaty (India) & Muhammad Yunus (Bangladesh)", "Prof. Kaveh Madani (Iran), Runa Khan (Bangladesh) & Navi Pillay (South Africa)"], "answer": "Tommy Koh (Singapore), Runa Khan (Bangladesh) & Bo Kyi (Myanmar)", "explanation": "The 68th Ramon Magsaysay Award 2026 honoured Tommy Koh (Singapore), Runa Khan (Bangladesh), and Bo Kyi (Myanmar)."}, {"q": "In August 2026, Prime Minister Narendra Modi was conferred the 'Oliy Darajali Do'stlik Order', the highest honour for foreign leaders of which country?", "options": ["Uzbekistan", "Indonesia", "Slovakia", "Norway"], "answer": "Uzbekistan", "explanation": "Prime Minister Narendra Modi received Uzbekistan's highest honour for foreign leaders, the Oliy Darajali Do'stlik Order, in August 2026."}, {"q": "Consider the following statements regarding the Independence Day 2026 Gallantry Awards (Defence Forces & CAPF):\n1. A total of 78 Gallantry Awards and 89 Mention-in-Despatches were approved.\n2. The 78 Gallantry Awards included 9 Kirti Chakras (7 posthumous) and 19 Shaurya Chakras.\n\nWhich of the above statements is/are correct?", "options": ["Only 1", "Only 2", "Both 1 and 2", "Neither 1 nor 2"], "answer": "Both 1 and 2", "explanation": "Independence Day 2026 Defence & CAPF Gallantry Awards comprised 78 Gallantry Awards (9 Kirti Chakras incl. 7 posthumous, 1 Bar to Shaurya Chakra, 19 Shaurya Chakras, 5 Bar to Sena Medals, 36 Sena Medals, 3 Nao Sena Medals, 5 Vayu Sena Medals) and 89 Mention-in-Despatches."}, {"q": "How many Police, Fire, Home Guard & Correctional Service personnel were awarded service/gallantry medals on Independence Day 2026?", "options": ["1,057 personnel", "982 personnel", "490 personnel", "756 personnel"], "answer": "1,057 personnel", "explanation": "1,057 personnel received Independence Day 2026 Police, Fire, Home Guard & Correctional Service Medals (301 Gallantry, 92 President's Medals for Distinguished Service, and 664 Medals for Meritorious Service)."}, {"q": "Who was conferred the Lokmanya Tilak National Award 2026?", "options": ["Ajit Doval (National Security Adviser of India)", "General Dhiraj Seth", "Sunil Bharti Mittal", "Dr. Devi Prasad Shetty"], "answer": "Ajit Doval (National Security Adviser of India)", "explanation": "National Security Adviser Ajit Doval received the Lokmanya Tilak National Award 2026."}, {"q": "Who won the COSPAR Vikram Sarabhai Medal 2026 in Space & Astrophysics?", "options": ["Prof. Annapurni Subramaniam (Director, IIA)", "Prof. Ashoke Sen", "Prof. Deepak Dhar", "Sethuraman Panchanathan"], "answer": "Prof. Annapurni Subramaniam (Director, IIA)", "explanation": "Prof. Annapurni Subramaniam, Director of the Indian Institute of Astrophysics (IIA), won the COSPAR Vikram Sarabhai Medal 2026."}, {"q": "Which Indian physicist from ICTS-TIFR, Bengaluru shared the ICTP Dirac Medal 2026 with Bernard Derrida, Marc Mézard, and Haim Sompolinsky?", "options": ["Prof. Deepak Dhar", "Prof. Ashoke Sen", "Prof. Jainendra K. Jain", "Prof. Mahesh Kakde"], "answer": "Prof. Deepak Dhar", "explanation": "Prof. Deepak Dhar (ICTS-TIFR, Bengaluru) shared the ICTP Dirac Medal 2026 with Bernard Derrida, Marc Mézard, and Haim Sompolinsky."}, {"q": "Who was conferred the Stockholm Water Prize 2026 in August 2026?", "options": ["Prof. Kaveh Madani (Director, UNU-INWEH)", "Dr. Toby Kiers", "Dr. Huub Lelieveld", "Roxy Mathew Koll"], "answer": "Prof. Kaveh Madani (Director, UNU-INWEH)", "explanation": "Prof. Kaveh Madani, Director of UNU-INWEH, was conferred the Stockholm Water Prize 2026."}, {"q": "How many Sangeet Natak Akademi Fellows (Akademi Ratna) and Akademi Puraskar recipients were conferred awards for 2024–25 in August 2026?", "options": ["7 Fellows & 108 Akademi Puraskar recipients", "5 Fellows & 106 Akademi Puraskar recipients", "10 Fellows & 82 Akademi Puraskar recipients", "6 Fellows & 113 Akademi Puraskar recipients"], "answer": "7 Fellows & 108 Akademi Puraskar recipients", "explanation": "7 Fellows (Ramlal Bareth, A. V. Anand, Rita Ganguly, Puru Dadheech, Chittaranjan Jyotishi, Pasumarthi Rattaiah Sarma & Sudharani Raghupathy) and 108 Akademi Puraskar recipients were honoured."}, {"q": "On the 12th National Handloom Day (August 2026), how many artisans received the Sant Kabir Handloom Awards and National Handloom Awards 2025?", "options": ["22 awardees (3 Sant Kabir & 19 National Handloom)", "15 awardees (5 Sant Kabir & 10 National Handloom)", "30 awardees (6 Sant Kabir & 24 National Handloom)", "42 awardees (8 Sant Kabir & 34 National Handloom)"], "answer": "22 awardees (3 Sant Kabir & 19 National Handloom)", "explanation": "A total of 22 awardees (3 Sant Kabir Handloom Awardees and 19 National Handloom Awardees) were honoured on the 12th National Handloom Day."}, {"q": "The Gaj Gaurav Awards 2026 recognised frontline forest staff and mahouts, including 7 mahouts from which National Park in West Bengal?", "options": ["Jaldapara National Park", "Sundarbans National Park", "Buxa National Park", "Gorumara National Park"], "answer": "Jaldapara National Park", "explanation": "The Gaj Gaurav Awards 2026 honoured frontline forest staff and mahouts, including 7 mahouts from Jaldapara National Park, West Bengal."}, {"q": "Which Chief of the Army Staff (Indian Army) was conferred the Honorary Rank of General of the Nepali Army in August 2026?", "options": ["General Dhiraj Seth", "General Upendra Dwivedi", "General Manoj Pande", "General Anil Chauhan"], "answer": "General Dhiraj Seth", "explanation": "General Dhiraj Seth (Chief of the Army Staff, Indian Army) was conferred the Honorary Rank of General of the Nepali Army."}, {"q": "In August 2026, 210 Indian Peacekeepers (including 6 women peacekeepers & 7 staff officers) received the United Nations (UN) Medal while serving under which mission?", "options": ["UNMISS (South Sudan)", "UNIFIL (Lebanon)", "MONUSCO (DR Congo)", "UNDOF (Golan Heights)"], "answer": "UNMISS (South Sudan)", "explanation": "210 Indian Peacekeepers serving with UNMISS in South Sudan received the United Nations Medal in August 2026."}, {"q": "How many awardees were honoured at the 9th National Anubhav Awards 2026 in Public Administration?", "options": ["15 awardees (5 Anubhav Awardees & 10 Jury Certificate winners)", "22 awardees (10 Anubhav Awardees & 12 Jury Certificate winners)", "12 awardees (4 Anubhav Awardees & 8 Jury Certificate winners)", "30 awardees (10 Anubhav Awardees & 20 Jury Certificate winners)"], "answer": "15 awardees (5 Anubhav Awardees & 10 Jury Certificate winners)", "explanation": "15 awardees (5 Anubhav Awardees and 10 Jury Certificate winners) received the 9th National Anubhav Awards 2026."}, {"q": "Who won the 47th Sarala Puraskar 2026 for the Odia poetry collection 'Bishwas De Pruthwi'?", "options": ["Dr. Ashutosh Parida", "Guru Durga Charan Ranbir", "Damodar Behera", "R. Vairamuthu"], "answer": "Dr. Ashutosh Parida", "explanation": "Dr. Ashutosh Parida won the 47th Sarala Puraskar 2026 for his Odia poetry collection 'Bishwas De Pruthwi'."}, {"q": "Who were the two recipients of the Ila-Bansidhar Panda Kala Samman 2026 in Odissi and Sculpture & Art Education respectively?", "options": ["Guru Durga Charan Ranbir & Damodar Behera", "Dr. Ashutosh Parida & Ramlal Bareth", "Puru Dadheech & Sudharani Raghupathy", "Shatavadhani R. Ganesh & Shantanu Moitra"], "answer": "Guru Durga Charan Ranbir & Damodar Behera", "explanation": "Guru Durga Charan Ranbir (Odissi) and Damodar Behera (Sculpture & Art Education) received the Ila-Bansidhar Panda Kala Samman 2026."}, {"q": "Consider the following statements regarding the 17th Indian Film Festival of Melbourne (IFFM) Awards 2026:\n1. 'Lokah Chapter 1: Chandra' won Best Film and Rishab Shetty won Best Director.\n2. Dulquer Salmaan and Kirti Kulhari won Best Actor and Best Actress respectively.\n3. Rekha received the Excellence in Cinema award.\n\nWhich of the above statements are correct?", "options": ["1 and 2 only", "2 and 3 only", "1 and 3 only", "1, 2 and 3"], "answer": "1, 2 and 3", "explanation": "All three statements accurately reflect the winners of the 17th IFFM Awards 2026."}, {"q": "Which film won the Golden Leopard (Pardo d'Oro) at the 79th Locarno Film Festival 2026?", "options": ["You Don't Belong Here (dir. Florin Șerban)", "Woman Unknown (dir. May el-Toukhy)", "Fjord (dir. Cristian Mungiu)", "Aquí (dir. Tiago Guedes)"], "answer": "You Don't Belong Here (dir. Florin Șerban)", "explanation": "'You Don't Belong Here' (dir. Florin Șerban) won the Golden Leopard, while James Gray received the Honorary Career Pardo at the 79th Locarno Film Festival 2026."}, {"q": "Who won the Hugo Awards 2026 for Best Novel with 'The Everlasting'?", "options": ["Alix E. Harrow", "M. John Harrison", "Daniel Kraus", "Yáng Shuāng-zǐ"], "answer": "Alix E. Harrow", "explanation": "Alix E. Harrow won the 2026 Hugo Award for Best Novel for 'The Everlasting'."}, {"q": "Who was crowned Miss Universe India 2026 in August 2026?", "options": ["Kaziah Liz Mejo (Kerala)", "Jennifer Barreto", "Joheirry Mola", "Sharon Aruparayil"], "answer": "Kaziah Liz Mejo (Kerala)", "explanation": "Kaziah Liz Mejo from Kerala won the Miss Universe India 2026 title."}]}, {"id": "jul-2026", "section": "Section 5", "title": "Mock Test 5: July 2026", "shortTitle": "July 2026", "priority": "Core Coverage", "priorityClass": "core", "highlights": "PM's Indonesia Bintang Adipurna, Fields Medal 2026, 60th Jnanpith (R. Vairamuthu), PEN Pinter Prize, FIFA World Cup 2026 Awards", "questions": [{"q": "In July 2026, Prime Minister Narendra Modi was conferred 'Bintang Adipurna', the highest civilian honour of which country?", "options": ["Indonesia", "Uzbekistan", "Slovakia", "Sweden"], "answer": "Indonesia", "explanation": "Prime Minister Narendra Modi received the Bintang Adipurna of the Republic of Indonesia (Indonesia's highest civilian honour) in July 2026."}, {"q": "Which four mathematicians were awarded the prestigious Fields Medal 2026?", "options": ["Yu Deng, Hong Wang, John Pardon & Jacob Tsimerman", "Sarah Peluse, Mahesh Kakde, Camillo De Lellis & Emmanuel Candès", "Karl Deisseroth, Peter Hegemann, Georg Nagel & Francis Halzen", "Vasily Belokurov, Amina Helmi, Rodrigo Ibata & Allan H. MacDonald"], "answer": "Yu Deng, Hong Wang, John Pardon & Jacob Tsimerman", "explanation": "Yu Deng, Hong Wang, John Pardon, and Jacob Tsimerman were awarded the Fields Medal 2026."}, {"q": "Who was conferred the 60th Jnanpith Award (for 2025) in July 2026?", "options": ["R. Vairamuthu (Tamil poet & lyricist)", "Dr. Ashutosh Parida (Odia poet)", "P. Narayanan (Malayalam litterateur)", "Shatavadhani R. Ganesh (Kannada scholar)"], "answer": "R. Vairamuthu (Tamil poet & lyricist)", "explanation": "Noted Tamil poet and lyricist R. Vairamuthu received the 60th Jnanpith Award (for 2025) in July 2026."}, {"q": "Who won the PEN Pinter Prize 2026 in Literature?", "options": ["Jacqueline Rose", "Anne Carson", "Alix E. Harrow", "Yiyun Li"], "answer": "Jacqueline Rose", "explanation": "Jacqueline Rose was awarded the PEN Pinter Prize 2026."}, {"q": "President Droupadi Murmu was conferred an Honorary Doctorate (Doctor Honoris Causa) in July 2026 by the Bucharest University of Economic Studies located in which country?", "options": ["Romania", "Slovakia", "Italy", "Norway"], "answer": "Romania", "explanation": "President Droupadi Murmu received a Doctor Honoris Causa from the Bucharest University of Economic Studies in Romania."}, {"q": "At the FIFA World Cup 2026 Individual Awards, who won the Golden Ball and Golden Boot respectively?", "options": ["Rodri (Spain) & Kylian Mbappé (France)", "Harry Kane (England) & Bukayo Saka (England)", "Lionel Messi (Argentina) & Rodri (Spain)", "Kylian Mbappé (France) & Harry Kane (England)"], "answer": "Rodri (Spain) & Kylian Mbappé (France)", "explanation": "Rodri (Spain) won the Golden Ball and Kylian Mbappé (France) won the Golden Boot at FIFA World Cup 2026."}, {"q": "Which Indian business leader received the 2026 USISPF Leadership Award at its 9th Annual Summit alongside Prem Watsa and Christopher Calio?", "options": ["Sunil Bharti Mittal (Bharti Enterprises)", "Uday Kotak", "Shrinivas Dempo", "Nita Ambani"], "answer": "Sunil Bharti Mittal (Bharti Enterprises)", "explanation": "Sunil Bharti Mittal (Bharti Enterprises), Prem Watsa, and Christopher Calio received the 2026 USISPF Leadership Award."}, {"q": "Which Indian government department won the WSIS Prize 2026 (Action Line C6) for its 'Samriddh Gram' initiative?", "options": ["Department of Telecommunications (DoT), Ministry of Communications", "Department of Financial Services (DFS), Ministry of Finance", "Indian Council of Medical Research (ICMR)", "Ministry of Youth Affairs & Sports"], "answer": "Department of Telecommunications (DoT), Ministry of Communications", "explanation": "The Department of Telecommunications (DoT), Ministry of Communications won the WSIS Prize 2026 (Action Line C6) for 'Samriddh Gram'."}, {"q": "At the 29th National Conference on e-Governance (Jaipur), which organisation won the National Awards for e-Governance (NAeG) 2026 Gold Award (AI & New Age Tech) for the 'ICMR-MINDS' platform?", "options": ["Indian Council of Medical Research (ICMR)", "Department of Telecommunications (DoT)", "National Informatics Centre (NIC)", "Ministry of Railways"], "answer": "Indian Council of Medical Research (ICMR)", "explanation": "ICMR won the NAeG 2026 Gold Award (AI & New Age Tech) at the 29th NCeG in Jaipur for its ICMR-MINDS platform."}, {"q": "Which state government won the 'Best Horticulture State' honour at the 17th Agriculture Leadership Award 2026?", "options": ["Government of Gujarat", "Government of Andhra Pradesh", "Government of Madhya Pradesh", "Government of Rajasthan"], "answer": "Government of Gujarat", "explanation": "The Government of Gujarat was named Best Horticulture State at the 17th Agriculture Leadership Award 2026."}, {"q": "Which financial institution was named 'World's Best Corporate Bank 2026' by Global Finance?", "options": ["DBS Bank Limited", "State Bank of India (SBI)", "Karnataka Grameena Bank", "Jammu & Kashmir Bank Limited"], "answer": "DBS Bank Limited", "explanation": "DBS Bank Limited was named World's Best Corporate Bank 2026 by Global Finance."}, {"q": "Which bank won 'Asia's Best Digital Bank 2026' at the Euromoney Awards for Excellence?", "options": ["DBS Bank", "State Bank of India", "Bank of Baroda", "Union Bank of India"], "answer": "DBS Bank", "explanation": "DBS Bank won Asia's Best Digital Bank 2026 at the Euromoney Awards for Excellence."}, {"q": "Which public sector enterprise won the Golden Peacock Environment Management Award 2026 in the Steel Sector at the 27th ICEMCC?", "options": ["Steel Authority of India Limited (SAIL)", "Tata Steel Limited", "Rashtriya Ispat Nigam Limited (RINL)", "JSW Steel Limited"], "answer": "Steel Authority of India Limited (SAIL)", "explanation": "Steel Authority of India Limited (SAIL) won the Golden Peacock Environment Management Award 2026 (Steel Sector)."}, {"q": "Who was honoured with the AAPI Humanitarian Award and the Key to the City of Tampa in July 2026?", "options": ["Nita Ambani (Founder & Chairperson, Reliance Foundation)", "Reema Nanavaty", "Dr. Nandini Azad", "Sudharani Raghupathy"], "answer": "Nita Ambani (Founder & Chairperson, Reliance Foundation)", "explanation": "Nita Ambani, Founder & Chairperson of Reliance Foundation, received the AAPI Humanitarian Award and Key to the City of Tampa."}, {"q": "Who were named the ICC Players of the Month for June 2026 (announced in July 2026)?", "options": ["Nathan Smith (New Zealand) & Danni Wyatt-Hodge (England)", "Marco Jansen (South Africa) & Deepti Sharma (India)", "Shubman Gill (India) & Shafali Verma (India)", "Travis Head (Australia) & Ellyse Perry (Australia)"], "answer": "Nathan Smith (New Zealand) & Danni Wyatt-Hodge (England)", "explanation": "Nathan Smith (Men's, New Zealand) and Danni Wyatt-Hodge (Women's, England) won ICC Players of the Month for June 2026."}, {"q": "Who were conferred the Rashtriya Ashok Samman (Bharat Samman) 2026 for Trade & Social Work?", "options": ["Prem K. Vora & Dr. Nandini Azad", "Prashant Chaudhary & Kishor Makwana", "Shrinivas Dempo & Uday Kotak", "Prem Watsa & Sunil Bharti Mittal"], "answer": "Prem K. Vora & Dr. Nandini Azad", "explanation": "Prem K. Vora and Dr. Nandini Azad were honoured with the Rashtriya Ashok Samman (Bharat Samman) 2026."}]}, {"id": "jun-2026", "section": "Section 6", "title": "Mock Test 6: June 2026", "shortTitle": "June 2026", "priority": "Core Coverage", "priorityClass": "core", "highlights": "PM's Slovakia State Honour, Food Planet Prize (APCNF), Kavli Prize, Wolf Prize (Jainendra K. Jain), National Panchayat Awards, Indian Athletics Awards", "questions": [{"q": "In June 2026, Prime Minister Narendra Modi was conferred the 'Order of the White Double Cross, First Class', the highest state honour of which country?", "options": ["Slovakia", "Norway", "Sweden", "Romania"], "answer": "Slovakia", "explanation": "Prime Minister Narendra Modi received Slovakia's highest state honour, the Order of the White Double Cross (First Class), in June 2026."}, {"q": "Which Indian agricultural initiative won the prestigious 2026 Food Planet Prize?", "options": ["Andhra Pradesh Community Managed Natural Farming (APCNF)", "Sikkim Organic Farming Mission", "Desi Seed Producers Company Ltd.", "National Mission on Natural Farming (Gujarat)"], "answer": "Andhra Pradesh Community Managed Natural Farming (APCNF)", "explanation": "Andhra Pradesh Community Managed Natural Farming (APCNF) won the 2026 Food Planet Prize."}, {"q": "Consider the following pairs regarding The Kavli Prize 2026:\n1. Astrophysics — Vasily Belokurov, Amina Helmi & Rodrigo Ibata\n2. Nanoscience — Eva Y. Andrei, Pablo Jarillo-Herrero & Allan H. MacDonald\n3. Neuroscience — Christine Holt, Kelsey Martin, Erin Schuman & Oswald Steward\n\nHow many of the above pairs are correctly matched?", "options": ["Only one", "Only two", "All three", "None"], "answer": "All three", "explanation": "All three categories and laureate groups of The Kavli Prize 2026 are correctly matched."}, {"q": "Who became the first Indian-origin physicist to receive the Wolf Prize in Physics (2025 prize, conferred in June 2026 in Jerusalem)?", "options": ["Prof. Jainendra K. Jain", "Prof. Ashoke Sen", "Prof. Deepak Dhar", "Prof. Annapurni Subramaniam"], "answer": "Prof. Jainendra K. Jain", "explanation": "Prof. Jainendra K. Jain became the first Indian-origin recipient of the Wolf Prize in Physics, conferred in Jerusalem in June 2026."}, {"q": "Consider the following statements regarding the 2026 Commonwealth Short Story Prize:\n1. Jamir Nazir (Trinidad & Tobago) won the Overall Prize for 'The Serpent in the Grove'.\n2. Sharon Aruparayil (India) was named the Asia Regional Winner.\n\nWhich of the above statements is/are correct?", "options": ["Only 1", "Only 2", "Both 1 and 2", "Neither 1 nor 2"], "answer": "Both 1 and 2", "explanation": "Both statements are correct: Jamir Nazir won Overall for 'The Serpent in the Grove' and Sharon Aruparayil (India) was the Asia Regional Winner."}, {"q": "Which legendary footballer was awarded the Princess of Asturias Award for Sports 2026?", "options": ["Lionel Messi", "Harry Kane", "Rodri", "Kylian Mbappé"], "answer": "Lionel Messi", "explanation": "Lionel Messi won the Princess of Asturias Award for Sports 2026."}, {"q": "Which Indian-origin scientist at EMBL Heidelberg shared the EMBO Gold Medal 2026 with Omaya Dudin (University of Geneva)?", "options": ["Gautam Dey", "Isha Jain", "Colin Jamora", "Manoj Kumar Joshi"], "answer": "Gautam Dey", "explanation": "Gautam Dey (EMBL Heidelberg) and Omaya Dudin (University of Geneva) jointly won the EMBO Gold Medal 2026 in Life Sciences."}, {"q": "At the 28th L'Oréal–UNESCO For Women in Science International Awards 2026, five international women laureates were honoured, including which laureate representing North America?", "options": ["Gordana Vunjak-Novakovic", "Anne Dejean", "Sarah Peluse", "Dr. Toby Kiers"], "answer": "Gordana Vunjak-Novakovic", "explanation": "Gordana Vunjak-Novakovic (North America) was among the five international women laureates at the 28th L'Oréal–UNESCO For Women in Science Awards 2026."}, {"q": "Which Indian student team won The Earth Prize 2026 (Global Winner) for their 'Plas-Stick' innovation?", "options": ["Vivaan Chhawchharia, Ariana Agarwal & Avyana Mehta", "Karthik Sastry, Swarun Kumar & Isha Jain", "Sanchari Banerjee, Subramanian Ramaswamy & team", "Prashant Chaudhary, Soma Mandal & team"], "answer": "Vivaan Chhawchharia, Ariana Agarwal & Avyana Mehta", "explanation": "Vivaan Chhawchharia, Ariana Agarwal, and Avyana Mehta from India won The Earth Prize 2026 (Global Winner) for their Plas-Stick innovation."}, {"q": "Under the National Panchayat Awards 2025 (conferred in June 2026), 42 Panchayats across 17 States/UTs were honoured. Which state led the tally with 6 awards?", "options": ["Karnataka", "Odisha", "Andhra Pradesh", "Madhya Pradesh"], "answer": "Karnataka", "explanation": "Karnataka led with 6 awards, followed by Odisha and Andhra Pradesh with 5 awards each, out of 42 Panchayats honoured (34 under DDUPSVP and 8 under NDSPSVP)."}, {"q": "Consider the following statements regarding the inaugural Indian Athletics Awards 2025 (held in June 2026):\n1. Neeraj Chopra and Parul Chaudhary won Best Male and Best Female Athlete respectively.\n2. Parveer Singh won Best Coach and the Odisha Government was named Best Supporting State.\n3. P.T. Usha, Gurbachan Singh Randhawa, Bahadur Singh Chauhan, and Anju Bobby George received Lifetime awards.\n\nWhich of the above statements are correct?", "options": ["1 and 2 only", "2 and 3 only", "1 and 3 only", "1, 2 and 3"], "answer": "1, 2 and 3", "explanation": "All three statements accurately summarise the winners of the inaugural Indian Athletics Awards 2025 held in June 2026."}, {"q": "Who became the 6th recipient of the Sports Journalists' Federation of India (SJFI) Gold Medal in June 2026?", "options": ["Viswanathan Anand", "Neeraj Chopra", "Vijay Amritraj", "P.T. Usha"], "answer": "Viswanathan Anand", "explanation": "Chess legend Viswanathan Anand became the 6th recipient of the SJFI Gold Medal."}, {"q": "Which Indian Navy MARCOS officer was conferred the Shaurya Chakra at the Defence Investiture Ceremony 2026 (Phase-I) in June 2026?", "options": ["Lieutenant Commander Suraj Prashar", "Lieutenant Vishal Kumar", "Major Arshdeep Singh", "Group Captain Shubhanshu Shukla"], "answer": "Lieutenant Commander Suraj Prashar", "explanation": "Lieutenant Commander Suraj Prashar (Indian Navy MARCOS) received the Shaurya Chakra at Phase-I of the Defence Investiture Ceremony 2026."}, {"q": "Who won the prestigious Sword of Honour and Gold Medal at the Indian Military Academy (IMA) 158th Regular Course in June 2026?", "options": ["Lieutenant Vishal Kumar", "Lieutenant Commander Suraj Prashar", "Major Abhilasha Barak", "Captain Smit Machchhar"], "answer": "Lieutenant Vishal Kumar", "explanation": "Lieutenant Vishal Kumar won the Sword of Honour and Gold Medal at the IMA 158th Regular Course."}, {"q": "Which Indian mission won the Labbaytum Excellence Awards 2026 for Best Haj Coordination & Communication?", "options": ["Indian Haj Mission (Ministries of Minority Affairs & External Affairs)", "Embassy of India, Riyadh", "Ministry of Civil Aviation", "Consulate General of India, Jeddah"], "answer": "Indian Haj Mission (Ministries of Minority Affairs & External Affairs)", "explanation": "The Indian Haj Mission (jointly led by the Ministries of Minority Affairs and External Affairs) won the Labbaytum Excellence Awards 2026."}, {"q": "Which bank won the Gold Award at the Finacle Innovation Awards 2026?", "options": ["Jammu & Kashmir Bank Limited", "Karnataka Grameena Bank", "State Bank of India", "DBS Bank Limited"], "answer": "Jammu & Kashmir Bank Limited", "explanation": "Jammu & Kashmir Bank Limited won the Gold Award at the Finacle Innovation Awards 2026."}, {"q": "Which platform under the Ministry of Youth Affairs & Sports set a Guinness World Record in June 2026 for the most users in an online quiz in one week?", "options": ["Mera Yuva Bharat (MY Bharat)", "Fit India Movement Portal", "Khelo India App", "DIKSHA National Portal"], "answer": "Mera Yuva Bharat (MY Bharat)", "explanation": "Mera Yuva Bharat (MY Bharat), Ministry of Youth Affairs & Sports, set the Guinness World Record for most users in an online quiz in one week."}]}, {"id": "may-2026", "section": "Section 7", "title": "Mock Test 7: May 2026", "shortTitle": "May 2026", "priority": "Core Coverage", "priorityClass": "core", "highlights": "International Booker Prize, Pulitzer Prizes 2026, 79th Cannes Palme d'Or, FAO Agricola Medal, Chandrayaan-3 AIAA Award, UN Military Gender Advocate", "questions": [{"q": "Who won the International Booker Prize 2026 for the novel 'Taiwan Travelogue'?", "options": ["Yáng Shuāng-zǐ (author) & Lin King (translator)", "M. John Harrison (author) & Mary Beard (editor)", "Yiyun Li (author) & Lin King (translator)", "Anne Carson (author) & Jacqueline Rose (translator)"], "answer": "Yáng Shuāng-zǐ (author) & Lin King (translator)", "explanation": "Author Yáng Shuāng-zǐ and translator Lin King won the International Booker Prize 2026 for 'Taiwan Travelogue'."}, {"q": "Consider the following pairs from the 2026 Pulitzer Prizes (Books, Drama & Music):\n1. Fiction — Daniel Kraus ('Angel Down')\n2. Drama — Bess Wohl ('Liberation')\n3. History — Jill Lepore ('We the People')\n\nHow many of the above pairs are correctly matched?", "options": ["Only one", "Only two", "All three", "None"], "answer": "All three", "explanation": "All three pairs are correct (alongside Yiyun Li for Memoir, Brian Goldstone for General Nonfiction, and Gabriela Lena Frank for Music)."}, {"q": "Which team of journalists won the 2026 Pulitzer Prize in Journalism (Illustrated Reporting & Commentary) for Bloomberg's 'trAPPed'?", "options": ["R. K. Anand, Suparna Sharma & Natalie Obiko Pearson", "Sam Dalrymple, Edmund Richardson & Brian Goldstone", "Hannah Lillith Assadi, Abdelrahman ElGendy & Jill Lepore", "Sitaram Raul, Federico Veronesi & Karim Maredia"], "answer": "R. K. Anand, Suparna Sharma & Natalie Obiko Pearson", "explanation": "R. K. Anand, Suparna Sharma, and Natalie Obiko Pearson won the 2026 Pulitzer Prize in Illustrated Reporting & Commentary for Bloomberg's 'trAPPed'."}, {"q": "Which film won the Palme d'Or at the 79th Cannes Film Festival 2026?", "options": ["Fjord (dir. Cristian Mungiu, Romania)", "Woman Unknown (dir. May el-Toukhy)", "Aquí (dir. Tiago Guedes)", "You Don't Belong Here (dir. Florin Șerban)"], "answer": "Fjord (dir. Cristian Mungiu, Romania)", "explanation": "'Fjord', directed by Romania's Cristian Mungiu, won the Palme d'Or at the 79th Cannes Film Festival 2026."}, {"q": "How many nursing professionals across India (including Maj Gen Lissamma P V & Prof. Dr. R Shankar Shanmugam) received the National Florence Nightingale Awards 2026?", "options": ["15", "22", "30", "42"], "answer": "15", "explanation": "15 nursing professionals across India, including Maj Gen Lissamma P V and Prof. Dr. R Shankar Shanmugam, received the National Florence Nightingale Awards 2026."}, {"q": "Who was conferred the UN FAO Agricola Medal 2026 in May 2026?", "options": ["Prime Minister Narendra Modi", "President Droupadi Murmu", "Dr. Huub Lelieveld", "Karim Maredia"], "answer": "Prime Minister Narendra Modi", "explanation": "Prime Minister Narendra Modi was conferred the FAO Agricola Medal 2026 by the UN Food and Agriculture Organization."}, {"q": "In May 2026, which country honoured Prime Minister Narendra Modi with the 'Grand Cross of the Royal Norwegian Order of Merit'?", "options": ["Norway", "Sweden", "Denmark", "Finland"], "answer": "Norway", "explanation": "Norway conferred the Grand Cross of the Royal Norwegian Order of Merit on Prime Minister Narendra Modi in May 2026."}, {"q": "Which country conferred the 'Royal Order of the Polar Star, Commander Grand Cross' on Prime Minister Narendra Modi in May 2026?", "options": ["Sweden", "Norway", "Slovakia", "Indonesia"], "answer": "Sweden", "explanation": "Sweden conferred the Royal Order of the Polar Star (Commander Grand Cross) on Prime Minister Narendra Modi in May 2026."}, {"q": "Which ISRO mission team won the 2026 AIAA Goddard Astronautics Award?", "options": ["Chandrayaan-3 Mission Team, ISRO", "Aditya-L1 Mission Team, ISRO", "Gaganyaan Mission Team, ISRO", "Mangalyaan Mission Team, ISRO"], "answer": "Chandrayaan-3 Mission Team, ISRO", "explanation": "ISRO's Chandrayaan-3 Mission Team won the 2026 AIAA Goddard Astronautics Award."}, {"q": "Which Indian Army officer serving with UNIFIL in Lebanon won the 2025 UN Military Gender Advocate of the Year Award in May 2026?", "options": ["Major Abhilasha Barak", "Major Swathi Shantha Kumar", "Lt. Col. Sita Ashok Shelke", "Lt Cdr Dilna K"], "answer": "Major Abhilasha Barak", "explanation": "Major Abhilasha Barak (Indian Army, UNIFIL Lebanon) won the 2025 UN Military Gender Advocate of the Year Award."}, {"q": "Who won the 2025 UN Woman Police Officer of the Year Award in May 2026?", "options": ["Inspector Stephanie Königs (Germany)", "Major Abhilasha Barak (India)", "Major Swathi Shantha Kumar (India)", "Lt Cdr Roopa A (India)"], "answer": "Inspector Stephanie Königs (Germany)", "explanation": "Inspector Stephanie Königs of Germany won the 2025 UN Woman Police Officer of the Year Award."}, {"q": "Which organisation won the UNESCO/Guillermo Cano World Press Freedom Prize 2026?", "options": ["Sudanese Journalists Syndicate", "Georgian Young Lawyers' Association", "International Criminal Court", "Rural Women's Assembly"], "answer": "Sudanese Journalists Syndicate", "explanation": "The Sudanese Journalists Syndicate won the UNESCO/Guillermo Cano World Press Freedom Prize 2026."}, {"q": "Consider the following pairs regarding the 23rd Shaw Prize 2026:\n1. Astronomy — Ken'ichi Nomoto & Stanford Woosley\n2. Life Science & Medicine — Anne Dejean, Hugues de Thé & Zhu Chen\n3. Mathematical Sciences — Camillo De Lellis & Emmanuel Candès\n\nHow many of the above pairs are correctly matched?", "options": ["Only one", "Only two", "All three", "None"], "answer": "All three", "explanation": "All three categories and laureate lists for the 23rd Shaw Prize 2026 are correctly matched."}, {"q": "At the 79th World Health Assembly (WHO Public Health Prizes 2026), who won the Dr LEE Jong-wook Memorial Prize and the Nelson Mandela Award respectively?", "options": ["Prof. Mohammad Abul Faiz & Dr. Amr Mohamed Kandeel", "Dr. Shaya Mohsin Zindani & Dr. Chandrakant Lahariya", "Dr. Devi Prasad Shetty & Dr. Nori Dattatreyudu", "Emmanuel Mignot & Masashi Yanagisawa"], "answer": "Prof. Mohammad Abul Faiz & Dr. Amr Mohamed Kandeel", "explanation": "Prof. Mohammad Abul Faiz won the Dr LEE Jong-wook Prize, Dr. Amr Mohamed Kandeel won the Nelson Mandela Award, and Banconi Community Health Association won the Sasakawa Health Prize."}, {"q": "Which two Indian entities won the WHO World No Tobacco Day Awards 2026 in the South-East Asia Region (SEAR)?", "options": ["Medical & Health Department, Govt. of Rajasthan & ICMR–NICPR", "Ministry of Health & Family Welfare & AIIMS New Delhi", "Government of Gujarat & ICMR-MINDS", "Government of Kerala & Narayana Health"], "answer": "Medical & Health Department, Govt. of Rajasthan & ICMR–NICPR", "explanation": "Medical & Health Department (Govt. of Rajasthan) and ICMR–NICPR won the SEAR awards, while Dr. Shaya Mohsin Zindani won the WHO DG Special Award."}, {"q": "Who became the first overall global winner from India of the Cambridge Dedicated Teacher Awards 2026?", "options": ["Soma Mandal (GD Goenka Public School, New Delhi)", "Prashant Chaudhary (CodeYogi Foundation)", "Reema Nanavaty (SEWA India)", "Dr. Nandini Azad"], "answer": "Soma Mandal (GD Goenka Public School, New Delhi)", "explanation": "Soma Mandal of GD Goenka Public School, New Delhi won the Cambridge Dedicated Teacher Awards 2026 (Global Winner), becoming the first overall global winner from India."}, {"q": "Which bank won the PFRDA National Award for Atal Pension Yojana (APY) Enrolment 2026?", "options": ["Karnataka Grameena Bank", "Jammu & Kashmir Bank Limited", "State Bank of India", "Punjab National Bank"], "answer": "Karnataka Grameena Bank", "explanation": "Karnataka Grameena Bank received the PFRDA National Award for Atal Pension Yojana (APY) Enrolment 2026."}]}, {"id": "jan-2026", "section": "Section 8", "title": "Mock Test 8: January 2026 (Padma & Republic Day Special)", "shortTitle": "January 2026 (Padma Special)", "priority": "Padma Special", "priorityClass": "special", "highlights": "Padma Vibhushan (5), Padma Bhushan (13), Padma Shri (113), Ashoka/Kirti/Shaurya Chakra, Subhas Chandra Bose Aapda Prabandhan, 77th Republic Day", "questions": [{"q": "Consider the following statements regarding the Padma Vibhushan 2026 (5 Awardees):\n1. Dharmendra Singh Deol (Art – Maharashtra) and V. S. Achuthanandan (Public Affairs – Kerala) were honoured posthumously.\n2. Justice K. T. Thomas (Public Affairs – Kerala), Dr. N. Rajam (Art – Uttar Pradesh), and P. Narayanan (Literature & Education – Kerala) were the other three recipients.\n\nWhich of the above statements is/are correct?", "options": ["Only 1", "Only 2", "Both 1 and 2", "Neither 1 nor 2"], "answer": "Both 1 and 2", "explanation": "Both statements are correct: the 5 Padma Vibhushan 2026 awardees are Dharmendra Singh Deol (Posthumous), Justice K. T. Thomas, Dr. N. Rajam, P. Narayanan, and V. S. Achuthanandan (Posthumous)."}, {"q": "Which of the following personalities is NOT among the 13 Padma Bhushan 2026 awardees?", "options": ["Rohit Sharma", "Mammootty", "Uday Kotak", "Vijay Amritraj"], "answer": "Rohit Sharma", "explanation": "Rohit Sharma received the Padma Shri 2026. The 13 Padma Bhushan 2026 awardees include Alka Yagnik, Mammootty, Piyush Pandey (Posthumous), Shatavadhani R. Ganesh, Bhagat Singh Koshyari, Shibu Soren (Posthumous), V. K. Malhotra (Posthumous), Vellappally Natesan, Uday Kotak, Vijay Amritraj, Dr. Nori Dattatreyudu, K. R. Palaniswamy, and S. K. M. Maeilanandhan."}, {"q": "Consider the following statements regarding the Padma Awards 2026:\n1. A total of 131 Padma Awards were announced (5 Padma Vibhushan, 13 Padma Bhushan, and 113 Padma Shri).\n2. The 131 awardees included 19 women, 16 posthumous awardees, and 6 foreigners/NRI/PIO/OCI.\n3. Rohit Sharma, Harmanpreet Kaur, Savita Punia, Praveen Kumar, R. Madhavan, Prosenjit Chatterjee, and Satish Shah received the Padma Shri.\n\nWhich of the above statements are correct?", "options": ["1 and 2 only", "2 and 3 only", "1 and 3 only", "1, 2 and 3"], "answer": "1, 2 and 3", "explanation": "All three statements accurately represent the 131 Padma Awards 2026 breakdown and notable Padma Shri recipients."}, {"q": "Who was conferred the Ashoka Chakra on the 77th Republic Day 2026?", "options": ["Group Captain Shubhanshu Shukla (Indian Air Force)", "Group Captain Prasanth Balakrishnan Nair (Indian Air Force)", "Major Arshdeep Singh (1 Assam Rifles)", "Naib Subedar Doleshwar Subba (2 Para SF)"], "answer": "Group Captain Shubhanshu Shukla (Indian Air Force)", "explanation": "Group Captain Shubhanshu Shukla of the Indian Air Force received the Ashoka Chakra on the 77th Republic Day 2026."}, {"q": "Which three personnel were awarded the Kirti Chakra on the 77th Republic Day 2026?", "options": ["Major Arshdeep Singh, Naib Subedar Doleshwar Subba & Group Captain Prasanth Balakrishnan Nair", "Group Captain Shubhanshu Shukla, Lt Col Ghatage Aditya Shrikumar & Lt Cdr Dilna K", "Lieutenant Commander Suraj Prashar, Lieutenant Vishal Kumar & Captain Smit Machchhar", "Major Abhilasha Barak, Major Swathi Shantha Kumar & Lt. Col. Sita Ashok Shelke"], "answer": "Major Arshdeep Singh, Naib Subedar Doleshwar Subba & Group Captain Prasanth Balakrishnan Nair", "explanation": "Major Arshdeep Singh (1 Assam Rifles), Naib Subedar Doleshwar Subba (2 Para SF), and Group Captain Prasanth Balakrishnan Nair (IAF) received the Kirti Chakra on Republic Day 2026."}, {"q": "How many personnel (including L/Dfr Baldev Chand [Posthumous], Lt Col Ghatage Aditya Shrikumar, Lt Cdr Dilna K, Lt Cdr Roopa A & Asst Comdt Vipin Wilson) received the Shaurya Chakra on the 77th Republic Day 2026?", "options": ["13 personnel", "19 personnel", "9 personnel", "30 personnel"], "answer": "13 personnel", "explanation": "13 personnel were awarded the Shaurya Chakra on the 77th Republic Day 2026."}, {"q": "Who won the Subhas Chandra Bose Aapda Prabandhan Puraskar 2026 in the Institutional and Individual categories respectively?", "options": ["Sikkim State Disaster Management Authority & Lt. Col. Sita Ashok Shelke", "Odisha State Disaster Management Authority & Major Abhilasha Barak", "Gujarat Institute of Disaster Management & Major Swathi Shantha Kumar", "Uttarakhand SDMA & Group Captain Shubhanshu Shukla"], "answer": "Sikkim State Disaster Management Authority & Lt. Col. Sita Ashok Shelke", "explanation": "Sikkim State Disaster Management Authority (Institutional) and Lt. Col. Sita Ashok Shelke (Individual) won the Subhas Chandra Bose Aapda Prabandhan Puraskar 2026."}, {"q": "At the 77th Republic Day Parade Awards 2026, which three States/UTs secured 1st, 2nd, and 3rd place respectively for Best State/UT Tableau?", "options": ["Maharashtra (1st – Ganeshotsav), Jammu & Kashmir (2nd) & Kerala (3rd)", "Gujarat (1st), Uttar Pradesh (2nd) & Odisha (3rd)", "Maharashtra (1st), Tamil Nadu (2nd) & Bihar (3rd)", "Kerala (1st), Maharashtra (2nd) & Sikkim (3rd)"], "answer": "Maharashtra (1st – Ganeshotsav), Jammu & Kashmir (2nd) & Kerala (3rd)", "explanation": "Maharashtra (1st – Ganeshotsav), Jammu & Kashmir (2nd), and Kerala (3rd) won Best State/UT Tableau at the 77th Republic Day Parade 2026."}, {"q": "Consider the following statements regarding the 77th Republic Day Parade Awards 2026:\n1. The Ministry of Culture ('150 Years of Vande Mataram') won Best Ministry Tableau.\n2. Department of School Education & Literacy won the Popular Choice award.\n3. The Indian Navy won Best Armed Forces Marching Contingent.\n\nWhich of the above statements are correct?", "options": ["1 and 2 only", "2 and 3 only", "1 and 3 only", "1, 2 and 3"], "answer": "1, 2 and 3", "explanation": "All three statements are correct for the 77th Republic Day Parade Awards 2026."}, {"q": "How many Police, Fire, Home Guard & Correctional Service personnel were awarded medals on Republic Day 2026?", "options": ["982 personnel", "1,057 personnel", "490 personnel", "756 personnel"], "answer": "982 personnel", "explanation": "982 personnel received Republic Day 2026 Police, Fire, Home Guard & Correctional Service Medals (125 Gallantry, 101 President's Medals for Distinguished Service, and 756 Medals for Meritorious Service)."}, {"q": "How many persons received the Jeevan Raksha Padak Series of Awards 2025 announced in January 2026?", "options": ["30 persons (6 Sarvottam, 6 Uttam & 18 Jeevan Raksha Padak)", "22 persons (4 Sarvottam, 6 Uttam & 12 Jeevan Raksha Padak)", "42 persons (8 Sarvottam, 10 Uttam & 24 Jeevan Raksha Padak)", "15 persons (3 Sarvottam, 5 Uttam & 7 Jeevan Raksha Padak)"], "answer": "30 persons (6 Sarvottam, 6 Uttam & 18 Jeevan Raksha Padak)", "explanation": "30 persons (6 Sarvottam, 6 Uttam, and 18 Jeevan Raksha Padak, including 6 posthumous) received the Jeevan Raksha Padak Series of Awards 2025."}, {"q": "Which police force received the President's Colour Award (Nishan) in January 2026, becoming the 15th state police force and 3rd in the Northeast to earn it?", "options": ["Sikkim Police", "Uttarakhand Police", "Goa Police", "Assam Police"], "answer": "Sikkim Police", "explanation": "Sikkim Police received the President's Colour (Nishan) in January 2026 as the 15th state police force and 3rd in the Northeast."}, {"q": "Who won the 2026 Tyler Prize for Environmental Achievement?", "options": ["Dr. Toby Kiers (Evolutionary Biologist, VU Amsterdam / SPUN)", "Prof. Kaveh Madani (UNU-INWEH)", "Dr. Huub Lelieveld", "Roxy Mathew Koll"], "answer": "Dr. Toby Kiers (Evolutionary Biologist, VU Amsterdam / SPUN)", "explanation": "Evolutionary biologist Dr. Toby Kiers (VU Amsterdam / SPUN) won the 2026 Tyler Prize for Environmental Achievement."}, {"q": "Who was awarded the 2026 IEEE Medal of Honor in Science & Computing?", "options": ["Jensen Huang (Founder & CEO, NVIDIA)", "Sethuraman Panchanathan", "Sunil Bharti Mittal", "Francis Halzen"], "answer": "Jensen Huang (Founder & CEO, NVIDIA)", "explanation": "Jensen Huang, Founder & CEO of NVIDIA, received the 2026 IEEE Medal of Honor."}, {"q": "Which Indian Army officer serving with UNMISS in South Sudan won the UN Secretary-General's Award 2025 (Gender Category) in January 2026?", "options": ["Major Swathi Shantha Kumar", "Major Abhilasha Barak", "Lt. Col. Sita Ashok Shelke", "Inspector Stephanie Königs"], "answer": "Major Swathi Shantha Kumar", "explanation": "Major Swathi Shantha Kumar (Indian Army, UNMISS South Sudan) won the UN Secretary-General's Award 2025 (Gender Category)."}, {"q": "Who was conferred the Knight of the Order of the Star of Italy (Cavaliere dell'Ordine della Stella d'Italia) in January 2026?", "options": ["Shrinivas Dempo (Chairman, Dempo Group, Goa)", "Sunil Bharti Mittal", "Dr. Devi Prasad Shetty", "Uday Kotak"], "answer": "Shrinivas Dempo (Chairman, Dempo Group, Goa)", "explanation": "Shrinivas Dempo, Chairman of Dempo Group (Goa), received the Knight of the Order of the Star of Italy."}, {"q": "Who became the first Indian recipient of the Wiley Research Heroes Prize 2025 (Impact Beyond Academia) in January 2026?", "options": ["Dr. Chandrakant Lahariya", "Dr. Devi Prasad Shetty", "Prof. Ashoke Sen", "Dr. Harsha Bhattacharjee"], "answer": "Dr. Chandrakant Lahariya", "explanation": "Public health specialist Dr. Chandrakant Lahariya became the first Indian recipient of the Wiley Research Heroes Prize 2025."}, {"q": "At the 70th Ati Vishisht Rail Seva Puraskar 2025 (conferred January 2026), how many Indian Railways officials and Railway Zone Shields were awarded?", "options": ["100 officials & 26 Shields", "82 officials & 18 Shields", "113 officials & 20 Shields", "75 officials & 16 Shields"], "answer": "100 officials & 26 Shields", "explanation": "100 Indian Railways officials and 26 Shields to best-performing Railway Zones were awarded at the 70th Ati Vishisht Rail Seva Puraskar 2025."}, {"q": "At the 16th National Voters' Day 2026 (Best Electoral Practices Awards), which three states were honoured in the 'Logistics' category?", "options": ["Odisha, Meghalaya & Bihar", "Bihar, Kerala & Tamil Nadu", "Mizoram, Bihar & Kerala", "Gujarat, Maharashtra & Uttar Pradesh"], "answer": "Odisha, Meghalaya & Bihar", "explanation": "Odisha, Meghalaya & Bihar won in Logistics; Bihar, Kerala & Tamil Nadu won in Technology; Mizoram & Bihar won in MCC; and Dainik Jagran, NSD Akashvani & News18 won in Media."}, {"q": "At the 83rd Golden Globe Awards 2026, which films won Best Drama and Best Musical/Comedy respectively?", "options": ["Hamnet & One Battle After Another", "The Pitt & Widow's Bay", "Aquí & Fjord", "Article 370 & Kalki 2898 AD"], "answer": "Hamnet & One Battle After Another", "explanation": "'Hamnet' won Best Drama and 'One Battle After Another' won Best Musical/Comedy (with Paul Thomas Anderson winning Best Director, plus acting wins for Wagner Moura, Jessie Buckley, Timothée Chalamet & Rose Byrne)."}]}];
+      const STORAGE_KEY = "awards_honours_2026_cbt_results_v1";
+      const SECONDS_PER_Q = 36;
+
+      // State
+      let savedResults = loadResults();
+      let activeTest = null;
+      let sessionQuestions = []; // Fixed question order, randomized options per session
+      let userAnswers = [];      // Selected option string or null
+      let visited = [];          // boolean[]
+      let marked = [];           // boolean[]
+      let currentIdx = 0;
+      let remainingSec = 0;
+      let totalDurationSec = 0;
+      let timerHandle = null;
+      let isPaused = false;
+      let currentResultObj = null;
+      let currentReviewFilter = "all";
+
+      // DOM elements
+      const viewDashboard = document.getElementById("view-dashboard");
+      const viewIntro = document.getElementById("view-intro");
+      const viewExam = document.getElementById("view-exam");
+      const viewResult = document.getElementById("view-result");
+
+      const testsGrid = document.getElementById("testsGrid");
+      const kpiCompleted = document.getElementById("kpiCompleted");
+      const kpiAvgPct = document.getElementById("kpiAvgPct");
+      const kpiAvgAcc = document.getElementById("kpiAvgAcc");
+
+      const chkDeclaration = document.getElementById("chkDeclaration");
+      const btnStartExam = document.getElementById("btnStartExam");
+
+      const timerDisplay = document.getElementById("timerDisplay");
+      const btnFullscreen = document.getElementById("btnFullscreen");
+      const qNumTitle = document.getElementById("qNumTitle");
+      const qText = document.getElementById("qText");
+      const optionsList = document.getElementById("optionsList");
+      const paletteGrid = document.getElementById("paletteGrid");
+      const btnPrev = document.getElementById("btnPrev");
+      const btnNext = document.getElementById("btnNext");
+
+      const modalPause = document.getElementById("modal-pause");
+      const modalSubmit = document.getElementById("modal-submit");
+      const modalReset = document.getElementById("modal-reset");
+
+      // Storage helpers (sandbox-safe try/catch)
+      function loadResults() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return {};
+          const parsed = JSON.parse(raw);
+          return parsed && typeof parsed === "object" ? parsed : {};
+        } catch (e) {
+          return {};
+        }
+      }
+
+      function persistResults() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(savedResults));
+        } catch (e) {
+          // Gracefully ignore storage quota/sandbox errors
+        }
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function formatDuration(sec) {
+        const s = Math.max(0, Math.floor(sec));
+        const m = Math.floor(s / 60);
+        const r = s % 60;
+        return String(m).padStart(2, "0") + ":" + String(r).padStart(2, "0");
+      }
+
+      function formatReadableDuration(sec) {
+        const m = Math.floor(sec / 60);
+        const r = sec % 60;
+        return r === 0 ? (m + " min") : (m + "m " + r + "s");
+      }
+
+      function shuffleArray(arr) {
+        const copy = arr.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = copy[i];
+          copy[i] = copy[j];
+          copy[j] = tmp;
+        }
+        return copy;
+      }
+
+      function showView(viewEl) {
+        viewDashboard.classList.add("hidden");
+        viewIntro.classList.add("hidden");
+        viewExam.classList.add("hidden");
+        viewResult.classList.add("hidden");
+        viewEl.classList.remove("hidden");
+        window.scrollTo(0, 0);
+      }
+
+      function stopTimer() {
+        if (timerHandle !== null) {
+          clearInterval(timerHandle);
+          timerHandle = null;
+        }
+      }
+
+      function safeEnterFullscreen() {
+        try {
+          const el = document.documentElement;
+          if (!document.fullscreenElement && el.requestFullscreen) {
+            const p = el.requestFullscreen();
+            if (p && typeof p.catch === "function") {
+              p.catch(function () {});
+            }
+          }
+        } catch (e) {}
+      }
+
+      function safeExitFullscreen() {
+        try {
+          if (document.fullscreenElement && document.exitFullscreen) {
+            const p = document.exitFullscreen();
+            if (p && typeof p.catch === "function") {
+              p.catch(function () {});
+            }
+          }
+        } catch (e) {}
+      }
+
+      function updateFullscreenBtnLabel() {
+        btnFullscreen.textContent = document.fullscreenElement ? "Exit Fullscreen" : "Enter Fullscreen";
+      }
+
+      document.addEventListener("fullscreenchange", updateFullscreenBtnLabel);
+
+      // ================= RENDER DASHBOARD =================
+      function renderDashboard() {
+        stopTimer();
+        modalPause.classList.add("hidden");
+        modalSubmit.classList.add("hidden");
+
+        let completedCount = 0;
+        let pctSum = 0;
+        let accSum = 0;
+        let html = "";
+
+        TESTS.forEach(function (test) {
+          const qCount = test.questions.length;
+          const durSec = qCount * SECONDS_PER_Q;
+          const maxMarks = qCount * 2;
+          const res = savedResults[test.id];
+
+          if (res) {
+            completedCount += 1;
+            const pct = maxMarks > 0 ? (res.score / maxMarks) * 100 : 0;
+            pctSum += pct;
+            accSum += res.accuracy;
+          }
+
+          html += '<article class="test-card">';
+          html += '  <div>';
+          html += '    <div class="test-card-top">';
+          html += '      <div>';
+          html += '        <div class="test-section-label">' + escapeHtml(test.section) + '</div>';
+          html += '        <h2>' + escapeHtml(test.title) + '</h2>';
+          html += '      </div>';
+          html += '      <span class="priority-badge priority-' + escapeHtml(test.priorityClass) + '">' + escapeHtml(test.priority) + '</span>';
+          html += '    </div>';
+          html += '    <div class="test-meta-row" style="margin-top:10px;">';
+          html += '      <span><strong>' + qCount + '</strong> Questions</span>';
+          html += '      <span><strong>' + formatReadableDuration(durSec) + '</strong> Timer</span>';
+          html += '      <span><strong>' + maxMarks + '</strong> Marks (+2 / -0.5)</span>';
+          html += '    </div>';
+          html += '    <p class="test-highlights" style="margin-top:8px;"><strong>Coverage:</strong> ' + escapeHtml(test.highlights) + '</p>';
+          html += '  </div>';
+
+          html += '  <div>';
+          if (res) {
+            html += '    <div class="saved-score-bar">';
+            html += '      <span><strong>Last Score:</strong> ' + res.score.toFixed(1) + ' / ' + maxMarks + ' (' + res.correct + 'C, ' + res.incorrect + 'W, ' + res.unattempted + 'U)</span>';
+            html += '      <span><strong>Accuracy:</strong> ' + res.accuracy.toFixed(1) + '%</span>';
+            html += '    </div>';
+          } else {
+            html += '    <div class="saved-score-bar unattempted"><span>Not attempted yet</span><span>Ready to start</span></div>';
+          }
+
+          html += '    <div class="test-card-actions" style="margin-top:10px;">';
+          html += '      <button type="button" class="btn-primary btn-open-intro" data-test-id="' + escapeHtml(test.id) + '">' + (res ? 'Retake Mock Test' : 'Start Mock Test') + '</button>';
+          if (res) {
+            html += '      <button type="button" class="btn-secondary btn-view-saved" data-test-id="' + escapeHtml(test.id) + '">View Last Analysis</button>';
+          }
+          html += '    </div>';
+          html += '  </div>';
+          html += '</article>';
+        });
+
+        testsGrid.innerHTML = html;
+        kpiCompleted.textContent = completedCount + " / " + TESTS.length;
+        kpiAvgPct.textContent = completedCount > 0 ? (pctSum / completedCount).toFixed(1) + "%" : "--";
+        kpiAvgAcc.textContent = completedCount > 0 ? (accSum / completedCount).toFixed(1) + "%" : "--";
+
+        showView(viewDashboard);
+      }
+
+      // ================= OPEN INTRO VIEW =================
+      function openIntro(testId) {
+        const found = TESTS.find(function (t) { return t.id === testId; });
+        if (!found) return;
+        activeTest = found;
+
+        const qCount = activeTest.questions.length;
+        const durSec = qCount * SECONDS_PER_Q;
+
+        document.getElementById("introSectionTag").textContent = activeTest.section.toUpperCase() + " — " + activeTest.priority.toUpperCase();
+        document.getElementById("introTestTitle").textContent = activeTest.title;
+        document.getElementById("introQCount").textContent = String(qCount);
+        document.getElementById("introDuration").textContent = formatReadableDuration(durSec);
+        document.getElementById("introMaxMarks").textContent = String(qCount * 2);
+
+        chkDeclaration.checked = false;
+        btnStartExam.disabled = true;
+
+        showView(viewIntro);
+      }
+
+      // ================= START EXAM =================
+      function startExam() {
+        if (!activeTest) return;
+
+        // Do NOT randomize question order; DO randomize the 4 options per question
+        sessionQuestions = activeTest.questions.map(function (q, idx) {
+          return {
+            num: idx + 1,
+            q: q.q,
+            options: shuffleArray(q.options),
+            answer: q.answer,
+            explanation: q.explanation
+          };
+        });
+
+        const n = sessionQuestions.length;
+        userAnswers = new Array(n).fill(null);
+        visited = new Array(n).fill(false);
+        marked = new Array(n).fill(false);
+        currentIdx = 0;
+        visited[0] = true;
+        totalDurationSec = n * SECONDS_PER_Q;
+        remainingSec = totalDurationSec;
+        isPaused = false;
+
+        document.getElementById("examHeaderTitle").textContent = activeTest.title;
+        showView(viewExam);
+        safeEnterFullscreen();
+        updateFullscreenBtnLabel();
+
+        renderQuestion();
+        renderPalette();
+        updateTimerUI();
+        startTimer();
+      }
+
+      function startTimer() {
+        stopTimer();
+        timerHandle = setInterval(function () {
+          if (isPaused) return;
+          remainingSec -= 1;
+          if (remainingSec <= 0) {
+            remainingSec = 0;
+            updateTimerUI();
+            stopTimer();
+            submitExam(true);
+            return;
+          }
+          updateTimerUI();
+        }, 1000);
+      }
+
+      function updateTimerUI() {
+        timerDisplay.textContent = "Time Left: " + formatDuration(remainingSec);
+        if (remainingSec <= 120) {
+          timerDisplay.classList.add("timer-warn");
+        } else {
+          timerDisplay.classList.remove("timer-warn");
+        }
+      }
+
+      // ================= RENDER QUESTION & PALETTE =================
+      function getStatusCounts() {
+        let answered = 0, notAnswered = 0, notVisited = 0, markedOnly = 0, ansMarked = 0;
+        for (let i = 0; i < sessionQuestions.length; i++) {
+          const hasAns = userAnswers[i] !== null;
+          const isMk = marked[i];
+          const isVis = visited[i];
+
+          if (!isVis) {
+            notVisited += 1;
+          } else if (hasAns && isMk) {
+            ansMarked += 1;
+          } else if (!hasAns && isMk) {
+            markedOnly += 1;
+          } else if (hasAns) {
+            answered += 1;
+          } else {
+            notAnswered += 1;
+          }
+        }
+        return { answered, notAnswered, notVisited, markedOnly, ansMarked };
+      }
+
+      function getQuestionStatusClass(i) {
+        if (!visited[i]) return "st-not-visited";
+        if (userAnswers[i] !== null && marked[i]) return "st-answered-marked";
+        if (marked[i]) return "st-marked";
+        if (userAnswers[i] !== null) return "st-answered";
+        return "st-not-answered";
+      }
+
+      function renderQuestion() {
+        const qObj = sessionQuestions[currentIdx];
+        const total = sessionQuestions.length;
+
+        qNumTitle.textContent = "Question No. " + (currentIdx + 1) + " of " + total;
+        qText.textContent = qObj.q;
+
+        const letters = ["A", "B", "C", "D"];
+        let optHtml = "";
+        qObj.options.forEach(function (optText, idx) {
+          const isSel = userAnswers[currentIdx] === optText;
+          optHtml += '<div class="option-card' + (isSel ? ' selected' : '') + '" role="radio" aria-checked="' + (isSel ? 'true' : 'false') + '" tabindex="0" data-opt-idx="' + idx + '">';
+          optHtml += '  <span class="option-radio" aria-hidden="true"></span>';
+          optHtml += '  <span class="option-letter">' + letters[idx] + '.</span>';
+          optHtml += '  <span class="option-label-text">' + escapeHtml(optText) + '</span>';
+          optHtml += '</div>';
+        });
+        optionsList.innerHTML = optHtml;
+
+        btnPrev.disabled = currentIdx === 0;
+        btnNext.textContent = currentIdx === total - 1 ? "Save" : "Next";
+        document.getElementById("qScrollArea").scrollTop = 0;
+      }
+
+      function renderPalette() {
+        const counts = getStatusCounts();
+        document.getElementById("cntAnswered").textContent = String(counts.answered);
+        document.getElementById("cntNotAnswered").textContent = String(counts.notAnswered);
+        document.getElementById("cntNotVisited").textContent = String(counts.notVisited);
+        document.getElementById("cntMarked").textContent = String(counts.markedOnly);
+        document.getElementById("cntAnsMarked").textContent = String(counts.ansMarked);
+
+        let html = "";
+        for (let i = 0; i < sessionQuestions.length; i++) {
+          const stClass = getQuestionStatusClass(i);
+          const curClass = i === currentIdx ? " current-q" : "";
+          html += '<button type="button" class="pal-btn ' + stClass + curClass + '" data-q-idx="' + i + '">' + (i + 1) + '</button>';
+        }
+        paletteGrid.innerHTML = html;
+      }
+
+      function jumpToQuestion(idx) {
+        if (idx < 0 || idx >= sessionQuestions.length) return;
+        currentIdx = idx;
+        visited[idx] = true;
+        renderQuestion();
+        renderPalette();
+      }
+
+      // ================= SUBMIT & ANALYSIS =================
+      function openSubmitModal() {
+        const counts = getStatusCounts();
+        document.getElementById("subTotal").textContent = String(sessionQuestions.length);
+        document.getElementById("subAnswered").textContent = String(counts.answered);
+        document.getElementById("subNotAnswered").textContent = String(counts.notAnswered);
+        document.getElementById("subMarked").textContent = String(counts.markedOnly);
+        document.getElementById("subAnsMarked").textContent = String(counts.ansMarked);
+        document.getElementById("subNotVisited").textContent = String(counts.notVisited);
+        modalSubmit.classList.remove("hidden");
+      }
+
+      function submitExam(autoSubmitted) {
+        stopTimer();
+        modalPause.classList.add("hidden");
+        modalSubmit.classList.add("hidden");
+        safeExitFullscreen();
+
+        const n = sessionQuestions.length;
+        let correct = 0;
+        let incorrect = 0;
+        let unattempted = 0;
+        const reviewItems = []; // ONLY incorrect & unattempted
+
+        for (let i = 0; i < n; i++) {
+          const qObj = sessionQuestions[i];
+          const chosen = userAnswers[i];
+          if (chosen === null) {
+            unattempted += 1;
+            reviewItems.push({
+              num: qObj.num,
+              status: "unattempted",
+              q: qObj.q,
+              selected: null,
+              answer: qObj.answer,
+              explanation: qObj.explanation
+            });
+          } else if (chosen === qObj.answer) {
+            correct += 1;
+          } else {
+            incorrect += 1;
+            reviewItems.push({
+              num: qObj.num,
+              status: "incorrect",
+              q: qObj.q,
+              selected: chosen,
+              answer: qObj.answer,
+              explanation: qObj.explanation
+            });
+          }
+        }
+
+        const score = (correct * 2) - (incorrect * 0.5);
+        const maxScore = n * 2;
+        const attempted = correct + incorrect;
+        const accuracy = attempted > 0 ? (correct / attempted) * 100 : 0;
+        const timeTakenSec = totalDurationSec - remainingSec;
+
+        const resultObj = {
+          testId: activeTest.id,
+          testTitle: activeTest.title,
+          completedAt: new Date().toLocaleString(),
+          autoSubmitted: Boolean(autoSubmitted),
+          totalQuestions: n,
+          maxScore: maxScore,
+          score: score,
+          correct: correct,
+          incorrect: incorrect,
+          unattempted: unattempted,
+          accuracy: accuracy,
+          timeTakenSec: timeTakenSec,
+          durationSec: totalDurationSec,
+          reviewItems: reviewItems
+        };
+
+        savedResults[activeTest.id] = resultObj;
+        persistResults();
+        renderResultView(resultObj);
+      }
+
+      function renderResultView(resObj) {
+        currentResultObj = resObj;
+        currentReviewFilter = "all";
+
+        const pct = resObj.maxScore > 0 ? (resObj.score / resObj.maxScore) * 100 : 0;
+        document.getElementById("resTestTitle").textContent = resObj.testTitle + " — Score & Analysis";
+        document.getElementById("resSubtitle").textContent =
+          "Completed: " + resObj.completedAt +
+          (resObj.autoSubmitted ? " (Auto-submitted on timer end)" : "") +
+          " | Time Taken: " + formatDuration(resObj.timeTakenSec) + " / " + formatDuration(resObj.durationSec);
+
+        document.getElementById("resScore").textContent = resObj.score.toFixed(1) + " / " + resObj.maxScore;
+        document.getElementById("resPercent").textContent = pct.toFixed(1) + "%";
+        document.getElementById("resCorrect").textContent = String(resObj.correct);
+        document.getElementById("resIncorrect").textContent = String(resObj.incorrect);
+        document.getElementById("resUnattempted").textContent = String(resObj.unattempted);
+        document.getElementById("resAccuracy").textContent = resObj.accuracy.toFixed(1) + "%";
+        document.getElementById("resTimeTaken").textContent = "Accuracy";
+
+        document.getElementById("tabAllCnt").textContent = String(resObj.reviewItems.length);
+        document.getElementById("tabIncCnt").textContent = String(resObj.incorrect);
+        document.getElementById("tabUnaCnt").textContent = String(resObj.unattempted);
+
+        // Reset active tab styling
+        const tabs = document.querySelectorAll("#reviewFilterTabs .filter-tab");
+        tabs.forEach(function (t) {
+          t.classList.toggle("active", t.getAttribute("data-filter") === "all");
+        });
+
+        renderReviewCards();
+        showView(viewResult);
+      }
+
+      function renderReviewCards() {
+        const container = document.getElementById("reviewContainer");
+        if (!currentResultObj) return;
+
+        const items = currentResultObj.reviewItems.filter(function (item) {
+          if (currentReviewFilter === "all") return true;
+          return item.status === currentReviewFilter;
+        });
+
+        if (currentResultObj.reviewItems.length === 0) {
+          container.innerHTML = '<div class="perfect-banner">Perfect Score! You had 0 incorrect and 0 unattempted questions in this mock test.</div>';
+          return;
+        }
+
+        if (items.length === 0) {
+          container.innerHTML = '<div class="perfect-banner" style="background:#f8fafc; border-color:#cbd5e1; color:#374151;">No questions in this filter category.</div>';
+          return;
+        }
+
+        let html = "";
+        items.forEach(function (item) {
+          const isUna = item.status === "unattempted";
+          html += '<article class="review-card' + (isUna ? ' is-unattempted' : '') + '">';
+          html += '  <div class="review-card-top">';
+          html += '    <span class="review-qnum">Question No. ' + item.num + '</span>';
+          html += '    <span class="status-pill ' + (isUna ? 'pill-unattempted' : 'pill-incorrect') + '">' + (isUna ? 'Unattempted (0)' : 'Incorrect (-0.5)') + '</span>';
+          html += '  </div>';
+          html += '  <p class="review-qtext">' + escapeHtml(item.q) + '</p>';
+          html += '  <div class="review-ans-row">';
+          if (!isUna) {
+            html += '    <div class="ans-wrong">Your Answer: ' + escapeHtml(item.selected) + '</div>';
+          } else {
+            html += '    <div style="color:#4b5563;">Your Answer: <em>Not Attempted</em></div>';
+          }
+          html += '    <div class="ans-right">Correct Answer: ' + escapeHtml(item.answer) + '</div>';
+          html += '  </div>';
+          html += '  <div class="review-solution"><strong>Solution:</strong> ' + escapeHtml(item.explanation) + '</div>';
+          html += '</article>';
+        });
+        container.innerHTML = html;
+      }
+
+      // ================= EVENT LISTENERS =================
+      testsGrid.addEventListener("click", function (e) {
+        const startBtn = e.target.closest(".btn-open-intro");
+        if (startBtn) {
+          openIntro(startBtn.getAttribute("data-test-id"));
+          return;
+        }
+        const viewBtn = e.target.closest(".btn-view-saved");
+        if (viewBtn) {
+          const tid = viewBtn.getAttribute("data-test-id");
+          const foundTest = TESTS.find(function (t) { return t.id === tid; });
+          const saved = savedResults[tid];
+          if (foundTest && saved) {
+            activeTest = foundTest;
+            renderResultView(saved);
+          }
+        }
+      });
+
+      document.getElementById("btnResetHistory").addEventListener("click", function () {
+        modalReset.classList.remove("hidden");
+      });
+
+      document.getElementById("btnCancelReset").addEventListener("click", function () {
+        modalReset.classList.add("hidden");
+      });
+
+      document.getElementById("btnConfirmReset").addEventListener("click", function () {
+        savedResults = {};
+        persistResults();
+        modalReset.classList.add("hidden");
+        renderDashboard();
+      });
+
+      chkDeclaration.addEventListener("change", function () {
+        btnStartExam.disabled = !chkDeclaration.checked;
+      });
+
+      document.getElementById("btnIntroBackTop").addEventListener("click", renderDashboard);
+      document.getElementById("btnIntroBack").addEventListener("click", renderDashboard);
+      btnStartExam.addEventListener("click", startExam);
+
+      // Option selection (NO answer reveal, NO auto-jump)
+      function selectOptionByIdx(optIdx) {
+        const qObj = sessionQuestions[currentIdx];
+        if (!qObj || optIdx < 0 || optIdx >= qObj.options.length) return;
+        userAnswers[currentIdx] = qObj.options[optIdx];
+        renderQuestion();
+        renderPalette();
+      }
+
+      optionsList.addEventListener("click", function (e) {
+        const card = e.target.closest(".option-card");
+        if (!card) return;
+        selectOptionByIdx(Number(card.getAttribute("data-opt-idx")));
+      });
+
+      optionsList.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") {
+          const card = e.target.closest(".option-card");
+          if (!card) return;
+          e.preventDefault();
+          selectOptionByIdx(Number(card.getAttribute("data-opt-idx")));
+        }
+      });
+
+      // Exam navigation buttons
+      btnPrev.addEventListener("click", function () {
+        if (currentIdx > 0) jumpToQuestion(currentIdx - 1);
+      });
+
+      btnNext.addEventListener("click", function () {
+        // Clear review flag if user explicitly clicks Next/Save? Keep TCS behavior: Next moves to next question without auto-clearing unless desired, wait: in TCS "Save & Next" clears review flag if answered. Let's keep it clean & intuitive:
+        if (userAnswers[currentIdx] !== null) {
+          marked[currentIdx] = false;
+        }
+        if (currentIdx < sessionQuestions.length - 1) {
+          jumpToQuestion(currentIdx + 1);
+        } else {
+          renderPalette();
+        }
+      });
+
+      document.getElementById("btnClear").addEventListener("click", function () {
+        userAnswers[currentIdx] = null;
+        marked[currentIdx] = false;
+        renderQuestion();
+        renderPalette();
+      });
+
+      document.getElementById("btnMarkReview").addEventListener("click", function () {
+        marked[currentIdx] = true;
+        if (currentIdx < sessionQuestions.length - 1) {
+          jumpToQuestion(currentIdx + 1);
+        } else {
+          renderPalette();
+        }
+      });
+
+      paletteGrid.addEventListener("click", function (e) {
+        const btn = e.target.closest(".pal-btn");
+        if (!btn) return;
+        jumpToQuestion(Number(btn.getAttribute("data-q-idx")));
+      });
+
+      // Topbar controls
+      document.getElementById("btnPause").addEventListener("click", function () {
+        isPaused = true;
+        modalPause.classList.remove("hidden");
+      });
+
+      document.getElementById("btnResumeExam").addEventListener("click", function () {
+        isPaused = false;
+        modalPause.classList.add("hidden");
+      });
+
+      document.getElementById("btnPauseQuit").addEventListener("click", function () {
+        isPaused = false;
+        stopTimer();
+        safeExitFullscreen();
+        modalPause.classList.add("hidden");
+        renderDashboard();
+      });
+
+      btnFullscreen.addEventListener("click", function () {
+        if (document.fullscreenElement) {
+          safeExitFullscreen();
+        } else {
+          safeEnterFullscreen();
+        }
+      });
+
+      document.getElementById("btnTopSubmit").addEventListener("click", openSubmitModal);
+      document.getElementById("btnBottomSubmit").addEventListener("click", openSubmitModal);
+      document.getElementById("btnPaletteSubmit").addEventListener("click", openSubmitModal);
+
+      document.getElementById("btnCancelSubmit").addEventListener("click", function () {
+        modalSubmit.classList.add("hidden");
+      });
+
+      document.getElementById("btnConfirmSubmit").addEventListener("click", function () {
+        submitExam(false);
+      });
+
+      // Result view controls
+      document.getElementById("btnRetakeTest").addEventListener("click", function () {
+        if (activeTest) openIntro(activeTest.id);
+      });
+
+      document.getElementById("btnResDashboard").addEventListener("click", renderDashboard);
+
+      document.getElementById("reviewFilterTabs").addEventListener("click", function (e) {
+        const tab = e.target.closest(".filter-tab");
+        if (!tab) return;
+        currentReviewFilter = tab.getAttribute("data-filter");
+        document.querySelectorAll("#reviewFilterTabs .filter-tab").forEach(function (t) {
+          t.classList.toggle("active", t === tab);
+        });
+        renderReviewCards();
+      });
+
+      // Initialize
+      renderDashboard();
+    })();
+  </script>
+</body>
+</html>
