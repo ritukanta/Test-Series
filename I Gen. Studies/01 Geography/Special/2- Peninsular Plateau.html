@@ -1,0 +1,2757 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Peninsular Plateau — CBT Mock Test Dashboard (SSC / Railway)</title>
+  <style>
+    :root {
+      --bg-page: #f0f4f8;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f7f9fc;
+      --primary: #1b5e9e;
+      --primary-dark: #14487a;
+      --primary-light: #e8f1fa;
+      --border: #d5dde6;
+      --text-main: #1a2433;
+      --text-muted: #526071;
+      --green: #1e8e3e;
+      --green-bg: #e6f4ea;
+      --red: #d93025;
+      --red-bg: #fce8e6;
+      --purple: #6b21a8;
+      --purple-bg: #f3e8ff;
+      --amber: #b45309;
+      --amber-bg: #fef3c7;
+      --gray-btn: #e5e9f0;
+      --radius: 6px;
+      --shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body.exam-active {
+      overflow: hidden;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 15px;
+      font-size: 13.5px;
+      font-weight: 600;
+      border-radius: 4px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+      white-space: nowrap;
+      user-select: none;
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-dark);
+      border-color: var(--primary-dark);
+    }
+
+    .btn-success {
+      background: var(--green);
+      color: #ffffff;
+      border-color: var(--green);
+    }
+    .btn-success:hover:not(:disabled) {
+      background: #167332;
+    }
+
+    .btn-purple {
+      background: var(--purple);
+      color: #ffffff;
+      border-color: var(--purple);
+    }
+    .btn-purple:hover:not(:disabled) {
+      background: #581c87;
+    }
+
+    .btn-danger {
+      background: var(--red);
+      color: #ffffff;
+      border-color: var(--red);
+    }
+    .btn-danger:hover:not(:disabled) {
+      background: #b91c1c;
+    }
+
+    .btn-outline {
+      background: #ffffff;
+      color: var(--text-main);
+      border-color: #bfc9d6;
+    }
+    .btn-outline:hover:not(:disabled) {
+      background: #f1f5f9;
+      border-color: #94a3b8;
+    }
+
+    .btn-header {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.35);
+      padding: 6px 12px;
+      font-size: 12.5px;
+    }
+    .btn-header:hover:not(:disabled) {
+      background: rgba(255, 255, 255, 0.24);
+    }
+
+    /* ================= DASHBOARD VIEW ================= */
+    .top-nav {
+      background: var(--primary);
+      color: #ffffff;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+    }
+
+    .brand-title {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+    }
+
+    .brand-subtitle {
+      font-size: 12px;
+      opacity: 0.88;
+      margin-top: 2px;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 24px 20px 48px;
+    }
+
+    .dashboard-summary {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .stat-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .stat-label {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .stat-value {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--primary);
+      margin-top: 4px;
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .section-heading h2 {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .mock-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 16px;
+    }
+
+    .mock-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .mock-card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .mock-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      padding: 3px 8px;
+      border-radius: 3px;
+      background: var(--primary-light);
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    .mock-status-pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 99px;
+      background: #e5e9f0;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .mock-status-pill.attempted {
+      background: var(--green-bg);
+      color: var(--green);
+    }
+
+    .mock-title {
+      font-size: 16.5px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .mock-meta {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      background: var(--bg-subtle);
+      border: 1px solid #e4eaf1;
+      border-radius: 4px;
+      padding: 10px;
+      font-size: 12.5px;
+    }
+
+    .meta-item span {
+      display: block;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .meta-item strong {
+      color: var(--text-main);
+      font-size: 13px;
+    }
+
+    .mock-note {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .saved-score-bar {
+      background: #f4f9f5;
+      border: 1px solid #cce7d3;
+      border-radius: 4px;
+      padding: 9px 12px;
+      font-size: 12.5px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .saved-score-bar strong {
+      color: var(--green);
+    }
+
+    .mock-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .mock-actions .btn {
+      flex: 1;
+    }
+
+    /* ================= INSTRUCTIONS VIEW ================= */
+    .instructions-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      max-width: 860px;
+      margin: 24px auto;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .instructions-header {
+      background: var(--primary-light);
+      border-bottom: 1px solid var(--border);
+      padding: 18px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .instructions-header h2 {
+      font-size: 18px;
+      color: var(--primary-dark);
+    }
+
+    .instructions-body {
+      padding: 22px 26px;
+    }
+
+    .info-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .info-cell {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 10px 12px;
+      text-align: center;
+    }
+
+    .info-cell .lbl {
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .info-cell .val {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-top: 2px;
+    }
+
+    .inst-list {
+      padding-left: 20px;
+      margin-bottom: 18px;
+      font-size: 14px;
+      color: #2c3849;
+    }
+
+    .inst-list li {
+      margin-bottom: 8px;
+    }
+
+    .legend-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+      margin: 14px 0 22px;
+      padding: 14px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+    }
+
+    .legend-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12.5px;
+    }
+
+    .q-badge-sample {
+      width: 28px;
+      height: 28px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+      border-radius: 4px;
+      flex-shrink: 0;
+      position: relative;
+    }
+
+    .status-not-visited {
+      background: #f1f5f9;
+      color: #334155;
+      border: 1px solid #cbd5e1;
+    }
+
+    .status-not-answered {
+      background: var(--red);
+      color: #ffffff;
+      border: 1px solid var(--red);
+    }
+
+    .status-answered {
+      background: var(--green);
+      color: #ffffff;
+      border: 1px solid var(--green);
+    }
+
+    .status-marked {
+      background: var(--purple);
+      color: #ffffff;
+      border: 1px solid var(--purple);
+      border-radius: 50%;
+    }
+
+    .status-answered-marked {
+      background: var(--purple);
+      color: #ffffff;
+      border: 1px solid var(--purple);
+      border-radius: 50%;
+    }
+
+    .status-answered-marked::after {
+      content: "";
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #22c55e;
+      border: 1.5px solid #ffffff;
+      bottom: -1px;
+      right: -1px;
+    }
+
+    .declaration-box {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: #fffbeb;
+      border: 1px solid #f5d08a;
+      border-radius: 4px;
+      padding: 12px 14px;
+      margin-bottom: 18px;
+      font-size: 13.5px;
+      cursor: pointer;
+    }
+
+    .declaration-box input {
+      margin-top: 3px;
+      width: 16px;
+      height: 16px;
+      cursor: pointer;
+    }
+
+    .instructions-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* ================= EXAM CBT VIEW (TCS / EDUQUITY LIGHT THEME) ================= */
+    #view-exam {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg-surface);
+      overflow: hidden;
+    }
+
+    .exam-header {
+      background: var(--primary);
+      color: #ffffff;
+      padding: 10px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-shrink: 0;
+      border-bottom: 2px solid var(--primary-dark);
+    }
+
+    .exam-title-wrap {
+      min-width: 0;
+    }
+
+    .exam-title-text {
+      font-size: 15px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .exam-header-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .timer-box {
+      background: #ffffff;
+      color: var(--primary-dark);
+      font-weight: 700;
+      font-size: 14px;
+      padding: 5px 12px;
+      border-radius: 4px;
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      font-variant-numeric: tabular-nums;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .timer-box.warning {
+      background: #fee2e2;
+      color: #b91c1c;
+      border-color: #fca5a5;
+    }
+
+    .exam-body {
+      flex: 1;
+      display: flex;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    /* Left Question Area */
+    .question-pane {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      min-height: 0;
+      background: #ffffff;
+    }
+
+    .question-subheader {
+      background: var(--bg-subtle);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-shrink: 0;
+      font-size: 13.5px;
+    }
+
+    .q-number-label {
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+
+    .q-marks-label {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .q-marks-label .plus {
+      color: var(--green);
+    }
+
+    .q-marks-label .minus {
+      color: var(--red);
+    }
+
+    .question-scroll-area {
+      flex: 1;
+      overflow-y: auto;
+      padding: 22px 24px;
+      min-height: 0;
+    }
+
+    .question-text {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text-main);
+      margin-bottom: 18px;
+      white-space: pre-line;
+      line-height: 1.65;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-width: 780px;
+    }
+
+    .option-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      background: #ffffff;
+      cursor: pointer;
+      transition: background-color 0.12s ease, border-color 0.12s ease;
+    }
+
+    .option-row:hover {
+      background: #f5f9ff;
+      border-color: #93b7dc;
+    }
+
+    .option-row.selected {
+      background: var(--primary-light);
+      border-color: var(--primary);
+    }
+
+    .option-row input[type="radio"] {
+      margin-top: 3px;
+      width: 16px;
+      height: 16px;
+      accent-color: var(--primary);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .option-key {
+      font-weight: 700;
+      color: var(--primary-dark);
+      min-width: 20px;
+    }
+
+    .option-text {
+      font-size: 14.5px;
+      color: var(--text-main);
+    }
+
+    .exam-footer {
+      background: var(--bg-subtle);
+      border-top: 1px solid var(--border);
+      padding: 10px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      flex-shrink: 0;
+    }
+
+    .footer-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Right Palette Sidebar (Compact & Independently Scrollable) */
+    .palette-sidebar {
+      width: 268px;
+      flex-shrink: 0;
+      border-left: 1px solid var(--border);
+      background: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+    }
+
+    .palette-stats {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      background: #ffffff;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+      font-size: 11.5px;
+      flex-shrink: 0;
+    }
+
+    .p-stat-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--text-main);
+    }
+
+    .p-count {
+      width: 22px;
+      height: 22px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 700;
+      border-radius: 3px;
+      flex-shrink: 0;
+    }
+
+    .palette-header {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 7px 12px;
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .palette-grid-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px;
+      min-height: 0;
+    }
+
+    .palette-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 7px;
+    }
+
+    .palette-btn {
+      height: 32px;
+      font-size: 12px;
+      font-weight: 700;
+      border-radius: 4px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+    }
+
+    .palette-btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .palette-btn.current-q {
+      box-shadow: 0 0 0 2px #0f172a;
+    }
+
+    .palette-footer {
+      padding: 10px 12px;
+      border-top: 1px solid var(--border);
+      background: #ffffff;
+      flex-shrink: 0;
+    }
+
+    .palette-footer .btn {
+      width: 100%;
+    }
+
+    /* ================= RESULT & ANALYSIS VIEW ================= */
+    .result-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 22px;
+    }
+
+    .result-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 18px;
+    }
+
+    .result-header h2 {
+      font-size: 19px;
+      color: var(--primary-dark);
+    }
+
+    .result-metrics {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 12px;
+    }
+
+    .metric-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .metric-box .m-lbl {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .metric-box .m-val {
+      font-size: 20px;
+      font-weight: 700;
+      margin-top: 3px;
+    }
+
+    .m-score { color: var(--primary); }
+    .m-correct { color: var(--green); }
+    .m-wrong { color: var(--red); }
+    .m-skip { color: #64748b; }
+
+    .solution-filters {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .filter-tab {
+      padding: 6px 13px;
+      font-size: 13px;
+      font-weight: 600;
+      border-radius: 99px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    .filter-tab.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .solution-item {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--red);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .solution-item.unattempted {
+      border-left-color: #64748b;
+    }
+
+    .sol-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+
+    .sol-tag {
+      padding: 2px 8px;
+      border-radius: 3px;
+      font-size: 11.5px;
+    }
+
+    .sol-tag.wrong {
+      background: var(--red-bg);
+      color: var(--red);
+    }
+
+    .sol-tag.skip {
+      background: #e2e8f0;
+      color: #475569;
+    }
+
+    .sol-question {
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 10px;
+      white-space: pre-line;
+    }
+
+    .sol-answers {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      margin-bottom: 10px;
+      font-size: 13.5px;
+    }
+
+    .sol-ans-box {
+      padding: 8px 12px;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+    }
+
+    .sol-ans-box.correct-box {
+      background: var(--green-bg);
+      border-color: #b7dfc2;
+      color: #14532d;
+    }
+
+    .sol-ans-box.wrong-box {
+      background: var(--red-bg);
+      border-color: #f5c2be;
+      color: #7f1d1d;
+    }
+
+    .sol-explanation {
+      font-size: 13.5px;
+      color: #334155;
+      background: #f8fafc;
+      border-top: 1px dashed var(--border);
+      padding-top: 10px;
+      margin-top: 6px;
+    }
+
+    .empty-review {
+      background: var(--green-bg);
+      border: 1px solid #b7dfc2;
+      color: #14532d;
+      padding: 20px;
+      border-radius: var(--radius);
+      text-align: center;
+      font-weight: 600;
+    }
+
+    /* ================= MODALS ================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 1000;
+    }
+
+    .modal-box {
+      background: #ffffff;
+      border-radius: var(--radius);
+      max-width: 440px;
+      width: 100%;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
+      overflow: hidden;
+    }
+
+    .modal-header {
+      background: var(--primary);
+      color: #ffffff;
+      padding: 13px 18px;
+      font-weight: 700;
+      font-size: 15px;
+    }
+
+    .modal-body {
+      padding: 18px;
+      font-size: 14px;
+      color: var(--text-main);
+    }
+
+    .modal-summary-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+      font-size: 13.5px;
+    }
+
+    .modal-summary-table td {
+      padding: 7px 10px;
+      border: 1px solid var(--border);
+    }
+
+    .modal-summary-table td:last-child {
+      font-weight: 700;
+      text-align: right;
+    }
+
+    .modal-footer {
+      padding: 12px 18px;
+      background: var(--bg-subtle);
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    /* ================= RESPONSIVE ================= */
+    @media (max-width: 900px) {
+      .dashboard-summary {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .info-strip {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .result-metrics {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      /* Hide right-side question-number palette on mobile phone interface */
+      .palette-sidebar {
+        display: none !important;
+      }
+
+      .exam-header {
+        padding: 8px 12px;
+        flex-wrap: wrap;
+      }
+
+      .exam-title-text {
+        font-size: 13.5px;
+      }
+
+      .question-scroll-area {
+        padding: 16px 14px;
+      }
+
+      .question-text {
+        font-size: 15px;
+      }
+
+      .exam-footer {
+        padding: 8px 10px;
+      }
+
+      .exam-footer .btn {
+        padding: 7px 10px;
+        font-size: 12.5px;
+      }
+
+      .result-metrics {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== VIEW 1: DASHBOARD ==================== -->
+  <div id="view-dashboard">
+    <header class="top-nav">
+      <div>
+        <div class="brand-title">Peninsular Plateau — CBT Mock Test Portal</div>
+        <div class="brand-subtitle">SSC / Railway Exam Pattern &bull; Marking: +2 / -0.5 &bull; 36 sec per question</div>
+      </div>
+      <div>
+        <button type="button" id="btn-clear-all-storage" class="btn btn-header">Reset Saved History</button>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="dashboard-summary">
+        <div class="stat-box">
+          <div class="stat-label">Total Mock Tests</div>
+          <div class="stat-value" id="dash-total-mocks">5</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Total Questions</div>
+          <div class="stat-value" id="dash-total-questions">47</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Mocks Attempted</div>
+          <div class="stat-value" id="dash-attempted-count">0 / 5</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Cumulative Score</div>
+          <div class="stat-value" id="dash-cumulative-score">0 / 94</div>
+        </div>
+      </section>
+
+      <div class="section-heading">
+        <h2>Available Sectional Mock Tests</h2>
+      </div>
+
+      <section class="mock-grid" id="mock-cards-container"></section>
+    </main>
+  </div>
+
+  <!-- ==================== VIEW 2: INSTRUCTIONS (INTRODUCTORY SCREEN) ==================== -->
+  <div id="view-instructions" class="hidden">
+    <header class="top-nav">
+      <div>
+        <div class="brand-title">General Instructions</div>
+        <div class="brand-subtitle" id="inst-subtitle">Computer Based Test (CBT)</div>
+      </div>
+      <div>
+        <button type="button" id="btn-inst-back-top" class="btn btn-header">Back to Dashboard</button>
+      </div>
+    </header>
+
+    <main class="container">
+      <div class="instructions-card">
+        <div class="instructions-header">
+          <h2 id="inst-title">Mock Test Instructions</h2>
+          <span class="mock-badge" id="inst-badge">Sectional Mock</span>
+        </div>
+        <div class="instructions-body">
+          <div class="info-strip">
+            <div class="info-cell">
+              <div class="lbl">Total Questions</div>
+              <div class="val" id="inst-qcount">0</div>
+            </div>
+            <div class="info-cell">
+              <div class="lbl">Duration</div>
+              <div class="val" id="inst-duration">00:00</div>
+            </div>
+            <div class="info-cell">
+              <div class="lbl">Maximum Marks</div>
+              <div class="val" id="inst-maxmarks">0</div>
+            </div>
+            <div class="info-cell">
+              <div class="lbl">Marking Scheme</div>
+              <div class="val">+2 / -0.5</div>
+            </div>
+          </div>
+
+          <ol class="inst-list">
+            <li>Each question carries <strong>+2 marks</strong> for a correct answer and a negative marking of <strong>-0.5 marks</strong> for an incorrect answer. Unattempted questions carry <strong>0 marks</strong>.</li>
+            <li>The countdown timer is strictly set at <strong>36 seconds per question</strong>. When the timer reaches <strong>00:00</strong>, the test will submit automatically.</li>
+            <li>The exam will automatically enter <strong>Fullscreen Mode</strong> when you begin. You can exit or re-enter fullscreen anytime from the top bar.</li>
+            <li>Only one question is displayed at a time. Options are randomized on each attempt while question order stays fixed. Selecting an option does not auto-advance to the next question.</li>
+            <li>Use <strong>Next</strong>, <strong>Previous</strong>, <strong>Clear</strong>, and <strong>Mark for Review &amp; Next</strong> to navigate and manage your responses.</li>
+            <li>Your score, accuracy, and solutions for <strong>incorrect and unattempted questions</strong> will be displayed after final submission and saved in your browser.</li>
+          </ol>
+
+          <div class="legend-grid">
+            <div class="legend-row">
+              <span class="q-badge-sample status-not-visited">1</span>
+              <span>Not Visited</span>
+            </div>
+            <div class="legend-row">
+              <span class="q-badge-sample status-not-answered">2</span>
+              <span>Not Answered</span>
+            </div>
+            <div class="legend-row">
+              <span class="q-badge-sample status-answered">3</span>
+              <span>Answered</span>
+            </div>
+            <div class="legend-row">
+              <span class="q-badge-sample status-marked">4</span>
+              <span>Marked for Review</span>
+            </div>
+            <div class="legend-row">
+              <span class="q-badge-sample status-answered-marked">5</span>
+              <span>Answered &amp; Marked for Review</span>
+            </div>
+          </div>
+
+          <label class="declaration-box" for="chk-declaration">
+            <input type="checkbox" id="chk-declaration" />
+            <span>I have read and understood all the instructions carefully. I agree to abide by the exam rules and am ready to start the mock test.</span>
+          </label>
+
+          <div class="instructions-footer">
+            <button type="button" id="btn-inst-back" class="btn btn-outline">Back to Dashboard</button>
+            <button type="button" id="btn-start-exam" class="btn btn-primary" disabled>I am ready to begin</button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- ==================== VIEW 3: EXAM CBT INTERFACE ==================== -->
+  <div id="view-exam" class="hidden">
+    <header class="exam-header">
+      <div class="exam-title-wrap">
+        <div class="exam-title-text" id="exam-header-title">Mock Test</div>
+      </div>
+      <div class="exam-header-controls">
+        <div class="timer-box" id="exam-timer-box">
+          <span>Time Left:</span>
+          <span id="exam-timer-display">00:00</span>
+        </div>
+        <button type="button" id="btn-pause" class="btn btn-header">Pause</button>
+        <button type="button" id="btn-fullscreen" class="btn btn-header">Exit Fullscreen</button>
+        <button type="button" id="btn-header-submit" class="btn btn-success">Submit</button>
+      </div>
+    </header>
+
+    <div class="exam-body">
+      <!-- Left Main Question Pane -->
+      <section class="question-pane">
+        <div class="question-subheader">
+          <div class="q-number-label" id="q-number-label">Question No. 1 of 4</div>
+          <div class="q-marks-label">
+            Marks: <span class="plus">+2.0</span> | <span class="minus">-0.5</span>
+          </div>
+        </div>
+
+        <div class="question-scroll-area" id="question-scroll-area">
+          <div class="question-text" id="question-text"></div>
+          <div class="options-list" id="options-list"></div>
+        </div>
+
+        <footer class="exam-footer">
+          <div class="footer-group">
+            <button type="button" id="btn-prev" class="btn btn-outline">Previous</button>
+            <button type="button" id="btn-clear" class="btn btn-outline">Clear</button>
+            <button type="button" id="btn-mark-next" class="btn btn-purple">Mark for Review &amp; Next</button>
+          </div>
+          <div class="footer-group">
+            <button type="button" id="btn-next" class="btn btn-primary">Next</button>
+            <button type="button" id="btn-footer-submit" class="btn btn-success">Submit</button>
+          </div>
+        </footer>
+      </section>
+
+      <!-- Right Question-Number Palette (Hidden on Mobile, Scrollable Independently) -->
+      <aside class="palette-sidebar" aria-label="Question Palette">
+        <div class="palette-stats">
+          <div class="p-stat-item">
+            <span class="p-count status-answered" id="cnt-answered">0</span>
+            <span>Answered</span>
+          </div>
+          <div class="p-stat-item">
+            <span class="p-count status-not-answered" id="cnt-not-answered">0</span>
+            <span>Not Answered</span>
+          </div>
+          <div class="p-stat-item">
+            <span class="p-count status-not-visited" id="cnt-not-visited">0</span>
+            <span>Not Visited</span>
+          </div>
+          <div class="p-stat-item">
+            <span class="p-count status-marked" id="cnt-marked">0</span>
+            <span>Marked</span>
+          </div>
+        </div>
+
+        <div class="palette-header">Question Palette</div>
+
+        <div class="palette-grid-scroll">
+          <div class="palette-grid" id="palette-grid"></div>
+        </div>
+
+        <div class="palette-footer">
+          <button type="button" id="btn-palette-submit" class="btn btn-success">Submit Test</button>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- ==================== VIEW 4: RESULT & ANALYSIS ==================== -->
+  <div id="view-result" class="hidden">
+    <header class="top-nav">
+      <div>
+        <div class="brand-title">Test Result &amp; Analysis</div>
+        <div class="brand-subtitle" id="res-subtitle">Mock Test Summary</div>
+      </div>
+      <div>
+        <button type="button" id="btn-res-dashboard-top" class="btn btn-header">Back to Dashboard</button>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="result-card">
+        <div class="result-header">
+          <div>
+            <h2 id="res-title">Mock Test Analysis</h2>
+            <div class="mock-note" id="res-timestamp"></div>
+          </div>
+          <div class="footer-group">
+            <button type="button" id="btn-reattempt" class="btn btn-primary">Re-attempt Test</button>
+            <button type="button" id="btn-res-dashboard" class="btn btn-outline">Back to Dashboard</button>
+          </div>
+        </div>
+
+        <div class="result-metrics">
+          <div class="metric-box">
+            <div class="m-lbl">Final Score</div>
+            <div class="m-val m-score" id="res-score">0 / 0</div>
+          </div>
+          <div class="metric-box">
+            <div class="m-lbl">Correct (+2)</div>
+            <div class="m-val m-correct" id="res-correct">0</div>
+          </div>
+          <div class="metric-box">
+            <div class="m-lbl">Incorrect (-0.5)</div>
+            <div class="m-val m-wrong" id="res-incorrect">0</div>
+          </div>
+          <div class="metric-box">
+            <div class="m-lbl">Unattempted</div>
+            <div class="m-val m-skip" id="res-unattempted">0</div>
+          </div>
+          <div class="metric-box">
+            <div class="m-lbl">Accuracy</div>
+            <div class="m-val" id="res-accuracy">0%</div>
+          </div>
+          <div class="metric-box">
+            <div class="m-lbl">Time Taken</div>
+            <div class="m-val" id="res-timetaken">00:00</div>
+          </div>
+        </div>
+      </section>
+
+      <div class="section-heading">
+        <h2>Solutions (Incorrect &amp; Unattempted Questions Only)</h2>
+      </div>
+
+      <div class="solution-filters" id="solution-filters">
+        <button type="button" class="filter-tab active" data-filter="all">All Reviewable</button>
+        <button type="button" class="filter-tab" data-filter="incorrect">Incorrect Only</button>
+        <button type="button" class="filter-tab" data-filter="unattempted">Unattempted Only</button>
+      </div>
+
+      <section id="solutions-container"></section>
+    </main>
+  </div>
+
+  <!-- ==================== MODALS ==================== -->
+  <!-- Pause Modal -->
+  <div id="modal-pause" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="pause-modal-title">
+    <div class="modal-box">
+      <div class="modal-header" id="pause-modal-title">Exam Paused</div>
+      <div class="modal-body">
+        <p>The countdown timer has been paused and the question screen is hidden.</p>
+        <p style="margin-top: 8px; color: var(--text-muted); font-size: 13px;">Click <strong>Resume Test</strong> to continue from where you left off.</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" id="btn-pause-quit" class="btn btn-outline">Exit to Dashboard</button>
+        <button type="button" id="btn-resume" class="btn btn-primary">Resume Test</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Submit Confirmation Modal -->
+  <div id="modal-submit" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="submit-modal-title">
+    <div class="modal-box">
+      <div class="modal-header" id="submit-modal-title">Confirm Final Submission</div>
+      <div class="modal-body">
+        <p>Are you sure you want to submit this mock test? Once submitted, you cannot change your answers.</p>
+        <table class="modal-summary-table">
+          <tbody>
+            <tr><td>Total Questions</td><td id="sub-total">0</td></tr>
+            <tr><td>Answered</td><td id="sub-answered">0</td></tr>
+            <tr><td>Marked for Review (Answered)</td><td id="sub-ans-marked">0</td></tr>
+            <tr><td>Marked for Review (Unanswered)</td><td id="sub-marked-only">0</td></tr>
+            <tr><td>Not Answered / Not Visited</td><td id="sub-unanswered">0</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="modal-footer">
+        <button type="button" id="btn-cancel-submit" class="btn btn-outline">Cancel</button>
+        <button type="button" id="btn-confirm-submit" class="btn btn-success">Yes, Submit Test</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Clear Storage Confirmation Modal -->
+  <div id="modal-reset" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="reset-modal-title">
+    <div class="modal-box">
+      <div class="modal-header" id="reset-modal-title">Reset Saved Test History</div>
+      <div class="modal-body">
+        <p>This will permanently clear all saved scores and test analyses stored in this browser for all 5 mock tests. Do you want to continue?</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" id="btn-cancel-reset" class="btn btn-outline">Cancel</button>
+        <button type="button" id="btn-confirm-reset" class="btn btn-danger">Reset All Data</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const STORAGE_KEY = "peninsular_plateau_cbt_mocks_v1";
+      const SECONDS_PER_QUESTION = 36;
+      const MARKS_CORRECT = 2;
+      const MARKS_WRONG = -0.5;
+
+      /* =====================================================================
+         FACT-CHECKED QUESTION BANK (100% GROUNDED IN PENINSULAR PLATEAU.PDF)
+         ===================================================================== */
+      const MOCK_TESTS = [
+        {
+          id: "mock-1",
+          number: 1,
+          title: "Peninsular Plateau",
+          subtitle: "4 Standard MCQs",
+          questions: [
+            {
+              id: "m1-q1",
+              text: "What is the general elevation of the Peninsular Plateau above sea level?",
+              options: [
+                "600–900 m",
+                "300–500 m",
+                "1,000–1,500 m",
+                "1,500–2,000 m"
+              ],
+              correctAnswer: "600–900 m",
+              explanation: "The Peninsular Plateau is the largest physiographic division of India and has a general elevation of 600–900 m above sea level, sloping generally from west to east."
+            },
+            {
+              id: "m1-q2",
+              text: "The Peninsular Plateau is a tableland composed primarily of which types of rocks?",
+              options: [
+                "Old crystalline, igneous, and metamorphic rocks",
+                "Young sedimentary and alluvial rocks",
+                "Coral and marine limestone deposits only",
+                "Glacial moraines and wind-blown loess deposits"
+              ],
+              correctAnswer: "Old crystalline, igneous, and metamorphic rocks",
+              explanation: "As one of the world's oldest landforms, the Peninsular Plateau is a tableland made up of old crystalline, igneous, and metamorphic rocks, with broad, shallow valleys and rounded hills."
+            },
+            {
+              id: "m1-q3",
+              text: "Which plateau is the highest plateau in the world and is also known as the \"Roof of the World\"?",
+              options: [
+                "Tibetan Plateau (4,500 m)",
+                "Deccan Plateau (1,200 m)",
+                "Chotanagpur Plateau (1,365 m)",
+                "Malwa Plateau (1,000 m)"
+              ],
+              correctAnswer: "Tibetan Plateau (4,500 m)",
+              explanation: "The Tibetan Plateau, with an average elevation of about 4,500 m, is the highest plateau in the world and is widely referred to as the \"Roof of the World\"."
+            },
+            {
+              id: "m1-q4",
+              text: "The Peninsular Plateau was developed as a result of the breakup and drifting of which ancient landmass?",
+              options: [
+                "Gondwana Land",
+                "Laurasia",
+                "Angaraland",
+                "Tethys Geosyncline"
+              ],
+              correctAnswer: "Gondwana Land",
+              explanation: "The Peninsular Plateau formed due to the breaking and drifting of Gondwana Land (it was earlier joined to the African continent) and is divided into the Central Highlands and the Deccan Plateau."
+            }
+          ]
+        },
+        {
+          id: "mock-2",
+          number: 2,
+          title: "Central Highlands",
+          subtitle: "10 Standard MCQs + 1 Statement-Based MCQ",
+          questions: [
+            {
+              id: "m2-q1",
+              text: "The Central Highlands are bordered by which two mountain ranges in the northwest and the south, respectively?",
+              options: [
+                "Aravalli Range in the northwest and Vindhya Range in the south",
+                "Vindhya Range in the northwest and Satpura Range in the south",
+                "Satpura Range in the northwest and Aravalli Range in the south",
+                "Maikal Range in the northwest and Rajmahal Hills in the south"
+              ],
+              correctAnswer: "Aravalli Range in the northwest and Vindhya Range in the south",
+              explanation: "Located north of the Narmada River and covering a major area of the Malwa Plateau, the Central Highlands are bounded by the Aravalli Range in the northwest and the Vindhya Range in the south."
+            },
+            {
+              id: "m2-q2",
+              text: "Which plateau marks the further eastward extension of the Central Highlands and is drained by the Damodar River?",
+              options: [
+                "Chotanagpur Plateau",
+                "Malwa Plateau",
+                "Bundelkhand Plateau",
+                "Mewar Plateau"
+              ],
+              correctAnswer: "Chotanagpur Plateau",
+              explanation: "The eastward extensions of the Central Highlands are locally known as Bundelkhand and Baghelkhand, while the Chotanagpur Plateau marks the further eastward extension drained by the Damodar River."
+            },
+            {
+              id: "m2-q3",
+              text: "The Malwa Plateau, spread across Rajasthan and Madhya Pradesh, is an extension of the Deccan Traps and is predominantly covered with which soil?",
+              options: [
+                "Black soil",
+                "Laterite soil",
+                "Alluvial soil",
+                "Peaty soil"
+              ],
+              correctAnswer: "Black soil",
+              explanation: "The Malwa Plateau is composed of extensive basaltic lava flows (an extension of the Deccan Traps) and is covered with fertile black soil."
+            },
+            {
+              id: "m2-q4",
+              text: "Which group of rivers draining the Central Highlands flows from southwest to northeast?",
+              options: [
+                "Chambal, Betwa, Sindh, and Ken",
+                "Narmada, Tapi, and Mahi",
+                "Damodar, Subarnarekha, and Mahanadi",
+                "Godavari, Krishna, and Kaveri"
+              ],
+              correctAnswer: "Chambal, Betwa, Sindh, and Ken",
+              explanation: "The Chambal, Sindh, Betwa, and Ken rivers flow from southwest to northeast across the Central Highlands, indicating its slope toward the northeast. (Note: The Mahi flows north into Rajasthan before turning southwest into the Arabian Sea.)"
+            },
+            {
+              id: "m2-q5",
+              text: "Which plateau is often referred to as the \"Ruhr of India\" due to its rich mineral deposits?",
+              options: [
+                "Chotanagpur Plateau",
+                "Baghelkhand Plateau",
+                "Malwa Plateau",
+                "Bundelkhand Plateau"
+              ],
+              correctAnswer: "Chotanagpur Plateau",
+              explanation: "Spread across Jharkhand, Chhattisgarh, Odisha, and West Bengal, the Chotanagpur Plateau is called the \"Ruhr of India\" because of its abundant mineral deposits, comparable to Germany's Ruhr region."
+            },
+            {
+              id: "m2-q6",
+              text: "Which hill station in Jharkhand is known as the \"Queen of Chotanagpur\"?",
+              options: [
+                "Netarhat",
+                "Parasnath",
+                "Jadugoda",
+                "Hazaribagh"
+              ],
+              correctAnswer: "Netarhat",
+              explanation: "Netarhat in Jharkhand is famously known as the \"Queen of Chotanagpur\" for its scenic beauty, pleasant climate, and dense forests."
+            },
+            {
+              id: "m2-q7",
+              text: "What is the highest peak of the Chotanagpur Plateau, located in Jharkhand and named after the 23rd Jain Tirthankara?",
+              options: [
+                "Parasnath Hill (1,365 m)",
+                "Guru Shikhar (1,722 m)",
+                "Dhupgarh (1,350 m)",
+                "Mahendragiri (1,501 m)"
+              ],
+              correctAnswer: "Parasnath Hill (1,365 m)",
+              explanation: "Parasnath Hill in Jharkhand, named after the 23rd Jain Tirthankara Parshvanatha, rises to an elevation of 1,365 m and is the highest peak of the Chotanagpur Plateau."
+            },
+            {
+              id: "m2-q8",
+              text: "The Jadugoda mines located in Jharkhand are famous for deposits of which mineral?",
+              options: [
+                "Uranium",
+                "Diamond",
+                "Bauxite",
+                "Gold"
+              ],
+              correctAnswer: "Uranium",
+              explanation: "The Jadugoda mines in Jharkhand are renowned as India's prominent uranium mines."
+            },
+            {
+              id: "m2-q9",
+              text: "What is the highest peak of the Aravalli Range, situated in the Mount Abu Hills of Rajasthan?",
+              options: [
+                "Guru Shikhar (1,722 m)",
+                "Parasnath Hill (1,365 m)",
+                "Raisina Hill (225 m)",
+                "Sadbhawna Shikhar (752 m)"
+              ],
+              correctAnswer: "Guru Shikhar (1,722 m)",
+              explanation: "The Aravalli Range is a group of old fold mountains stretching from Delhi to Gujarat through Haryana and Rajasthan. Its highest peak is Guru Shikhar (1,722 m) in the Mount Abu Hills."
+            },
+            {
+              id: "m2-q10",
+              text: "Which famous architectural monument is located on the Mount Abu Hills in Rajasthan?",
+              options: [
+                "Dilwara Jain Temple",
+                "Kalinjar Fort",
+                "Asirgarh Fort",
+                "Rashtrapati Bhavan"
+              ],
+              correctAnswer: "Dilwara Jain Temple",
+              explanation: "The famous Dilwara Jain Temple is situated on the Mount Abu Hills in Rajasthan, while Rashtrapati Bhavan is located on Raisina Hill in New Delhi."
+            },
+            {
+              id: "m2-q11",
+              text: "Consider the following statements regarding the Central Highlands and Chotanagpur Plateau:\nI. The Central Highlands are wider in the west and narrower in the east.\nII. The Chotanagpur Plateau comprises three major plateaus: Ranchi Plateau, Hazaribagh Plateau, and Koderma Plateau.\nIII. The Damodar River flows through the center of the Chotanagpur Plateau, creating a rift valley that runs from east to west.\n\nWhich of the statements given above are correct?",
+              options: [
+                "I and II only",
+                "I and III only",
+                "II and III only",
+                "I, II, and III"
+              ],
+              correctAnswer: "I and II only",
+              explanation: "Statements I and II are correct. Statement III is incorrect because the Damodar River flows through the center of the Chotanagpur Plateau creating a rift valley that runs from west to east (not east to west)."
+            }
+          ]
+        },
+        {
+          id: "mock-3",
+          number: 3,
+          title: "Satpura and Vindhya Ranges",
+          subtitle: "8 Standard MCQs",
+          questions: [
+            {
+              id: "m3-q1",
+              text: "What is the highest point of the Satpura Range, located in the Mahadeo Hills of Madhya Pradesh?",
+              options: [
+                "Dhupgarh (1,350 m)",
+                "Amarkantak",
+                "Sadbhawna Shikhar (752 m)",
+                "Guru Shikhar (1,722 m)"
+              ],
+              correctAnswer: "Dhupgarh (1,350 m)",
+              explanation: "Dhupgarh (1,350 m), situated in the Mahadeo Hills of Madhya Pradesh, is the highest peak of the Satpura Range."
+            },
+            {
+              id: "m3-q2",
+              text: "Which two major rivers originate from the Amarkantak Plateau in the Maikal Range?",
+              options: [
+                "Narmada and Son",
+                "Chambal and Betwa",
+                "Tapi and Mahi",
+                "Damodar and Mahanadi"
+              ],
+              correctAnswer: "Narmada and Son",
+              explanation: "The Amarkantak Plateau in Madhya Pradesh (part of the Maikal Range to the east of the Satpura system) is the source of both the Narmada and Son rivers."
+            },
+            {
+              id: "m3-q3",
+              text: "Which location serves as the meeting point of the Satpura and Vindhya Ranges and has abundant deposits of Bauxite?",
+              options: [
+                "Amarkantak",
+                "Pachmarhi",
+                "Panna",
+                "Asirgarh"
+              ],
+              correctAnswer: "Amarkantak",
+              explanation: "Amarkantak marks the meeting point of the Satpura and Vindhya ranges and is known for its abundant bauxite deposits."
+            },
+            {
+              id: "m3-q4",
+              text: "Which historic fort located in the Asirgarh Hills is famously known as the \"Key of Deccan\"?",
+              options: [
+                "Asirgarh Fort",
+                "Kalinjar Fort",
+                "Gwalior Fort",
+                "Chittorgarh Fort"
+              ],
+              correctAnswer: "Asirgarh Fort",
+              explanation: "Located in the Asirgarh Hills (west/southwest of the Maikal Hills and east of the Rajpipla Hills), Asirgarh Fort is historically known as the \"Key of Deccan\"."
+            },
+            {
+              id: "m3-q5",
+              text: "Which hill station in the Satpura Range is popularly known as the \"Queen of Satpura\"?",
+              options: [
+                "Pachmarhi",
+                "Netarhat",
+                "Ooty",
+                "Mount Abu"
+              ],
+              correctAnswer: "Pachmarhi",
+              explanation: "Pachmarhi, located in the Satpura Range of Madhya Pradesh, is popularly called the \"Queen of Satpura\"."
+            },
+            {
+              id: "m3-q6",
+              text: "What is the highest peak of the Vindhya Range?",
+              options: [
+                "Sadbhawna Shikhar / Kalumar Peak (752 m)",
+                "Dhupgarh (1,350 m)",
+                "Parasnath Hill (1,365 m)",
+                "Doddabetta (2,637 m)"
+              ],
+              correctAnswer: "Sadbhawna Shikhar / Kalumar Peak (752 m)",
+              explanation: "The highest point of the Vindhya Range is Sadbhawna Shikhar, also known as Kalumar Peak or Goodwill Peak, rising to 752 metres (2,467 feet)."
+            },
+            {
+              id: "m3-q7",
+              text: "Panna, situated in the Vindhya Range of Madhya Pradesh, is famous for which mineral mines?",
+              options: [
+                "Diamond mines",
+                "Uranium mines",
+                "Coal mines",
+                "Iron ore mines"
+              ],
+              correctAnswer: "Diamond mines",
+              explanation: "Panna in Madhya Pradesh lies in the Vindhya Range and is famous across India for its diamond mines."
+            },
+            {
+              id: "m3-q8",
+              text: "The Kalinjar Fort, declared a National Geo-Heritage Site by the Geological Survey of India (GSI), is located in which district and state?",
+              options: [
+                "Banda district, Uttar Pradesh",
+                "Rewa district, Madhya Pradesh",
+                "Jhansi district, Uttar Pradesh",
+                "Satna district, Madhya Pradesh"
+              ],
+              correctAnswer: "Banda district, Uttar Pradesh",
+              explanation: "Kalinjar Fort stands on an isolated hill within the Vindhya Range in the Banda district of Uttar Pradesh (Bundelkhand region) and has been declared a National Geo-Heritage Site by the GSI."
+            }
+          ]
+        },
+        {
+          id: "mock-4",
+          number: 4,
+          title: "Deccan Plateau",
+          subtitle: "4 Standard MCQs + 2 Statement-Based MCQs",
+          questions: [
+            {
+              id: "m4-q1",
+              text: "The Deccan Plateau is a triangular landmass located to the south of which river?",
+              options: [
+                "Narmada River",
+                "Damodar River",
+                "Chambal River",
+                "Mahanadi River"
+              ],
+              correctAnswer: "Narmada River",
+              explanation: "The Deccan Plateau is a triangular landmass lying south of the Narmada River, bounded by the Satpura Range in the north, the Western Ghats in the west, and the Eastern Ghats in the east."
+            },
+            {
+              id: "m4-q2",
+              text: "The massive basaltic lava eruptions that formed the Deccan Traps occurred when the northward-drifting Indian Plate passed over a volcanic hotspot near which islands?",
+              options: [
+                "Reunion Islands",
+                "Andaman and Nicobar Islands",
+                "Lakshadweep Islands",
+                "Maldives Islands"
+              ],
+              correctAnswer: "Reunion Islands",
+              explanation: "After separating from Gondwana Land, the Indian Plate moved north toward the Eurasian Plate and passed over the Reunion Hotspot (near Reunion Islands, close to Mauritius), causing massive basaltic lava eruptions that formed the Deccan Traps and black soil."
+            },
+            {
+              id: "m4-q3",
+              text: "Which geological fault separates the Chotanagpur Plateau from the Meghalaya Plateau and Karbi-Anglong Plateau?",
+              options: [
+                "Malda Fault (Malda Gap)",
+                "Bhima Fault",
+                "Palakkad Gap",
+                "Narmada Rift Valley"
+              ],
+              correctAnswer: "Malda Fault (Malda Gap)",
+              explanation: "The Malda Fault (or Malda Gap) separates the Chotanagpur Plateau from the northeastern extension of the Peninsular Plateau—the Meghalaya Plateau and Karbi-Anglong Plateau (North Cachar Hills)."
+            },
+            {
+              id: "m4-q4",
+              text: "Which of the following hill ranges form the eastern extensions of the Deccan Plateau?",
+              options: [
+                "Mahadev, Kaimur, and Maikal ranges",
+                "Aravalli, Vindhya, and Rajpipla ranges",
+                "Garo, Khasi, and Jaintia hills",
+                "Nilgiri, Annamalai, and Cardamom hills"
+              ],
+              correctAnswer: "Mahadev, Kaimur, and Maikal ranges",
+              explanation: "While the Satpura Range flanks the broad northern base of the Deccan Plateau, the Mahadev, Kaimur, and Maikal ranges form its eastern extensions."
+            },
+            {
+              id: "m4-q5",
+              text: "Consider the following statements about the Deccan Plateau:\nI. The Deccan Plateau is higher in the west and slopes gently eastward.\nII. The Satpura Range forms the northern boundary of the Deccan Plateau.\nIII. Most rivers of the Deccan Plateau flow westward due to its slope.\n\nWhich of the statements given above are correct?",
+              options: [
+                "I and II only",
+                "II and III only",
+                "I and III only",
+                "I, II, and III"
+              ],
+              correctAnswer: "I and II only",
+              explanation: "Statements I and II are correct. Statement III is incorrect because the Deccan Plateau is higher in the west and slopes gently eastward, so rivers in this region flow towards the east."
+            },
+            {
+              id: "m4-q6",
+              text: "Consider the following statements regarding the northeastern extension of the Peninsular Plateau:\nI. The Garo, Khasi, and Jaintia Hills belong to the Meghalaya Plateau.\nII. The Mikir Hills and North Cachar Hills belong to the Karbi-Anglong Plateau.\nIII. These hill groups are considered an eastward extension of the Rajmahal Hills / Chotanagpur Plateau.\n\nWhich of the statements given above are correct?",
+              options: [
+                "I, II, and III",
+                "I and II only",
+                "I and III only",
+                "II and III only"
+              ],
+              correctAnswer: "I, II, and III",
+              explanation: "All three statements are correct. The Garo, Khasi, and Jaintia Hills (Meghalaya Plateau) along with the Mikir Hills and North Cachar Hills (Karbi-Anglong Plateau) form an eastward extension of the Rajmahal Hills / Chotanagpur Plateau."
+            }
+          ]
+        },
+        {
+          id: "mock-5",
+          number: 5,
+          title: "Western and Eastern Ghats",
+          subtitle: "15 Standard MCQs + 3 Statement-Based MCQs",
+          questions: [
+            {
+              id: "m5-q1",
+              text: "At which hill range do the Western Ghats and the Eastern Ghats meet?",
+              options: [
+                "Nilgiri Hills",
+                "Annamalai Hills",
+                "Cardamom Hills",
+                "Palani Hills"
+              ],
+              correctAnswer: "Nilgiri Hills",
+              explanation: "The Western Ghats and Eastern Ghats mark the western and eastern edges of the Deccan Plateau respectively and converge at the Nilgiri Hills."
+            },
+            {
+              id: "m5-q2",
+              text: "What is the average elevation of the Western Ghats and the Eastern Ghats, respectively?",
+              options: [
+                "1,200 m and 600 m",
+                "600 m and 1,200 m",
+                "1,800 m and 900 m",
+                "900 m and 300 m"
+              ],
+              correctAnswer: "1,200 m and 600 m",
+              explanation: "The Western Ghats are higher than the Eastern Ghats, with an average height of about 1,200 m compared to around 600 m for the Eastern Ghats."
+            },
+            {
+              id: "m5-q3",
+              text: "What is the highest peak of the Western Ghats and South India, situated on the Annamalai Hills in Kerala?",
+              options: [
+                "Anamudi (2,695 m)",
+                "Doddabetta (2,637 m)",
+                "Kalsubai (1,646 m)",
+                "Jindhagada (1,690 m)"
+              ],
+              correctAnswer: "Anamudi (2,695 m)",
+              explanation: "Anamudi (2,695 m) on the Annamalai Hills in Kerala is the highest peak of both the Western Ghats and South India."
+            },
+            {
+              id: "m5-q4",
+              text: "Which of the following is the highest peak of the Eastern Ghats?",
+              options: [
+                "Jindhagada (1,690 m)",
+                "Mahendragiri (1,501 m)",
+                "Anamudi (2,695 m)",
+                "Doddabetta (2,637 m)"
+              ],
+              correctAnswer: "Jindhagada (1,690 m)",
+              explanation: "Jindhagada (1,690 m) in Andhra Pradesh is the highest peak of the Eastern Ghats, while Mahendragiri (1,501 m) is a prominent peak in Odisha."
+            },
+            {
+              id: "m5-q5",
+              text: "Mahendragiri (1,501 m), a prominent peak of the Eastern Ghats, is located in which Indian state?",
+              options: [
+                "Odisha",
+                "Andhra Pradesh",
+                "Tamil Nadu",
+                "Telangana"
+              ],
+              correctAnswer: "Odisha",
+              explanation: "Mahendragiri (1,501 m) is located in Odisha in the northern part of the Eastern Ghats."
+            },
+            {
+              id: "m5-q6",
+              text: "In Maharashtra, the Western Ghats are locally known by which name?",
+              options: [
+                "Sahyadri Hills",
+                "Nilgiri Hills",
+                "Seshachalam Hills",
+                "Nallamala Hills"
+              ],
+              correctAnswer: "Sahyadri Hills",
+              explanation: "In Maharashtra, the Western Ghats are locally known as the Sahyadri Hills, and their elevation increases progressively from north to south."
+            },
+            {
+              id: "m5-q7",
+              text: "Which mountain pass in the Western Ghats connects Mumbai to Nashik?",
+              options: [
+                "Thal Ghat",
+                "Bhor Ghat",
+                "Pal Ghat",
+                "Shencottah Gap"
+              ],
+              correctAnswer: "Thal Ghat",
+              explanation: "Thal Ghat is a key mountain pass in the Western Ghats of Maharashtra that connects Mumbai to Nashik."
+            },
+            {
+              id: "m5-q8",
+              text: "Which pass in the Western Ghats connects Mumbai to Pune?",
+              options: [
+                "Bhor Ghat",
+                "Thal Ghat",
+                "Palakkad Gap",
+                "Malda Gap"
+              ],
+              correctAnswer: "Bhor Ghat",
+              explanation: "Bhor Ghat in the Western Ghats connects Mumbai to Pune."
+            },
+            {
+              id: "m5-q9",
+              text: "The Pal Ghat (Palakkad Gap) separates the Nilgiri Hills from the Annamalai Hills and connects which two cities?",
+              options: [
+                "Coimbatore (Tamil Nadu) to Palakkad (Kerala)",
+                "Mumbai (Maharashtra) to Pune (Maharashtra)",
+                "Chennai (Tamil Nadu) to Bengaluru (Karnataka)",
+                "Madurai (Tamil Nadu) to Kochi (Kerala)"
+              ],
+              correctAnswer: "Coimbatore (Tamil Nadu) to Palakkad (Kerala)",
+              explanation: "Pal Ghat (Palakkad Gap) lies between the Nilgiri and Annamalai hills and connects Coimbatore in Tamil Nadu to Palakkad in Kerala."
+            },
+            {
+              id: "m5-q10",
+              text: "The Nilgiri Hills are located at the tri-junction of which three Indian states?",
+              options: [
+                "Kerala, Tamil Nadu, and Karnataka",
+                "Maharashtra, Karnataka, and Goa",
+                "Andhra Pradesh, Tamil Nadu, and Karnataka",
+                "Odisha, Andhra Pradesh, and Telangana"
+              ],
+              correctAnswer: "Kerala, Tamil Nadu, and Karnataka",
+              explanation: "The Nilgiri Hills lie at the tri-junction of Kerala, Tamil Nadu, and Karnataka."
+            },
+            {
+              id: "m5-q11",
+              text: "What is the highest peak of the Nilgiri Hills and the second-highest peak of South India and the Western Ghats?",
+              options: [
+                "Doddabetta (2,637 m)",
+                "Anamudi (2,695 m)",
+                "Mahendragiri (1,501 m)",
+                "Dhupgarh (1,350 m)"
+              ],
+              correctAnswer: "Doddabetta (2,637 m)",
+              explanation: "Doddabetta (2,637 m) is the highest peak of the Nilgiri Hills and the second-highest peak of South India and the Western Ghats after Anamudi."
+            },
+            {
+              id: "m5-q12",
+              text: "The famous Tirupati Temple in Andhra Pradesh is situated in which hill range of the Eastern Ghats?",
+              options: [
+                "Seshachalam Hills",
+                "Nallamala Hills",
+                "Javadi Hills",
+                "Pachaimalai Hills"
+              ],
+              correctAnswer: "Seshachalam Hills",
+              explanation: "The Tirupati Temple is located in the Seshachalam Hills of Andhra Pradesh, which are part of the Eastern Ghats."
+            },
+            {
+              id: "m5-q13",
+              text: "Which famous limestone caves are situated in the Ananthagiri Hills of Andhra Pradesh?",
+              options: [
+                "Borra Caves",
+                "Ajanta Caves",
+                "Elephanta Caves",
+                "Barabar Caves"
+              ],
+              correctAnswer: "Borra Caves",
+              explanation: "The Borra Caves are situated in the Ananthagiri Hills (Araku Valley) of Andhra Pradesh."
+            },
+            {
+              id: "m5-q14",
+              text: "The Bhima Fault, known for recurrent seismic activity in the Peninsular Plateau, is mainly located in which two states?",
+              options: [
+                "Karnataka and Maharashtra",
+                "Gujarat and Rajasthan",
+                "Odisha and Jharkhand",
+                "Tamil Nadu and Kerala"
+              ],
+              correctAnswer: "Karnataka and Maharashtra",
+              explanation: "The Bhima Fault lies in the Peninsular Plateau—mainly across Karnataka and Maharashtra—and is known for recurrent seismic activity."
+            },
+            {
+              id: "m5-q15",
+              text: "Which of the following hill ranges are located in Tamil Nadu as part of the Eastern Ghats?",
+              options: [
+                "Pachaimalai Hills and Javadi Hills",
+                "Bamra Hills and Khondamal Hills",
+                "Baba Budan Hills and Badami Hills",
+                "Dhinodhar Hills and Shatrunjaya Hills"
+              ],
+              correctAnswer: "Pachaimalai Hills and Javadi Hills",
+              explanation: "Pachaimalai Hills and Javadi Hills are important Eastern Ghats ranges in Tamil Nadu. Bamra and Khondamal are in Odisha, Baba Budan and Badami are in Karnataka, and Dhinodhar and Shatrunjaya are in Gujarat."
+            },
+            {
+              id: "m5-q16",
+              text: "Consider the following statements comparing the Western Ghats and Eastern Ghats:\nI. The Western Ghats are continuous and can be crossed through passes only.\nII. The Eastern Ghats are discontinuous, irregular, and dissected by rivers.\nIII. The height of the Western Ghats decreases progressively from north to south.\n\nWhich of the statements given above are correct?",
+              options: [
+                "I and II only",
+                "II and III only",
+                "I and III only",
+                "I, II, and III"
+              ],
+              correctAnswer: "I and II only",
+              explanation: "Statements I and II are correct. Statement III is incorrect because the height of the Western Ghats increases (not decreases) from north to south."
+            },
+            {
+              id: "m5-q17",
+              text: "Consider the following statements regarding the geographical extent and landmarks of the Ghats:\nI. The Western Ghats stretch from the Tapi River to south of the Nilgiri Hills across Gujarat, Maharashtra, Goa, Karnataka, Kerala, and Tamil Nadu.\nII. The Eastern Ghats stretch from the Mahanadi Valley to the Nilgiri Hills in the south.\nIII. Ooty, a famous hill station of Tamil Nadu, is located in the Annamalai Hills.\n\nWhich of the statements given above are correct?",
+              options: [
+                "I and II only",
+                "I and III only",
+                "II and III only",
+                "I, II, and III"
+              ],
+              correctAnswer: "I and II only",
+              explanation: "Statements I and II are correct. Statement III is incorrect because Ooty is located in the Nilgiri Hills of Tamil Nadu, not the Annamalai Hills."
+            },
+            {
+              id: "m5-q18",
+              text: "Consider the following pairs of hills/peaks and their respective states:\nI. Baba Budan Hills — Karnataka\nII. Kalsubai Peak — Maharashtra\nIII. Mt. Saramati — Nagaland\nIV. Shatrunjaya Hills — Odisha\n\nWhich of the pairs given above are correctly matched?",
+              options: [
+                "I, II, and III only",
+                "I and II only",
+                "II, III, and IV only",
+                "I, II, III, and IV"
+              ],
+              correctAnswer: "I, II, and III only",
+              explanation: "Pairs I, II, and III are correctly matched. Pair IV is incorrect because Shatrunjaya Hills are located in Gujarat, not Odisha."
+            }
+          ]
+        }
+      ];
+
+      /* =====================================================================
+         APPLICATION STATE
+         ===================================================================== */
+      const state = {
+        activeMockId: null,
+        examQuestions: [], // fixed question order, randomized options per attempt
+        currentIndex: 0,
+        answers: {},       // { [qIndex]: selectedOptionString }
+        visited: {},       // { [qIndex]: true }
+        marked: {},        // { [qIndex]: true }
+        totalSeconds: 0,
+        remainingSeconds: 0,
+        timerHandle: null,
+        isPaused: false,
+        activeResult: null,
+        solutionFilter: "all"
+      };
+
+      /* =====================================================================
+         DOM REFERENCES
+         ===================================================================== */
+      const views = {
+        dashboard: document.getElementById("view-dashboard"),
+        instructions: document.getElementById("view-instructions"),
+        exam: document.getElementById("view-exam"),
+        result: document.getElementById("view-result")
+      };
+
+      const modals = {
+        pause: document.getElementById("modal-pause"),
+        submit: document.getElementById("modal-submit"),
+        reset: document.getElementById("modal-reset")
+      };
+
+      /* =====================================================================
+         STORAGE HELPERS (SANDBOX-SAFE)
+         ===================================================================== */
+      function loadSavedResults() {
+        try {
+          const raw = window.localStorage.getItem(STORAGE_KEY);
+          if (!raw) return {};
+          const parsed = JSON.parse(raw);
+          return parsed && typeof parsed === "object" ? parsed : {};
+        } catch (err) {
+          return {};
+        }
+      }
+
+      function saveMockResult(mockId, resultObj) {
+        try {
+          const all = loadSavedResults();
+          all[mockId] = resultObj;
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(all));
+        } catch (err) {
+          // Ignore storage quota or sandbox restrictions gracefully
+        }
+      }
+
+      function clearAllSavedResults() {
+        try {
+          window.localStorage.removeItem(STORAGE_KEY);
+        } catch (err) {
+          // Ignore storage restrictions gracefully
+        }
+      }
+
+      /* =====================================================================
+         UTILITY HELPERS
+         ===================================================================== */
+      function formatTime(sec) {
+        const s = Math.max(0, Math.floor(sec));
+        const mins = Math.floor(s / 60);
+        const rem = s % 60;
+        return String(mins).padStart(2, "0") + ":" + String(rem).padStart(2, "0");
+      }
+
+      function shuffleArray(arr) {
+        const copy = arr.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = copy[i];
+          copy[i] = copy[j];
+          copy[j] = tmp;
+        }
+        return copy;
+      }
+
+      function getMockById(mockId) {
+        return MOCK_TESTS.find(function (m) { return m.id === mockId; }) || null;
+      }
+
+      function showView(viewName) {
+        Object.keys(views).forEach(function (k) {
+          views[k].classList.toggle("hidden", k !== viewName);
+        });
+        document.body.classList.toggle("exam-active", viewName === "exam");
+        if (viewName !== "exam") {
+          window.scrollTo(0, 0);
+        }
+      }
+
+      function stopTimer() {
+        if (state.timerHandle !== null) {
+          clearInterval(state.timerHandle);
+          state.timerHandle = null;
+        }
+      }
+
+      function requestAppFullscreen() {
+        try {
+          const el = document.documentElement;
+          if (!document.fullscreenElement && el.requestFullscreen) {
+            const p = el.requestFullscreen();
+            if (p && typeof p.catch === "function") p.catch(function () {});
+          }
+        } catch (err) {
+          // Ignore if blocked by browser/iframe policy
+        }
+      }
+
+      function exitAppFullscreen() {
+        try {
+          if (document.fullscreenElement && document.exitFullscreen) {
+            const p = document.exitFullscreen();
+            if (p && typeof p.catch === "function") p.catch(function () {});
+          }
+        } catch (err) {
+          // Ignore if blocked
+        }
+      }
+
+      function updateFullscreenButtonLabel() {
+        const btn = document.getElementById("btn-fullscreen");
+        if (!btn) return;
+        btn.textContent = document.fullscreenElement ? "Exit Fullscreen" : "Enter Fullscreen";
+      }
+
+      /* =====================================================================
+         VIEW 1: DASHBOARD RENDERING
+         ===================================================================== */
+      function renderDashboard() {
+        stopTimer();
+        exitAppFullscreen();
+        showView("dashboard");
+
+        const saved = loadSavedResults();
+        const container = document.getElementById("mock-cards-container");
+        container.innerHTML = "";
+
+        let totalQuestions = 0;
+        let totalMaxMarks = 0;
+        let attemptedCount = 0;
+        let cumulativeScore = 0;
+
+        MOCK_TESTS.forEach(function (mock) {
+          const qCount = mock.questions.length;
+          const durationSec = qCount * SECONDS_PER_QUESTION;
+          const maxMarks = qCount * MARKS_CORRECT;
+          totalQuestions += qCount;
+          totalMaxMarks += maxMarks;
+
+          const record = saved[mock.id] || null;
+          if (record) {
+            attemptedCount++;
+            cumulativeScore += Number(record.score) || 0;
+          }
+
+          const card = document.createElement("article");
+          card.className = "mock-card";
+
+          let savedHtml = "";
+          if (record) {
+            savedHtml =
+              '<div class="saved-score-bar">' +
+                '<span>Last Score: <strong>' + record.score + ' / ' + record.maxMarks + '</strong> (' + record.accuracy + '% Acc.)</span>' +
+                '<span style="font-size:11.5px;color:var(--text-muted);">' + record.correct + 'C / ' + record.incorrect + 'W / ' + record.unattempted + 'U</span>' +
+              '</div>';
+          }
+
+          card.innerHTML =
+            '<div>' +
+              '<div class="mock-card-top">' +
+                '<div>' +
+                  '<span class="mock-badge">Mock Test ' + mock.number + '</span>' +
+                  '<h3 class="mock-title">' + mock.title + '</h3>' +
+                '</div>' +
+                '<span class="mock-status-pill ' + (record ? 'attempted' : '') + '">' + (record ? 'Attempted' : 'Not Attempted') + '</span>' +
+              '</div>' +
+              '<p class="mock-note" style="margin-top:4px;">' + mock.subtitle + '</p>' +
+            '</div>' +
+            '<div class="mock-meta">' +
+              '<div class="meta-item"><span>Questions</span><strong>' + qCount + '</strong></div>' +
+              '<div class="meta-item"><span>Duration</span><strong>' + formatTime(durationSec) + '</strong></div>' +
+              '<div class="meta-item"><span>Max Marks</span><strong>' + maxMarks + '</strong></div>' +
+            '</div>' +
+            savedHtml +
+            '<div class="mock-actions">' +
+              '<button type="button" class="btn btn-primary" data-action="open-instructions" data-mock-id="' + mock.id + '">' +
+                (record ? 'Re-attempt Mock' : 'Start Mock Test') +
+              '</button>' +
+              (record
+                ? '<button type="button" class="btn btn-outline" data-action="view-analysis" data-mock-id="' + mock.id + '">View Analysis</button>'
+                : '') +
+            '</div>';
+
+          container.appendChild(card);
+        });
+
+        document.getElementById("dash-total-mocks").textContent = String(MOCK_TESTS.length);
+        document.getElementById("dash-total-questions").textContent = String(totalQuestions);
+        document.getElementById("dash-attempted-count").textContent = attemptedCount + " / " + MOCK_TESTS.length;
+        document.getElementById("dash-cumulative-score").textContent =
+          (Number.isInteger(cumulativeScore) ? cumulativeScore : cumulativeScore.toFixed(1)) + " / " + totalMaxMarks;
+      }
+
+      /* =====================================================================
+         VIEW 2: INSTRUCTIONS SCREEN
+         ===================================================================== */
+      function openInstructions(mockId) {
+        const mock = getMockById(mockId);
+        if (!mock) return;
+
+        state.activeMockId = mockId;
+        const qCount = mock.questions.length;
+        const durationSec = qCount * SECONDS_PER_QUESTION;
+        const maxMarks = qCount * MARKS_CORRECT;
+
+        document.getElementById("inst-subtitle").textContent = "Mock Test " + mock.number + " — " + mock.title;
+        document.getElementById("inst-title").textContent = "Mock Test " + mock.number + ": " + mock.title;
+        document.getElementById("inst-badge").textContent = mock.subtitle;
+        document.getElementById("inst-qcount").textContent = String(qCount);
+        document.getElementById("inst-duration").textContent = formatTime(durationSec);
+        document.getElementById("inst-maxmarks").textContent = String(maxMarks);
+
+        const chk = document.getElementById("chk-declaration");
+        const startBtn = document.getElementById("btn-start-exam");
+        chk.checked = false;
+        startBtn.disabled = true;
+
+        showView("instructions");
+      }
+
+      /* =====================================================================
+         VIEW 3: EXAM ENGINE
+         ===================================================================== */
+      function startExam(mockId) {
+        const mock = getMockById(mockId);
+        if (!mock) return;
+
+        stopTimer();
+        state.activeMockId = mockId;
+        // Do NOT randomize question order; randomize ONLY the 4 options per question
+        state.examQuestions = mock.questions.map(function (q) {
+          return {
+            id: q.id,
+            text: q.text,
+            options: shuffleArray(q.options),
+            correctAnswer: q.correctAnswer,
+            explanation: q.explanation
+          };
+        });
+
+        state.currentIndex = 0;
+        state.answers = {};
+        state.visited = { 0: true };
+        state.marked = {};
+        state.totalSeconds = state.examQuestions.length * SECONDS_PER_QUESTION;
+        state.remainingSeconds = state.totalSeconds;
+        state.isPaused = false;
+
+        document.getElementById("exam-header-title").textContent =
+          "Mock Test " + mock.number + ": " + mock.title;
+
+        showView("exam");
+        requestAppFullscreen();
+        updateFullscreenButtonLabel();
+        renderExamQuestion();
+        renderPalette();
+        updateTimerUI();
+
+        state.timerHandle = setInterval(function () {
+          if (state.isPaused) return;
+          state.remainingSeconds -= 1;
+          updateTimerUI();
+          if (state.remainingSeconds <= 0) {
+            finalizeAndSubmit(true);
+          }
+        }, 1000);
+      }
+
+      function updateTimerUI() {
+        const timerDisplay = document.getElementById("exam-timer-display");
+        const timerBox = document.getElementById("exam-timer-box");
+        timerDisplay.textContent = formatTime(state.remainingSeconds);
+        timerBox.classList.toggle("warning", state.remainingSeconds <= 60);
+      }
+
+      function getQuestionStatus(idx) {
+        const hasAnswer = Object.prototype.hasOwnProperty.call(state.answers, idx);
+        const isMarked = Boolean(state.marked[idx]);
+        const isVisited = Boolean(state.visited[idx]);
+
+        if (hasAnswer && isMarked) return "answered-marked";
+        if (isMarked) return "marked";
+        if (hasAnswer) return "answered";
+        if (isVisited) return "not-answered";
+        return "not-visited";
+      }
+
+      function renderExamQuestion() {
+        const idx = state.currentIndex;
+        const total = state.examQuestions.length;
+        const q = state.examQuestions[idx];
+        state.visited[idx] = true;
+
+        document.getElementById("q-number-label").textContent =
+          "Question No. " + (idx + 1) + " of " + total;
+        document.getElementById("question-text").textContent = q.text;
+
+        const optionsList = document.getElementById("options-list");
+        optionsList.innerHTML = "";
+        const letters = ["A", "B", "C", "D"];
+        const currentSelected = state.answers[idx];
+
+        q.options.forEach(function (optText, optIdx) {
+          const isSelected = currentSelected === optText;
+          const label = document.createElement("label");
+          label.className = "option-row" + (isSelected ? " selected" : "");
+
+          const radio = document.createElement("input");
+          radio.type = "radio";
+          radio.name = "mcq-option";
+          radio.value = optText;
+          radio.checked = isSelected;
+
+          radio.addEventListener("change", function () {
+            state.answers[idx] = optText;
+            // Highlight selected option only; do NOT show correctness and do NOT auto-jump
+            const rows = optionsList.querySelectorAll(".option-row");
+            rows.forEach(function (r) { r.classList.remove("selected"); });
+            label.classList.add("selected");
+            renderPalette();
+          });
+
+          const keySpan = document.createElement("span");
+          keySpan.className = "option-key";
+          keySpan.textContent = "(" + letters[optIdx] + ")";
+
+          const textSpan = document.createElement("span");
+          textSpan.className = "option-text";
+          textSpan.textContent = optText;
+
+          label.appendChild(radio);
+          label.appendChild(keySpan);
+          label.appendChild(textSpan);
+          optionsList.appendChild(label);
+        });
+
+        document.getElementById("btn-prev").disabled = idx === 0;
+        document.getElementById("btn-next").disabled = idx === total - 1;
+
+        const scrollArea = document.getElementById("question-scroll-area");
+        scrollArea.scrollTop = 0;
+      }
+
+      function renderPalette() {
+        const grid = document.getElementById("palette-grid");
+        grid.innerHTML = "";
+
+        let cntAnswered = 0;
+        let cntNotAnswered = 0;
+        let cntNotVisited = 0;
+        let cntMarked = 0;
+
+        state.examQuestions.forEach(function (_, idx) {
+          const status = getQuestionStatus(idx);
+          if (status === "answered" || status === "answered-marked") cntAnswered++;
+          if (status === "not-answered") cntNotAnswered++;
+          if (status === "not-visited") cntNotVisited++;
+          if (status === "marked" || status === "answered-marked") cntMarked++;
+
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "palette-btn status-" + status + (idx === state.currentIndex ? " current-q" : "");
+          btn.textContent = String(idx + 1);
+          btn.setAttribute("aria-label", "Go to Question " + (idx + 1));
+          btn.addEventListener("click", function () {
+            state.currentIndex = idx;
+            state.visited[idx] = true;
+            renderExamQuestion();
+            renderPalette();
+          });
+          grid.appendChild(btn);
+        });
+
+        document.getElementById("cnt-answered").textContent = String(cntAnswered);
+        document.getElementById("cnt-not-answered").textContent = String(cntNotAnswered);
+        document.getElementById("cnt-not-visited").textContent = String(cntNotVisited);
+        document.getElementById("cnt-marked").textContent = String(cntMarked);
+      }
+
+      function openSubmitModal() {
+        let answeredOnly = 0;
+        let ansMarked = 0;
+        let markedOnly = 0;
+        let unanswered = 0;
+
+        state.examQuestions.forEach(function (_, idx) {
+          const st = getQuestionStatus(idx);
+          if (st === "answered") answeredOnly++;
+          else if (st === "answered-marked") ansMarked++;
+          else if (st === "marked") markedOnly++;
+          else unanswered++;
+        });
+
+        document.getElementById("sub-total").textContent = String(state.examQuestions.length);
+        document.getElementById("sub-answered").textContent = String(answeredOnly);
+        document.getElementById("sub-ans-marked").textContent = String(ansMarked);
+        document.getElementById("sub-marked-only").textContent = String(markedOnly);
+        document.getElementById("sub-unanswered").textContent = String(unanswered);
+
+        modals.submit.classList.remove("hidden");
+      }
+
+      function finalizeAndSubmit(autoSubmitted) {
+        stopTimer();
+        modals.submit.classList.add("hidden");
+        modals.pause.classList.add("hidden");
+        state.isPaused = false;
+        exitAppFullscreen();
+
+        const mock = getMockById(state.activeMockId);
+        if (!mock) return;
+
+        let correct = 0;
+        let incorrect = 0;
+        let unattempted = 0;
+        const reviewItems = []; // STRICTLY ONLY incorrect & unattempted questions
+
+        state.examQuestions.forEach(function (q, idx) {
+          const userAns = Object.prototype.hasOwnProperty.call(state.answers, idx) ? state.answers[idx] : null;
+          if (userAns === null) {
+            unattempted++;
+            reviewItems.push({
+              qNumber: idx + 1,
+              status: "unattempted",
+              question: q.text,
+              userAnswer: null,
+              correctAnswer: q.correctAnswer,
+              explanation: q.explanation
+            });
+          } else if (userAns === q.correctAnswer) {
+            correct++;
+          } else {
+            incorrect++;
+            reviewItems.push({
+              qNumber: idx + 1,
+              status: "incorrect",
+              question: q.text,
+              userAnswer: userAns,
+              correctAnswer: q.correctAnswer,
+              explanation: q.explanation
+            });
+          }
+        });
+
+        const rawScore = (correct * MARKS_CORRECT) + (incorrect * MARKS_WRONG);
+        const maxMarks = state.examQuestions.length * MARKS_CORRECT;
+        const attempted = correct + incorrect;
+        const accuracy = attempted > 0 ? Math.round((correct / attempted) * 100) : 0;
+        const timeTakenSec = Math.max(0, state.totalSeconds - Math.max(0, state.remainingSeconds));
+
+        const resultObj = {
+          mockId: mock.id,
+          mockNumber: mock.number,
+          mockTitle: mock.title,
+          totalQuestions: state.examQuestions.length,
+          score: Number.isInteger(rawScore) ? rawScore : Number(rawScore.toFixed(2)),
+          maxMarks: maxMarks,
+          correct: correct,
+          incorrect: incorrect,
+          unattempted: unattempted,
+          accuracy: accuracy,
+          timeTakenSec: timeTakenSec,
+          autoSubmitted: Boolean(autoSubmitted),
+          submittedAt: new Date().toLocaleString(),
+          reviewItems: reviewItems
+        };
+
+        saveMockResult(mock.id, resultObj);
+        openResultView(resultObj);
+      }
+
+      /* =====================================================================
+         VIEW 4: RESULT & ANALYSIS
+         ===================================================================== */
+      function openResultView(resultObj) {
+        state.activeResult = resultObj;
+        state.activeMockId = resultObj.mockId;
+        state.solutionFilter = "all";
+
+        document.getElementById("res-subtitle").textContent =
+          "Mock Test " + resultObj.mockNumber + " — " + resultObj.mockTitle;
+        document.getElementById("res-title").textContent =
+          "Mock Test " + resultObj.mockNumber + ": " + resultObj.mockTitle;
+        document.getElementById("res-timestamp").textContent =
+          "Submitted on " + resultObj.submittedAt + (resultObj.autoSubmitted ? " (Auto-submitted on timer expiry)" : "");
+
+        document.getElementById("res-score").textContent = resultObj.score + " / " + resultObj.maxMarks;
+        document.getElementById("res-correct").textContent = String(resultObj.correct);
+        document.getElementById("res-incorrect").textContent = String(resultObj.incorrect);
+        document.getElementById("res-unattempted").textContent = String(resultObj.unattempted);
+        document.getElementById("res-accuracy").textContent = resultObj.accuracy + "%";
+        document.getElementById("res-timetaken").textContent = formatTime(resultObj.timeTakenSec);
+
+        // Update filter tab active state
+        document.querySelectorAll("#solution-filters .filter-tab").forEach(function (tab) {
+          tab.classList.toggle("active", tab.getAttribute("data-filter") === "all");
+        });
+
+        renderSolutionsList();
+        showView("result");
+      }
+
+      function renderSolutionsList() {
+        const container = document.getElementById("solutions-container");
+        container.innerHTML = "";
+
+        const resultObj = state.activeResult;
+        if (!resultObj) return;
+
+        const allReviewable = resultObj.reviewItems || [];
+        if (allReviewable.length === 0) {
+          container.innerHTML =
+            '<div class="empty-review">Excellent work! You answered every question correctly. There are no incorrect or unattempted questions to review.</div>';
+          return;
+        }
+
+        const filtered = allReviewable.filter(function (item) {
+          if (state.solutionFilter === "all") return true;
+          return item.status === state.solutionFilter;
+        });
+
+        if (filtered.length === 0) {
+          container.innerHTML =
+            '<div class="empty-review" style="background:var(--bg-subtle);border-color:var(--border);color:var(--text-muted);">No questions match this filter.</div>';
+          return;
+        }
+
+        filtered.forEach(function (item) {
+          const isWrong = item.status === "incorrect";
+          const div = document.createElement("article");
+          div.className = "solution-item " + item.status;
+
+          const head = document.createElement("div");
+          head.className = "sol-head";
+          head.innerHTML =
+            '<span>Question No. ' + item.qNumber + '</span>' +
+            '<span class="sol-tag ' + (isWrong ? 'wrong' : 'skip') + '">' +
+              (isWrong ? 'Incorrect (-0.5)' : 'Unattempted (0)') +
+            '</span>';
+
+          const qText = document.createElement("div");
+          qText.className = "sol-question";
+          qText.textContent = item.question;
+
+          const ansGrid = document.createElement("div");
+          ansGrid.className = "sol-answers";
+
+          const yourBox = document.createElement("div");
+          yourBox.className = "sol-ans-box" + (isWrong ? " wrong-box" : "");
+          yourBox.innerHTML = '<strong>Your Answer: </strong>';
+          const yourVal = document.createElement("span");
+          yourVal.textContent = isWrong ? item.userAnswer : "Not Attempted";
+          yourBox.appendChild(yourVal);
+
+          const corrBox = document.createElement("div");
+          corrBox.className = "sol-ans-box correct-box";
+          corrBox.innerHTML = '<strong>Correct Answer: </strong>';
+          const corrVal = document.createElement("span");
+          corrVal.textContent = item.correctAnswer;
+          corrBox.appendChild(corrVal);
+
+          ansGrid.appendChild(yourBox);
+          ansGrid.appendChild(corrBox);
+
+          const expDiv = document.createElement("div");
+          expDiv.className = "sol-explanation";
+          expDiv.innerHTML = '<strong>Solution: </strong>';
+          const expSpan = document.createElement("span");
+          expSpan.textContent = item.explanation;
+          expDiv.appendChild(expSpan);
+
+          div.appendChild(head);
+          div.appendChild(qText);
+          div.appendChild(ansGrid);
+          div.appendChild(expDiv);
+          container.appendChild(div);
+        });
+      }
+
+      /* =====================================================================
+         EVENT BINDINGS
+         ===================================================================== */
+      // Dashboard delegated click handling
+      document.getElementById("mock-cards-container").addEventListener("click", function (e) {
+        const btn = e.target.closest("button[data-action]");
+        if (!btn) return;
+        const action = btn.getAttribute("data-action");
+        const mockId = btn.getAttribute("data-mock-id");
+        if (action === "open-instructions") {
+          openInstructions(mockId);
+        } else if (action === "view-analysis") {
+          const saved = loadSavedResults();
+          if (saved[mockId]) {
+            openResultView(saved[mockId]);
+          }
+        }
+      });
+
+      // Reset history modal
+      document.getElementById("btn-clear-all-storage").addEventListener("click", function () {
+        modals.reset.classList.remove("hidden");
+      });
+      document.getElementById("btn-cancel-reset").addEventListener("click", function () {
+        modals.reset.classList.add("hidden");
+      });
+      document.getElementById("btn-confirm-reset").addEventListener("click", function () {
+        clearAllSavedResults();
+        modals.reset.classList.add("hidden");
+        renderDashboard();
+      });
+
+      // Instructions screen controls
+      document.getElementById("chk-declaration").addEventListener("change", function (e) {
+        document.getElementById("btn-start-exam").disabled = !e.target.checked;
+      });
+      document.getElementById("btn-inst-back").addEventListener("click", renderDashboard);
+      document.getElementById("btn-inst-back-top").addEventListener("click", renderDashboard);
+      document.getElementById("btn-start-exam").addEventListener("click", function () {
+        if (state.activeMockId) {
+          startExam(state.activeMockId);
+        }
+      });
+
+      // Exam navigation & action buttons
+      document.getElementById("btn-prev").addEventListener("click", function () {
+        if (state.currentIndex > 0) {
+          state.currentIndex -= 1;
+          renderExamQuestion();
+          renderPalette();
+        }
+      });
+
+      document.getElementById("btn-next").addEventListener("click", function () {
+        // Clear review flag if answered and advancing with Next
+        if (Object.prototype.hasOwnProperty.call(state.answers, state.currentIndex)) {
+          delete state.marked[state.currentIndex];
+        }
+        if (state.currentIndex < state.examQuestions.length - 1) {
+          state.currentIndex += 1;
+          renderExamQuestion();
+        }
+        renderPalette();
+      });
+
+      document.getElementById("btn-clear").addEventListener("click", function () {
+        delete state.answers[state.currentIndex];
+        delete state.marked[state.currentIndex];
+        renderExamQuestion();
+        renderPalette();
+      });
+
+      document.getElementById("btn-mark-next").addEventListener("click", function () {
+        state.marked[state.currentIndex] = true;
+        if (state.currentIndex < state.examQuestions.length - 1) {
+          state.currentIndex += 1;
+          renderExamQuestion();
+        }
+        renderPalette();
+      });
+
+      // Fullscreen toggle
+      document.getElementById("btn-fullscreen").addEventListener("click", function () {
+        if (document.fullscreenElement) {
+          exitAppFullscreen();
+        } else {
+          requestAppFullscreen();
+        }
+      });
+      document.addEventListener("fullscreenchange", updateFullscreenButtonLabel);
+
+      // Pause & Resume
+      document.getElementById("btn-pause").addEventListener("click", function () {
+        state.isPaused = true;
+        modals.pause.classList.remove("hidden");
+      });
+      document.getElementById("btn-resume").addEventListener("click", function () {
+        state.isPaused = false;
+        modals.pause.classList.add("hidden");
+      });
+      document.getElementById("btn-pause-quit").addEventListener("click", function () {
+        state.isPaused = false;
+        modals.pause.classList.add("hidden");
+        renderDashboard();
+      });
+
+      // Submit buttons (Header, Footer, Palette)
+      document.getElementById("btn-header-submit").addEventListener("click", openSubmitModal);
+      document.getElementById("btn-footer-submit").addEventListener("click", openSubmitModal);
+      document.getElementById("btn-palette-submit").addEventListener("click", openSubmitModal);
+      document.getElementById("btn-cancel-submit").addEventListener("click", function () {
+        modals.submit.classList.add("hidden");
+      });
+      document.getElementById("btn-confirm-submit").addEventListener("click", function () {
+        finalizeAndSubmit(false);
+      });
+
+      // Result view controls
+      document.getElementById("btn-res-dashboard").addEventListener("click", renderDashboard);
+      document.getElementById("btn-res-dashboard-top").addEventListener("click", renderDashboard);
+      document.getElementById("btn-reattempt").addEventListener("click", function () {
+        if (state.activeMockId) {
+          openInstructions(state.activeMockId);
+        }
+      });
+
+      document.getElementById("solution-filters").addEventListener("click", function (e) {
+        const tab = e.target.closest(".filter-tab");
+        if (!tab) return;
+        state.solutionFilter = tab.getAttribute("data-filter") || "all";
+        document.querySelectorAll("#solution-filters .filter-tab").forEach(function (t) {
+          t.classList.toggle("active", t === tab);
+        });
+        renderSolutionsList();
+      });
+
+      // Initialize Dashboard on load
+      renderDashboard();
+    })();
+  </script>
+</body>
+</html>
