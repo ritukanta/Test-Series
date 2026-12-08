@@ -644,6 +644,40 @@
       }
     }
 
+    async function tryLoadJsDelivrTree(branchName) {
+      const targetBranch = branchName || REPO_CONFIG.branch;
+      const endpoints = [
+        'https://data.jsdelivr.com/v1/packages/gh/' +
+          encodeURIComponent(REPO_CONFIG.owner) + '/' +
+          encodeURIComponent(REPO_CONFIG.repo) + '@' +
+          encodeURIComponent(targetBranch) + '?structure=flat',
+        'https://data.jsdelivr.com/v1/package/gh/' +
+          encodeURIComponent(REPO_CONFIG.owner) + '/' +
+          encodeURIComponent(REPO_CONFIG.repo) + '@' +
+          encodeURIComponent(targetBranch) + '/flat'
+      ];
+
+      for (let i = 0; i < endpoints.length; i++) {
+        try {
+          const res = await fetch(endpoints[i], { cache: 'no-store' });
+          if (!res.ok) continue;
+          const data = await res.json();
+          if (data && Array.isArray(data.files)) {
+            const rawPaths = data.files
+              .map(function (item) {
+                return item && typeof item.name === 'string'
+                  ? item.name.replace(/^\/+/, '')
+                  : '';
+              });
+            return filterValidRepoPaths(rawPaths);
+          }
+        } catch (e) {
+          // Try next endpoint
+        }
+      }
+      return null;
+    }
+
     async function fetchTreeForBranch(branchName) {
       const apiUrl = 'https://api.github.com/repos/' +
         encodeURIComponent(REPO_CONFIG.owner) + '/' +
@@ -667,6 +701,23 @@
 
       try {
         let activeBranch = REPO_CONFIG.branch;
+
+        // 1. Prefer same-origin manifest.json if present (zero API rate limits)
+        const manifestFirst = await tryLoadStaticManifest();
+        if (manifestFirst && manifestFirst.length > 0) {
+          state.liveTreePaths = manifestFirst;
+          state.usingCachedData = false;
+          state.resolvedBranch = activeBranch;
+          state.lastSyncedAt = Date.now();
+          saveCachedTree(manifestFirst, activeBranch);
+          if (statusDot) statusDot.className = 'w-2 h-2 rounded-full bg-emerald-400';
+          if (footerStatus) {
+            footerStatus.textContent = 'Synced via manifest.json • ' + manifestFirst.length + ' Files Indexed';
+          }
+          return;
+        }
+
+        // 2. Live GitHub Trees API
         let res = await fetchTreeForBranch(activeBranch);
 
         // If configured branch returns 404, try discovering default_branch from repo metadata
@@ -740,16 +791,17 @@
           }
         }
 
-        // Try zero-rate-limit static manifest.json fallback before surfacing an error
-        const manifestPaths = await tryLoadStaticManifest();
-        if (manifestPaths && manifestPaths.length > 0) {
-          state.liveTreePaths = manifestPaths;
+        // 3. Automatic rate-limit bypass: jsDelivr GitHub Mirror API (no 60/hr GitHub limit)
+        const jsdPaths = await tryLoadJsDelivrTree(activeBranch);
+        if (jsdPaths && jsdPaths.length > 0) {
+          state.liveTreePaths = jsdPaths;
           state.usingCachedData = false;
+          state.resolvedBranch = activeBranch;
           state.lastSyncedAt = Date.now();
-          saveCachedTree(manifestPaths, activeBranch);
+          saveCachedTree(jsdPaths, activeBranch);
           if (statusDot) statusDot.className = 'w-2 h-2 rounded-full bg-emerald-400';
           if (footerStatus) {
-            footerStatus.textContent = 'Synced via manifest.json • ' + manifestPaths.length + ' Files Indexed';
+            footerStatus.textContent = 'Live Synced (CDN Mirror) • ' + jsdPaths.length + ' Files Indexed';
           }
           return;
         }
@@ -793,13 +845,15 @@
           if (footerStatus) footerStatus.textContent = state.syncError.title;
         }
       } catch (err) {
-        const manifestPaths = await tryLoadStaticManifest();
-        if (manifestPaths && manifestPaths.length > 0) {
-          state.liveTreePaths = manifestPaths;
+        const jsdPaths = await tryLoadJsDelivrTree(REPO_CONFIG.branch);
+        if (jsdPaths && jsdPaths.length > 0) {
+          state.liveTreePaths = jsdPaths;
           state.usingCachedData = false;
+          state.lastSyncedAt = Date.now();
+          saveCachedTree(jsdPaths, REPO_CONFIG.branch);
           if (statusDot) statusDot.className = 'w-2 h-2 rounded-full bg-emerald-400';
           if (footerStatus) {
-            footerStatus.textContent = 'Synced via manifest.json • ' + manifestPaths.length + ' Files Indexed';
+            footerStatus.textContent = 'Live Synced (CDN Mirror) • ' + jsdPaths.length + ' Files Indexed';
           }
           return;
         }
