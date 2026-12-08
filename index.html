@@ -453,15 +453,55 @@
     };
 
     // Application State — Pure Live Tree & Multi-Level Path Navigation
+    const CACHE_KEY = 'test_series_portal_tree_v1_' + REPO_CONFIG.owner + '_' + REPO_CONFIG.repo;
+
     const state = {
       currentPath: [],       // Array of folder names: [] = Root, ['Computer'] = Layer 1, ['Computer', 'Chapter_1'] = Layer 2, etc.
-      liveTreePaths: [],     // Populated strictly from GitHub repository
+      liveTreePaths: [],     // Populated from GitHub repository (with localStorage cache fallback)
       isLoadingRepo: false,
       rootTree: null,        // Recursive tree root node
       totalSubjects: 0,
       totalSubfolders: 0,
-      totalFiles: 0
+      totalFiles: 0,
+      syncError: null,       // { code, title, detail } when GitHub API returns an error
+      usingCachedData: false,
+      lastSyncedAt: null,
+      resolvedBranch: REPO_CONFIG.branch
     };
+
+    function loadCachedTree() {
+      try {
+        const raw = localStorage.getItem(CACHE_KEY);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        if (parsed && Array.isArray(parsed.paths) && parsed.paths.length > 0) {
+          return parsed;
+        }
+      } catch (e) {
+        // Ignore storage restrictions
+      }
+      return null;
+    }
+
+    function saveCachedTree(paths, branch) {
+      try {
+        localStorage.setItem(CACHE_KEY, JSON.stringify({
+          paths: paths,
+          branch: branch || REPO_CONFIG.branch,
+          syncedAt: Date.now()
+        }));
+      } catch (e) {
+        // Ignore storage restrictions
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
 
     // =========================================================================
     // UTILITY FUNCTIONS (UNTOUCHED LOGIC)
@@ -576,57 +616,210 @@
     }
 
     // =========================================================================
-    // GITHUB REPOSITORY SYNC (UNTOUCHED LOGIC)
+    // GITHUB REPOSITORY SYNC (WITH ERROR DIAGNOSTICS, BRANCH FALLBACK & CACHE)
     // =========================================================================
+    function filterValidRepoPaths(paths) {
+      return paths.filter(function (p) {
+        return typeof p === 'string' &&
+          /\.(html?|pdf)$/i.test(p) &&
+          p.indexOf('/') !== -1 &&
+          !p.startsWith('.');
+      });
+    }
+
+    async function tryLoadStaticManifest() {
+      try {
+        const host = window.location.hostname || '';
+        const manifestUrl = host.endsWith('github.io')
+          ? './manifest.json?t=' + Date.now()
+          : 'https://' + REPO_CONFIG.owner + '.github.io/' + REPO_CONFIG.repo + '/manifest.json?t=' + Date.now();
+        const res = await fetch(manifestUrl, { cache: 'no-store' });
+        if (!res.ok) return null;
+        const data = await res.json();
+        const rawList = Array.isArray(data) ? data : (Array.isArray(data.files) ? data.files : null);
+        if (!rawList) return null;
+        return filterValidRepoPaths(rawList);
+      } catch (e) {
+        return null;
+      }
+    }
+
+    async function fetchTreeForBranch(branchName) {
+      const apiUrl = 'https://api.github.com/repos/' +
+        encodeURIComponent(REPO_CONFIG.owner) + '/' +
+        encodeURIComponent(REPO_CONFIG.repo) + '/git/trees/' +
+        encodeURIComponent(branchName) + '?recursive=1';
+      return fetch(apiUrl, {
+        headers: { 'Accept': 'application/vnd.github.v3+json' },
+        cache: 'no-store'
+      });
+    }
+
     async function syncFromGitHub() {
       const syncIcon = document.getElementById('sync-icon');
       const statusDot = document.getElementById('repo-status-dot');
       const footerStatus = document.getElementById('footer-sync-status');
 
       state.isLoadingRepo = true;
+      state.syncError = null;
       if (syncIcon) syncIcon.classList.add('animate-spin');
       if (footerStatus) footerStatus.textContent = 'Syncing repository tree...';
 
-      const apiUrl = 'https://api.github.com/repos/' +
-        encodeURIComponent(REPO_CONFIG.owner) + '/' +
-        encodeURIComponent(REPO_CONFIG.repo) + '/git/trees/' +
-        encodeURIComponent(REPO_CONFIG.branch) + '?recursive=1';
-
       try {
-        const res = await fetch(apiUrl, {
-          headers: { 'Accept': 'application/vnd.github.v3+json' }
-        });
+        let activeBranch = REPO_CONFIG.branch;
+        let res = await fetchTreeForBranch(activeBranch);
+
+        // If configured branch returns 404, try discovering default_branch from repo metadata
+        if (res.status === 404) {
+          try {
+            const metaRes = await fetch(
+              'https://api.github.com/repos/' +
+              encodeURIComponent(REPO_CONFIG.owner) + '/' +
+              encodeURIComponent(REPO_CONFIG.repo),
+              { headers: { 'Accept': 'application/vnd.github.v3+json' }, cache: 'no-store' }
+            );
+            if (metaRes.ok) {
+              const metaData = await metaRes.json();
+              if (metaData && metaData.default_branch && metaData.default_branch !== activeBranch) {
+                activeBranch = metaData.default_branch;
+                res = await fetchTreeForBranch(activeBranch);
+              }
+            }
+          } catch (metaErr) {
+            // Fall through to normal error handling
+          }
+        }
 
         if (res.ok) {
           const data = await res.json();
           const tree = Array.isArray(data.tree) ? data.tree : [];
-          const matchedFiles = tree
-            .filter(function (item) {
-              return item.type === 'blob' &&
-                /\.(html?|pdf)$/i.test(item.path) &&
-                item.path.indexOf('/') !== -1 &&
-                !item.path.startsWith('.');
-            })
-            .map(function (item) { return item.path; });
+          const matchedFiles = filterValidRepoPaths(
+            tree
+              .filter(function (item) { return item.type === 'blob'; })
+              .map(function (item) { return item.path; })
+          );
 
           state.liveTreePaths = matchedFiles;
+          state.usingCachedData = false;
+          state.resolvedBranch = activeBranch;
+          state.lastSyncedAt = Date.now();
+          if (matchedFiles.length > 0) {
+            saveCachedTree(matchedFiles, activeBranch);
+          }
+
           if (statusDot) {
             statusDot.className = matchedFiles.length > 0
               ? 'w-2 h-2 rounded-full bg-emerald-400'
               : 'w-2 h-2 rounded-full bg-amber-400 animate-pulse';
           }
           if (footerStatus) {
+            const truncNote = data.truncated ? ' (Partial Tree)' : '';
             footerStatus.textContent = matchedFiles.length > 0
-              ? 'Live Synced • ' + matchedFiles.length + ' Files Indexed'
-              : 'Connected • Awaiting Subject Folders';
+              ? 'Live Synced (' + activeBranch + ') • ' + matchedFiles.length + ' Files Indexed' + truncNote
+              : 'Connected (' + activeBranch + ') • No .html/.pdf Files in Sub-Folders';
+          }
+          return;
+        }
+
+        // Non-OK response from GitHub API: parse exact reason
+        let apiMessage = '';
+        try {
+          const errJson = await res.json();
+          if (errJson && errJson.message) apiMessage = errJson.message;
+        } catch (parseErr) {
+          // Ignore JSON parse error
+        }
+
+        const rateRemaining = res.headers.get('X-RateLimit-Remaining');
+        const rateResetRaw = res.headers.get('X-RateLimit-Reset');
+        let resetText = '';
+        if (rateResetRaw) {
+          const resetDate = new Date(parseInt(rateResetRaw, 10) * 1000);
+          if (!isNaN(resetDate.getTime())) {
+            resetText = resetDate.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+          }
+        }
+
+        // Try zero-rate-limit static manifest.json fallback before surfacing an error
+        const manifestPaths = await tryLoadStaticManifest();
+        if (manifestPaths && manifestPaths.length > 0) {
+          state.liveTreePaths = manifestPaths;
+          state.usingCachedData = false;
+          state.lastSyncedAt = Date.now();
+          saveCachedTree(manifestPaths, activeBranch);
+          if (statusDot) statusDot.className = 'w-2 h-2 rounded-full bg-emerald-400';
+          if (footerStatus) {
+            footerStatus.textContent = 'Synced via manifest.json • ' + manifestPaths.length + ' Files Indexed';
+          }
+          return;
+        }
+
+        const isRateLimit = res.status === 403 && (rateRemaining === '0' || /rate limit/i.test(apiMessage));
+        if (isRateLimit) {
+          state.syncError = {
+            code: 403,
+            title: 'GitHub API Rate Limit Reached (HTTP 403)',
+            detail: 'GitHub limits unauthenticated requests to 60/hour per IP address.' +
+              (resetText ? ' Quota resets around ' + resetText + '.' : ' Please wait a few minutes and click Sync again.')
+          };
+        } else if (res.status === 404) {
+          state.syncError = {
+            code: 404,
+            title: 'Repository or Branch Not Found (HTTP 404)',
+            detail: 'Could not read "' + REPO_CONFIG.owner + '/' + REPO_CONFIG.repo + '" (branch: ' + activeBranch + '). Check that the repository is Public (not Private) and the branch name is correct.'
+          };
+        } else {
+          state.syncError = {
+            code: res.status,
+            title: 'GitHub Sync Failed (HTTP ' + res.status + ')',
+            detail: apiMessage || 'GitHub API returned an unexpected response.'
+          };
+        }
+
+        // Preserve previously cached tree if available so the portal remains usable
+        const cached = loadCachedTree();
+        if (cached && cached.paths.length > 0) {
+          state.liveTreePaths = cached.paths;
+          state.usingCachedData = true;
+          state.lastSyncedAt = cached.syncedAt;
+          if (statusDot) statusDot.className = 'w-2 h-2 rounded-full bg-amber-400';
+          if (footerStatus) {
+            footerStatus.textContent = 'Showing Cached Directory • ' + state.syncError.title;
           }
         } else {
           state.liveTreePaths = [];
-          if (footerStatus) footerStatus.textContent = 'Connected • Repository Empty';
+          state.usingCachedData = false;
+          if (statusDot) statusDot.className = 'w-2 h-2 rounded-full bg-red-500';
+          if (footerStatus) footerStatus.textContent = state.syncError.title;
         }
       } catch (err) {
-        state.liveTreePaths = [];
-        if (footerStatus) footerStatus.textContent = 'Offline / Unable to reach GitHub API';
+        const manifestPaths = await tryLoadStaticManifest();
+        if (manifestPaths && manifestPaths.length > 0) {
+          state.liveTreePaths = manifestPaths;
+          state.usingCachedData = false;
+          if (statusDot) statusDot.className = 'w-2 h-2 rounded-full bg-emerald-400';
+          if (footerStatus) {
+            footerStatus.textContent = 'Synced via manifest.json • ' + manifestPaths.length + ' Files Indexed';
+          }
+          return;
+        }
+
+        state.syncError = {
+          code: 'NETWORK',
+          title: 'Unable to Reach GitHub API',
+          detail: 'Check your internet connection or network firewall blocking api.github.com, then click Sync.'
+        };
+        const cached = loadCachedTree();
+        if (cached && cached.paths.length > 0) {
+          state.liveTreePaths = cached.paths;
+          state.usingCachedData = true;
+          if (statusDot) statusDot.className = 'w-2 h-2 rounded-full bg-amber-400';
+          if (footerStatus) footerStatus.textContent = 'Offline • Showing Cached Directory';
+        } else {
+          state.liveTreePaths = [];
+          if (statusDot) statusDot.className = 'w-2 h-2 rounded-full bg-red-500';
+          if (footerStatus) footerStatus.textContent = 'Offline / Unable to reach GitHub API';
+        }
       } finally {
         state.isLoadingRepo = false;
         if (syncIcon) syncIcon.classList.remove('animate-spin');
@@ -770,19 +963,27 @@
       const area = document.getElementById('portal-content-area');
       const topSubjectKeys = Object.keys(state.rootTree.subfolders).sort();
 
-      // Empty Repository State
+      // Empty Repository or Sync Error State
       if (topSubjectKeys.length === 0) {
+        const hasErr = !state.isLoadingRepo && state.syncError;
+        const headingText = state.isLoadingRepo
+          ? 'Scanning Repository Folders...'
+          : (hasErr ? escapeHtml(state.syncError.title) : 'No Subject Folders Uploaded Yet');
+        const bodyHtml = hasErr
+          ? escapeHtml(state.syncError.detail)
+          : 'Upload your subject folders and nested sub-folders (containing <span class="font-mono-code font-semibold text-slate-800">.html</span> or <span class="font-mono-code font-semibold text-slate-800">.pdf</span> files) to the <span class="font-mono-code font-semibold text-slate-800">' + escapeHtml(state.resolvedBranch) + '</span> branch of your GitHub repository, then click <strong>Sync Directory Now</strong>.';
+
         area.innerHTML = `
           <div class="exam-card p-8 sm:p-10 text-center max-w-xl mx-auto mt-4">
             <div class="w-14 h-14 rounded-full mx-auto mb-4 flex items-center justify-center text-white font-bold text-base"
-                 style="background-color: var(--exam-navy);">
-              TS
+                 style="background-color: ${hasErr ? 'var(--exam-red)' : 'var(--exam-navy)'};">
+              ${hasErr ? '!' : 'TS'}
             </div>
             <h2 class="text-lg sm:text-xl font-bold text-slate-800 mb-2">
-              ${state.isLoadingRepo ? 'Scanning Repository Folders...' : 'No Subject Folders Uploaded Yet'}
+              ${headingText}
             </h2>
             <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-6">
-              Upload your subject folders and nested sub-folders (containing <span class="font-mono-code font-semibold text-slate-800">.html</span> or <span class="font-mono-code font-semibold text-slate-800">.pdf</span> files) to the <span class="font-mono-code font-semibold text-slate-800">main</span> branch of your GitHub repository, then click <strong>Sync Directory Now</strong>.
+              ${bodyHtml}
             </p>
             <button type="button" id="btn-empty-resync" class="btn-exam-blue px-5 py-2.5 text-xs sm:text-sm inline-flex items-center gap-2">
               <span>Sync Directory Now</span>
@@ -798,11 +999,22 @@
         return;
       }
 
+      const cacheNoticeBanner = (state.usingCachedData && state.syncError) ? `
+        <div class="mb-5 px-4 py-3 rounded-lg bg-amber-50 border border-amber-200 text-amber-900 text-xs sm:text-sm flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <strong>Showing cached folders:</strong> ${escapeHtml(state.syncError.title)} — ${escapeHtml(state.syncError.detail)}
+          </div>
+          <button type="button" id="btn-banner-retry-sync" class="btn-exam-neutral px-3 py-1.5 text-xs shrink-0 self-start sm:self-center">
+            Retry Sync
+          </button>
+        </div>
+      ` : '';
+
       // =======================================================================
       // LAYER 0 (ROOT): CORE SUBJECT CARDS (CBT EXAM PANEL STYLE)
       // =======================================================================
       if (state.currentPath.length === 0) {
-        let html = `
+        let html = cacheNoticeBanner + `
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
         `;
 
@@ -893,7 +1105,7 @@
       const immediateFiles = activeNode.files;
       const initials = getSubjectInitials(activeNode.displayName);
 
-      let layerHtml = `
+      let layerHtml = cacheNoticeBanner + `
         <div class="space-y-6">
           <!-- Current Folder Header Bar -->
           <div class="exam-card p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -1106,6 +1318,13 @@
           openFileInNewTab(relPath);
         });
       });
+
+      const bannerRetryBtn = document.getElementById('btn-banner-retry-sync');
+      if (bannerRetryBtn) {
+        bannerRetryBtn.addEventListener('click', function () {
+          syncFromGitHub();
+        });
+      }
     }
 
     // =========================================================================
@@ -1167,6 +1386,13 @@
     // =========================================================================
     window.addEventListener('DOMContentLoaded', function () {
       runIntroLoader();
+      const cached = loadCachedTree();
+      if (cached && cached.paths.length > 0) {
+        state.liveTreePaths = cached.paths;
+        state.usingCachedData = true;
+        state.lastSyncedAt = cached.syncedAt;
+        state.resolvedBranch = cached.branch || REPO_CONFIG.branch;
+      }
       rebuildAndRender();
       syncFromGitHub();
 
