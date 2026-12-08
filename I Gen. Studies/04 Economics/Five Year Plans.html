@@ -1,0 +1,2788 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Five Year Plans &amp; NITI Aayog — Mock Test</title>
+  <style>
+    :root {
+      --bg-page: #f3f5f8;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f8fafc;
+      --border: #d1d5db;
+      --border-light: #e5e7eb;
+      --text-primary: #111827;
+      --text-secondary: #4b5563;
+      --text-muted: #6b7280;
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --primary-hover: #1e40af;
+      --primary-soft: #eff6ff;
+      --success: #15803d;
+      --success-bg: #dcfce7;
+      --danger: #dc2626;
+      --danger-bg: #fee2e2;
+      --warning: #d97706;
+      --warning-bg: #fef3c7;
+      --review: #7c3aed;
+      --review-bg: #ede9fe;
+      --not-visited-bg: #f1f5f9;
+      --not-visited-border: #cbd5e1;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+      font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* ================= INTRO VIEW ================= */
+    .intro-wrapper {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .top-brand-bar {
+      background: var(--primary-dark);
+      color: #ffffff;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .top-brand-bar h1 {
+      font-size: 1.05rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+    }
+
+    .top-brand-badge {
+      font-size: 0.78rem;
+      background: rgba(255, 255, 255, 0.16);
+      padding: 4px 10px;
+      border-radius: 4px;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    .intro-main {
+      flex: 1;
+      max-width: 960px;
+      width: 100%;
+      margin: 24px auto;
+      padding: 0 16px 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+
+    .card-header {
+      background: var(--bg-subtle);
+      border-bottom: 1px solid var(--border-light);
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .card-header h2 {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .card-body {
+      padding: 20px;
+    }
+
+    .exam-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .meta-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: 6px;
+      padding: 12px 14px;
+      text-align: center;
+    }
+
+    .meta-label {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      font-weight: 600;
+    }
+
+    .meta-value {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-top: 3px;
+    }
+
+    .instructions-list {
+      padding-left: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+    }
+
+    .instructions-list strong {
+      color: var(--text-primary);
+    }
+
+    .legend-preview {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-light);
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+    }
+
+    .status-dot-sample {
+      width: 22px;
+      height: 22px;
+      border-radius: 4px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.72rem;
+      font-weight: 700;
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .st-not-visited {
+      background: var(--not-visited-bg);
+      color: #475569;
+      border: 1px solid var(--not-visited-border);
+    }
+
+    .st-not-answered {
+      background: var(--danger);
+      color: #ffffff;
+    }
+
+    .st-answered {
+      background: var(--success);
+      color: #ffffff;
+    }
+
+    .st-marked {
+      background: var(--review);
+      color: #ffffff;
+    }
+
+    .st-answered-marked {
+      background: var(--review);
+      color: #ffffff;
+    }
+
+    .st-answered-marked::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      right: -2px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #22c55e;
+      border: 1.5px solid #ffffff;
+    }
+
+    .intro-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-light);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 16px;
+      border-radius: 5px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+    }
+
+    .btn-success {
+      background: var(--success);
+      color: #ffffff;
+    }
+
+    .btn-success:hover:not(:disabled) {
+      background: #166534;
+    }
+
+    .btn-secondary {
+      background: #ffffff;
+      color: var(--text-primary);
+      border-color: var(--border);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--bg-subtle);
+      border-color: #9ca3af;
+    }
+
+    .btn-review {
+      background: var(--review);
+      color: #ffffff;
+    }
+
+    .btn-review:hover:not(:disabled) {
+      background: #6d28d9;
+    }
+
+    .btn-danger-outline {
+      background: #ffffff;
+      color: var(--danger);
+      border-color: #fca5a5;
+    }
+
+    .btn-danger-outline:hover:not(:disabled) {
+      background: var(--danger-bg);
+    }
+
+    .btn-lg {
+      padding: 11px 28px;
+      font-size: 0.96rem;
+    }
+
+    .btn-sm {
+      padding: 5px 11px;
+      font-size: 0.8rem;
+    }
+
+    /* History Table */
+    .history-table-wrap {
+      overflow-x: auto;
+    }
+
+    .history-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+    }
+
+    .history-table th,
+    .history-table td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .history-table th {
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      font-weight: 600;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .history-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .empty-history {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      text-align: center;
+      padding: 12px 0;
+    }
+
+    /* ================= EXAM VIEW (TCS iON / Eduquity Style) ================= */
+    .exam-shell {
+      height: 100vh;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      background: var(--bg-page);
+    }
+
+    .exam-header {
+      height: 54px;
+      flex-shrink: 0;
+      background: var(--primary-dark);
+      color: #ffffff;
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 2px solid #172554;
+    }
+
+    .exam-title-block {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .exam-title-text {
+      font-size: 0.95rem;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .exam-header-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .timer-pill {
+      background: #ffffff;
+      color: var(--primary-dark);
+      padding: 5px 12px;
+      border-radius: 4px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.03em;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+    }
+
+    .timer-pill.warning {
+      background: var(--warning-bg);
+      color: #92400e;
+      border-color: #f59e0b;
+    }
+
+    .timer-pill.critical {
+      background: var(--danger-bg);
+      color: #991b1b;
+      border-color: #ef4444;
+    }
+
+    .btn-header {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 6px 11px;
+      border-radius: 4px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .btn-header:hover {
+      background: rgba(255, 255, 255, 0.24);
+    }
+
+    .btn-header-submit {
+      background: #16a34a;
+      color: #ffffff;
+      border: 1px solid #15803d;
+      padding: 6px 13px;
+      border-radius: 4px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .btn-header-submit:hover {
+      background: #15803d;
+    }
+
+    .exam-body {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      overflow: hidden;
+    }
+
+    /* Main Question Panel */
+    .question-pane {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg-surface);
+      overflow: hidden;
+    }
+
+    .question-subbar {
+      flex-shrink: 0;
+      padding: 10px 20px;
+      background: var(--bg-subtle);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .q-number-label {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+
+    .q-marking-badge {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      font-weight: 600;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      padding: 3px 9px;
+      border-radius: 4px;
+    }
+
+    .q-marking-badge .pos {
+      color: var(--success);
+    }
+
+    .q-marking-badge .neg {
+      color: var(--danger);
+    }
+
+    .question-scroll-area {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      padding: 22px 24px;
+    }
+
+    .question-text {
+      font-size: 1.02rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 16px;
+      line-height: 1.6;
+    }
+
+    .statement-box {
+      background: var(--bg-subtle);
+      border-left: 3px solid var(--primary);
+      padding: 12px 16px;
+      margin-bottom: 16px;
+      border-radius: 0 5px 5px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.95rem;
+      color: var(--text-primary);
+    }
+
+    .question-prompt-tail {
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 16px;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-width: 780px;
+    }
+
+    .option-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px 15px;
+      border: 1.5px solid var(--border);
+      border-radius: 6px;
+      background: #ffffff;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .option-card:hover {
+      border-color: #93c5fd;
+      background: #f8fbff;
+    }
+
+    .option-card.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .option-card input[type="radio"] {
+      margin-top: 3px;
+      accent-color: var(--primary);
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .option-letter {
+      font-weight: 700;
+      color: var(--primary-dark);
+      min-width: 20px;
+      font-size: 0.93rem;
+    }
+
+    .option-text {
+      font-size: 0.95rem;
+      color: var(--text-primary);
+      line-height: 1.45;
+    }
+
+    /* Fixed Bottom Action Bar */
+    .question-footer {
+      flex-shrink: 0;
+      padding: 12px 20px;
+      background: var(--bg-subtle);
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .footer-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Right-Side Small Question Number Palette */
+    .palette-sidebar {
+      width: 268px;
+      flex-shrink: 0;
+      background: #f8fafc;
+      border-left: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .palette-header {
+      flex-shrink: 0;
+      padding: 10px 14px;
+      background: #e2e8f0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .palette-legend {
+      flex-shrink: 0;
+      padding: 10px 12px;
+      background: #ffffff;
+      border-bottom: 1px solid var(--border-light);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px 6px;
+      font-size: 0.72rem;
+      color: var(--text-secondary);
+    }
+
+    .palette-legend-item {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .palette-legend-count {
+      min-width: 20px;
+      height: 19px;
+      border-radius: 3px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.7rem;
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .palette-grid-scroll {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      padding: 12px;
+    }
+
+    .palette-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 7px;
+    }
+
+    .q-num-btn {
+      height: 34px;
+      border-radius: 4px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      border: 1px solid transparent;
+    }
+
+    .q-num-btn.current {
+      box-shadow: 0 0 0 2px #ffffff, 0 0 0 4px var(--primary);
+      z-index: 1;
+    }
+
+    /* ================= OVERLAYS & MODALS ================= */
+    .overlay-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.62);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 16px;
+    }
+
+    .pause-backdrop {
+      position: fixed;
+      inset: 0;
+      background: #f3f5f8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 95;
+      padding: 16px;
+    }
+
+    .modal-box {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      max-width: 440px;
+      width: 100%;
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+    }
+
+    .modal-header {
+      padding: 14px 18px;
+      background: var(--bg-subtle);
+      border-bottom: 1px solid var(--border-light);
+      font-weight: 700;
+      font-size: 0.98rem;
+      color: var(--text-primary);
+    }
+
+    .modal-body {
+      padding: 18px;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    .summary-mini-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin: 14px 0 6px;
+    }
+
+    .summary-mini-item {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: 5px;
+      padding: 9px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.84rem;
+    }
+
+    .summary-mini-item strong {
+      font-size: 0.95rem;
+      color: var(--text-primary);
+    }
+
+    .modal-footer {
+      padding: 12px 18px;
+      background: var(--bg-subtle);
+      border-top: 1px solid var(--border-light);
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    /* ================= RESULT & ANALYSIS VIEW ================= */
+    .result-wrapper {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .result-main {
+      max-width: 980px;
+      width: 100%;
+      margin: 22px auto;
+      padding: 0 16px 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .score-banner {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+    }
+
+    .score-stat {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 14px 12px;
+      text-align: center;
+    }
+
+    .score-stat-label {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .score-stat-value {
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-top: 4px;
+      color: var(--text-primary);
+    }
+
+    .score-stat.highlight {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .score-stat.highlight .score-stat-value {
+      color: var(--primary-dark);
+    }
+
+    .val-green { color: var(--success) !important; }
+    .val-red { color: var(--danger) !important; }
+
+    .result-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .filter-tabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .filter-tab {
+      padding: 6px 13px;
+      border-radius: 5px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--text-secondary);
+    }
+
+    .filter-tab.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .review-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .review-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      overflow: hidden;
+    }
+
+    .review-card-head {
+      padding: 10px 16px;
+      background: var(--bg-subtle);
+      border-bottom: 1px solid var(--border-light);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+
+    .badge-status {
+      padding: 2px 9px;
+      border-radius: 4px;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    .badge-incorrect {
+      background: var(--danger-bg);
+      color: #991b1b;
+    }
+
+    .badge-unattempted {
+      background: #e2e8f0;
+      color: #334155;
+    }
+
+    .review-card-body {
+      padding: 16px;
+    }
+
+    .review-options {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin: 12px 0;
+    }
+
+    .review-opt {
+      padding: 9px 12px;
+      border-radius: 5px;
+      border: 1px solid var(--border-light);
+      font-size: 0.88rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .review-opt.opt-correct {
+      background: var(--success-bg);
+      border-color: #86efac;
+      color: #14532d;
+      font-weight: 600;
+    }
+
+    .review-opt.opt-wrong {
+      background: var(--danger-bg);
+      border-color: #fca5a5;
+      color: #7f1d1d;
+      font-weight: 600;
+    }
+
+    .opt-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      flex-shrink: 0;
+    }
+
+    .explanation-box {
+      margin-top: 12px;
+      padding: 11px 14px;
+      background: #f8fafc;
+      border-left: 3px solid var(--primary);
+      border-radius: 0 5px 5px 0;
+      font-size: 0.87rem;
+      color: var(--text-secondary);
+    }
+
+    .explanation-box strong {
+      color: var(--text-primary);
+    }
+
+    .perfect-banner {
+      background: var(--success-bg);
+      border: 1px solid #86efac;
+      color: #14532d;
+      padding: 20px;
+      border-radius: 7px;
+      text-align: center;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    /* ================= MOBILE RESPONSIVE (Hide Right Palette on Mobile) ================= */
+    @media (max-width: 768px) {
+      .palette-sidebar {
+        display: none !important;
+      }
+
+      .exam-meta-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .score-banner {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .exam-header {
+        padding: 0 10px;
+        gap: 6px;
+      }
+
+      .exam-title-text {
+        font-size: 0.82rem;
+      }
+
+      .timer-pill {
+        padding: 4px 8px;
+        font-size: 0.82rem;
+      }
+
+      .btn-header,
+      .btn-header-submit {
+        padding: 5px 8px;
+        font-size: 0.74rem;
+      }
+
+      .question-scroll-area {
+        padding: 16px 14px;
+      }
+
+      .question-footer {
+        padding: 10px 12px;
+      }
+
+      .question-footer .btn {
+        padding: 7px 11px;
+        font-size: 0.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== 1. INTRODUCTORY SCREEN ==================== -->
+  <div id="introView" class="intro-wrapper">
+    <header class="top-brand-bar">
+      <h1>Five Year Plans &amp; NITI Aayog — Mock Test</h1>
+      <span class="top-brand-badge">SSC / Railway CBT Mode</span>
+    </header>
+
+    <main class="intro-main">
+      <section class="card">
+        <div class="card-header">
+          <h2>General Instructions</h2>
+          <span style="font-size:0.8rem; color:var(--text-muted); font-weight:600;">English Medium</span>
+        </div>
+        <div class="card-body">
+          <div class="exam-meta-grid">
+            <div class="meta-box">
+              <div class="meta-label">Total Questions</div>
+              <div class="meta-value">55 MCQs</div>
+            </div>
+            <div class="meta-box">
+              <div class="meta-label">Duration</div>
+              <div class="meta-value">33 Minutes</div>
+            </div>
+            <div class="meta-box">
+              <div class="meta-label">Maximum Marks</div>
+              <div class="meta-value">110 Marks</div>
+            </div>
+            <div class="meta-box">
+              <div class="meta-label">Marking Scheme</div>
+              <div class="meta-value">+2 / &minus;0.5</div>
+            </div>
+          </div>
+
+          <ol class="instructions-list">
+            <li>This test consists of <strong>55 multiple-choice questions</strong> covering Five Year Plans (Pre-Independence to 12th FYP) and NITI Aayog.</li>
+            <li>The strict countdown timer is set to <strong>33 minutes (36 seconds per question)</strong>. When the timer reaches zero, the test will be submitted automatically.</li>
+            <li><strong>Marking Scheme:</strong> <strong>+2 marks</strong> for every correct answer, <strong>&minus;0.5 marks</strong> for every incorrect answer, and <strong>0 marks</strong> for unattempted questions. Questions marked as <em>Answered &amp; Marked for Review</em> are evaluated for scoring.</li>
+            <li>Options are randomized on every fresh start, while the question sequence (1 to 55) remains fixed. Selecting an option will not auto-advance to the next question or reveal the answer during the test.</li>
+            <li>The test will attempt to enter <strong>Full Screen</strong> mode automatically upon clicking <em>Start Test</em>. You may exit full screen or pause the test anytime from the top bar.</li>
+            <li>Upon submission, your score and detailed solutions will be displayed for <strong>incorrect and unattempted questions only</strong>, and your attempt will be saved locally in this browser.</li>
+          </ol>
+
+          <div class="legend-preview">
+            <div class="legend-item">
+              <span class="status-dot-sample st-not-visited">1</span>
+              <span>Not Visited</span>
+            </div>
+            <div class="legend-item">
+              <span class="status-dot-sample st-not-answered">2</span>
+              <span>Not Answered</span>
+            </div>
+            <div class="legend-item">
+              <span class="status-dot-sample st-answered">3</span>
+              <span>Answered</span>
+            </div>
+            <div class="legend-item">
+              <span class="status-dot-sample st-marked">4</span>
+              <span>Marked for Review</span>
+            </div>
+            <div class="legend-item">
+              <span class="status-dot-sample st-answered-marked">5</span>
+              <span>Answered &amp; Marked for Review</span>
+            </div>
+          </div>
+
+          <div class="intro-footer">
+            <span style="font-size:0.84rem; color:var(--text-muted);">Click Start Test when you are ready to begin the timer.</span>
+            <button id="startTestBtn" class="btn btn-primary btn-lg" type="button">Start Test</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="card" id="historyCard">
+        <div class="card-header">
+          <h2>Saved Attempts (Browser Storage)</h2>
+          <button id="clearHistoryBtn" class="btn btn-danger-outline btn-sm hidden" type="button">Clear History</button>
+        </div>
+        <div class="card-body">
+          <div id="historyContainer"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ==================== 2. EXAM INTERFACE ==================== -->
+  <div id="examView" class="exam-shell hidden">
+    <header class="exam-header">
+      <div class="exam-title-block">
+        <span class="exam-title-text">Five Year Plans &amp; NITI Aayog</span>
+      </div>
+      <div class="exam-header-controls">
+        <div id="timerDisplay" class="timer-pill" aria-live="off">33:00</div>
+        <button id="pauseBtn" class="btn-header" type="button">Pause</button>
+        <button id="fullscreenBtn" class="btn-header" type="button">Exit Fullscreen</button>
+        <button id="submitBtn" class="btn-header-submit" type="button">Submit</button>
+      </div>
+    </header>
+
+    <div class="exam-body">
+      <!-- Left: Single Question Area -->
+      <main class="question-pane">
+        <div class="question-subbar">
+          <span id="questionCounter" class="q-number-label">Question 1 of 55</span>
+          <span class="q-marking-badge"><span class="pos">+2.0</span> | <span class="neg">&minus;0.5</span></span>
+        </div>
+
+        <div id="questionScrollArea" class="question-scroll-area">
+          <div id="questionContent"></div>
+          <div id="optionsContainer" class="options-list"></div>
+        </div>
+
+        <footer class="question-footer">
+          <div class="footer-group">
+            <button id="prevBtn" class="btn btn-secondary" type="button">Previous</button>
+            <button id="clearBtn" class="btn btn-secondary" type="button">Clear</button>
+          </div>
+          <div class="footer-group">
+            <button id="markReviewNextBtn" class="btn btn-review" type="button">Mark for Review &amp; Next</button>
+            <button id="nextBtn" class="btn btn-primary" type="button">Next</button>
+          </div>
+        </footer>
+      </main>
+
+      <!-- Right: Compact Scrollable Question Number Palette (Hidden on Mobile) -->
+      <aside class="palette-sidebar" aria-label="Question Number Palette">
+        <div class="palette-header">
+          <span>Question Palette</span>
+          <span id="paletteProgress" style="font-size:0.76rem; color:var(--text-secondary);">0/55</span>
+        </div>
+        <div class="palette-legend">
+          <div class="palette-legend-item">
+            <span id="countAnswered" class="palette-legend-count st-answered">0</span>
+            <span>Answered</span>
+          </div>
+          <div class="palette-legend-item">
+            <span id="countNotAnswered" class="palette-legend-count st-not-answered">0</span>
+            <span>Not Answered</span>
+          </div>
+          <div class="palette-legend-item">
+            <span id="countMarked" class="palette-legend-count st-marked">0</span>
+            <span>Marked</span>
+          </div>
+          <div class="palette-legend-item">
+            <span id="countAnsweredMarked" class="palette-legend-count st-answered-marked">0</span>
+            <span>Ans &amp; Marked</span>
+          </div>
+          <div class="palette-legend-item" style="grid-column: span 2;">
+            <span id="countNotVisited" class="palette-legend-count st-not-visited">55</span>
+            <span>Not Visited</span>
+          </div>
+        </div>
+        <div class="palette-grid-scroll">
+          <div id="paletteGrid" class="palette-grid"></div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- ==================== 3. PAUSE OVERLAY ==================== -->
+  <div id="pauseOverlay" class="pause-backdrop hidden">
+    <div class="modal-box">
+      <div class="modal-header">Test Paused</div>
+      <div class="modal-body">
+        <p>The countdown timer has been paused and the current question is hidden. Click Resume Test to continue from where you left off.</p>
+      </div>
+      <div class="modal-footer">
+        <button id="resumeBtn" class="btn btn-primary" type="button">Resume Test</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 4. SUBMIT CONFIRMATION MODAL ==================== -->
+  <div id="submitModal" class="overlay-backdrop hidden">
+    <div class="modal-box">
+      <div class="modal-header">Confirm Test Submission</div>
+      <div class="modal-body">
+        <p>Are you sure you want to submit your mock test? You will not be able to change your answers after submission.</p>
+        <div class="summary-mini-grid">
+          <div class="summary-mini-item"><span>Answered</span><strong id="modalAnswered">0</strong></div>
+          <div class="summary-mini-item"><span>Not Answered</span><strong id="modalNotAnswered">0</strong></div>
+          <div class="summary-mini-item"><span>Marked for Review</span><strong id="modalMarked">0</strong></div>
+          <div class="summary-mini-item"><span>Not Visited</span><strong id="modalNotVisited">0</strong></div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button id="cancelSubmitBtn" class="btn btn-secondary" type="button">Cancel</button>
+        <button id="confirmSubmitBtn" class="btn btn-success" type="button">Submit Test</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 5. CLEAR HISTORY CONFIRMATION MODAL ==================== -->
+  <div id="clearHistoryModal" class="overlay-backdrop hidden">
+    <div class="modal-box">
+      <div class="modal-header">Clear Saved History</div>
+      <div class="modal-body">
+        <p>Remove all saved mock test scores and analysis records from this browser?</p>
+      </div>
+      <div class="modal-footer">
+        <button id="cancelClearHistoryBtn" class="btn btn-secondary" type="button">Cancel</button>
+        <button id="confirmClearHistoryBtn" class="btn btn-danger-outline" type="button">Clear All</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 6. RESULT & ANALYSIS VIEW ==================== -->
+  <div id="resultView" class="result-wrapper hidden">
+    <header class="top-brand-bar">
+      <h1>Test Analysis &amp; Score Report</h1>
+      <span id="resultTimestampBadge" class="top-brand-badge"></span>
+    </header>
+
+    <main class="result-main">
+      <section class="score-banner">
+        <div class="score-stat highlight">
+          <div class="score-stat-label">Total Score</div>
+          <div id="resScore" class="score-stat-value">0 / 110</div>
+        </div>
+        <div class="score-stat">
+          <div class="score-stat-label">Correct (+2)</div>
+          <div id="resCorrect" class="score-stat-value val-green">0</div>
+        </div>
+        <div class="score-stat">
+          <div class="score-stat-label">Incorrect (&minus;0.5)</div>
+          <div id="resIncorrect" class="score-stat-value val-red">0</div>
+        </div>
+        <div class="score-stat">
+          <div class="score-stat-label">Unattempted</div>
+          <div id="resUnattempted" class="score-stat-value">0</div>
+        </div>
+        <div class="score-stat">
+          <div class="score-stat-label">Accuracy / Time</div>
+          <div id="resAccuracyTime" class="score-stat-value" style="font-size:1.02rem;">0% | 00:00</div>
+        </div>
+      </section>
+
+      <div class="result-actions">
+        <div class="filter-tabs" role="tablist">
+          <button class="filter-tab active" data-filter="all" type="button">Incorrect &amp; Unattempted (<span id="tabCountAll">0</span>)</button>
+          <button class="filter-tab" data-filter="incorrect" type="button">Incorrect Only (<span id="tabCountIncorrect">0</span>)</button>
+          <button class="filter-tab" data-filter="unattempted" type="button">Unattempted Only (<span id="tabCountUnattempted">0</span>)</button>
+        </div>
+        <div class="footer-group">
+          <button id="backHomeBtn" class="btn btn-secondary" type="button">Back to Home</button>
+          <button id="retakeBtn" class="btn btn-primary" type="button">Retake Test</button>
+        </div>
+      </div>
+
+      <section id="reviewListContainer" class="review-list"></section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* =========================================================================
+         55 FACT-CHECKED QUESTIONS — FIVE YEAR PLANS & NITI AAYOG
+         (Strictly grounded in the provided source with verified factual fixes)
+      ========================================================================= */
+      const RAW_QUESTIONS = [
+        {
+          id: 1,
+          text: 'Which of the following is regarded as India\'s earliest systematic blueprint for planned economic development before independence?',
+          options: [
+            'The Visvesvaraya Plan (1934)',
+            'The Bombay Plan (1944)',
+            'The Gandhian Plan (1944)',
+            'The Sarvodaya Plan (1950)'
+          ],
+          answer: 'The Visvesvaraya Plan (1934)',
+          explanation: 'Formally titled "Planned Economy for India" (1934), the Visvesvaraya Plan was India\'s earliest blueprint for planned economic development, focusing on industrial growth and state-guided planning to rapidly increase national income.'
+        },
+        {
+          id: 2,
+          text: 'Who formed the National Planning Committee in 1938, and who served as its first Chairman?',
+          options: [
+            'Formed by Subhas Chandra Bose; Chaired by Jawaharlal Nehru',
+            'Formed by Jawaharlal Nehru; Chaired by Subhas Chandra Bose',
+            'Formed by J.R.D. Tata; Chaired by M. Visvesvaraya',
+            'Formed by M.N. Roy; Chaired by Jayaprakash Narayan'
+          ],
+          answer: 'Formed by Subhas Chandra Bose; Chaired by Jawaharlal Nehru',
+          explanation: 'The National Planning Committee (1938) was formed by Subhas Chandra Bose with Jawaharlal Nehru as its first Chairman. It was the first attempt to develop a National Plan for India.'
+        },
+        {
+          id: 3,
+          text: '"A Plan of Economic Development for India", published in two parts in 1944 and 1945 by India\'s leading capitalists such as J.R.D. Tata, is popularly known as:',
+          options: [
+            'Bombay Plan',
+            'People\'s Plan',
+            'Gandhian Plan',
+            'Sarvodaya Plan'
+          ],
+          answer: 'Bombay Plan',
+          explanation: 'The Bombay Plan ("A Plan of Economic Development for India") was prepared by India\'s leading capitalists including J.R.D. Tata and published in two parts: the first part in 1944 and the second part in 1945.'
+        },
+        {
+          id: 4,
+          text: 'Which pre-independence economic plan emphasized a "decentralised economic structure" for India with "self-contained villages"?',
+          options: [
+            'Gandhian Plan (1944)',
+            'Visvesvaraya Plan (1934)',
+            'Bombay Plan (1944)',
+            'People\'s Plan (1945)'
+          ],
+          answer: 'Gandhian Plan (1944)',
+          explanation: 'The Gandhian Plan (1944) emphasized a decentralised economic structure for India built around self-contained villages.'
+        },
+        {
+          id: 5,
+          text: 'Who formulated the People\'s Plan (1945) as Chairman of the Post-War Reconstruction Committee of the Indian Trade Union?',
+          options: [
+            'M.N. Roy',
+            'Jayaprakash Narayan',
+            'P.C. Mahalanobis',
+            'B.R. Shenoy'
+          ],
+          answer: 'M.N. Roy',
+          explanation: 'The People\'s Plan (1945) was formulated by M.N. Roy, who served as Chairman of the Post-War Reconstruction Committee of the Indian Trade Union.'
+        },
+        {
+          id: 6,
+          text: 'The Sarvodaya Plan (1950), considered a first blueprint for the planned development of independent India, was formulated by:',
+          options: [
+            'Jayaprakash Narayan',
+            'M.N. Roy',
+            'Subhas Chandra Bose',
+            'Jawaharlal Nehru'
+          ],
+          answer: 'Jayaprakash Narayan',
+          explanation: 'The Sarvodaya Plan (1950) was formulated by Jayaprakash Narayan (who also helped form the Congress Socialist Party in 1934).'
+        },
+        {
+          id: 7,
+          text: 'Consider the following statements regarding pre-independence and early planning proposals in India:',
+          statements: [
+            '1. The Visvesvaraya Plan was formally titled "Planned Economy for India" (1934).',
+            '2. The Bombay Plan was released in a single volume in 1944.',
+            '3. Jayaprakash Narayan formulated the Sarvodaya Plan in 1950.'
+          ],
+          tail: 'Which of the statements given above are correct?',
+          options: [
+            '1 and 3 only',
+            '1 and 2 only',
+            '2 and 3 only',
+            '1, 2 and 3'
+          ],
+          answer: '1 and 3 only',
+          explanation: 'Statements 1 and 3 are correct. Statement 2 is incorrect because the Bombay Plan was published in two parts: the first part in 1944 and the second part in 1945.'
+        },
+        {
+          id: 8,
+          text: 'India borrowed the concept of Five-Year Plans from which country, and who introduced it there in 1928?',
+          options: [
+            'USSR; Joseph Stalin',
+            'USA; Franklin D. Roosevelt',
+            'United Kingdom; Winston Churchill',
+            'Germany; Otto von Bismarck'
+          ],
+          answer: 'USSR; Joseph Stalin',
+          explanation: 'The concept of Five-Year Plans was borrowed from the USSR (Union of Soviet Socialist Republics), where Joseph Stalin introduced it in 1928 to industrialize the Soviet Union.'
+        },
+        {
+          id: 9,
+          text: 'When was the Planning Commission of India established, and which of the following former Presidents of India served as its Vice Chairman?',
+          options: [
+            '1950; Pranab Mukherjee',
+            '1947; V.V. Giri',
+            '1951; Dr. Rajendra Prasad',
+            '1952; Dr. S. Radhakrishnan'
+          ],
+          answer: '1950; Pranab Mukherjee',
+          explanation: 'The Planning Commission of India was set up in 1950 to prepare the Five-Year Plans, and Pranab Mukherjee served as the Vice Chairman (Deputy Chairman) of the Planning Commission.'
+        },
+        {
+          id: 10,
+          text: 'Which of the following are the four core long-term goals of India\'s Five-Year Plans?',
+          options: [
+            'Growth, Modernisation, Self-reliance, and Equity',
+            'Privatisation, Liberalisation, Globalisation, and Equity',
+            'Growth, Urbanisation, Export Promotion, and Deregulation',
+            'Industrialisation, Disinvestment, Self-reliance, and Decentralisation'
+          ],
+          answer: 'Growth, Modernisation, Self-reliance, and Equity',
+          explanation: 'The four core goals of India\'s Five-Year Plans were: Growth (in terms of GDP), Modernisation (integration of new technology), Self-reliance (inward-looking trade strategy), and Equity (development of all).'
+        },
+        {
+          id: 11,
+          text: 'In the context of Indian Five-Year Plans, what is a "Perspective Plan"?',
+          options: [
+            'A long-term plan specifying objectives to be achieved over a period of 20 years',
+            'An annual budget plan prepared during periods of political uncertainty',
+            'A rolling plan revised every year to adjust growth targets',
+            'A five-year sectoral plan focused exclusively on heavy industries'
+          ],
+          answer: 'A long-term plan specifying objectives to be achieved over a period of 20 years',
+          explanation: 'Five-Year Plans not only specify objectives to be attained in 5 years, but also what is to be achieved over a period of 20 years. This long-term plan is called a "Perspective Plan".'
+        },
+        {
+          id: 12,
+          text: 'Consider the following statements regarding the Indian economy at the time of Independence and early planning:',
+          statements: [
+            '1. During Independence, about 75% of India\'s population was dependent on agriculture.',
+            '2. The industrial sector contributed only about 13% to India\'s GDP in 1950–51.',
+            '3. Self-reliance as a planning goal promoted an inward-looking trade strategy emphasizing domestic production instead of imports.'
+          ],
+          tail: 'Which of the statements given above are correct?',
+          options: [
+            '1, 2 and 3',
+            '1 and 2 only',
+            '2 and 3 only',
+            '1 and 3 only'
+          ],
+          answer: '1, 2 and 3',
+          explanation: 'All three statements are correct. At independence, ~75% of the population depended on agriculture, industry contributed only 13% to GDP in 1950–51, and self-reliance meant an inward-looking trade strategy.'
+        },
+        {
+          id: 13,
+          text: 'The First Five-Year Plan (1951–1956), presented by Prime Minister Jawaharlal Nehru, was based on which economic model?',
+          options: [
+            'Harrod–Domar Model',
+            'P.C. Mahalanobis Model',
+            'D.P. Dhar Model',
+            'Ashok Rudra–Alan Manne Model'
+          ],
+          answer: 'Harrod–Domar Model',
+          explanation: 'The First Five-Year Plan (launched on 1 April 1951, duration 1951–1956) was based on the Harrod–Domar Model and focused primarily on agriculture and rural development.'
+        },
+        {
+          id: 14,
+          text: 'What were the target and achieved growth rates of the First Five-Year Plan (1951–1956)?',
+          options: [
+            'Target: 2.1% | Achieved: 3.6% (Successful)',
+            'Target: 4.5% | Achieved: 4.3% (Moderately Successful)',
+            'Target: 5.6% | Achieved: 2.8% (Failure)',
+            'Target: 4.4% | Achieved: 4.8% (Moderately Successful)'
+          ],
+          answer: 'Target: 2.1% | Achieved: 3.6% (Successful)',
+          explanation: 'The First Five-Year Plan surpassed its target growth rate of 2.1%, achieving a growth rate of 3.6%, making it a successful plan.'
+        },
+        {
+          id: 15,
+          text: 'Which of the following major irrigation projects is INCORRECTLY matched with its river?',
+          options: [
+            'Hirakud Dam — Krishna River',
+            'Bhakra Nangal Dam — Sutlej River',
+            'Nagarjuna Sagar Dam — Krishna River',
+            'Hirakud Dam — Mahanadi River'
+          ],
+          answer: 'Hirakud Dam — Krishna River',
+          explanation: 'Hirakud Dam is built on the Mahanadi River (Odisha), not the Krishna River. Bhakra Nangal Dam is on the Sutlej River and Nagarjuna Sagar Dam is on the Krishna River.'
+        },
+        {
+          id: 16,
+          text: 'Consider the following statements regarding initiatives linked to the First Five-Year Plan and agricultural land reforms:',
+          statements: [
+            '1. IIT Kharagpur (1951) was the first Indian Institute of Technology to be established.',
+            '2. The Community Development Program was launched in 1952 for overall rural development.',
+            '3. The policy of "land to the tiller" aimed to end the zamindari system by giving land ownership to actual cultivators instead of landlords.'
+          ],
+          tail: 'Which of the statements given above are correct?',
+          options: [
+            '1, 2 and 3',
+            '1 and 2 only',
+            '2 and 3 only',
+            '1 and 3 only'
+          ],
+          answer: '1, 2 and 3',
+          explanation: 'All three statements are correct. IIT Kharagpur (1951) was the first IIT established, the Community Development Program began in 1952, and "land to the tiller" transferred ownership rights to actual cultivators to abolish zamindari.'
+        },
+        {
+          id: 17,
+          text: 'What was the primary objective of Land Ceiling reforms in Indian agriculture?',
+          options: [
+            'Setting a maximum limit on land ownership to prevent concentration of land and distribute surplus land to landless farmers',
+            'Providing interest-free loans exclusively to large commercial zamindars',
+            'Converting agricultural land into heavy industrial zones across all states',
+            'Mandating minimum export quotas for cash crops grown by rural cooperatives'
+          ],
+          answer: 'Setting a maximum limit on land ownership to prevent concentration of land and distribute surplus land to landless farmers',
+          explanation: 'Land ceiling laws fixed a maximum limit on the amount of agricultural land an individual or family could own, preventing concentration of land in a few hands and redistributing surplus land to landless farmers.'
+        },
+        {
+          id: 18,
+          text: 'The Second Five-Year Plan (1956–1961), known for stressing rapid industrialisation through basic and heavy industries, was based on the model of:',
+          options: [
+            'P.C. Mahalanobis',
+            'Harrod and Domar',
+            'D.R. Gadgil',
+            'D.P. Dhar'
+          ],
+          answer: 'P.C. Mahalanobis',
+          explanation: 'The Second Five-Year Plan (1956–1961) was based on the P.C. Mahalanobis Model and emphasized rapid industrialisation through the development of basic and heavy industries.'
+        },
+        {
+          id: 19,
+          text: 'Which policy served as the foundational policy for India\'s Second Five-Year Plan (1956–1961)?',
+          options: [
+            'Industrial Policy Resolution of 1956 (2nd IPR)',
+            'Monopolies and Restrictive Trade Practices (MRTP) Act, 1969',
+            'New Economic Policy (LPG Reforms) of 1991',
+            'Structural Adjustment Policy of 1992'
+          ],
+          answer: 'Industrial Policy Resolution of 1956 (2nd IPR)',
+          explanation: 'The Industrial Policy Resolution of 1956 (2nd IPR) served as the foundational policy for the Second Five-Year Plan, while also providing protections and incentives to Small Scale Industries (SSI).'
+        },
+        {
+          id: 20,
+          text: 'Who criticized the Second Five-Year Plan for its heavy dependence on foreign loans for machinery imports?',
+          options: [
+            'B.R. Shenoy',
+            'Prof. Raj Krishna',
+            'M.N. Roy',
+            'P.C. Mahalanobis'
+          ],
+          answer: 'B.R. Shenoy',
+          explanation: 'Economist B.R. Shenoy criticized the Second Five-Year Plan for its heavy dependence on foreign loans for importing machinery and deficit financing.'
+        },
+        {
+          id: 21,
+          text: 'Consider the following statements about P.C. Mahalanobis:',
+          statements: [
+            '1. He is regarded as the Chief Architect of Indian Planning.',
+            '2. National Statistics Day is celebrated every year on 29 June on his birth anniversary.',
+            '3. He founded the Indian Statistical Institute (ISI) in Kolkata and started the journal "Sankhya".'
+          ],
+          tail: 'Which of the statements given above are correct?',
+          options: [
+            '1, 2 and 3',
+            '1 and 2 only',
+            '2 and 3 only',
+            '1 and 3 only'
+          ],
+          answer: '1, 2 and 3',
+          explanation: 'All three statements are accurate: P.C. Mahalanobis is the Chief Architect of Indian Planning, his birth anniversary (29 June) is celebrated as Statistics Day, and he founded ISI Kolkata and the journal Sankhya.'
+        },
+        {
+          id: 22,
+          text: 'Match the three public sector steel plants set up during the Second Five-Year Plan with their respective states and foreign collaborations:',
+          statements: [
+            '1. Rourkela Steel Plant (RSP) — Odisha (German collaboration)',
+            '2. Durgapur Steel Plant (DSP) — West Bengal (British collaboration)',
+            '3. Bhilai Steel Plant (BSP) — Chhattisgarh (USSR collaboration)'
+          ],
+          tail: 'Which of the pairs given above are correctly matched?',
+          options: [
+            '1, 2 and 3',
+            '1 and 2 only',
+            '2 and 3 only',
+            '1 and 3 only'
+          ],
+          answer: '1, 2 and 3',
+          explanation: 'All three are correctly matched: Rourkela (Odisha, Germany), Durgapur (West Bengal, UK), and Bhilai (Chhattisgarh, USSR). Meanwhile, India\'s first steel plant was TISCO at Jamshedpur, Jharkhand.'
+        },
+        {
+          id: 23,
+          text: 'What was the target growth rate and achieved growth rate of the Second Five-Year Plan (1956–1961)?',
+          options: [
+            'Target: 4.5% | Achieved: 4.3% (Moderately Successful)',
+            'Target: 2.1% | Achieved: 3.6% (Successful)',
+            'Target: 5.6% | Achieved: 3.3% (Failure)',
+            'Target: 5.2% | Achieved: 5.7% (Successful)'
+          ],
+          answer: 'Target: 4.5% | Achieved: 4.3% (Moderately Successful)',
+          explanation: 'The Second Five-Year Plan targeted a growth rate of 4.5% and achieved 4.3%, making it moderately successful. Planning in the real sense in India is considered to have begun with the 2nd Five-Year Plan.'
+        },
+        {
+          id: 24,
+          text: 'What was the key focus of the Third Five-Year Plan (1961–1966), and how did it perform against its growth target?',
+          options: [
+            'Self-reliant and self-generating economy; Target 5.6%, Achieved 2.8% (Failure)',
+            'Rapid industrialisation; Target 4.5%, Achieved 4.3% (Moderately Successful)',
+            'Growth with stability; Target 5.6%, Achieved 3.3% (Failure)',
+            'Poverty alleviation; Target 4.4%, Achieved 4.8% (Moderately Successful)'
+          ],
+          answer: 'Self-reliant and self-generating economy; Target 5.6%, Achieved 2.8% (Failure)',
+          explanation: 'The Third Five-Year Plan (1961–1966) focused on making India a self-reliant and self-generating economy, but failed to meet its 5.6% target, achieving only 2.8%.'
+        },
+        {
+          id: 25,
+          text: 'Which of the following combinations accurately explains the major reasons for the failure of the Third Five-Year Plan (1961–1966)?',
+          options: [
+            'Sino-Indian War (1962), Indo-Pakistan War (1965), and severe droughts',
+            'Bangladesh Liberation War (1971) and global oil shock',
+            'Balance of Payments Crisis (1991) and political uncertainty',
+            'Global Financial Crisis (2008) and industrial recession'
+          ],
+          answer: 'Sino-Indian War (1962), Indo-Pakistan War (1965), and severe droughts',
+          explanation: 'The Third Five-Year Plan failed due to the Sino-Indian War (1962), the Indo-Pakistan War (1965)—which diverted resources toward defense spending—and severe droughts during the plan period.'
+        },
+        {
+          id: 26,
+          text: 'Under the PL 480 Scheme during the Third Five-Year Plan, India imported wheat from which country to alleviate hunger and poverty?',
+          options: [
+            'United States of America (USA)',
+            'Union of Soviet Socialist Republics (USSR)',
+            'United Kingdom (UK)',
+            'Germany'
+          ],
+          answer: 'United States of America (USA)',
+          explanation: 'Under the PL 480 Scheme, India imported wheat from the USA to alleviate severe food shortages, hunger, and poverty during the Third Plan period.'
+        },
+        {
+          id: 27,
+          text: 'Who was the Prime Minister of India during the 1965 Indo-Pakistan War and raised the famous slogan "Jai Jawan Jai Kisan"?',
+          options: [
+            'Lal Bahadur Shastri',
+            'Jawaharlal Nehru',
+            'Indira Gandhi',
+            'Morarji Desai'
+          ],
+          answer: 'Lal Bahadur Shastri',
+          explanation: 'Lal Bahadur Shastri served as the Prime Minister of India during the 1965 Indo-Pakistan War and raised the iconic slogan "Jai Jawan Jai Kisan".'
+        },
+        {
+          id: 28,
+          text: 'Consider the following institutes established during the Third Five-Year Plan period (1961–1966):',
+          statements: [
+            '1. Food Corporation of India (FCI) — 14th January 1965',
+            '2. Industrial Development Bank of India (IDBI) — 1st July 1964',
+            '3. Unit Trust of India (UTI) — Act passed in 1963, established on 1st February 1964'
+          ],
+          tail: 'Which of the above pairs are correctly matched?',
+          options: [
+            '1, 2 and 3',
+            '1 and 2 only',
+            '2 and 3 only',
+            '1 and 3 only'
+          ],
+          answer: '1, 2 and 3',
+          explanation: 'All three are correctly matched: FCI was established on 14 January 1965, IDBI on 1 July 1964, and UTI (via a 1963 Act of Parliament) on 1 February 1964. The Agricultural Prices Commission (later CACP) was also set up on 1 January 1965.'
+        },
+        {
+          id: 29,
+          text: 'The Commission for Agricultural Costs & Prices (CACP, originally set up as the Agricultural Prices Commission) was established on:',
+          options: [
+            '1st January 1965',
+            '14th January 1965',
+            '1st July 1964',
+            '1st February 1964'
+          ],
+          answer: '1st January 1965',
+          explanation: 'The Commission for Agricultural Costs & Prices (originally Agricultural Prices Commission) was established on 1st January 1965.'
+        },
+        {
+          id: 30,
+          text: 'What was the duration of the "Plan Holiday" in India, and what major agricultural strategy was adopted during this period?',
+          options: [
+            '1966–1969; New Agriculture Strategy (Green Revolution) with HYV seeds',
+            '1978–1980; Rolling Plan with land ceiling laws',
+            '1990–1992; LPG Reforms and Structural Adjustment',
+            '1961–1966; Community Development Program'
+          ],
+          answer: '1966–1969; New Agriculture Strategy (Green Revolution) with HYV seeds',
+          explanation: 'Due to economic strain from wars and severe droughts, India declared a Plan Holiday from 1966 to 1969 (three annual plans) and focused on the New Agriculture Strategy / Green Revolution through widespread distribution and adoption of HYV seeds.'
+        },
+        {
+          id: 31,
+          text: 'The Green Revolution in India is generally divided into two phases. What were their approximate timelines?',
+          options: [
+            '1st Phase: Mid-1960s to mid-1970s; 2nd Phase: Mid-1970s onwards',
+            '1st Phase: 1951–1956; 2nd Phase: 1956–1961',
+            '1st Phase: 1980–1985; 2nd Phase: 1985–1990',
+            '1st Phase: 1991–1997; 2nd Phase: 1997–2002'
+          ],
+          answer: '1st Phase: Mid-1960s to mid-1970s; 2nd Phase: Mid-1970s onwards',
+          explanation: 'The Green Revolution took place in two main phases: the first phase from the mid-1960s to the mid-1970s, and the second phase starting from the mid-1970s.'
+        },
+        {
+          id: 32,
+          text: 'The Gadgil Formula (evolved in 1969) was adopted for the allocation of central assistance to state plans starting from which Five-Year Plan?',
+          options: [
+            'Fourth Five-Year Plan (1969–1974)',
+            'Second Five-Year Plan (1956–1961)',
+            'Sixth Five-Year Plan (1980–1985)',
+            'Eighth Five-Year Plan (1992–1997)'
+          ],
+          answer: 'Fourth Five-Year Plan (1969–1974)',
+          explanation: 'Evolved in 1969 under D.R. Gadgil, the Gadgil Formula was adopted during the Fourth Five-Year Plan (1969–1974) and Fifth Five-Year Plan for objective allocation of central plan assistance to states.'
+        },
+        {
+          id: 33,
+          text: 'Which economic model, alongside the Gadgil Formula, formed the analytical basis of the Fourth Five-Year Plan (1969–1974)?',
+          options: [
+            'Ashok Rudra–Alan Manne Model',
+            'Harrod–Domar Model',
+            'P.C. Mahalanobis Model',
+            'D.P. Dhar Model'
+          ],
+          answer: 'Ashok Rudra–Alan Manne Model',
+          explanation: 'The Fourth Five-Year Plan (1969–1974) was based on the Gadgil Formula and the Ashok Rudra–Alan Manne consistency model.'
+        },
+        {
+          id: 34,
+          text: 'What was the key focus of the Fourth Five-Year Plan (1969–1974) under Prime Minister Indira Gandhi, and what was its growth outcome?',
+          options: [
+            'Growth with stability and move toward self-reliance; Target 5.6%, Achieved 3.3% (Failure)',
+            'Employment and poverty alleviation; Target 4.4%, Achieved 4.8% (Moderately Successful)',
+            'Food, Work, and Productivity; Target 5%, Achieved 6% (Successful)',
+            'Growth with social justice and equality; Target 6.5%, Achieved 5.4% (Failure)'
+          ],
+          answer: 'Growth with stability and move toward self-reliance; Target 5.6%, Achieved 3.3% (Failure)',
+          explanation: 'The Fourth Five-Year Plan (1969–1974) focused on "Growth with stability and the move toward self-reliance", targeting 5.6% growth but achieving only 3.3% (Failure).'
+        },
+        {
+          id: 35,
+          text: 'Consider the following major events and initiatives during the Fourth Five-Year Plan (1969–1974):',
+          statements: [
+            '1. Nationalisation of 14 major commercial banks in 1969.',
+            '2. Enactment and implementation of the Monopolies and Restrictive Trade Practices (MRTP) Act, 1969.',
+            '3. Launch of the Drought Prone Area Programme (DPAP) in 1973–1974.',
+            '4. The Bangladesh Liberation War in 1971.'
+          ],
+          tail: 'Which of the statements given above are correct?',
+          options: [
+            '1, 2, 3 and 4',
+            '1 and 2 only',
+            '1, 2 and 3 only',
+            '2, 3 and 4 only'
+          ],
+          answer: '1, 2, 3 and 4',
+          explanation: 'All four occurred during the Fourth Five-Year Plan (1969–1974): 14 major banks were nationalised in 1969, the MRTP Act (1969) was implemented, the Bangladesh Liberation War took place in 1971, and DPAP was launched in 1973–74.'
+        },
+        {
+          id: 36,
+          text: 'India\'s first underground nuclear test, codenamed "Smiling Buddha", was conducted in May 1974. Who were the Prime Minister and President of India at that time?',
+          options: [
+            'PM: Indira Gandhi; President: V.V. Giri',
+            'PM: Lal Bahadur Shastri; President: Dr. S. Radhakrishnan',
+            'PM: Atal Bihari Vajpayee; President: K.R. Narayanan',
+            'PM: Morarji Desai; President: Neelam Sanjiva Reddy'
+          ],
+          answer: 'PM: Indira Gandhi; President: V.V. Giri',
+          explanation: 'India\'s first underground nuclear test, "Smiling Buddha" (Pokhran-I), was conducted on 18 May 1974 (at the start of the Fifth FYP period) when Indira Gandhi was Prime Minister and V.V. Giri was President of India.'
+        },
+        {
+          id: 37,
+          text: 'The Fifth Five-Year Plan (1974–1978) was based on which model, and what were its target and achieved growth rates?',
+          options: [
+            'D.P. Dhar Model; Target 4.4%, Achieved 4.8% (Moderately Successful)',
+            'P.C. Mahalanobis Model; Target 4.5%, Achieved 4.3% (Moderately Successful)',
+            'Harrod–Domar Model; Target 2.1%, Achieved 3.6% (Successful)',
+            'Ashok Rudra–Alan Manne Model; Target 5.6%, Achieved 3.3% (Failure)'
+          ],
+          answer: 'D.P. Dhar Model; Target 4.4%, Achieved 4.8% (Moderately Successful)',
+          explanation: 'The Fifth Five-Year Plan (1974–1978, terminated a year early) was based on the D.P. Dhar Model. It targeted 4.4% growth and achieved 4.8%, making it moderately successful.'
+        },
+        {
+          id: 38,
+          text: 'Which Five-Year Plan is associated with the slogan "Garibi Hatao" (given by Indira Gandhi) and the introduction of the Minimum Needs Programme (1974)?',
+          options: [
+            'Fifth Five-Year Plan (1974–1978)',
+            'Fourth Five-Year Plan (1969–1974)',
+            'Sixth Five-Year Plan (1980–1985)',
+            'Seventh Five-Year Plan (1985–1990)'
+          ],
+          answer: 'Fifth Five-Year Plan (1974–1978)',
+          explanation: 'The Fifth Five-Year Plan focused on employment, poverty alleviation ("Garibi Hatao"), and attainment of self-reliance. The Minimum Needs Programme (1974) was introduced in this plan to provide basic needs to the poor and underserved.'
+        },
+        {
+          id: 39,
+          text: 'Consider the following initiatives launched during the Fifth Five-Year Plan (1974–1978):',
+          statements: [
+            '1. 20-Point Programme (1975) aimed at reducing poverty and improving quality of life.',
+            '2. Establishment of Regional Rural Banks (RRBs) in 1975.',
+            '3. Initiation of the Hill Area Development Programme.'
+          ],
+          tail: 'Which of the statements given above are correct?',
+          options: [
+            '1, 2 and 3',
+            '1 and 2 only',
+            '2 and 3 only',
+            '1 and 3 only'
+          ],
+          answer: '1, 2 and 3',
+          explanation: 'All three initiatives—the 20-Point Programme (1975), Regional Rural Banks (1975), and the Hill Area Development Programme—were launched during the Fifth Five-Year Plan.'
+        },
+        {
+          id: 40,
+          text: 'The "Rolling Plan" (1978–1980) in India was introduced by which government?',
+          options: [
+            'Janata Party government led by Morarji Desai',
+            'Indian National Congress government led by Indira Gandhi',
+            'Indian National Congress government led by Rajiv Gandhi',
+            'NDA government led by Atal Bihari Vajpayee'
+          ],
+          answer: 'Janata Party government led by Morarji Desai',
+          explanation: 'After terminating the Fifth Five-Year Plan in 1978, the Janata Party government led by Morarji Desai introduced the Rolling Plan (1978–1980), focusing on increasing GDP, employment, and agricultural production.'
+        },
+        {
+          id: 41,
+          text: 'During the Sixth Five-Year Plan (1980–1985), which of the following schemes were associated with poverty reduction and employment generation?',
+          statements: [
+            '1. TRYSEM (Training of Rural Youth for Self-Employment) for transferring skills',
+            '2. IRDP (Integrated Rural Development Programme) for providing productive assets',
+            '3. NREP (National Rural Employment Programme) for providing slack-season employment'
+          ],
+          tail: 'Select the correct answer using the code given below:',
+          options: [
+            '1, 2 and 3',
+            '1 and 2 only',
+            '2 and 3 only',
+            '1 and 3 only'
+          ],
+          answer: '1, 2 and 3',
+          explanation: 'All three schemes—TRYSEM (skill transfer), IRDP (productive assets), and NREP (slack-season employment)—were key poverty-alleviation and employment programmes during the Sixth Five-Year Plan (1980–1985), which achieved 5.7% growth against a 5.2% target.'
+        },
+        {
+          id: 42,
+          text: 'In which Five-Year Plan were NABARD (1982) and the Rural Landless Employment Guarantee Programme (RLEGP, 15 August 1983) established/launched?',
+          options: [
+            'Sixth Five-Year Plan (1980–1985)',
+            'Fifth Five-Year Plan (1974–1978)',
+            'Seventh Five-Year Plan (1985–1990)',
+            'Eighth Five-Year Plan (1992–1997)'
+          ],
+          answer: 'Sixth Five-Year Plan (1980–1985)',
+          explanation: 'Both the National Bank for Agriculture and Rural Development (NABARD, 1982) and the Rural Landless Employment Guarantee Programme (RLEGP, 15 August 1983) were introduced during the Sixth Five-Year Plan.'
+        },
+        {
+          id: 43,
+          text: 'Who coined the term "Hindu Rate of Growth" in 1978 to signify India\'s persistently slow economic growth rate prior to the 1980s?',
+          options: [
+            'Prof. Raj Krishna',
+            'P.C. Mahalanobis',
+            'B.R. Shenoy',
+            'D.R. Gadgil'
+          ],
+          answer: 'Prof. Raj Krishna',
+          explanation: 'Prof. Raj Krishna coined the term "Hindu Rate of Growth" in 1978 to describe India\'s low annual economic growth rate (around 3.5%) experienced over the decades from 1950–1980.'
+        },
+        {
+          id: 44,
+          text: 'What was the core motto / key focus (FWP) of the Seventh Five-Year Plan (1985–1990) under Prime Minister Rajiv Gandhi?',
+          options: [
+            'Food, Work, and Productivity',
+            'Growth, Modernisation, and Equity',
+            'Liberalisation, Privatisation, and Globalisation',
+            'Faster, Inclusive, and Sustainable Growth'
+          ],
+          answer: 'Food, Work, and Productivity',
+          explanation: 'The Seventh Five-Year Plan (1985–1990) focused on FWP: accelerating food grain production (Food), generating employment opportunities (Work), and increasing economic productivity through social justice (Productivity). It achieved 6% growth against a 5% target.'
+        },
+        {
+          id: 45,
+          text: 'The Jawahar Rozgar Yojana (JRY) was introduced in 1989 during the Seventh Five-Year Plan by merging which two existing employment programmes?',
+          options: [
+            'NREP and RLEGP',
+            'TRYSEM and IRDP',
+            'DPAP and MNP',
+            'NHM and IRDP'
+          ],
+          answer: 'NREP and RLEGP',
+          explanation: 'Jawahar Rozgar Yojana (1989) was created by merging the National Rural Employment Programme (NREP) and the Rural Landless Employment Guarantee Programme (RLEGP).'
+        },
+        {
+          id: 46,
+          text: 'Consider the following statements regarding the Seventh Five-Year Plan (1985–1990) and Annual Plans (1990–1992):',
+          statements: [
+            '1. The Department of Biotechnology was set up by the Government of India during the Seventh Five-Year Plan.',
+            '2. Small and Cottage Industries received major attention for job creation in the Seventh Plan.',
+            '3. No Five-Year Plan could take off in 1990 due to fast-changing political conditions at the Centre, resulting in Annual Plans (1990–1992).'
+          ],
+          tail: 'Which of the statements given above are correct?',
+          options: [
+            '1, 2 and 3',
+            '1 and 2 only',
+            '2 and 3 only',
+            '1 and 3 only'
+          ],
+          answer: '1, 2 and 3',
+          explanation: 'All three statements are correct. The Department of Biotechnology was set up in the 7th FYP (1986), small and cottage industries were prioritized for employment, and political uncertainty led to Annual Plans in 1990–91 and 1991–92.'
+        },
+        {
+          id: 47,
+          text: 'Which economic crisis during the Annual Plans period (1990–1992) led to the introduction of Liberalisation, Privatisation, and Globalisation (LPG) reforms in 1991?',
+          options: [
+            'Balance of Payments (BoP) Crisis',
+            'Global Financial Crisis',
+            'Sino-Indian War Fiscal Crisis',
+            'Severe Agricultural Drought Crisis'
+          ],
+          answer: 'Balance of Payments (BoP) Crisis',
+          explanation: 'The 1991 Balance of Payments (BoP) Crisis triggered India\'s landmark LPG (Liberalisation, Privatisation, and Globalisation) economic reforms during the Annual Plans (1990–1992).'
+        },
+        {
+          id: 48,
+          text: 'Consider the following features of the Eighth Five-Year Plan (1992–1997) under Prime Minister P.V. Narasimha Rao:',
+          statements: [
+            '1. It initiated the Structural Adjustment Policy and New Indicative Planning.',
+            '2. The share of the public sector declined and the "License Raj" ended.',
+            '3. It focused strongly on Human Development and exceeded its 5.6% target by achieving 6.8% growth.'
+          ],
+          tail: 'Which of the statements given above are correct?',
+          options: [
+            '1, 2 and 3',
+            '1 and 2 only',
+            '2 and 3 only',
+            '1 and 3 only'
+          ],
+          answer: '1, 2 and 3',
+          explanation: 'All three statements are correct. The Eighth Five-Year Plan (1992–1997) was highly successful (6.8% achieved vs 5.6% target), ushering in structural adjustment, indicative planning, fiscal reforms, human development, and the end of License Raj.'
+        },
+        {
+          id: 49,
+          text: 'Which set of sectors was specifically targeted for employment generation during the Eighth Five-Year Plan (1992–1997), and what trend was observed in agricultural workforce dependence between 1950 and 1990?',
+          options: [
+            'Horticulture, Animal Husbandry, Fishery, and Small-Scale Industries; agricultural workforce fell only slightly from 67.5% to 64.9%',
+            'Heavy Steel, Mining, and Railways; agricultural workforce fell sharply from 67.5% to 25%',
+            'IT Services, Aviation, and Telecom; agricultural workforce rose from 50% to 75%',
+            'Defense Manufacturing and Nuclear Power; agricultural workforce remained at 85%'
+          ],
+          answer: 'Horticulture, Animal Husbandry, Fishery, and Small-Scale Industries; agricultural workforce fell only slightly from 67.5% to 64.9%',
+          explanation: 'The 8th FYP focused on Horticulture, Animal Husbandry, Fishery, and Small-Scale Industries for jobs. Between 1950 and 1990, agriculture\'s GDP share fell significantly, yet the population employed in agriculture declined only slightly from 67.5% to 64.9%.'
+        },
+        {
+          id: 50,
+          text: 'What was the key focus of the Ninth Five-Year Plan (1997–2002), and which major strategic event took place in May 1998 during this plan?',
+          options: [
+            'Growth with social justice and equality; Pokhran-II (Operation Shakti)',
+            'Growth with stability; Pokhran-I (Smiling Buddha)',
+            'Rapid industrialisation; Establishment of three steel plants',
+            'Self-reliant economy; Nationalisation of 14 major banks'
+          ],
+          answer: 'Growth with social justice and equality; Pokhran-II (Operation Shakti)',
+          explanation: 'The Ninth Five-Year Plan (1997–2002) focused on "Growth with social justice and equality" (Target 6.5%, Achieved 5.4% — Failure). Pokhran-II (Operation Shakti) was conducted in May 1998 under PM Atal Bihari Vajpayee.'
+        },
+        {
+          id: 51,
+          text: 'Which of the following initiatives were introduced or promoted during the Tenth Five-Year Plan (2002–2007)?',
+          statements: [
+            '1. National Horticulture Mission (NHM)',
+            '2. Jute Technology Mission',
+            '3. Micro Irrigation Programme'
+          ],
+          tail: 'Select the correct answer using the code given below:',
+          options: [
+            '1, 2 and 3',
+            '1 and 2 only',
+            '2 and 3 only',
+            '1 and 3 only'
+          ],
+          answer: '1, 2 and 3',
+          explanation: 'All three—National Horticulture Mission (NHM), Jute Technology Mission, and Micro Irrigation Programme—were introduced/promoted during the Tenth Five-Year Plan (2002–2007, Target 8%, Achieved 7.6%).'
+        },
+        {
+          id: 52,
+          text: 'Which Five-Year Plan had the theme "Towards Faster and More Inclusive Growth" and overlapped with the Global Financial Crisis?',
+          options: [
+            'Eleventh Five-Year Plan (2007–2012)',
+            'Tenth Five-Year Plan (2002–2007)',
+            'Twelfth Five-Year Plan (2012–2017)',
+            'Ninth Five-Year Plan (1997–2002)'
+          ],
+          answer: 'Eleventh Five-Year Plan (2007–2012)',
+          explanation: 'The Eleventh Five-Year Plan (2007–2012) focused on "Towards Faster and More Inclusive Growth" (Target 9%, Achieved 8%) and overlapped with the 2008 Global Financial Crisis.'
+        },
+        {
+          id: 53,
+          text: 'What was the key theme and target growth rate of India\'s final Five-Year Plan—the Twelfth Five-Year Plan (2012–2017)?',
+          options: [
+            'Towards faster, more inclusive, and sustainable growth; Target growth: 8%',
+            'Towards rapid and more inclusive growth; Target growth: 9%',
+            'Growth with social justice and equality; Target growth: 6.5%',
+            'Food, work, and productivity; Target growth: 5%'
+          ],
+          answer: 'Towards faster, more inclusive, and sustainable growth; Target growth: 8%',
+          explanation: 'The Twelfth Five-Year Plan (2012–2017, PM Manmohan Singh) had the theme "Towards faster, more inclusive, and sustainable growth" with a target growth rate of 8%.'
+        },
+        {
+          id: 54,
+          text: 'What is the full form of NITI Aayog, when was it established, and who serves as its Chairperson?',
+          options: [
+            'National Institution for Transforming India; 1st January 2015; Prime Minister of India',
+            'National Institute for Technical Innovation; 15th August 2014; Finance Minister of India',
+            'National Institution for Trade and Industry; 1st April 2015; President of India',
+            'National Initiative for Transforming India; 26th January 2015; Vice President of India'
+          ],
+          answer: 'National Institution for Transforming India; 1st January 2015; Prime Minister of India',
+          explanation: 'NITI Aayog stands for National Institution for Transforming India. It was established on 1st January 2015 to replace the Planning Commission, with the Prime Minister of India as its Chairperson.'
+        },
+        {
+          id: 55,
+          text: 'Consider the following statements regarding NITI Aayog:',
+          statements: [
+            '1. It is a non-constitutional body that replaced the Planning Commission.',
+            '2. It functions as the premier policy think tank of the Government of India.',
+            '3. It designs and recommends development policies and publishes reports on fiscal health, education quality, and water management.'
+          ],
+          tail: 'Which of the statements given above are correct?',
+          options: [
+            '1, 2 and 3',
+            '1 and 2 only',
+            '2 and 3 only',
+            '1 and 3 only'
+          ],
+          answer: '1, 2 and 3',
+          explanation: 'All three statements are correct. NITI Aayog is a non-constitutional policy think tank for the Government of India that designs and recommends policies/programmes and publishes reports on areas such as fiscal health, education quality, and water management.'
+        }
+      ];
+
+      /* =========================================================================
+         CONSTANTS & STATE
+      ========================================================================= */
+      const SECONDS_PER_QUESTION = 36;
+      const TOTAL_DURATION_SEC = RAW_QUESTIONS.length * SECONDS_PER_QUESTION; // 55 * 36 = 1980s (33:00)
+      const MARKS_CORRECT = 2;
+      const MARKS_INCORRECT = -0.5;
+      const STORAGE_KEY = 'fyp_niti_mock_test_history_v1';
+      const OPTION_LETTERS = ['A', 'B', 'C', 'D'];
+
+      let state = {
+        questions: [],       // Fixed question order 1..55, shuffled options per start
+        currentIndex: 0,
+        responses: [],       // selected option index (0..3) or null
+        visited: [],         // boolean
+        marked: [],          // boolean
+        timeLeft: TOTAL_DURATION_SEC,
+        timerId: null,
+        isPaused: false,
+        isSubmitted: false,
+        activeAttempt: null, // current or loaded attempt object for analysis screen
+        activeFilter: 'all'
+      };
+
+      /* =========================================================================
+         DOM REFERENCES
+      ========================================================================= */
+      const els = {
+        introView: document.getElementById('introView'),
+        examView: document.getElementById('examView'),
+        resultView: document.getElementById('resultView'),
+        pauseOverlay: document.getElementById('pauseOverlay'),
+        submitModal: document.getElementById('submitModal'),
+        clearHistoryModal: document.getElementById('clearHistoryModal'),
+
+        startTestBtn: document.getElementById('startTestBtn'),
+        clearHistoryBtn: document.getElementById('clearHistoryBtn'),
+        historyContainer: document.getElementById('historyContainer'),
+
+        timerDisplay: document.getElementById('timerDisplay'),
+        pauseBtn: document.getElementById('pauseBtn'),
+        resumeBtn: document.getElementById('resumeBtn'),
+        fullscreenBtn: document.getElementById('fullscreenBtn'),
+        submitBtn: document.getElementById('submitBtn'),
+
+        questionCounter: document.getElementById('questionCounter'),
+        questionScrollArea: document.getElementById('questionScrollArea'),
+        questionContent: document.getElementById('questionContent'),
+        optionsContainer: document.getElementById('optionsContainer'),
+
+        prevBtn: document.getElementById('prevBtn'),
+        clearBtn: document.getElementById('clearBtn'),
+        markReviewNextBtn: document.getElementById('markReviewNextBtn'),
+        nextBtn: document.getElementById('nextBtn'),
+
+        paletteProgress: document.getElementById('paletteProgress'),
+        paletteGrid: document.getElementById('paletteGrid'),
+        countAnswered: document.getElementById('countAnswered'),
+        countNotAnswered: document.getElementById('countNotAnswered'),
+        countMarked: document.getElementById('countMarked'),
+        countAnsweredMarked: document.getElementById('countAnsweredMarked'),
+        countNotVisited: document.getElementById('countNotVisited'),
+
+        modalAnswered: document.getElementById('modalAnswered'),
+        modalNotAnswered: document.getElementById('modalNotAnswered'),
+        modalMarked: document.getElementById('modalMarked'),
+        modalNotVisited: document.getElementById('modalNotVisited'),
+        cancelSubmitBtn: document.getElementById('cancelSubmitBtn'),
+        confirmSubmitBtn: document.getElementById('confirmSubmitBtn'),
+
+        cancelClearHistoryBtn: document.getElementById('cancelClearHistoryBtn'),
+        confirmClearHistoryBtn: document.getElementById('confirmClearHistoryBtn'),
+
+        resultTimestampBadge: document.getElementById('resultTimestampBadge'),
+        resScore: document.getElementById('resScore'),
+        resCorrect: document.getElementById('resCorrect'),
+        resIncorrect: document.getElementById('resIncorrect'),
+        resUnattempted: document.getElementById('resUnattempted'),
+        resAccuracyTime: document.getElementById('resAccuracyTime'),
+        tabCountAll: document.getElementById('tabCountAll'),
+        tabCountIncorrect: document.getElementById('tabCountIncorrect'),
+        tabCountUnattempted: document.getElementById('tabCountUnattempted'),
+        reviewListContainer: document.getElementById('reviewListContainer'),
+        backHomeBtn: document.getElementById('backHomeBtn'),
+        retakeBtn: document.getElementById('retakeBtn')
+      };
+
+      /* =========================================================================
+         UTILITIES
+      ========================================================================= */
+      function shuffleArray(arr) {
+        const copy = arr.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const temp = copy[i];
+          copy[i] = copy[j];
+          copy[j] = temp;
+        }
+        return copy;
+      }
+
+      function formatTime(sec) {
+        const safe = Math.max(0, Math.floor(sec));
+        const m = Math.floor(safe / 60);
+        const s = safe % 60;
+        return String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function formatScore(num) {
+        return Number.isInteger(num) ? String(num) : num.toFixed(1);
+      }
+
+      function loadHistory() {
+        try {
+          const raw = window.localStorage.getItem(STORAGE_KEY);
+          if (!raw) return [];
+          const parsed = JSON.parse(raw);
+          return Array.isArray(parsed) ? parsed : [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function saveAttemptToHistory(attempt) {
+        try {
+          const history = loadHistory();
+          history.unshift(attempt);
+          const trimmed = history.slice(0, 20);
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(trimmed));
+        } catch (e) {
+          // Storage unavailable in restricted environments
+        }
+      }
+
+      function clearAllHistory() {
+        try {
+          window.localStorage.removeItem(STORAGE_KEY);
+        } catch (e) {
+          // Ignore storage error
+        }
+      }
+
+      /* =========================================================================
+         FULLSCREEN HELPERS
+      ========================================================================= */
+      function isFullscreenActive() {
+        return Boolean(
+          document.fullscreenElement ||
+          document.webkitFullscreenElement ||
+          document.msFullscreenElement
+        );
+      }
+
+      function enterFullscreen() {
+        try {
+          const el = document.documentElement;
+          if (el.requestFullscreen) {
+            const p = el.requestFullscreen();
+            if (p && typeof p.catch === 'function') p.catch(function () {});
+          } else if (el.webkitRequestFullscreen) {
+            el.webkitRequestFullscreen();
+          } else if (el.msRequestFullscreen) {
+            el.msRequestFullscreen();
+          }
+        } catch (e) {
+          // Ignore if browser/iframe blocks fullscreen
+        }
+      }
+
+      function exitFullscreen() {
+        try {
+          if (document.exitFullscreen && document.fullscreenElement) {
+            const p = document.exitFullscreen();
+            if (p && typeof p.catch === 'function') p.catch(function () {});
+          } else if (document.webkitExitFullscreen && document.webkitFullscreenElement) {
+            document.webkitExitFullscreen();
+          } else if (document.msExitFullscreen && document.msFullscreenElement) {
+            document.msExitFullscreen();
+          }
+        } catch (e) {
+          // Ignore
+        }
+      }
+
+      function updateFullscreenButtonLabel() {
+        els.fullscreenBtn.textContent = isFullscreenActive() ? 'Exit Fullscreen' : 'Enter Fullscreen';
+      }
+
+      /* =========================================================================
+         INTRO & HISTORY RENDERING
+      ========================================================================= */
+      function renderHistory() {
+        const history = loadHistory();
+        if (history.length === 0) {
+          els.clearHistoryBtn.classList.add('hidden');
+          els.historyContainer.innerHTML = '<p class="empty-history">No saved attempts yet. Complete a mock test to store your score and analysis here.</p>';
+          return;
+        }
+
+        els.clearHistoryBtn.classList.remove('hidden');
+        let html = '<div class="history-table-wrap"><table class="history-table"><thead><tr>' +
+          '<th>Date &amp; Time</th><th>Score</th><th>Correct</th><th>Incorrect</th><th>Unattempted</th><th>Accuracy</th><th>Action</th>' +
+          '</tr></thead><tbody>';
+
+        history.forEach(function (item, idx) {
+          html += '<tr>' +
+            '<td>' + escapeHtml(item.timestamp) + '</td>' +
+            '<td><strong>' + escapeHtml(formatScore(item.score)) + ' / ' + item.maxScore + '</strong></td>' +
+            '<td style="color:var(--success); font-weight:600;">' + item.correct + '</td>' +
+            '<td style="color:var(--danger); font-weight:600;">' + item.incorrect + '</td>' +
+            '<td>' + item.unattempted + '</td>' +
+            '<td>' + item.accuracy + '%</td>' +
+            '<td><button class="btn btn-secondary btn-sm view-history-btn" data-idx="' + idx + '" type="button">View Analysis</button></td>' +
+            '</tr>';
+        });
+
+        html += '</tbody></table></div>';
+        els.historyContainer.innerHTML = html;
+
+        const btns = els.historyContainer.querySelectorAll('.view-history-btn');
+        btns.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const idx = parseInt(btn.getAttribute('data-idx'), 10);
+            const list = loadHistory();
+            if (list[idx]) {
+              state.activeAttempt = list[idx];
+              state.activeFilter = 'all';
+              showResultScreen(list[idx]);
+            }
+          });
+        });
+      }
+
+      /* =========================================================================
+         EXAM LIFECYCLE
+      ========================================================================= */
+      function prepareQuestions() {
+        // Keep questions in exact fixed order 1..55; randomize ONLY the 4 options per question
+        return RAW_QUESTIONS.map(function (q) {
+          const shuffledOptions = shuffleArray(q.options);
+          const correctIndex = shuffledOptions.indexOf(q.answer);
+          return {
+            id: q.id,
+            text: q.text,
+            statements: q.statements || null,
+            tail: q.tail || null,
+            options: shuffledOptions,
+            correctIndex: correctIndex,
+            explanation: q.explanation
+          };
+        });
+      }
+
+      function clearTimer() {
+        if (state.timerId !== null) {
+          clearInterval(state.timerId);
+          state.timerId = null;
+        }
+      }
+
+      function startTimer() {
+        clearTimer();
+        updateTimerUI();
+        state.timerId = setInterval(function () {
+          if (state.isPaused || state.isSubmitted) return;
+          state.timeLeft -= 1;
+          updateTimerUI();
+          if (state.timeLeft <= 0) {
+            clearTimer();
+            submitTest(true);
+          }
+        }, 1000);
+      }
+
+      function updateTimerUI() {
+        els.timerDisplay.textContent = formatTime(state.timeLeft);
+        els.timerDisplay.classList.remove('warning', 'critical');
+        if (state.timeLeft <= 60) {
+          els.timerDisplay.classList.add('critical');
+        } else if (state.timeLeft <= 300) {
+          els.timerDisplay.classList.add('warning');
+        }
+      }
+
+      function startNewTest() {
+        clearTimer();
+        state.questions = prepareQuestions();
+        state.currentIndex = 0;
+        state.responses = new Array(state.questions.length).fill(null);
+        state.visited = new Array(state.questions.length).fill(false);
+        state.marked = new Array(state.questions.length).fill(false);
+        state.visited[0] = true;
+        state.timeLeft = TOTAL_DURATION_SEC;
+        state.isPaused = false;
+        state.isSubmitted = false;
+
+        els.introView.classList.add('hidden');
+        els.resultView.classList.add('hidden');
+        els.pauseOverlay.classList.add('hidden');
+        els.submitModal.classList.add('hidden');
+        els.examView.classList.remove('hidden');
+
+        enterFullscreen();
+        els.fullscreenBtn.textContent = 'Exit Fullscreen';
+
+        renderPalette();
+        renderCurrentQuestion();
+        startTimer();
+      }
+
+      function getQuestionStatus(idx) {
+        const answered = state.responses[idx] !== null;
+        const marked = state.marked[idx];
+        const visited = state.visited[idx];
+
+        if (!visited) return 'not-visited';
+        if (answered && marked) return 'answered-marked';
+        if (marked) return 'marked';
+        if (answered) return 'answered';
+        return 'not-answered';
+      }
+
+      function computeStatusCounts() {
+        let answered = 0;
+        let notAnswered = 0;
+        let marked = 0;
+        let answeredMarked = 0;
+        let notVisited = 0;
+
+        for (let i = 0; i < state.questions.length; i++) {
+          const st = getQuestionStatus(i);
+          if (st === 'answered') answered++;
+          else if (st === 'not-answered') notAnswered++;
+          else if (st === 'marked') marked++;
+          else if (st === 'answered-marked') answeredMarked++;
+          else notVisited++;
+        }
+        return { answered, notAnswered, marked, answeredMarked, notVisited };
+      }
+
+      function renderPalette() {
+        const counts = computeStatusCounts();
+        els.countAnswered.textContent = counts.answered;
+        els.countNotAnswered.textContent = counts.notAnswered;
+        els.countMarked.textContent = counts.marked;
+        els.countAnsweredMarked.textContent = counts.answeredMarked;
+        els.countNotVisited.textContent = counts.notVisited;
+        els.paletteProgress.textContent = (counts.answered + counts.answeredMarked) + '/' + state.questions.length;
+
+        const frag = document.createDocumentFragment();
+        for (let i = 0; i < state.questions.length; i++) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          const st = getQuestionStatus(i);
+          let cls = 'q-num-btn st-' + st;
+          if (i === state.currentIndex) cls += ' current';
+          btn.className = cls;
+          btn.textContent = String(i + 1);
+          btn.setAttribute('aria-label', 'Go to Question ' + (i + 1));
+          (function (targetIdx) {
+            btn.addEventListener('click', function () {
+              goToQuestion(targetIdx);
+            });
+          })(i);
+          frag.appendChild(btn);
+        }
+        els.paletteGrid.innerHTML = '';
+        els.paletteGrid.appendChild(frag);
+      }
+
+      function renderCurrentQuestion() {
+        const q = state.questions[state.currentIndex];
+        const selectedOpt = state.responses[state.currentIndex];
+
+        els.questionCounter.textContent = 'Question ' + (state.currentIndex + 1) + ' of ' + state.questions.length;
+
+        let stemHtml = '<div class="question-text">' + escapeHtml(q.text) + '</div>';
+        if (q.statements && q.statements.length > 0) {
+          stemHtml += '<div class="statement-box">';
+          q.statements.forEach(function (stLine) {
+            stemHtml += '<div>' + escapeHtml(stLine) + '</div>';
+          });
+          stemHtml += '</div>';
+        }
+        if (q.tail) {
+          stemHtml += '<div class="question-prompt-tail">' + escapeHtml(q.tail) + '</div>';
+        }
+        els.questionContent.innerHTML = stemHtml;
+
+        const frag = document.createDocumentFragment();
+        q.options.forEach(function (optText, optIdx) {
+          const label = document.createElement('label');
+          label.className = 'option-card' + (selectedOpt === optIdx ? ' selected' : '');
+
+          const radio = document.createElement('input');
+          radio.type = 'radio';
+          radio.name = 'mcq_option';
+          radio.value = String(optIdx);
+          radio.checked = selectedOpt === optIdx;
+
+          radio.addEventListener('change', function () {
+            // Select option WITHOUT revealing answer and WITHOUT jumping to next question
+            state.responses[state.currentIndex] = optIdx;
+            const allCards = els.optionsContainer.querySelectorAll('.option-card');
+            allCards.forEach(function (card, cIdx) {
+              card.classList.toggle('selected', cIdx === optIdx);
+            });
+            renderPalette();
+          });
+
+          const letterSpan = document.createElement('span');
+          letterSpan.className = 'option-letter';
+          letterSpan.textContent = OPTION_LETTERS[optIdx] + '.';
+
+          const textSpan = document.createElement('span');
+          textSpan.className = 'option-text';
+          textSpan.textContent = optText;
+
+          label.appendChild(radio);
+          label.appendChild(letterSpan);
+          label.appendChild(textSpan);
+          frag.appendChild(label);
+        });
+
+        els.optionsContainer.innerHTML = '';
+        els.optionsContainer.appendChild(frag);
+        els.questionScrollArea.scrollTop = 0;
+
+        els.prevBtn.disabled = state.currentIndex === 0;
+        els.nextBtn.disabled = state.currentIndex === state.questions.length - 1;
+      }
+
+      function goToQuestion(idx) {
+        if (idx < 0 || idx >= state.questions.length) return;
+        state.currentIndex = idx;
+        state.visited[idx] = true;
+        renderCurrentQuestion();
+        renderPalette();
+      }
+
+      function clearCurrentResponse() {
+        state.responses[state.currentIndex] = null;
+        state.marked[state.currentIndex] = false;
+        renderCurrentQuestion();
+        renderPalette();
+      }
+
+      function markForReviewAndNext() {
+        state.marked[state.currentIndex] = true;
+        if (state.currentIndex < state.questions.length - 1) {
+          goToQuestion(state.currentIndex + 1);
+        } else {
+          renderPalette();
+        }
+      }
+
+      function openSubmitModal() {
+        const counts = computeStatusCounts();
+        els.modalAnswered.textContent = counts.answered + counts.answeredMarked;
+        els.modalNotAnswered.textContent = counts.notAnswered;
+        els.modalMarked.textContent = counts.marked + counts.answeredMarked;
+        els.modalNotVisited.textContent = counts.notVisited;
+        els.submitModal.classList.remove('hidden');
+      }
+
+      function submitTest(isAuto) {
+        if (state.isSubmitted) return;
+        state.isSubmitted = true;
+        clearTimer();
+        els.submitModal.classList.add('hidden');
+        els.pauseOverlay.classList.add('hidden');
+        exitFullscreen();
+
+        let correct = 0;
+        let incorrect = 0;
+        let unattempted = 0;
+        const reviewItems = []; // ONLY incorrect and unattempted questions
+
+        for (let i = 0; i < state.questions.length; i++) {
+          const q = state.questions[i];
+          const chosen = state.responses[i];
+          if (chosen === null) {
+            unattempted++;
+            reviewItems.push({
+              qNumber: q.id,
+              status: 'unattempted',
+              text: q.text,
+              statements: q.statements,
+              tail: q.tail,
+              options: q.options,
+              chosenIndex: null,
+              correctIndex: q.correctIndex,
+              explanation: q.explanation
+            });
+          } else if (chosen === q.correctIndex) {
+            correct++;
+          } else {
+            incorrect++;
+            reviewItems.push({
+              qNumber: q.id,
+              status: 'incorrect',
+              text: q.text,
+              statements: q.statements,
+              tail: q.tail,
+              options: q.options,
+              chosenIndex: chosen,
+              correctIndex: q.correctIndex,
+              explanation: q.explanation
+            });
+          }
+        }
+
+        const score = (correct * MARKS_CORRECT) + (incorrect * MARKS_INCORRECT);
+        const maxScore = state.questions.length * MARKS_CORRECT;
+        const attempted = correct + incorrect;
+        const accuracy = attempted > 0 ? Math.round((correct / attempted) * 100) : 0;
+        const timeTakenSec = TOTAL_DURATION_SEC - Math.max(0, state.timeLeft);
+
+        const now = new Date();
+        const timestamp = now.toLocaleString(undefined, {
+          year: 'numeric',
+          month: 'short',
+          day: '2-digit',
+          hour: '2-digit',
+          minute: '2-digit'
+        }) + (isAuto ? ' (Auto-submitted)' : '');
+
+        const attempt = {
+          id: 'att_' + Date.now(),
+          timestamp: timestamp,
+          score: score,
+          maxScore: maxScore,
+          correct: correct,
+          incorrect: incorrect,
+          unattempted: unattempted,
+          accuracy: accuracy,
+          timeTakenSec: timeTakenSec,
+          reviewItems: reviewItems
+        };
+
+        saveAttemptToHistory(attempt);
+        state.activeAttempt = attempt;
+        state.activeFilter = 'all';
+        showResultScreen(attempt);
+      }
+
+      /* =========================================================================
+         RESULT & SOLUTION ANALYSIS (ONLY INCORRECT & UNATTEMPTED)
+      ========================================================================= */
+      function showResultScreen(attempt) {
+        els.introView.classList.add('hidden');
+        els.examView.classList.add('hidden');
+        els.resultView.classList.remove('hidden');
+
+        els.resultTimestampBadge.textContent = attempt.timestamp;
+        els.resScore.textContent = formatScore(attempt.score) + ' / ' + attempt.maxScore;
+        els.resCorrect.textContent = String(attempt.correct);
+        els.resIncorrect.textContent = String(attempt.incorrect);
+        els.resUnattempted.textContent = String(attempt.unattempted);
+        els.resAccuracyTime.textContent = attempt.accuracy + '% | ' + formatTime(attempt.timeTakenSec);
+
+        const incorrectCount = attempt.reviewItems.filter(function (x) { return x.status === 'incorrect'; }).length;
+        const unattemptedCount = attempt.reviewItems.filter(function (x) { return x.status === 'unattempted'; }).length;
+
+        els.tabCountAll.textContent = String(attempt.reviewItems.length);
+        els.tabCountIncorrect.textContent = String(incorrectCount);
+        els.tabCountUnattempted.textContent = String(unattemptedCount);
+
+        setFilterTab(state.activeFilter);
+        window.scrollTo(0, 0);
+      }
+
+      function setFilterTab(filterKey) {
+        state.activeFilter = filterKey;
+        const tabs = document.querySelectorAll('.filter-tab');
+        tabs.forEach(function (t) {
+          t.classList.toggle('active', t.getAttribute('data-filter') === filterKey);
+        });
+        renderReviewList();
+      }
+
+      function renderReviewList() {
+        const attempt = state.activeAttempt;
+        if (!attempt) return;
+
+        if (attempt.reviewItems.length === 0) {
+          els.reviewListContainer.innerHTML =
+            '<div class="perfect-banner">Perfect Score! All 55 questions were answered correctly — there are no incorrect or unattempted questions to review.</div>';
+          return;
+        }
+
+        const filtered = attempt.reviewItems.filter(function (item) {
+          if (state.activeFilter === 'incorrect') return item.status === 'incorrect';
+          if (state.activeFilter === 'unattempted') return item.status === 'unattempted';
+          return true;
+        });
+
+        if (filtered.length === 0) {
+          els.reviewListContainer.innerHTML =
+            '<div class="card"><div class="card-body"><p class="empty-history">No questions in this category.</p></div></div>';
+          return;
+        }
+
+        let html = '';
+        filtered.forEach(function (item) {
+          const statusBadge = item.status === 'incorrect'
+            ? '<span class="badge-status badge-incorrect">Incorrect (&minus;0.5)</span>'
+            : '<span class="badge-status badge-unattempted">Unattempted (0)</span>';
+
+          html += '<article class="review-card">' +
+            '<div class="review-card-head">' +
+            '<span>Question ' + item.qNumber + '</span>' +
+            statusBadge +
+            '</div>' +
+            '<div class="review-card-body">' +
+            '<div class="question-text" style="font-size:0.96rem; margin-bottom:10px;">' + escapeHtml(item.text) + '</div>';
+
+          if (item.statements && item.statements.length > 0) {
+            html += '<div class="statement-box" style="margin-bottom:10px; font-size:0.89rem;">';
+            item.statements.forEach(function (st) {
+              html += '<div>' + escapeHtml(st) + '</div>';
+            });
+            html += '</div>';
+          }
+          if (item.tail) {
+            html += '<div class="question-prompt-tail" style="font-size:0.92rem; margin-bottom:10px;">' + escapeHtml(item.tail) + '</div>';
+          }
+
+          html += '<div class="review-options">';
+          item.options.forEach(function (optText, oIdx) {
+            let optClass = 'review-opt';
+            let tag = '';
+            if (oIdx === item.correctIndex) {
+              optClass += ' opt-correct';
+              tag = '<span class="opt-tag">Correct Answer</span>';
+            } else if (oIdx === item.chosenIndex) {
+              optClass += ' opt-wrong';
+              tag = '<span class="opt-tag">Your Answer</span>';
+            }
+            html += '<div class="' + optClass + '">' +
+              '<span><strong>' + OPTION_LETTERS[oIdx] + '.</strong> ' + escapeHtml(optText) + '</span>' +
+              tag +
+              '</div>';
+          });
+          html += '</div>';
+
+          html += '<div class="explanation-box"><strong>Solution:</strong> ' + escapeHtml(item.explanation) + '</div>';
+          html += '</div></article>';
+        });
+
+        els.reviewListContainer.innerHTML = html;
+      }
+
+      /* =========================================================================
+         EVENT LISTENERS
+      ========================================================================= */
+      els.startTestBtn.addEventListener('click', startNewTest);
+
+      els.prevBtn.addEventListener('click', function () {
+        if (state.currentIndex > 0) goToQuestion(state.currentIndex - 1);
+      });
+
+      els.nextBtn.addEventListener('click', function () {
+        if (state.currentIndex < state.questions.length - 1) goToQuestion(state.currentIndex + 1);
+      });
+
+      els.clearBtn.addEventListener('click', clearCurrentResponse);
+      els.markReviewNextBtn.addEventListener('click', markForReviewAndNext);
+
+      els.pauseBtn.addEventListener('click', function () {
+        if (state.isSubmitted) return;
+        state.isPaused = true;
+        els.pauseOverlay.classList.remove('hidden');
+      });
+
+      els.resumeBtn.addEventListener('click', function () {
+        state.isPaused = false;
+        els.pauseOverlay.classList.add('hidden');
+      });
+
+      els.fullscreenBtn.addEventListener('click', function () {
+        if (isFullscreenActive()) {
+          exitFullscreen();
+        } else {
+          enterFullscreen();
+        }
+      });
+
+      document.addEventListener('fullscreenchange', updateFullscreenButtonLabel);
+      document.addEventListener('webkitfullscreenchange', updateFullscreenButtonLabel);
+
+      els.submitBtn.addEventListener('click', openSubmitModal);
+      els.cancelSubmitBtn.addEventListener('click', function () {
+        els.submitModal.classList.add('hidden');
+      });
+      els.confirmSubmitBtn.addEventListener('click', function () {
+        submitTest(false);
+      });
+
+      els.backHomeBtn.addEventListener('click', function () {
+        els.resultView.classList.add('hidden');
+        els.examView.classList.add('hidden');
+        els.introView.classList.remove('hidden');
+        renderHistory();
+      });
+
+      els.retakeBtn.addEventListener('click', startNewTest);
+
+      els.clearHistoryBtn.addEventListener('click', function () {
+        els.clearHistoryModal.classList.remove('hidden');
+      });
+      els.cancelClearHistoryBtn.addEventListener('click', function () {
+        els.clearHistoryModal.classList.add('hidden');
+      });
+      els.confirmClearHistoryBtn.addEventListener('click', function () {
+        clearAllHistory();
+        els.clearHistoryModal.classList.add('hidden');
+        renderHistory();
+      });
+
+      document.querySelectorAll('.filter-tab').forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          setFilterTab(tab.getAttribute('data-filter'));
+        });
+      });
+
+      // Initial render of intro view & saved history
+      renderHistory();
+    })();
+  </script>
+</body>
+</html>
