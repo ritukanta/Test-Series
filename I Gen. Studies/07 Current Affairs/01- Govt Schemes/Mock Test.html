@@ -1,0 +1,1860 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Central Govt Schemes, Policies, Bills &amp; Acts (2026) — Mock Test</title>
+<style>
+  :root {
+    --primary: #1a5c96;
+    --primary-dark: #12436e;
+    --primary-light: #e8f1fa;
+    --success: #2e8540;
+    --success-bg: #e6f4ea;
+    --danger: #c62828;
+    --danger-bg: #fdecea;
+    --review: #6a3d9a;
+    --review-bg: #f3ecf9;
+    --unanswered: #d9534f;
+    --not-visited: #e9ecef;
+    --bg: #f4f6f9;
+    --surface: #ffffff;
+    --border: #d0d7de;
+    --text: #1f2933;
+    --muted: #52606d;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html, body {
+    height: 100%;
+    font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+  }
+
+  /* Screen visibility */
+  .screen {
+    display: none;
+    height: 100vh;
+    width: 100%;
+  }
+  .screen.active {
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* ===== INTRO SCREEN ===== */
+  #intro-screen {
+    overflow-y: auto;
+    background: linear-gradient(180deg, #e8f0f8 0%, #f4f6f9 260px);
+    padding: 20px 16px 40px;
+  }
+  .intro-container {
+    max-width: 960px;
+    width: 100%;
+    margin: 0 auto;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+    overflow: hidden;
+  }
+  .intro-header {
+    background: var(--primary);
+    color: #fff;
+    padding: 22px 28px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .intro-header h1 {
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: 0.2px;
+  }
+  .intro-header p {
+    font-size: 13px;
+    opacity: 0.9;
+    margin-top: 3px;
+  }
+  .exam-badge {
+    background: rgba(255,255,255,0.18);
+    padding: 5px 12px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .intro-body {
+    padding: 24px 28px;
+  }
+  .stats-strip {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 22px;
+  }
+  .stat-box {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    padding: 12px 14px;
+    text-align: center;
+  }
+  .stat-box .val {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--primary);
+  }
+  .stat-box .lbl {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+  .instructions-box {
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    padding: 16px 20px;
+    margin-bottom: 20px;
+    background: #fcfdff;
+  }
+  .instructions-box h2 {
+    font-size: 15px;
+    color: var(--primary-dark);
+    margin-bottom: 10px;
+    border-bottom: 1px solid #e4e9ef;
+    padding-bottom: 6px;
+  }
+  .instructions-box ol {
+    padding-left: 20px;
+    font-size: 13.5px;
+    color: #334e68;
+  }
+  .instructions-box li {
+    margin-bottom: 6px;
+  }
+  .legend-inline {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px dashed #d0d7de;
+    font-size: 12.5px;
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .dot-sample {
+    width: 18px;
+    height: 18px;
+    border-radius: 3px;
+    display: inline-block;
+    border: 1px solid #b0bec5;
+    flex-shrink: 0;
+  }
+  .dot-nv { background: var(--not-visited); }
+  .dot-na { background: var(--unanswered); border-color: #b52b27; }
+  .dot-ans { background: var(--success); border-color: #1f612d; }
+  .dot-rev { background: var(--review); border-color: #4f2c75; }
+  .dot-ar {
+    background: var(--review);
+    border-color: #4f2c75;
+    position: relative;
+  }
+  .dot-ar::after {
+    content: "";
+    position: absolute;
+    bottom: 1px;
+    right: 1px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #4ade80;
+    border: 1px solid #fff;
+  }
+
+  .section-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    margin-bottom: 20px;
+  }
+  .section-table th, .section-table td {
+    border: 1px solid var(--border);
+    padding: 7px 10px;
+    text-align: left;
+  }
+  .section-table th {
+    background: #eef3f8;
+    color: var(--primary-dark);
+    font-weight: 600;
+  }
+
+  .declare-box {
+    background: #f0f6fc;
+    border: 1px solid #b6d4fe;
+    border-radius: 5px;
+    padding: 12px 16px;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 13px;
+    margin-bottom: 18px;
+    cursor: pointer;
+  }
+  .declare-box input {
+    margin-top: 3px;
+    transform: scale(1.1);
+    cursor: pointer;
+  }
+  .intro-actions {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+
+  /* Saved History Panel */
+  .history-panel {
+    border-top: 1px solid var(--border);
+    padding-top: 18px;
+  }
+  .history-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+  .history-header h3 {
+    font-size: 14.5px;
+    color: var(--primary-dark);
+  }
+  .history-empty {
+    font-size: 13px;
+    color: var(--muted);
+    background: #f8fafc;
+    border: 1px dashed var(--border);
+    padding: 12px;
+    border-radius: 4px;
+    text-align: center;
+  }
+  .history-table-wrap {
+    overflow-x: auto;
+  }
+
+  /* ===== BUTTONS ===== */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 8px 16px;
+    font-size: 13.5px;
+    font-weight: 600;
+    border-radius: 4px;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s, opacity 0.15s;
+    white-space: nowrap;
+  }
+  .btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+  .btn-primary {
+    background: var(--primary);
+    color: #fff;
+  }
+  .btn-primary:hover:not(:disabled) {
+    background: var(--primary-dark);
+  }
+  .btn-success {
+    background: var(--success);
+    color: #fff;
+  }
+  .btn-success:hover:not(:disabled) {
+    background: #236831;
+  }
+  .btn-review {
+    background: var(--review);
+    color: #fff;
+  }
+  .btn-review:hover:not(:disabled) {
+    background: #532e7a;
+  }
+  .btn-outline {
+    background: #fff;
+    color: var(--text);
+    border-color: #b8c2cc;
+  }
+  .btn-outline:hover:not(:disabled) {
+    background: #f1f5f9;
+  }
+  .btn-danger {
+    background: var(--danger);
+    color: #fff;
+  }
+  .btn-danger:hover:not(:disabled) {
+    background: #a32020;
+  }
+  .btn-sm {
+    padding: 5px 10px;
+    font-size: 12px;
+  }
+  .btn-lg {
+    padding: 11px 32px;
+    font-size: 15px;
+  }
+
+  /* ===== EXAM SCREEN (TCS / Eduquity Light Style) ===== */
+  #exam-screen {
+    height: 100vh;
+    overflow: hidden;
+    background: #eef2f5;
+  }
+  .exam-topbar {
+    height: 54px;
+    flex-shrink: 0;
+    background: var(--primary);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 16px;
+    gap: 10px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.12);
+    z-index: 10;
+  }
+  .exam-title-block {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+  .exam-title-block .title {
+    font-size: 15px;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .exam-title-block .sub-tag {
+    font-size: 11px;
+    background: rgba(255,255,255,0.2);
+    padding: 2px 7px;
+    border-radius: 3px;
+    white-space: nowrap;
+  }
+  .topbar-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+  .timer-box {
+    background: #fff;
+    color: #102a43;
+    padding: 4px 12px;
+    border-radius: 4px;
+    font-weight: 700;
+    font-size: 15px;
+    font-variant-numeric: tabular-nums;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    border: 1px solid #cbd5e1;
+  }
+  .timer-box.warning {
+    background: #fff5f5;
+    color: var(--danger);
+    border-color: #f5c2c7;
+    animation: pulse 1.2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.72; }
+  }
+  .topbar-btn {
+    background: rgba(255,255,255,0.16);
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.38);
+    padding: 5px 10px;
+    font-size: 12px;
+    font-weight: 600;
+    border-radius: 4px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .topbar-btn:hover {
+    background: rgba(255,255,255,0.28);
+  }
+
+  /* Main Exam Body */
+  .exam-main {
+    flex: 1;
+    display: flex;
+    min-height: 0;
+    overflow: hidden;
+  }
+  .question-pane {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+  }
+  .q-meta-bar {
+    flex-shrink: 0;
+    padding: 8px 20px;
+    background: #f5f8fb;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 13px;
+  }
+  .q-num-heading {
+    font-weight: 700;
+    color: var(--primary-dark);
+    font-size: 14.5px;
+  }
+  .q-tag-small {
+    font-size: 11px;
+    color: #486581;
+    background: #e2e8f0;
+    padding: 2px 7px;
+    border-radius: 3px;
+    font-weight: 600;
+    margin-left: 8px;
+  }
+  .q-marks-info {
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .q-marks-info .plus { color: var(--success); }
+  .q-marks-info .minus { color: var(--danger); }
+
+  .q-scroll-area {
+    flex: 1;
+    overflow-y: auto;
+    padding: 22px 24px;
+  }
+  .q-text {
+    font-size: 16.5px;
+    font-weight: 500;
+    color: #102a43;
+    margin-bottom: 20px;
+    line-height: 1.55;
+    max-width: 860px;
+  }
+  .options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    max-width: 820px;
+  }
+  .option-label {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px 15px;
+    border: 1px solid #cbd2d9;
+    border-radius: 5px;
+    background: #fff;
+    cursor: pointer;
+    font-size: 15px;
+    transition: border-color 0.12s, background 0.12s;
+    user-select: none;
+  }
+  .option-label:hover {
+    background: #f4f8fc;
+    border-color: var(--primary);
+  }
+  .option-label.selected {
+    background: var(--primary-light);
+    border-color: var(--primary);
+    box-shadow: inset 0 0 0 1px var(--primary);
+  }
+  .option-label input[type="radio"] {
+    margin-top: 4px;
+    transform: scale(1.15);
+    accent-color: var(--primary);
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .opt-key {
+    font-weight: 700;
+    color: var(--primary-dark);
+    min-width: 20px;
+    flex-shrink: 0;
+  }
+
+  /* Bottom Action Bar (Always Pinned) */
+  .exam-footer {
+    flex-shrink: 0;
+    background: #f5f8fb;
+    border-top: 1px solid var(--border);
+    padding: 10px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .footer-left, .footer-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  /* Right-Side Question Palette */
+  .palette-pane {
+    width: 270px;
+    flex-shrink: 0;
+    background: #f8fafc;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+  .palette-header {
+    flex-shrink: 0;
+    padding: 10px 12px;
+    background: #e9eff5;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--primary-dark);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .palette-stats {
+    flex-shrink: 0;
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--border);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    font-size: 11px;
+    background: #fff;
+  }
+  .p-stat {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    color: #334e68;
+  }
+  .p-badge {
+    min-width: 22px;
+    height: 19px;
+    border-radius: 3px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 10.5px;
+    color: #fff;
+    padding: 0 4px;
+  }
+  .p-badge.nv { background: #cfd8dc; color: #263238; }
+  .p-badge.na { background: var(--unanswered); }
+  .p-badge.ans { background: var(--success); }
+  .p-badge.rev { background: var(--review); }
+
+  .palette-grid-wrap {
+    flex: 1;
+    overflow-y: auto;
+    padding: 10px;
+    min-height: 0;
+  }
+  .palette-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 6px;
+  }
+  .p-btn {
+    height: 30px;
+    font-size: 11.5px;
+    font-weight: 600;
+    border-radius: 3px;
+    border: 1px solid #b0bec5;
+    background: var(--not-visited);
+    color: #263238;
+    cursor: pointer;
+    position: relative;
+    transition: transform 0.08s;
+  }
+  .p-btn:hover {
+    border-color: var(--primary);
+  }
+  .p-btn.not-answered {
+    background: var(--unanswered);
+    color: #fff;
+    border-color: #b52b27;
+  }
+  .p-btn.answered {
+    background: var(--success);
+    color: #fff;
+    border-color: #1f612d;
+  }
+  .p-btn.review {
+    background: var(--review);
+    color: #fff;
+    border-color: #4f2c75;
+    border-radius: 50%;
+  }
+  .p-btn.answered-review {
+    background: var(--review);
+    color: #fff;
+    border-color: #4f2c75;
+    border-radius: 50%;
+  }
+  .p-btn.answered-review::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #4ade80;
+    border: 1px solid #fff;
+  }
+  .p-btn.current {
+    outline: 2.5px solid #0b3c68;
+    outline-offset: 1px;
+    z-index: 2;
+  }
+  .palette-submit-bar {
+    flex-shrink: 0;
+    padding: 10px 12px;
+    border-top: 1px solid var(--border);
+    background: #e9eff5;
+  }
+  .palette-submit-bar .btn {
+    width: 100%;
+  }
+
+  /* Mobile Responsive: Hide Question Palette */
+  @media (max-width: 768px) {
+    .palette-pane {
+      display: none !important;
+    }
+    .stats-strip {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .exam-title-block .sub-tag {
+      display: none;
+    }
+    .exam-topbar {
+      padding: 0 10px;
+    }
+    .exam-title-block .title {
+      font-size: 13px;
+    }
+    .timer-box {
+      font-size: 13px;
+      padding: 3px 8px;
+    }
+    .topbar-btn {
+      padding: 4px 7px;
+      font-size: 11px;
+    }
+    .q-scroll-area {
+      padding: 16px 14px;
+    }
+    .q-text {
+      font-size: 15px;
+    }
+    .option-label {
+      font-size: 14px;
+      padding: 10px 12px;
+    }
+    .exam-footer {
+      padding: 8px 10px;
+    }
+    .exam-footer .btn {
+      padding: 7px 10px;
+      font-size: 12px;
+    }
+  }
+
+  /* ===== OVERLAYS & MODALS ===== */
+  .overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(16, 42, 67, 0.55);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    padding: 16px;
+  }
+  .overlay.active {
+    display: flex;
+  }
+  .modal-card {
+    background: #fff;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    max-width: 460px;
+    width: 100%;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    overflow: hidden;
+  }
+  .modal-header {
+    background: var(--primary);
+    color: #fff;
+    padding: 14px 18px;
+    font-size: 15.5px;
+    font-weight: 600;
+  }
+  .modal-body {
+    padding: 18px;
+    font-size: 14px;
+  }
+  .modal-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    margin: 12px 0;
+  }
+  .ms-item {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    padding: 8px 10px;
+    border-radius: 4px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+  }
+  .modal-footer {
+    padding: 12px 18px;
+    background: #f5f8fb;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+  }
+
+  /* ===== RESULT / ANALYSIS SCREEN ===== */
+  #result-screen {
+    overflow-y: auto;
+    background: var(--bg);
+    padding: 20px 16px 48px;
+  }
+  .result-container {
+    max-width: 1000px;
+    width: 100%;
+    margin: 0 auto;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+    overflow: hidden;
+  }
+  .result-header {
+    background: var(--primary);
+    color: #fff;
+    padding: 20px 26px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .result-header h1 {
+    font-size: 19px;
+    font-weight: 600;
+  }
+  .result-header p {
+    font-size: 12.5px;
+    opacity: 0.9;
+  }
+  .result-body {
+    padding: 22px 26px;
+  }
+  .score-kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 12px;
+    margin-bottom: 22px;
+  }
+  .kpi-card {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    padding: 14px;
+    text-align: center;
+  }
+  .kpi-card.primary {
+    background: var(--primary-light);
+    border-color: #9ec5fe;
+  }
+  .kpi-card .k-val {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--primary-dark);
+  }
+  .kpi-card.correct .k-val { color: var(--success); }
+  .kpi-card.incorrect .k-val { color: var(--danger); }
+  .kpi-card .k-lbl {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 3px;
+  }
+
+  .section-heading {
+    font-size: 15.5px;
+    color: var(--primary-dark);
+    margin: 20px 0 10px;
+    padding-bottom: 5px;
+    border-bottom: 2px solid #e1e7ef;
+  }
+
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+    align-items: center;
+  }
+  .filter-btn {
+    padding: 6px 12px;
+    font-size: 12.5px;
+    font-weight: 600;
+    border-radius: 4px;
+    border: 1px solid var(--border);
+    background: #fff;
+    color: var(--text);
+    cursor: pointer;
+  }
+  .filter-btn.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+
+  .review-card {
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--danger);
+    border-radius: 5px;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+    background: #fff;
+  }
+  .review-card.unattempted {
+    border-left-color: #9aa5b1;
+  }
+  .review-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 8px;
+    font-size: 12.5px;
+  }
+  .status-pill {
+    padding: 2px 8px;
+    border-radius: 3px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+  .status-pill.incorrect {
+    background: var(--danger-bg);
+    color: var(--danger);
+  }
+  .status-pill.unattempted {
+    background: #eceff1;
+    color: #455a64;
+  }
+  .review-q {
+    font-size: 14.5px;
+    font-weight: 600;
+    color: #102a43;
+    margin-bottom: 8px;
+  }
+  .review-ans-row {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 13px;
+    margin-bottom: 8px;
+  }
+  .ans-wrong { color: var(--danger); }
+  .ans-right { color: var(--success); font-weight: 600; }
+  .review-exp {
+    background: #f6f9fc;
+    border: 1px solid #d9e2ec;
+    padding: 8px 12px;
+    border-radius: 4px;
+    font-size: 13px;
+    color: #334e68;
+  }
+  .perfect-banner {
+    background: var(--success-bg);
+    color: var(--success);
+    border: 1px solid #a3cfbb;
+    padding: 16px;
+    border-radius: 5px;
+    text-align: center;
+    font-weight: 600;
+  }
+</style>
+</head>
+<body>
+
+<!-- ==================== INTRO SCREEN ==================== -->
+<section id="intro-screen" class="screen active">
+  <div class="intro-container">
+    <div class="intro-header">
+      <div>
+        <h1>Central Government Schemes, Policies, Bills &amp; Acts (2026)</h1>
+        <p>Standard CBT Mock Test Interface &bull; Updated December 2026</p>
+      </div>
+      <div class="exam-badge">SSC &middot; RRB &middot; UPSC CDS</div>
+    </div>
+
+    <div class="intro-body">
+      <div class="stats-strip">
+        <div class="stat-box">
+          <div class="val">120</div>
+          <div class="lbl">Total Questions</div>
+        </div>
+        <div class="stat-box">
+          <div class="val">72 Min</div>
+          <div class="lbl">Duration (36s / Q)</div>
+        </div>
+        <div class="stat-box">
+          <div class="val">240</div>
+          <div class="lbl">Maximum Marks</div>
+        </div>
+        <div class="stat-box">
+          <div class="val">+2 / &minus;0.5</div>
+          <div class="lbl">Marking Scheme</div>
+        </div>
+      </div>
+
+      <div class="instructions-box">
+        <h2>General Instructions</h2>
+        <ol>
+          <li>This test contains <strong>120 multiple-choice questions (MCQs)</strong> arranged in sequence from Q1 to Q120. Each question has 4 options (randomized on each refresh/attempt).</li>
+          <li>The clock will be set at the top right. The countdown timer starts at <strong>72:00 minutes</strong> (36 seconds per question) and will automatically submit the test when it reaches zero.</li>
+          <li>Marking scheme: <strong>+2 marks</strong> for every correct answer, <strong>&minus;0.5 marks</strong> for every incorrect answer, and <strong>0 marks</strong> for unattempted questions.</li>
+          <li>Selecting an option does <strong>not</strong> automatically jump to the next question or reveal the answer. Use <strong>Next</strong>, <strong>Previous</strong>, <strong>Clear</strong>, or <strong>Mark for Review &amp; Next</strong> to navigate.</li>
+          <li>The test enters <strong>fullscreen mode</strong> automatically when started. You may exit or re-enter fullscreen using the button in the top bar.</li>
+          <li>Upon submission, your score, section-wise analysis, and solutions for <strong>only incorrect and unattempted questions</strong> will be displayed. Your test history is saved in your browser's local storage.</li>
+        </ol>
+        <div class="legend-inline">
+          <div class="legend-item"><span class="dot-sample dot-nv"></span> Not Visited</div>
+          <div class="legend-item"><span class="dot-sample dot-na"></span> Not Answered</div>
+          <div class="legend-item"><span class="dot-sample dot-ans"></span> Answered</div>
+          <div class="legend-item"><span class="dot-sample dot-rev"></span> Marked for Review</div>
+          <div class="legend-item"><span class="dot-sample dot-ar"></span> Answered &amp; Marked for Review</div>
+        </div>
+      </div>
+
+      <table class="section-table">
+        <thead>
+          <tr>
+            <th>Section</th>
+            <th>Timeframe</th>
+            <th>Priority</th>
+            <th>Questions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Section 1</td><td>November 2026</td><td>High Priority</td><td>Q1 – Q21 (21)</td></tr>
+          <tr><td>Section 2</td><td>October 2026</td><td>High Priority</td><td>Q22 – Q42 (21)</td></tr>
+          <tr><td>Section 3</td><td>September 2026</td><td>High Priority</td><td>Q43 – Q63 (21)</td></tr>
+          <tr><td>Section 4</td><td>August 2026</td><td>High Priority</td><td>Q64 – Q84 (21)</td></tr>
+          <tr><td>Section 5</td><td>July 2026</td><td>Medium Priority</td><td>Q85 – Q97 (13)</td></tr>
+          <tr><td>Section 6</td><td>June 2026</td><td>Medium Priority</td><td>Q98 – Q109 (12)</td></tr>
+          <tr><td>Section 7</td><td>January – May 2026</td><td>Selective Oversight</td><td>Q110 – Q120 (11)</td></tr>
+        </tbody>
+      </table>
+
+      <label class="declare-box">
+        <input type="checkbox" id="agree-checkbox" checked>
+        <span>I have read and understood the instructions. I am ready to begin the 120-question mock test under the strict 72-minute countdown timer.</span>
+      </label>
+
+      <div class="intro-actions">
+        <button id="start-btn" class="btn btn-primary btn-lg">Start Test</button>
+      </div>
+
+      <div class="history-panel">
+        <div class="history-header">
+          <h3>Saved Test History (localStorage)</h3>
+          <button id="clear-history-btn" class="btn btn-outline btn-sm" style="display:none;">Clear History</button>
+        </div>
+        <div id="history-container"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== EXAM SCREEN ==================== -->
+<section id="exam-screen" class="screen">
+  <header class="exam-topbar">
+    <div class="exam-title-block">
+      <div class="title">Central Govt Schemes, Policies, Bills &amp; Acts (2026)</div>
+      <span class="sub-tag">SSC &middot; RRB &middot; UPSC CDS</span>
+    </div>
+    <div class="topbar-controls">
+      <div class="timer-box" id="timer-box" title="Remaining Time">
+        <span>Time Left:</span>
+        <span id="timer-display">01:12:00</span>
+      </div>
+      <button id="pause-btn" class="topbar-btn">Pause</button>
+      <button id="fullscreen-btn" class="topbar-btn">Exit Fullscreen</button>
+      <button id="top-submit-btn" class="topbar-btn" style="background:#c62828;border-color:#a32020;">Submit</button>
+    </div>
+  </header>
+
+  <main class="exam-main">
+    <!-- Question Pane -->
+    <div class="question-pane">
+      <div class="q-meta-bar">
+        <div>
+          <span class="q-num-heading" id="q-num-heading">Question 1 of 120</span>
+          <span class="q-tag-small" id="q-section-tag">November 2026</span>
+          <span class="q-tag-small" id="q-exam-tag">SSC &middot; RRB &middot; UPSC CDS</span>
+        </div>
+        <div class="q-marks-info">
+          Marks: <span class="plus">+2</span> | Negative: <span class="minus">&minus;0.5</span>
+        </div>
+      </div>
+
+      <div class="q-scroll-area" id="q-scroll-area">
+        <div class="q-text" id="q-text"></div>
+        <div class="options-list" id="options-list"></div>
+      </div>
+
+      <footer class="exam-footer">
+        <div class="footer-left">
+          <button id="prev-btn" class="btn btn-outline">Previous</button>
+          <button id="clear-btn" class="btn btn-outline">Clear</button>
+          <button id="review-next-btn" class="btn btn-review">Mark for Review &amp; Next</button>
+        </div>
+        <div class="footer-right">
+          <button id="next-btn" class="btn btn-primary">Next</button>
+          <button id="submit-btn" class="btn btn-success">Submit</button>
+        </div>
+      </footer>
+    </div>
+
+    <!-- Right-side Question Number Palette (Hidden on mobile) -->
+    <aside class="palette-pane">
+      <div class="palette-header">
+        <span>Question Palette</span>
+        <span id="palette-progress" style="font-size:11.5px;font-weight:600;color:#486581;">0 / 120</span>
+      </div>
+      <div class="palette-stats">
+        <div class="p-stat"><span class="p-badge ans" id="cnt-ans">0</span> Answered</div>
+        <div class="p-stat"><span class="p-badge na" id="cnt-na">0</span> Not Answered</div>
+        <div class="p-stat"><span class="p-badge nv" id="cnt-nv">120</span> Not Visited</div>
+        <div class="p-stat"><span class="p-badge rev" id="cnt-rev">0</span> Review</div>
+      </div>
+      <div class="palette-grid-wrap">
+        <div class="palette-grid" id="palette-grid"></div>
+      </div>
+      <div class="palette-submit-bar">
+        <button id="palette-submit-btn" class="btn btn-success">Submit Test</button>
+      </div>
+    </aside>
+  </main>
+</section>
+
+<!-- ==================== PAUSE OVERLAY ==================== -->
+<div class="overlay" id="pause-overlay">
+  <div class="modal-card">
+    <div class="modal-header">Test Paused</div>
+    <div class="modal-body" style="text-align:center;">
+      <p style="margin-bottom:10px;">Your countdown timer is paused and the current question is hidden.</p>
+      <p style="font-size:13px;color:var(--muted);">Remaining Time: <strong id="pause-time-left"></strong></p>
+    </div>
+    <div class="modal-footer" style="justify-content:center;">
+      <button id="resume-btn" class="btn btn-primary">Resume Test</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== SUBMIT CONFIRM MODAL ==================== -->
+<div class="overlay" id="submit-overlay">
+  <div class="modal-card">
+    <div class="modal-header">Confirm Submission</div>
+    <div class="modal-body">
+      <p>Are you sure you want to submit the test? Once submitted, you cannot change your answers.</p>
+      <div class="modal-summary-grid">
+        <div class="ms-item"><span>Total Questions</span><strong id="mod-total">120</strong></div>
+        <div class="ms-item"><span>Answered</span><strong id="mod-ans" style="color:var(--success);">0</strong></div>
+        <div class="ms-item"><span>Not Answered</span><strong id="mod-na" style="color:var(--unanswered);">0</strong></div>
+        <div class="ms-item"><span>Marked for Review</span><strong id="mod-rev" style="color:var(--review);">0</strong></div>
+        <div class="ms-item"><span>Not Visited</span><strong id="mod-nv">0</strong></div>
+        <div class="ms-item"><span>Time Remaining</span><strong id="mod-time">00:00:00</strong></div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button id="cancel-submit-btn" class="btn btn-outline">Cancel</button>
+      <button id="confirm-submit-btn" class="btn btn-success">Yes, Submit</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== RESULT SCREEN ==================== -->
+<section id="result-screen" class="screen">
+  <div class="result-container">
+    <div class="result-header">
+      <div>
+        <h1>Test Result &amp; Performance Analysis</h1>
+        <p id="result-meta-line">Central Govt Schemes, Policies, Bills &amp; Acts (2026) &bull; 120 Questions</p>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button id="retake-btn" class="topbar-btn">Retake Test</button>
+        <button id="home-btn" class="topbar-btn">Back to Home</button>
+      </div>
+    </div>
+
+    <div class="result-body">
+      <div class="score-kpi-grid">
+        <div class="kpi-card primary">
+          <div class="k-val" id="res-score">0 / 240</div>
+          <div class="k-lbl">Total Score</div>
+        </div>
+        <div class="kpi-card correct">
+          <div class="k-val" id="res-correct">0</div>
+          <div class="k-lbl">Correct (+2)</div>
+        </div>
+        <div class="kpi-card incorrect">
+          <div class="k-val" id="res-incorrect">0</div>
+          <div class="k-lbl">Incorrect (&minus;0.5)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="k-val" id="res-unattempted">0</div>
+          <div class="k-lbl">Unattempted (0)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="k-val" id="res-accuracy">0%</div>
+          <div class="k-lbl">Accuracy</div>
+        </div>
+        <div class="kpi-card">
+          <div class="k-val" id="res-time">00:00</div>
+          <div class="k-lbl">Time Taken</div>
+        </div>
+      </div>
+
+      <h2 class="section-heading">Section-wise Breakdown</h2>
+      <div class="history-table-wrap">
+        <table class="section-table" id="section-breakdown-table">
+          <thead>
+            <tr>
+              <th>Section</th>
+              <th>Total</th>
+              <th>Correct</th>
+              <th>Incorrect</th>
+              <th>Unattempted</th>
+              <th>Score</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+
+      <h2 class="section-heading">Solutions for Incorrect &amp; Unattempted Questions</h2>
+      <div class="filter-bar">
+        <button class="filter-btn active" data-filter="all">All Wrong &amp; Unattempted (<span id="f-cnt-all">0</span>)</button>
+        <button class="filter-btn" data-filter="incorrect">Incorrect Only (<span id="f-cnt-inc">0</span>)</button>
+        <button class="filter-btn" data-filter="unattempted">Unattempted Only (<span id="f-cnt-una">0</span>)</button>
+      </div>
+      <div id="review-list"></div>
+    </div>
+  </div>
+</section>
+
+<script>
+(function() {
+  "use strict";
+
+  const QUESTIONS_RAW = [{"id": 1, "section": "November 2026", "tag": "SSC · RRB · UPSC CDS", "question": "For how many years did the Union Cabinet approve the continuation of the Stand-Up India Scheme in November 2026?", "answer": "Five years (up to 31 March 2031)", "options": ["Five years (up to 31 March 2031)", "Three years (up to 31 March 2029)", "Four years (up to 31 March 2030)", "Seven years (up to 31 March 2033)"], "explanation": "Approved on 11 November 2026 under the Ministry of Finance for 5 years (up to 31 March 2031). It targets at least 2.5 lakh new Women, SC, and ST beneficiaries with a Credit Guarantee Corpus of ₹4,111 crore."}, {"id": 2, "section": "November 2026", "tag": "SSC · RRB · UPSC CDS", "question": "What is the eligible loan range under the continued Stand-Up India Scheme?", "answer": "Loans above ₹10 lakh and up to ₹1 crore (up to 85% of project cost)", "options": ["Loans above ₹10 lakh and up to ₹1 crore (up to 85% of project cost)", "Loans above ₹5 lakh and up to ₹50 lakh (up to 75% of project cost)", "Loans above ₹20 lakh and up to ₹2 crore (up to 80% of project cost)", "Loans above ₹1 lakh and up to ₹25 lakh (up to 90% of project cost)"], "explanation": "Loans are provided above ₹10 lakh and up to ₹1 crore (up to 85% of project cost) with 85% credit guarantee coverage and a 0.50% standard guarantee fee. Originally launched in April 2016."}, {"id": 3, "section": "November 2026", "tag": "SSC · RRB · UPSC CDS", "question": "What is the total financial outlay of the continued Estates Management Scheme for the Department of Posts approved on 25 November 2026?", "answer": "₹1,491 crore", "options": ["₹1,491 crore", "₹1,149 crore", "₹1,825 crore", "₹2,150 crore"], "explanation": "Approved on 25 November 2026 for 5 years (FY 2026–27 to FY 2030–31) under the Ministry of Communications. Includes ₹280 crore for 190 departmental buildings and ₹357.50 crore for 150 residential colonies."}, {"id": 4, "section": "November 2026", "tag": "SSC · RRB · UPSC CDS", "question": "Where will a permanent Integrated Technology Center for the Centre for Excellence in Postal Technology (CEPT) be established under the Estates Management Scheme?", "answer": "Bengaluru, Karnataka", "options": ["Bengaluru, Karnataka", "Hyderabad, Telangana", "Pune, Maharashtra", "Mysuru, Karnataka"], "explanation": "The permanent Integrated Technology Center for CEPT will be established in Bengaluru, Karnataka with an allocation of ₹100 crore to drive Advanced Postal Technology. The scheme also allocates ₹180 crore for 20 heritage buildings and ₹318 crore for 2,550 Sub Post Offices."}, {"id": 5, "section": "November 2026", "tag": "SSC · RRB · UPSC CDS", "question": "How many sub-schemes comprise the continued Postal Operations Scheme approved on 25 November 2026?", "answer": "Six sub-schemes", "options": ["Six sub-schemes", "Four sub-schemes", "Five sub-schemes", "Eight sub-schemes"], "explanation": "The continued Postal Operations Scheme comprises six sub-schemes. The highest allocation went to Mail Network Optimization (₹575 crore), covering APT 2.0, GIS services, and 24x7 smart letter boxes."}, {"id": 6, "section": "November 2026", "tag": "SSC · RRB · UPSC CDS", "question": "Under the Postal Operations Scheme (November 2026), what is the allocation for Parcel Network Optimization?", "answer": "₹278 crore", "options": ["₹278 crore", "₹120 crore", "₹345 crore", "₹575 crore"], "explanation": "Parcel Network Optimization received ₹278 crore. Other sub-scheme allocations: Rural Business & Access to Postal Network ₹120 crore, Marketing ₹100 crore, Philately ₹60 crore, and International Mails ₹8 crore."}, {"id": 7, "section": "November 2026", "tag": "SSC · RRB · UPSC CDS", "question": "What is the total outlay of the Scheme for Enhancement of Construction and Infrastructure Equipment (CIE) Manufacturing Ecosystem approved on 25 November 2026?", "answer": "₹11,000 crore", "options": ["₹11,000 crore", "₹8,500 crore", "₹14,500 crore", "₹18,000 crore"], "explanation": "Total outlay is ₹11,000 crore under the Ministry of Heavy Industries, offering graded sales-linked incentives of 13% to 8% of incremental sales over 5 years."}, {"id": 8, "section": "November 2026", "tag": "SSC · RRB · UPSC CDS", "question": "How much grant is earmarked as Viability Gap Funding (VGF) for a dedicated testing facility under the CIE Manufacturing Ecosystem Scheme?", "answer": "Up to ₹375 crore", "options": ["Up to ₹375 crore", "Up to ₹150 crore", "Up to ₹500 crore", "Up to ₹750 crore"], "explanation": "Up to ₹375 crore is earmarked as VGF grant for a dedicated testing facility under the CIE Manufacturing Ecosystem Scheme, as announced earlier in Union Budget 2026–27."}, {"id": 9, "section": "November 2026", "tag": "SSC · RRB · UPSC CDS", "question": "What is the financial outlay for continuing the Fast Track Special Courts (FTSCs) Centrally Sponsored Scheme approved on 4 November 2026?", "answer": "₹3,788.04 crore", "options": ["₹3,788.04 crore", "₹2,415.50 crore", "₹4,371.10 crore", "₹5,070.00 crore"], "explanation": "Outlay is ₹3,788.04 crore for 5 years (1 April 2026 – 31 March 2031) under the Ministry of Law & Justice. Central share is funded from the Nirbhaya Fund, covering up to 850 FTSCs including exclusive POCSO courts."}, {"id": 10, "section": "November 2026", "tag": "SSC · RRB · UPSC CDS", "question": "What is the full form of the VISTAR Central Sector Scheme approved by the Union Cabinet on 4 November 2026?", "answer": "Viksit Bharat Initiative for Statistical Transformation, Analytics & Research", "options": ["Viksit Bharat Initiative for Statistical Transformation, Analytics & Research", "Virtual Integration for Statistical Training, Assessment & Reporting", "Viksit India System for Technological Analytics & Reforms", "Verified Initiative for Statistical Tracking, Analysis & Review"], "explanation": "VISTAR stands for Viksit Bharat Initiative for Statistical Transformation, Analytics & Research. It has an outlay of ₹4,371.10 crore under MoSPI for FY 2026–27 to FY 2030–31."}, {"id": 11, "section": "November 2026", "tag": "SSC · RRB · UPSC CDS", "question": "How many surveys does MoSPI propose to conduct during FY 2026–27 to FY 2030–31 under Component 1 of VISTAR?", "answer": "59 surveys", "options": ["59 surveys", "43 surveys", "52 surveys", "68 surveys"], "explanation": "MoSPI proposes to conduct 59 surveys (up from 43 previously) under Component 1 of VISTAR. Its three components are Statistical Operations, Support for Statistical Strengthening, and Economic Census."}, {"id": 12, "section": "November 2026", "tag": "SSC · RRB · UPSC CDS", "question": "What is the total outlay of the CAPEX Support Scheme to Promote Critical Mineral Processing approved in November 2026?", "answer": "₹2,814 crore", "options": ["₹2,814 crore", "₹1,856 crore", "₹3,660 crore", "₹4,500 crore"], "explanation": "The scheme has a total outlay of ₹2,814 crore for FY 2026–27 to FY 2030–31, offering a 30% capital subsidy and supporting 2 Lithium and 2 Nickel processing plants."}, {"id": 13, "section": "November 2026", "tag": "SSC · RRB · UPSC CDS", "question": "What domestic processing capacities are targeted under the CAPEX Support Scheme to Promote Critical Mineral Processing?", "answer": "60 kt of Lithium and 100 kt of Nickel", "options": ["60 kt of Lithium and 100 kt of Nickel", "40 kt of Lithium and 80 kt of Nickel", "100 kt of Lithium and 60 kt of Nickel", "50 kt of Lithium and 120 kt of Nickel"], "explanation": "It targets 60 kt of Lithium and 100 kt of Nickel domestic processing capacity, expected to attract around ₹10,000 crore in investment by 2030."}, {"id": 14, "section": "November 2026", "tag": "SSC · RRB · UPSC CDS", "question": "What is the financial outlay of the VGF Scheme for Grid-Scale Energy Storage Systems approved on 4 November 2026?", "answer": "₹14,500 crore", "options": ["₹14,500 crore", "₹10,000 crore", "₹18,200 crore", "₹23,731 crore"], "explanation": "Total outlay is ₹14,500 crore for FY 2026–27 to FY 2030–31, targeting 92 GWh of storage: 30 GWh BESS, 60 GWh Pumped Storage (PSP), and 2 GWh emerging storage."}, {"id": 15, "section": "November 2026", "tag": "SSC · RRB · UPSC CDS", "question": "Which Constitutional Amendment Bill was introduced in the Lok Sabha on 30 November 2026 as part of the second Delimitation Bills package?", "answer": "The Constitution (132nd Amendment) Bill, 2026", "options": ["The Constitution (132nd Amendment) Bill, 2026", "The Constitution (130th Amendment) Bill, 2026", "The Constitution (131st Amendment) Bill, 2026", "The Constitution (133rd Amendment) Bill, 2026"], "explanation": "The Constitution (132nd Amendment) Bill, 2026 was introduced on 30 November 2026 and passed by Lok Sabha on 1 December and Rajya Sabha on 3 December 2026, alongside the Delimitation (Second) Bill and UT Laws (Amendment) Second Bill."}, {"id": 16, "section": "November 2026", "tag": "SSC · RRB · UPSC CDS", "question": "By what percentage does the Constitution (132nd Amendment) Bill, 2026 expand the size of the Lok Sabha and State Assemblies?", "answer": "50%", "options": ["50%", "25%", "33%", "40%"], "explanation": "It expands the size of the Lok Sabha and State Assemblies by 50%, freezes States' Lok Sabha seat shares until 2051 (delimitation based on 2011 Census), and activates one-third women's reservation for 15 years."}, {"id": 17, "section": "November 2026", "tag": "SSC · RRB · UPSC CDS", "question": "Which earlier 2026 Delimitation Bills were withdrawn on 30 November 2026 before introducing the second package?", "answer": "Constitution (131st Amendment) Bill, 2026; Delimitation Bill, 2026; and Union Territories Laws (Amendment) Bill, 2026", "options": ["Constitution (131st Amendment) Bill, 2026; Delimitation Bill, 2026; and Union Territories Laws (Amendment) Bill, 2026", "Constitution (129th Amendment) Bill, 2026; Delimitation Bill, 2025; and Representation of People (Amendment) Bill, 2026", "Constitution (130th Amendment) Bill, 2026; Delimitation Commission Bill, 2026; and States Reorganisation Bill, 2026", "Constitution (131st Amendment) Bill, 2026; Census (Amendment) Bill, 2026; and Election Laws (Amendment) Bill, 2026"], "explanation": "The earlier package withdrawn on 30 November 2026 comprised the Constitution (131st Amendment) Bill, 2026 (voted down on 17 April 2026), Delimitation Bill, 2026, and Union Territories Laws (Amendment) Bill, 2026."}, {"id": 18, "section": "November 2026", "tag": "SSC · RRB · UPSC CDS", "question": "Which two major aviation and port infrastructure projects received Union Cabinet approval on 25 November 2026?", "answer": "Greenfield Airport at Doloo, Silchar (Assam) and Second Container Terminal at Kamarajar Port (Tamil Nadu)", "options": ["Greenfield Airport at Doloo, Silchar (Assam) and Second Container Terminal at Kamarajar Port (Tamil Nadu)", "Greenfield Airport at Dholera (Gujarat) and Deep-Sea Port at Vadhavan (Maharashtra)", "Greenfield Airport at Parandur (Tamil Nadu) and Transshipment Terminal at Vizhinjam (Kerala)", "Greenfield Airport at Mopa Phase-II (Goa) and Cargo Terminal at Paradip Port (Odisha)"], "explanation": "On 25 November 2026, the Union Cabinet approved the Greenfield Airport at Doloo, Silchar (Assam) and the Second Container Terminal at Kamarajar Port (Tamil Nadu)."}, {"id": 19, "section": "November 2026", "tag": "SSC · RRB · UPSC CDS", "question": "What credit guarantee corpus was approved by the Union Cabinet on 12 November 2026 for Mudra Loans?", "answer": "₹5,000 crore", "options": ["₹5,000 crore", "₹2,500 crore", "₹4,111 crore", "₹10,000 crore"], "explanation": "A credit guarantee corpus of ₹5,000 crore was approved on 12 November 2026 for Mudra Loans under the Ministry of Finance (Department of Financial Services)."}, {"id": 20, "section": "November 2026", "tag": "SSC · RRB · UPSC CDS", "question": "What regulatory amendment did the Union Health Ministry notify in draft form on 4 November 2026 to strengthen drug quality enforcement?", "answer": "Amendments to the Drugs Rules, 1945 allowing immediate suspension of manufacturing licences when medicines fail specified quality tests", "options": ["Amendments to the Drugs Rules, 1945 allowing immediate suspension of manufacturing licences when medicines fail specified quality tests", "Amendments to the Pharmacy Act, 1948 mandating biometric verification for pharmacists", "Amendments to the Medical Devices Rules, 2017 introducing lifetime import permits", "Amendments to the Drugs and Cosmetics Act, 1940 abolishing state drug licensing authorities"], "explanation": "The draft amendments to the Drugs Rules, 1945 allow immediate suspension of manufacturing licences when medicines fail specified quality tests."}, {"id": 21, "section": "November 2026", "tag": "SSC · RRB · UPSC CDS", "question": "As of November 2026, how many total beneficiaries are enrolled under the Pradhan Mantri Jan Dhan Yojana (PMJDY)?", "answer": "59.7 crore", "options": ["59.7 crore", "51.2 crore", "54.5 crore", "64.3 crore"], "explanation": "As of November 2026, PMJDY has 59.7 crore total beneficiaries, including over 33 crore women. It operates under the Ministry of Finance and was launched on 28 August 2014."}, {"id": 22, "section": "October 2026", "tag": "SSC · RRB · UPSC CDS", "question": "What is the total outlay of the Pradhan Mantri Viksit Gram Swaraj Yojana (PM VGSY) approved on 28 October 2026?", "answer": "₹7,395.55 crore", "options": ["₹7,395.55 crore", "₹5,659.22 crore", "₹9,585.00 crore", "₹11,240.00 crore"], "explanation": "Total outlay of PM VGSY is ₹7,395.55 crore as a Centrally Sponsored Scheme: Central share ₹4,869.48 crore and State share ₹2,526.07 crore."}, {"id": 23, "section": "October 2026", "tag": "SSC · RRB · UPSC CDS", "question": "With which Finance Commission period is PM VGSY (2026–27 to 2030–31) co-terminus?", "answer": "Sixteenth Finance Commission period", "options": ["Sixteenth Finance Commission period", "Fifteenth Finance Commission period", "Seventeenth Finance Commission period", "Fourteenth Finance Commission period"], "explanation": "PM VGSY (2026–27 to 2030–31) is co-terminus with the Sixteenth Finance Commission period, covering around 32 lakh elected representatives and Panchayat functionaries across over 2.55 lakh Panchayats and Traditional Local Bodies."}, {"id": 24, "section": "October 2026", "tag": "SSC · RRB · UPSC CDS", "question": "Which digital platforms will PM VGSY build upon for Gram Panchayat Development Plans (GPDPs)?", "answer": "eGramSwaraj and e-Panchayat systems", "options": ["eGramSwaraj and e-Panchayat systems", "MyGov and UMANG platforms", "PFMS and GeM portals", "BHIM and DigiLocker systems"], "explanation": "PM VGSY builds upon the eGramSwaraj and e-Panchayat digital platforms, with capacity building delivered via iGOT."}, {"id": 25, "section": "October 2026", "tag": "SSC · RRB · UPSC CDS", "question": "What is the headline financial outlay of the Container Manufacturing Promotion Scheme (CMPS) approved on 28 October 2026?", "answer": "₹10,000 crore", "options": ["₹10,000 crore", "₹6,250 crore", "₹12,500 crore", "₹15,000 crore"], "explanation": "CMPS has a headline outlay of ₹10,000 crore, targeting 3,000 direct and 50,000+ indirect jobs."}, {"id": 26, "section": "October 2026", "tag": "SSC · RRB · UPSC CDS", "question": "What minimum local-content requirements apply under the Container Manufacturing Promotion Scheme (CMPS)?", "answer": "70% through FY 2031–32, rising to 90% from FY 2032–33", "options": ["70% through FY 2031–32, rising to 90% from FY 2032–33", "50% through FY 2030–31, rising to 75% from FY 2031–32", "60% through FY 2031–32, rising to 80% from FY 2032–33", "75% through FY 2029–30, rising to 100% from FY 2030–31"], "explanation": "CMPS mandates 70% local content through FY 2031–32, rising to 90% from FY 2032–33, with ₹150 crore earmarked for common testing/certification facilities."}, {"id": 27, "section": "October 2026", "tag": "SSC · RRB · UPSC CDS", "question": "Under the Container Manufacturing Promotion Scheme (CMPS), what is the minimum annual capacity threshold for a Greenfield facility?", "answer": "≥1,00,000 TEUs per year", "options": ["≥1,00,000 TEUs per year", "≥25,000 TEUs per year", "≥50,000 TEUs per year", "≥2,50,000 TEUs per year"], "explanation": "Greenfield threshold is ≥1,00,000 TEUs/year (Brownfield: +25,000 TEUs/year). Assistance is ₹49,500 per 20-ft standard container and ₹86,625 per 40-ft container."}, {"id": 28, "section": "October 2026", "tag": "SSC · RRB · UPSC CDS", "question": "What is the approved financial outlay of the Khelo India Sports Goods Manufacturing Scheme cleared on 28 October 2026?", "answer": "₹1,856.67 crore", "options": ["₹1,856.67 crore", "₹1,245.50 crore", "₹2,814.00 crore", "₹3,030.00 crore"], "explanation": "Cleared with an outlay of ₹1,856.67 crore starting FY 2026–27. Includes the India Sports Expo & Brand India campaign and complements Khelo Bharat Niti 2025."}, {"id": 29, "section": "October 2026", "tag": "SSC · RRB · UPSC CDS", "question": "With which two industrial infrastructure initiatives will Sports Goods Manufacturing Zones converge?", "answer": "BHAVYA and NICDC", "options": ["BHAVYA and NICDC", "PM GatiShakti and Bharatmala", "Sagarmala and Make in India", "AMRUT 2.0 and Smart Cities Mission"], "explanation": "Sports Goods Manufacturing Zones will converge with BHAVYA (Bharat Audyogik Vikas Yojana) and NICDC (National Industrial Corridor Development Corporation)."}, {"id": 30, "section": "October 2026", "tag": "SSC · RRB · UPSC CDS", "question": "What is the new name of the National Social Assistance Programme (NSAP) approved on 14 October 2026?", "answer": "Pradhan Mantri Samajik Sahayata Yojana", "options": ["Pradhan Mantri Samajik Sahayata Yojana", "Pradhan Mantri Jan Kalyan Pension Yojana", "Pradhan Mantri Garib Suraksha Yojana", "Pradhan Mantri Gramin Sahayata Abhiyaan"], "explanation": "Renamed Pradhan Mantri Samajik Sahayata Yojana with an outlay of ₹53,428 crore (FY 2026–27 to 2030–31) under the Ministry of Rural Development. It provides 100% Central assistance to 3.20 crore beneficiaries (originally launched 15 August 1995 under Article 41)."}, {"id": 31, "section": "October 2026", "tag": "SSC · RRB · UPSC CDS", "question": "Under the October 2026 NSAP restructuring, what are the new names for the old-age and widow pension sub-schemes?", "answer": "Pradhan Mantri Vridhavastha Pension Yojana and Pradhan Mantri Vidhawa Pension Yojana", "options": ["Pradhan Mantri Vridhavastha Pension Yojana and Pradhan Mantri Vidhawa Pension Yojana", "Pradhan Mantri Varishtha Nagrik Yojana and Pradhan Mantri Nari Suraksha Yojana", "Atal Vridha Pension Yojana and Indira Vidhawa Sahayata Yojana", "Pradhan Mantri Aajivika Pension Yojana and Pradhan Mantri Mahila Kalyan Yojana"], "explanation": "Old-age pension is renamed Pradhan Mantri Vridhavastha Pension Yojana, and widow pension is renamed Pradhan Mantri Vidhawa Pension Yojana."}, {"id": 32, "section": "October 2026", "tag": "SSC · RRB · UPSC CDS", "question": "Under the October 2026 NSAP revisions, to what percentage was the benchmark disability threshold lowered for the Divyangjan pension sub-scheme?", "answer": "From 80% to 40%", "options": ["From 80% to 40%", "From 75% to 50%", "From 80% to 60%", "From 60% to 30%"], "explanation": "The benchmark disability threshold was lowered from 80% to 40% (aligning with the RPwD Act, 2016). Minimum age was lowered from 18 years to since birth, and monthly pension revised to ₹375 (0–79 yrs) and ₹625 (80+ yrs)."}, {"id": 33, "section": "October 2026", "tag": "SSC · RRB · UPSC CDS", "question": "Following the October 2026 revisions, from what level to what level are Divyangjan pension beneficiaries projected to rise?", "answer": "From 8.33 lakh to 27.48 lakh beneficiaries", "options": ["From 8.33 lakh to 27.48 lakh beneficiaries", "From 5.12 lakh to 18.40 lakh beneficiaries", "From 10.50 lakh to 32.00 lakh beneficiaries", "From 12.25 lakh to 25.60 lakh beneficiaries"], "explanation": "Beneficiaries from BPL households with certified benchmark disability are projected to rise from 8.33 lakh to 27.48 lakh."}, {"id": 34, "section": "October 2026", "tag": "SSC · RRB · UPSC CDS", "question": "How much commitment did the Union Cabinet approve on 6 October 2026 for the SME Growth Fund?", "answer": "₹10,000 crore", "options": ["₹10,000 crore", "₹5,000 crore", "₹15,000 crore", "₹20,000 crore"], "explanation": "A commitment of ₹10,000 crore was approved on 6 October 2026 for direct equity investments in SMEs to build 'future champions', as announced in Budget 2026–27."}, {"id": 35, "section": "October 2026", "tag": "SSC · RRB · UPSC CDS", "question": "Which new apex body was approved by the Union Cabinet on 6 October 2026 to prepare a comprehensive National Transport Master Plan?", "answer": "Integrated Transport and Logistics Authority (ITLA)", "options": ["Integrated Transport and Logistics Authority (ITLA)", "National Multimodal Mobility Council (NMMC)", "Central Infrastructure & Transport Board (CITB)", "Unified Logistics Coordination Commission (ULCC)"], "explanation": "The Union Cabinet approved the Integrated Transport and Logistics Authority (ITLA) on 6 October 2026 to prepare a comprehensive National Transport Master Plan."}, {"id": 36, "section": "October 2026", "tag": "SSC · RRB · UPSC CDS", "question": "Which two flagship logistics frameworks will ITLA complement?", "answer": "PM GatiShakti National Master Plan and the National Logistics Policy", "options": ["PM GatiShakti National Master Plan and the National Logistics Policy", "Bharatmala Pariyojana and Dedicated Freight Corridor", "Sagarmala Programme and National Waterways Act", "UDAN Scheme and National Highway Development Project"], "explanation": "ITLA will complement the PM GatiShakti National Master Plan and the National Logistics Policy."}, {"id": 37, "section": "October 2026", "tag": "SSC · RRB · UPSC CDS", "question": "At its 57th Meeting (8 October 2026), to what amount did the GST Council recommend raising the GST prosecution threshold?", "answer": "From ₹1 crore to ₹5 crore", "options": ["From ₹1 crore to ₹5 crore", "From ₹50 lakh to ₹2 crore", "From ₹2 crore to ₹10 crore", "From ₹1 crore to ₹3 crore"], "explanation": "The 57th GST Council recommended raising the prosecution threshold from ₹1 crore to ₹5 crore by amending Section 132 of the CGST Act, 2017."}, {"id": 38, "section": "October 2026", "tag": "SSC · RRB · UPSC CDS", "question": "At its 57th Meeting (8 October 2026), to what amount did the GST Council recommend cutting the maximum general penalty?", "answer": "From ₹25,000 to ₹10,000", "options": ["From ₹25,000 to ₹10,000", "From ₹50,000 to ₹25,000", "From ₹20,000 to ₹5,000", "From ₹15,000 to ₹7,500"], "explanation": "Maximum general penalty was recommended to be cut from ₹25,000 to ₹10,000. Also recommended no Show Cause Notice (SCN) below ₹10,000 tax and removal of the minimum ₹10,000 penalty in non-fraud cases."}, {"id": 39, "section": "October 2026", "tag": "SSC · RRB · UPSC CDS", "question": "What upper limit on pre-deposit was recommended for penalty-only GST appeals (with no tax demand)?", "answer": "₹40 crore", "options": ["₹40 crore", "₹25 crore", "₹50 crore", "₹100 crore"], "explanation": "An upper limit of ₹40 crore on pre-deposit was recommended for penalty-only GST appeals (with no tax demand). The Council also broadened inverted duty structure ITC refunds from 1 November 2026."}, {"id": 40, "section": "October 2026", "tag": "SSC · RRB · UPSC CDS", "question": "For which taxpayers and transactions did the 57th GST Council recommend extending e-invoicing?", "answer": "Taxpayers with annual turnover ≥₹5 crore for domestic supplies from unregistered persons under RCM and imports of services", "options": ["Taxpayers with annual turnover ≥₹5 crore for domestic supplies from unregistered persons under RCM and imports of services", "Taxpayers with annual turnover ≥₹10 crore for all B2C retail transactions", "Taxpayers with annual turnover ≥₹2 crore for interstate agricultural produce", "Taxpayers with annual turnover ≥₹20 crore solely for export of physical goods"], "explanation": "E-invoicing was recommended to be extended to taxpayers with annual turnover ≥₹5 crore for domestic supplies from unregistered persons under RCM and imports of services."}, {"id": 41, "section": "October 2026", "tag": "SSC · RRB · UPSC CDS", "question": "How many days of Productivity Linked Bonus (PLB) for Railway employees did the Union Cabinet approve on 14 October 2026?", "answer": "78 days", "options": ["78 days", "60 days", "75 days", "90 days"], "explanation": "The Union Cabinet approved 78 days of Productivity Linked Bonus (PLB) for Railway employees on 14 October 2026. The Central Government DA instalment was approved separately on 28 October 2026."}, {"id": 42, "section": "October 2026", "tag": "SSC · RRB · UPSC CDS", "question": "How many hospital admissions had the Ayushman Vay Vandana Scheme (for senior citizens aged 70+) recorded upon completing two years on 30 October 2026?", "answer": "23.46 lakh hospital admissions", "options": ["23.46 lakh hospital admissions", "15.80 lakh hospital admissions", "19.25 lakh hospital admissions", "31.10 lakh hospital admissions"], "explanation": "Upon completing two years on 30 October 2026, the Ayushman Vay Vandana Scheme recorded 23.46 lakh hospital admissions for senior citizens aged 70+."}, {"id": 43, "section": "September 2026", "tag": "SSC · RRB · UPSC CDS", "question": "What is the total project outlay of Green Energy Corridor Phase-III (GEC-III) approved on 30 September 2026?", "answer": "₹1,86,405 crore", "options": ["₹1,86,405 crore", "₹1,27,500 crore", "₹1,36,378 crore", "₹2,10,500 crore"], "explanation": "Approved on 30 September 2026 with a total project outlay of ₹1,86,405 crore, targeted for completion by FY 2032–33."}, {"id": 44, "section": "September 2026", "tag": "SSC · RRB · UPSC CDS", "question": "How is the outlay of GEC-III split between Intra-State Transmission Systems (InSTS) and Battery Energy Storage Systems (BESS)?", "answer": "₹1,36,378 crore for InSTS and ₹50,000 crore for 50 GWh of BESS", "options": ["₹1,36,378 crore for InSTS and ₹50,000 crore for 50 GWh of BESS", "₹1,20,000 crore for InSTS and ₹66,405 crore for 60 GWh of BESS", "₹1,45,000 crore for InSTS and ₹41,405 crore for 40 GWh of BESS", "₹1,10,000 crore for InSTS and ₹76,405 crore for 75 GWh of BESS"], "explanation": "The source breaks down GEC-III as ₹1,36,378 crore for InSTS and ₹50,000 crore for 50 GWh of BESS (note: these two components sum to ₹1,86,378 crore, ₹27 crore shy of the ₹1,86,405 crore rounded total reported)."}, {"id": 45, "section": "September 2026", "tag": "SSC · RRB · UPSC CDS", "question": "What is the total Central Financial Assistance (CFA) approved under Green Energy Corridor Phase-III?", "answer": "₹54,082 crore", "options": ["₹54,082 crore", "₹36,441 crore", "₹48,500 crore", "₹62,500 crore"], "explanation": "Total Central Financial Assistance (CFA) approved under Green Energy Corridor Phase-III is ₹54,082 crore."}, {"id": 46, "section": "September 2026", "tag": "SSC · RRB · UPSC CDS", "question": "What is the total financial outlay of National Coastal Mission 2.0 (guidelines launched 30 September 2026)?", "answer": "₹767 crore", "options": ["₹767 crore", "₹540 crore", "₹1,120 crore", "₹1,491 crore"], "explanation": "Total outlay is ₹767 crore as a Central Sector Scheme under the Ministry of Environment, Forest and Climate Change (MoEFCC), launched by Union Minister Bhupender Yadav."}, {"id": 47, "section": "September 2026", "tag": "SSC · RRB · UPSC CDS", "question": "Up to which financial year will National Coastal Mission 2.0 operate?", "answer": "2030–31", "options": ["2030–31", "2028–29", "2029–30", "2032–33"], "explanation": "National Coastal Mission 2.0 operates up to FY 2030–31, covering 9 coastal States and 4 Union Territories."}, {"id": 48, "section": "September 2026", "tag": "SSC · RRB · UPSC CDS", "question": "What is the Minimum Support Price (MSP) fixed for Wheat for Rabi Marketing Season (RMS) 2027–28?", "answer": "₹2,610 per quintal", "options": ["₹2,610 per quintal", "₹2,585 per quintal", "₹2,425 per quintal", "₹2,715 per quintal"], "explanation": "CCEA fixed Wheat MSP for RMS 2027–28 at ₹2,610/qtl (+₹25 over ₹2,585/qtl in RMS 2026–27), representing a 106% margin over the ₹1,264/qtl production cost."}, {"id": 49, "section": "September 2026", "tag": "SSC · RRB · UPSC CDS", "question": "Which Rabi crop received the highest absolute MSP increase for RMS 2027–28?", "answer": "Safflower (increased by ₹675/qtl to ₹7,215/qtl)", "options": ["Safflower (increased by ₹675/qtl to ₹7,215/qtl)", "Rapeseed & Mustard (increased by ₹413/qtl to ₹6,613/qtl)", "Lentil / Masur (increased by ₹390/qtl to ₹7,390/qtl)", "Gram (increased by ₹83/qtl to ₹5,958/qtl)"], "explanation": "Safflower received the highest absolute MSP increase of ₹675/qtl, rising to ₹7,215/qtl (50% margin over ₹4,810/qtl cost)."}, {"id": 50, "section": "September 2026", "tag": "SSC · RRB · UPSC CDS", "question": "What is the RMS 2027–28 Minimum Support Price (MSP) fixed for Rapeseed & Mustard?", "answer": "₹6,613 per quintal", "options": ["₹6,613 per quintal", "₹5,958 per quintal", "₹6,200 per quintal", "₹7,390 per quintal"], "explanation": "Rapeseed & Mustard MSP is ₹6,613/qtl (+₹413; 96% margin over cost). Lentil (Masur) MSP is ₹7,390/qtl (+₹390; 92% margin over cost)."}, {"id": 51, "section": "September 2026", "tag": "SSC · RRB · UPSC CDS", "question": "What is the RMS 2027–28 Minimum Support Price (MSP) fixed for Gram?", "answer": "₹5,958 per quintal", "options": ["₹5,958 per quintal", "₹5,650 per quintal", "₹6,210 per quintal", "₹6,613 per quintal"], "explanation": "Gram MSP is ₹5,958/qtl (+₹83; 59% margin over cost). Barley MSP is ₹2,286/qtl (+₹136; 58% margin over cost)."}, {"id": 52, "section": "September 2026", "tag": "SSC · RRB · UPSC CDS", "question": "What minimum margin over all-India weighted average cost of production is assured across all six mandated Rabi crops in RMS 2027–28?", "answer": "Minimum 50% margin", "options": ["Minimum 50% margin", "Minimum 35% margin", "Minimum 40% margin", "Minimum 60% margin"], "explanation": "All six mandated Rabi crops carry a minimum 50% margin over all-India weighted average cost of production in RMS 2027–28, with Wheat leading at 106%."}, {"id": 53, "section": "September 2026", "tag": "SSC · RRB · UPSC CDS", "question": "How much wheat was procured during Rabi Marketing Season (RMS) 2026–27?", "answer": "357.57 lakh metric tonnes (LMT)", "options": ["357.57 lakh metric tonnes (LMT)", "266.05 lakh metric tonnes (LMT)", "312.40 lakh metric tonnes (LMT)", "402.15 lakh metric tonnes (LMT)"], "explanation": "357.57 LMT of wheat was procured in RMS 2026–27, worth ₹92,432.51 crore, benefiting over 34 lakh farmers. Cumulative 6-crop MSP payouts (2014–26) reached ₹8.36 lakh crore."}, {"id": 54, "section": "September 2026", "tag": "SSC · RRB · UPSC CDS", "question": "Which real-time urban traffic management initiative for Delhi received Union Cabinet approval on 30 September 2026?", "answer": "One Network Smarter Traffic", "options": ["One Network Smarter Traffic", "Smart Signal Grid NCR", "Delhi Intelligent Mobility Mission", "Urban Flow Sync 2026"], "explanation": "The Union Cabinet approved 'One Network Smarter Traffic' (Delhi Moves to Real-Time Traffic Management) on 30 September 2026."}, {"id": 55, "section": "September 2026", "tag": "SSC · RRB · UPSC CDS", "question": "What is the total approved cost of the three Railway multitracking projects cleared by the Cabinet on 9 September 2026?", "answer": "₹10,783 crore", "options": ["₹10,783 crore", "₹7,395 crore", "₹12,450 crore", "₹15,620 crore"], "explanation": "Total cost is ₹10,783 crore covering ~656 km across 14 districts in 5 states (West Bengal, Jharkhand, Odisha, Madhya Pradesh, Chhattisgarh), targeted for 2029–30."}, {"id": 56, "section": "September 2026", "tag": "SSC · RRB · UPSC CDS", "question": "Which three railway corridors were approved on 9 September 2026?", "answer": "Kharagpur–Jharsuguda 4th line, Katni–Pendra Road 4th line, and Bilaspur–Pendra Road 3rd line", "options": ["Kharagpur–Jharsuguda 4th line, Katni–Pendra Road 4th line, and Bilaspur–Pendra Road 3rd line", "Howrah–Dhanbad 4th line, Raipur–Nagpur 3rd line, and Bhubaneswar–Visakhapatnam 3rd line", "Kharagpur–Tatanagar 3rd line, Itarsi–Jabalpur 4th line, and Durg–Bilaspur 4th line", "Rourkela–Sambalpur 3rd line, Bina–Katni 4th line, and Anuppur–Ambikapur 2nd line"], "explanation": "Approved corridors: Kharagpur–Jharsuguda 4th line, Katni–Pendra Road 4th line, and Bilaspur–Pendra Road 3rd line (cuts ~12 crore litres oil import and ~62 crore kg CO2)."}, {"id": 57, "section": "September 2026", "tag": "SSC · RRB · UPSC CDS", "question": "Which ministry released the Draft Petroleum (Amendment) Bill, 2026 for public consultation?", "answer": "Ministry of Petroleum and Natural Gas (MoPNG)", "options": ["Ministry of Petroleum and Natural Gas (MoPNG)", "Ministry of Mines", "Ministry of Commerce and Industry", "Ministry of Environment, Forest and Climate Change"], "explanation": "The Ministry of Petroleum and Natural Gas (MoPNG) released the Draft Petroleum (Amendment) Bill, 2026 for public consultation in September 2026."}, {"id": 58, "section": "September 2026", "tag": "SSC · RRB · UPSC CDS", "question": "How much was approved in Round 1 of the PRIP Scheme for 41 Pharma & MedTech projects?", "answer": "₹1,600 crore", "options": ["₹1,600 crore", "₹950 crore", "₹2,400 crore", "₹3,200 crore"], "explanation": "₹1,600 crore was approved in Round 1 of the PRIP Scheme (Department of Pharmaceuticals) for 41 Pharma & MedTech projects. A new Discovery Track offers up to ₹50 crore for startups/MSMEs."}, {"id": 59, "section": "September 2026", "tag": "SSC · RRB · UPSC CDS", "question": "Until what date is Emergency Credit Line Guarantee Scheme (ECLGS) 5.0 operational?", "answer": "31 March 2027 (or until ₹2.55 lakh crore guarantees are issued, whichever is earlier)", "options": ["31 March 2027 (or until ₹2.55 lakh crore guarantees are issued, whichever is earlier)", "31 December 2026 (or until ₹2.00 lakh crore guarantees are issued)", "31 March 2028 (or until ₹3.00 lakh crore guarantees are issued)", "30 September 2027 (or until ₹2.25 lakh crore guarantees are issued)"], "explanation": "ECLGS 5.0 is operational until 31 March 2027 or until ₹2.55 lakh crore guarantees are issued (whichever is earlier), with 100% guarantee for MSMEs, 90% for non-MSMEs/airlines, and zero guarantee fee."}, {"id": 60, "section": "September 2026", "tag": "SSC · RRB · UPSC CDS", "question": "What is the standard loan tenure under ECLGS 5.0?", "answer": "5 years (including a 1-year moratorium)", "options": ["5 years (including a 1-year moratorium)", "3 years (including a 6-month moratorium)", "4 years (including a 1-year moratorium)", "7 years (including a 2-year moratorium)"], "explanation": "Standard loan tenure under ECLGS 5.0 is 5 years including a 1-year moratorium. By 20 August 2026, ₹2,50,024 crore was issued across 6,73,979 guarantees (MSMEs hold 97.3% by count)."}, {"id": 61, "section": "September 2026", "tag": "SSC · RRB · UPSC CDS", "question": "When did the implementation phase of Special Campaign 6.0 (Swachhata & pendency disposal) begin?", "answer": "2 October 2026", "options": ["2 October 2026", "15 September 2026", "1 October 2026", "15 October 2026"], "explanation": "The implementation phase began on 2 October 2026 following the September 2026 preparatory phase. DIPAM engaged MSTC for e-waste recycling."}, {"id": 62, "section": "September 2026", "tag": "SSC · RRB · UPSC CDS", "question": "In which sea did the Ministry of Mines announce an offshore mineral block auction in September 2026?", "answer": "Andaman Sea", "options": ["Andaman Sea", "Arabian Sea", "Lakshadweep Sea", "Bay of Bengal"], "explanation": "The Ministry of Mines announced an offshore mineral block auction in the Andaman Sea in September 2026 to boost domestic critical mineral sourcing."}, {"id": 63, "section": "September 2026", "tag": "SSC · RRB · UPSC CDS", "question": "Which ministry hosted the National Level SafaiMitra Suraksha Evam Samman Shivir under Swachhata Hi Seva 2026?", "answer": "Ministry of Social Justice and Empowerment (MoSJE)", "options": ["Ministry of Social Justice and Empowerment (MoSJE)", "Ministry of Housing and Urban Affairs (MoHUA)", "Ministry of Jal Shakti", "Ministry of Labour and Employment"], "explanation": "The Ministry of Social Justice and Empowerment (MoSJE) hosted the Shivir, linked with the NAMASTE scheme."}, {"id": 64, "section": "August 2026", "tag": "SSC · RRB · UPSC CDS", "question": "What is the total outlay of the unified GOBARdhan (National Circular Bioenergy Scheme) approved on 6 August 2026?", "answer": "₹23,731 crore", "options": ["₹23,731 crore", "₹14,500 crore", "₹19,250 crore", "₹28,840 crore"], "explanation": "Total outlay is ₹23,731 crore, targeting ~10x growth in domestic Compressed Bio-Gas (CBG) production and ~50% cut in natural gas import reliance."}, {"id": 65, "section": "August 2026", "tag": "SSC · RRB · UPSC CDS", "question": "Which is the nodal ministry for the unified GOBARdhan (National Circular Bioenergy Scheme)?", "answer": "Ministry of Petroleum and Natural Gas (MoPNG)", "options": ["Ministry of Petroleum and Natural Gas (MoPNG)", "Ministry of New and Renewable Energy (MNRE)", "Ministry of Jal Shakti", "Ministry of Agriculture and Farmers Welfare"], "explanation": "MoPNG is the nodal ministry for the unified GOBARdhan scheme, implemented over 10 years (FY 2026–27 to FY 2035–36)."}, {"id": 66, "section": "August 2026", "tag": "SSC · RRB · UPSC CDS", "question": "What is the notified CBG Blending Obligation (CBO) trajectory in CNG/PNG under GOBARdhan?", "answer": "3% (FY27), 4% (FY28), and 5% from FY29 onwards", "options": ["3% (FY27), 4% (FY28), and 5% from FY29 onwards", "1% (FY27), 2% (FY28), and 4% from FY29 onwards", "2% (FY27), 3% (FY28), and 5% from FY29 onwards", "5% (FY27), 7% (FY28), and 10% from FY29 onwards"], "explanation": "The notified CBO trajectory is 3% in FY27, 4% in FY28, and 5% from FY29 onwards, driving Assured CBG Offtake."}, {"id": 67, "section": "August 2026", "tag": "SSC · RRB · UPSC CDS", "question": "How many growth engines structure the unified GOBARdhan scheme?", "answer": "Six", "options": ["Six", "Four", "Five", "Eight"], "explanation": "Six growth engines: Assured Offtake, Stable Pricing, Capital Assistance, Pipeline Infrastructure, Credit Guarantee, and CBG Challenge Fund (59 projects across 13 states attracted ₹5,000 crore by Dec 2026)."}, {"id": 68, "section": "August 2026", "tag": "SSC · RRB · UPSC CDS", "question": "Which Constitutional provisions are amended by the Kerala (Alteration of Name) Bill, 2026 to rename Kerala as Keralam?", "answer": "Articles 31A & 290A, First Schedule (Entry 5), and Fourth Schedule (Entry 9)", "options": ["Articles 31A & 290A, First Schedule (Entry 5), and Fourth Schedule (Entry 9)", "Articles 3 & 4, First Schedule (Entry 12), and Seventh Schedule (Entry 4)", "Articles 239A & 371, Second Schedule, and Fourth Schedule (Entry 11)", "Articles 290 & 368, First Schedule (Entry 7), and Third Schedule"], "explanation": "Passed by Lok Sabha on 11 August and Rajya Sabha on 12 August 2026, amending Articles 31A & 290A, First Schedule (Entry 5), and Fourth Schedule (Entry 9)."}, {"id": 69, "section": "August 2026", "tag": "SSC · RRB · UPSC CDS", "question": "To what strength (excluding the CJI) does the Supreme Court (Number of Judges) Amendment Bill, 2026 raise Supreme Court judges?", "answer": "From 33 to 37 judges (38 total including CJI)", "options": ["From 33 to 37 judges (38 total including CJI)", "From 33 to 35 judges (36 total including CJI)", "From 33 to 39 judges (40 total including CJI)", "From 33 to 41 judges (42 total including CJI)"], "explanation": "Raises strength from 33 to 37 judges (38 total including CJI). Replaces the 16 May 2026 Ordinance; passed LS 3 Aug & RS 5 Aug 2026."}, {"id": 70, "section": "August 2026", "tag": "SSC · RRB · UPSC CDS", "question": "Which new body is established by the Tribunals Reforms Bill, 2026 (repealing the 2021 Act)?", "answer": "National Tribunals Commission", "options": ["National Tribunals Commission", "Central Appellate Authority", "All-India Judicial Tribunal Board", "National Administrative Review Council"], "explanation": "Establishes the National Tribunals Commission (5-year term / age 70). Tribunal age limits: 70 for Chairperson, 67 for Members."}, {"id": 71, "section": "August 2026", "tag": "SSC · RRB · UPSC CDS", "question": "What new power does the Mines and Minerals (Development and Regulation) Amendment Bill, 2026 (new Section 9D) grant the Central Government?", "answer": "Power to regulate mineral-bearing lands and restrict state taxes/cesses on minerals", "options": ["Power to regulate mineral-bearing lands and restrict state taxes/cesses on minerals", "Power to privatize all coal blocks without state consultation", "Power to levy export duties directly on iron ore through District Mineral Foundations", "Power to cancel all mining leases issued prior to 1991"], "explanation": "New Section 9D grants power to regulate mineral-bearing lands and restrict state taxes/cesses on minerals, following the SC MADA vs SAIL ruling (passed LS 12 Aug & RS 13 Aug 2026)."}, {"id": 72, "section": "August 2026", "tag": "SSC · RRB · UPSC CDS", "question": "Which Act is amended by the National Co-operative Development Corporation (Amendment) Bill, 2026?", "answer": "NCDC Act, 1962", "options": ["NCDC Act, 1962", "NCDC Act, 1956", "Multi-State Co-operative Societies Act, 2002", "Banking Regulation Act, 1949"], "explanation": "Amends the NCDC Act, 1962 (Ministry of Cooperation) to enable data sharing with the Centre, RBI, and banks. Passed 11–12 August 2026."}, {"id": 73, "section": "August 2026", "tag": "SSC · RRB · UPSC CDS", "question": "When was the Bankers' Books Evidence Bill, 2026 (modernizing digital/electronic bank records) passed by Parliament?", "answer": "Lok Sabha: 5 August 2026; Rajya Sabha: 10 August 2026", "options": ["Lok Sabha: 5 August 2026; Rajya Sabha: 10 August 2026", "Lok Sabha: 3 August 2026; Rajya Sabha: 6 August 2026", "Lok Sabha: 11 August 2026; Rajya Sabha: 13 August 2026", "Lok Sabha: 29 July 2026; Rajya Sabha: 4 August 2026"], "explanation": "The Bankers' Books Evidence Bill, 2026 was passed by Lok Sabha on 5 August 2026 and Rajya Sabha on 10 August 2026."}, {"id": 74, "section": "August 2026", "tag": "SSC · RRB · UPSC CDS", "question": "What mediation and award-payout rules are introduced by the MSME Development (Amendment) Bill, 2026?", "answer": "90-day mediation limit and ≥50% award payout if a dispute remains pending for over 6 months", "options": ["90-day mediation limit and ≥50% award payout if a dispute remains pending for over 6 months", "60-day mediation limit and ≥75% award payout if a dispute remains pending for over 1 year", "120-day mediation limit and ≥25% award payout if a dispute remains pending for over 9 months", "45-day mediation limit and 100% award payout if a dispute remains pending for over 3 months"], "explanation": "Passed RS 3 Aug & LS 7 Aug 2026, setting a 90-day mediation limit and ≥50% award payout if a dispute remains pending over 6 months."}, {"id": 75, "section": "August 2026", "tag": "SSC · RRB · UPSC CDS", "question": "Whose order is required to register births/deaths delayed over 2 years under the RBD (Amendment) Bill, 2026?", "answer": "Judicial Magistrate of the First Class", "options": ["Judicial Magistrate of the First Class", "District Collector", "Executive Magistrate", "Sub-Divisional Magistrate"], "explanation": "Replaces Executive Magistrate with Judicial Magistrate of the First Class under Section 13(3) of the 1969 Act (passed LS 31 Jul & RS 4 Aug 2026)."}, {"id": 76, "section": "August 2026", "tag": "SSC · RRB · UPSC CDS", "question": "When was the Taxation and Other Laws (Amendment) Bill, 2026 passed by both Houses of Parliament?", "answer": "Lok Sabha: 6 August 2026; Rajya Sabha: 10 August 2026", "options": ["Lok Sabha: 6 August 2026; Rajya Sabha: 10 August 2026", "Lok Sabha: 4 August 2026; Rajya Sabha: 7 August 2026", "Lok Sabha: 10 August 2026; Rajya Sabha: 12 August 2026", "Lok Sabha: 31 July 2026; Rajya Sabha: 5 August 2026"], "explanation": "The Taxation and Other Laws (Amendment) Bill, 2026 was passed by Lok Sabha on 6 August 2026 and Rajya Sabha on 10 August 2026."}, {"id": 77, "section": "August 2026", "tag": "SSC · RRB · UPSC CDS", "question": "Which single Monsoon Session 2026 Bill was referred to a Parliamentary Standing Committee?", "answer": "The Indian Statistical Institute Bill, 2026", "options": ["The Indian Statistical Institute Bill, 2026", "The Tribunals Reforms Bill, 2026", "The Corporate Laws (Amendment) Bill, 2026", "The Bankers' Books Evidence Bill, 2026"], "explanation": "Introduced in Lok Sabha on 3 August 2026, the Indian Statistical Institute Bill, 2026 was the only Monsoon Session Bill referred to a Standing Committee (14 others were passed without referral)."}, {"id": 78, "section": "August 2026", "tag": "SSC · RRB · UPSC CDS", "question": "When did the Joint Parliamentary Committee (JPC) submit its report on the Corporate Laws (Amendment) Bill, 2026?", "answer": "3 August 2026", "options": ["3 August 2026", "15 July 2026", "12 August 2026", "30 September 2026"], "explanation": "Submitted on 3 August 2026. It amends the Companies Act, 2013 and LLP Act, 2008, and was listed for the Winter Session 2026."}, {"id": 79, "section": "August 2026", "tag": "SSC · RRB · UPSC CDS", "question": "Where was the first replacement vehicle under the PARIVARTAN Scheme purchased on 19 August 2026?", "answer": "Alwar, Rajasthan", "options": ["Alwar, Rajasthan", "Gurugram, Haryana", "Noida, Uttar Pradesh", "Faridabad, Haryana"], "explanation": "The first replacement vehicle was purchased in Alwar, Rajasthan on 19 August 2026 (1,300+ registrations, 42 Banks/NBFCs & 15 OEMs onboarded by 28 August 2026)."}, {"id": 80, "section": "August 2026", "tag": "SSC · RRB · UPSC CDS", "question": "What major railway projects received Union Cabinet approval on 19 August 2026?", "answer": "Four multitracking projects (8 districts) and Muzaffarpur–Sitamarhi–Sonbarsa upgradation", "options": ["Four multitracking projects (8 districts) and Muzaffarpur–Sitamarhi–Sonbarsa upgradation", "Three multitracking projects (14 districts) and Kharagpur–Jharsuguda 4th line", "Two high-speed rail corridors and Patna–Gaya electrification", "Dedicated Freight Corridor Phase-III and Darbhanga–Raxaul gauge conversion"], "explanation": "Approved on 19 August 2026: four multitracking projects covering 8 districts and the Muzaffarpur–Sitamarhi–Sonbarsa upgradation."}, {"id": 81, "section": "August 2026", "tag": "SSC · RRB · UPSC CDS", "question": "How many cotton districts are initially covered under Component-I(B) of KAPAS KANTI?", "answer": "140 potential districts across 14 states", "options": ["140 potential districts across 14 states", "100 potential districts across 10 states", "120 potential districts across 12 states", "160 potential districts across 16 states"], "explanation": "Covers 140 potential districts across 14 states. Allocations: DA&FW ₹3,804.17 crore, DARE ₹555.05 crore, CCI ₹1,000 crore for 50 labs, and NJB ₹300 crore."}, {"id": 82, "section": "August 2026", "tag": "SSC · RRB · UPSC CDS", "question": "Which campaign and mobile application were launched in August 2026 to promote deceased organ donation?", "answer": "Jug Jug Jiyo Abhiyaan and NOTTO Mobile App", "options": ["Jug Jug Jiyo Abhiyaan and NOTTO Mobile App", "Jeevan Daan Abhiyaan and AIIMS Organ App", "Angdaan Mahotsav and e-Health Donor App", "Ayushman Jeevani and NMBA Mobile App"], "explanation": "Jug Jug Jiyo Abhiyaan and the NOTTO Mobile App were launched in August 2026. One deceased donor can save up to 8 lives."}, {"id": 83, "section": "August 2026", "tag": "SSC · RRB · UPSC CDS", "question": "How many houses had been completed under PMAY-Urban (MoHUA) as of 12 August 2026?", "answer": "99.25 lakh houses", "options": ["99.25 lakh houses", "84.50 lakh houses", "91.10 lakh houses", "105.40 lakh houses"], "explanation": "As of 12 August 2026, 99.25 lakh houses had been completed under PMAY-Urban (MoHUA)."}, {"id": 84, "section": "August 2026", "tag": "SSC · RRB · UPSC CDS", "question": "How many Bills (excluding Finance/Appropriation Bills) were passed during the Monsoon Session 2026?", "answer": "14 Bills passed", "options": ["14 Bills passed", "11 Bills passed", "15 Bills passed", "18 Bills passed"], "explanation": "15 Bills were introduced in total (including the 30 Nov – 3 Dec resumed sitting); 14 Bills were passed, and only the Indian Statistical Institute Bill was referred to a Standing Committee."}, {"id": 85, "section": "July 2026", "tag": "SSC · RRB · UPSC CDS", "question": "What is the approved financial outlay of Semicon 2.0 (India Semiconductor Mission 2.0) cleared on 15 July 2026?", "answer": "₹1,27,500 crore", "options": ["₹1,27,500 crore", "₹76,000 crore", "₹84,084 crore", "₹1,50,000 crore"], "explanation": "Cleared with ₹1,27,500 crore under MeitY (flat 30% incentive for equipment/chemicals/materials; distinct from ISM 1.0's ₹76,000 crore)."}, {"id": 86, "section": "July 2026", "tag": "SSC · RRB · UPSC CDS", "question": "What is the approved financial outlay of the Mobile Phone Manufacturing Scheme (MPMS) cleared on 15 July 2026?", "answer": "₹62,500 crore", "options": ["₹62,500 crore", "₹40,951 crore", "₹53,428 crore", "₹75,000 crore"], "explanation": "Total outlay is ₹62,500 crore under MeitY (FY 2026–27 to FY 2030–31), offering a 2.25%–5% base incentive plus a 1.5% bonus for domestic component sourcing."}, {"id": 87, "section": "July 2026", "tag": "SSC · RRB · UPSC CDS", "question": "How much cost saving per urea plant does NIPU-2026 (approved 15 July 2026) deliver compared to NIP-2012?", "answer": "Over ₹250 crore per plant", "options": ["Over ₹250 crore per plant", "Over ₹100 crore per plant", "Over ₹150 crore per plant", "Over ₹400 crore per plant"], "explanation": "NIPU-2026 under the Department of Fertilizers delivers over ₹250 crore in cost savings per urea plant compared to NIP-2012."}, {"id": 88, "section": "July 2026", "tag": "SSC · RRB · UPSC CDS", "question": "What is the total outlay of BHAVYA-Rasayan approved on 24 July 2026?", "answer": "₹3,030 crore", "options": ["₹3,030 crore", "₹1,856 crore", "₹4,371 crore", "₹5,070 crore"], "explanation": "BHAVYA-Rasayan (Bharat Audyogik Vikas Yojana–Rasayan) has an outlay of ₹3,030 crore (FY 2026–27 to FY 2030–31) to establish 3 Chemical Parks (₹1,000 crore/park Central share)."}, {"id": 89, "section": "July 2026", "tag": "SSC · RRB · UPSC CDS", "question": "What is the approved outlay of the PM Surya Sarovar Yojana (PM-SSY) cleared on 31 July 2026?", "answer": "₹5,070 crore", "options": ["₹5,070 crore", "₹3,030 crore", "₹7,395 crore", "₹10,000 crore"], "explanation": "PM-SSY has an outlay of ₹5,070 crore under MNRE, targeting 5,000 MW floating solar + ~10,000 MWh storage (minimum 2-hour co-located storage)."}, {"id": 90, "section": "July 2026", "tag": "SSC · RRB · UPSC CDS", "question": "What is the approved financial outlay of the Samudra Manthan offshore exploration scheme cleared on 31 July 2026?", "answer": "₹84,084 crore", "options": ["₹84,084 crore", "₹54,082 crore", "₹62,500 crore", "₹96,200 crore"], "explanation": "Central Sector Scheme (100% Central funding) through FY 2030–31 under MoPNG with an outlay of ₹84,084 crore, targeting 600+ MMTOE offshore hydrocarbons."}, {"id": 91, "section": "July 2026", "tag": "SSC · RRB · UPSC CDS", "question": "What is the combined five-year outlay of the revamped Khelo India Scheme and enhanced ANSF?", "answer": "₹36,441 crore", "options": ["₹36,441 crore", "₹23,731 crore", "₹28,840 crore", "₹42,150 crore"], "explanation": "Combined five-year outlay is ₹36,441 crore (FY 2026–27 to FY 2030–31) under the Ministry of Youth Affairs & Sports; adds Feeder Schools & Utkrishta Vidyalayas."}, {"id": 92, "section": "July 2026", "tag": "SSC · RRB · UPSC CDS", "question": "What five-year financial outlay was approved on 31 July 2026 to continue PM-KISAN (2026–27 to 2030–31)?", "answer": "₹3.15 lakh crore", "options": ["₹3.15 lakh crore", "₹2.45 lakh crore", "₹3.59 lakh crore", "₹4.47 lakh crore"], "explanation": "₹3.15 lakh crore approved for 2026–27 to 2030–31 (₹6,000/year DBT). Over ₹4.47 lakh crore had been disbursed across 23 instalments since February 2019 (and 24th instalment later pushed cumulative DBT even higher)."}, {"id": 93, "section": "July 2026", "tag": "SSC · RRB · UPSC CDS", "question": "Name the four components of DISHA 2.0 (₹255 crore, launched pan-India on 25 July 2026).", "answer": "Tele-Law (14454), Nyaya Bandhu, LLLAP, and VIDHI-Sanjeevani", "options": ["Tele-Law (14454), Nyaya Bandhu, LLLAP, and VIDHI-Sanjeevani", "Tele-Law (14454), e-Courts, Lok Adalat Portal, and Nyaya Mitra", "Gram Nyayalaya, Fast Track Courts, LLLAP, and Nyaya Setu", "Tele-Law, Legal Aid Clinic, VIDHI-Portal, and Samvidhan Setu"], "explanation": "Four components: Tele-Law (14454), Nyaya Bandhu, LLLAP, and VIDHI-Sanjeevani. Targets 50 lakh beneficiaries over 2026–31 under the Ministry of Law & Justice."}, {"id": 94, "section": "July 2026", "tag": "SSC · RRB · UPSC CDS", "question": "What strict adjudication timelines are proposed in the Public Examinations (Prevention of Unfair Means) Amendment Bill, 2026?", "answer": "2-month investigation, 3-month trial, and 3-month High Court appeal", "options": ["2-month investigation, 3-month trial, and 3-month High Court appeal", "1-month investigation, 6-month trial, and 6-month High Court appeal", "3-month investigation, 6-month trial, and 2-month High Court appeal", "2-month investigation, 2-month trial, and 4-month High Court appeal"], "explanation": "Amends the 2024 Act following the May 2026 NEET leak: proposes 2-month investigation, 3-month trial, and 3-month High Court appeal (90-day bar)."}, {"id": 95, "section": "July 2026", "tag": "SSC · RRB · UPSC CDS", "question": "Which national symbol receives statutory protection under the Prevention of Insults to National Honour (Amendment) Bill, 2026?", "answer": "National Song (Vande Mataram)", "options": ["National Song (Vande Mataram)", "National Aquatic Animal (Gangetic Dolphin)", "National Heritage Animal (Elephant)", "National Calendar (Saka Era)"], "explanation": "Provides statutory protection to the National Song (Vande Mataram): up to 3 years jail/fine, with minimum 1 year for repeat offences (passed RS 29 Jul & LS 30 Jul 2026)."}, {"id": 96, "section": "July 2026", "tag": "SSC · RRB · UPSC CDS", "question": "What is the off-grid household solar cap approved on 29 July 2026 under PM-JANMAN & DAJGUA?", "answer": "0.3 kW off-grid system, up to ₹50,000 per household", "options": ["0.3 kW off-grid system, up to ₹50,000 per household", "1.0 kW off-grid system, up to ₹78,000 per household", "0.5 kW off-grid system, up to ₹60,000 per household", "2.0 kW hybrid system, up to ₹1,00,000 per household"], "explanation": "MNRE + Tribal Affairs approved 0.3 kW off-grid solar systems up to ₹50,000 per household, plus ₹1 lakh per Multi-Purpose Centre (MPC) for 1,500 MPCs."}, {"id": 97, "section": "July 2026", "tag": "SSC · RRB · UPSC CDS", "question": "How many transport pilot projects were reported under the National Green Hydrogen Mission in July 2026?", "answer": "12 pilot projects", "options": ["12 pilot projects", "8 pilot projects", "15 pilot projects", "21 pilot projects"], "explanation": "12 transport pilot projects under MNRE, covering 70 hydrogen vehicles operating across 21 routes."}, {"id": 98, "section": "June 2026", "tag": "SSC · RRB · UPSC CDS", "question": "What financial support was approved on 3 June 2026 under the Price Stabilization Fund for Scheduled Airlines?", "answer": "Up to ₹10,000 crore interest-free advance to OMCs", "options": ["Up to ₹10,000 crore interest-free advance to OMCs", "Up to ₹5,000 crore direct subsidy to airlines", "Up to ₹15,000 crore sovereign bond issue for ATF reserves", "Up to ₹7,500 crore low-interest loan to airport operators"], "explanation": "Approved after ATF spiked from ₹60.50/L in March 2026 to ₹142/L in May 2026: up to ₹10,000 crore interest-free advance to Oil Marketing Companies (OMCs)."}, {"id": 99, "section": "June 2026", "tag": "SSC · RRB · UPSC CDS", "question": "What fuel-procurement condition applies to airlines opting into the ATF Price Stabilization Fund?", "answer": "Exclusive ATF purchase from OMCs for up to 3 years", "options": ["Exclusive ATF purchase from OMCs for up to 3 years", "Minimum 50% ATF import through private refineries for 2 years", "Exclusive ATF purchase from OMCs for 5 years", "Mandatory blending of 10% Sustainable Aviation Fuel within 1 year"], "explanation": "Airlines opting in must exclusively purchase ATF from OMCs for up to 3 years (or until recovery); any surplus returns to the Consolidated Fund of India."}, {"id": 100, "section": "June 2026", "tag": "SSC · RRB · UPSC CDS", "question": "What is the total outlay of the PARIVARTAN clean-transport scheme for Delhi-NCR approved on 3 June 2026?", "answer": "₹9,585 crore", "options": ["₹9,585 crore", "₹5,041 crore", "₹7,395 crore", "₹11,000 crore"], "explanation": "Total outlay is ₹9,585 crore (Centre ₹5,041 crore; State tax relief ₹1,601 crore). Nodal agencies: NCRPB/MoHUA, MoRTH & MoPNG."}, {"id": 101, "section": "June 2026", "tag": "SSC · RRB · UPSC CDS", "question": "What financial incentives are provided under the 2-year PARIVARTAN Scheme?", "answer": "5% interest subvention (5 yrs), ₹1,200–₹4,800/month fuel vouchers or ₹64,000–₹2.56 lakh EV lump sum, plus 8% OEM discount", "options": ["5% interest subvention (5 yrs), ₹1,200–₹4,800/month fuel vouchers or ₹64,000–₹2.56 lakh EV lump sum, plus 8% OEM discount", "3% interest subvention (3 yrs), ₹2,000/month fuel vouchers, and 5% OEM discount", "7% interest subvention (5 yrs), ₹1.5 lakh flat EV subsidy, and 10% OEM discount", "4% interest subvention (4 yrs), ₹50,000 scrapping grant, and 12% OEM discount"], "explanation": "Applies to Delhi, Haryana, Rajasthan, and UP: 5% interest subvention (5 yrs), ₹1,200–₹4,800/month fuel vouchers or ₹64,000–₹2.56 lakh EV lump sum, plus 8% OEM discount."}, {"id": 102, "section": "June 2026", "tag": "SSC · RRB · UPSC CDS", "question": "Approximately how many commercial vehicle owners are covered under the PARIVARTAN scheme?", "answer": "~2.07 lakh owners", "options": ["~2.07 lakh owners", "~1.15 lakh owners", "~1.63 lakh owners", "~3.25 lakh owners"], "explanation": "Covers ~2.07 lakh owners (1.91 lakh trucks and 16,329 buses). Rules: BS-III faces mandatory scrapping; BS-IV can be scrapped or sold outside NCR/NCAP cities."}, {"id": 103, "section": "June 2026", "tag": "SSC · RRB · UPSC CDS", "question": "What replacement rules apply specifically in NCT of Delhi under PARIVARTAN?", "answer": "LGVs must be electric; buses must be BS-VI CNG or electric; government vehicles excluded", "options": ["LGVs must be electric; buses must be BS-VI CNG or electric; government vehicles excluded", "All commercial vehicles must be hydrogen-powered; private cars included", "LGVs must be BS-VI petrol; buses must be diesel-hybrid", "Only government vehicles are eligible for 100% EV replacement"], "explanation": "In NCT of Delhi, LGVs must be electric, buses must be BS-VI CNG or electric, and government vehicles are excluded. Offers 100% registration waiver & 50% MV tax cut for 10 yrs on used replacements."}, {"id": 104, "section": "June 2026", "tag": "SSC · RRB · UPSC CDS", "question": "When was DISHA 2.0 (₹255 crore Central Sector Scheme) approved by the Union Law & Justice Minister?", "answer": "22 June 2026", "options": ["22 June 2026", "3 June 2026", "10 June 2026", "25 July 2026"], "explanation": "Approved on 22 June 2026 (pan-India launch followed on 25 July 2026). It integrates the Nyaya Setu AI Chatbot."}, {"id": 105, "section": "June 2026", "tag": "SSC · RRB · UPSC CDS", "question": "What AI architecture and language count power the Nyaya Setu Chatbot?", "answer": "Hybrid RAG architecture across 22 Indian languages", "options": ["Hybrid RAG architecture across 22 Indian languages", "Rule-based decision tree across 12 Indian languages", "Fine-tuned LLM across 15 Indian languages", "Semantic search engine across 8 Indian languages"], "explanation": "Powered by a Hybrid RAG architecture across 22 Indian languages (voice-first via BHASHINI); launched 29 March 2026."}, {"id": 106, "section": "June 2026", "tag": "SSC · RRB · UPSC CDS", "question": "What is the approved completion cost of Ahmedabad Metro Phase 2A cleared on 10 June 2026?", "answer": "₹2,169.04 crore", "options": ["₹2,169.04 crore", "₹1,491.00 crore", "₹2,814.50 crore", "₹3,788.04 crore"], "explanation": "Cleared on 10 June 2026 under MoHUA with a completion cost of ₹2,169.04 crore for the Koteshwar Road to Airport corridor (5 stations)."}, {"id": 107, "section": "June 2026", "tag": "SSC · RRB · UPSC CDS", "question": "Name the three major highway projects approved by the Union Cabinet on 3 June 2026.", "answer": "Rameshwaram coastal highway, Armoor–Jagtial–Mancherial, and Khagaria–Purnea (NH-31)", "options": ["Rameshwaram coastal highway, Armoor–Jagtial–Mancherial, and Khagaria–Purnea (NH-31)", "Kanyakumari coastal expressway, Warangal–Khammam, and Darbhanga–Muzaffarpur (NH-57)", "Tuticorin port road, Nizamabad–Karimnagar, and Bhagalpur–Katihar (NH-80)", "Puducherry–Cuddalore highway, Adilabad–Nagpur, and Patna–Buxar (NH-922)"], "explanation": "Approved on 3 June 2026: Rameshwaram coastal highway, Armoor–Jagtial–Mancherial, and Khagaria–Purnea (NH-31)."}, {"id": 108, "section": "June 2026", "tag": "SSC · RRB · UPSC CDS", "question": "Which two Central accommodation projects were cleared on 10 June 2026?", "answer": "General Pool Office Accommodation (GPOA) and General Pool Residential Accommodation (GPRA)", "options": ["General Pool Office Accommodation (GPOA) and General Pool Residential Accommodation (GPRA)", "Central Vista Secretariat Annex and Rashtrapati Estate Housing", "National Civil Services Enclave and Diplomatic Residency Complex", "Integrated Ministerial Towers and Parliament Staff Quarters"], "explanation": "General Pool Office Accommodation (GPOA) and General Pool Residential Accommodation (GPRA) were cleared on 10 June 2026."}, {"id": 109, "section": "June 2026", "tag": "SSC · RRB · UPSC CDS", "question": "As of June 2026, what cumulative production/sales value had the 14 Production Linked Incentive (PLI) schemes achieved?", "answer": "₹23.8 lakh crore", "options": ["₹23.8 lakh crore", "₹15.5 lakh crore", "₹19.4 lakh crore", "₹28.2 lakh crore"], "explanation": "Achieved ₹23.8 lakh crore in cumulative production/sales, with ₹2.6 lakh crore cumulative investment and over ₹15.5 lakh crore in exports."}, {"id": 110, "section": "January–May 2026", "tag": "SSC · RRB · UPSC CDS", "question": "On what date did the Union Cabinet approve the continuation of the Atal Pension Yojana (APY)?", "answer": "21 January 2026", "options": ["21 January 2026", "14 February 2026", "10 March 2026", "18 March 2026"], "explanation": "Approved on 21 January 2026. APY crossed 9 crore (21 April 2026) and 10 crore (December 2026) enrolments, providing guaranteed pensions of ₹1,000–₹5,000/month."}, {"id": 111, "section": "January–May 2026", "tag": "SSC · RRB · UPSC CDS", "question": "What is the Union Budget 2026–27 outlay of the Biopharma SHAKTI initiative?", "answer": "₹10,000 crore over 5 years", "options": ["₹10,000 crore over 5 years", "₹5,000 crore over 3 years", "₹15,000 crore over 5 years", "₹20,000 crore over 7 years"], "explanation": "Biopharma SHAKTI (Strategy for Healthcare Advancement through Knowledge, Technology & Innovation) has ₹10,000 crore over 5 years for 3 new + 7 upgraded NIPERs and 1,000+ clinical trial sites."}, {"id": 112, "section": "January–May 2026", "tag": "SSC · RRB · UPSC CDS", "question": "What Central Assistance corpus was approved for the Urban Challenge Fund on 14 February 2026?", "answer": "₹1 lakh crore", "options": ["₹1 lakh crore", "₹50,000 crore", "₹75,000 crore", "₹1.5 lakh crore"], "explanation": "Approved on 14 February 2026 under MoHUA with a Central Assistance corpus of ₹1 lakh crore for market-linked, reform-driven urban infrastructure."}, {"id": 113, "section": "January–May 2026", "tag": "SSC · RRB · UPSC CDS", "question": "What allocation did Union Budget 2026–27 approve for Startup India Fund of Funds 2.0?", "answer": "₹10,000 crore", "options": ["₹10,000 crore", "₹2,000 crore", "₹5,000 crore", "₹12,500 crore"], "explanation": "₹10,000 crore approved (Cabinet approval: 14 February 2026). Additionally, ₹2,000 crore top-up was allocated to the Self-Reliant India (SRI) Fund."}, {"id": 114, "section": "January–May 2026", "tag": "SSC · RRB · UPSC CDS", "question": "Which labour-code Bill was passed by Parliament on 12 February 2026?", "answer": "The Industrial Relations Code (Amendment) Bill, 2026", "options": ["The Industrial Relations Code (Amendment) Bill, 2026", "The Code on Wages (Amendment) Bill, 2026", "The Occupational Safety Code (Amendment) Bill, 2026", "The Social Security Code (Amendment) Bill, 2026"], "explanation": "Passed on 12 February 2026 as the first major Budget Session 2026 Bill."}, {"id": 115, "section": "January–May 2026", "tag": "SSC · RRB · UPSC CDS", "question": "Until which month and year was Jal Jeevan Mission 2.0 extended on 10 March 2026?", "answer": "December 2028", "options": ["December 2028", "March 2027", "March 2028", "December 2030"], "explanation": "Extended to December 2028 under the Ministry of Jal Shakti with a total outlay of ₹8.69 lakh crore (Central share ₹3.59 lakh crore)."}, {"id": 116, "section": "January–May 2026", "tag": "SSC · RRB · UPSC CDS", "question": "What is the approved financial outlay of BHAVYA (Bharat Audyogik Vikas Yojana) cleared on 18 March 2026?", "answer": "₹33,660 crore", "options": ["₹33,660 crore", "₹23,731 crore", "₹28,840 crore", "₹36,441 crore"], "explanation": "Cleared on 18 March 2026 under DPIIT with ₹33,660 crore to develop 100 plug-and-play industrial parks."}, {"id": 117, "section": "January–May 2026", "tag": "SSC · RRB · UPSC CDS", "question": "What is the 10-year outlay of Modified UDAN (Regional Connectivity Scheme) approved on 25 March 2026?", "answer": "₹28,840 crore", "options": ["₹28,840 crore", "₹14,500 crore", "₹21,600 crore", "₹33,660 crore"], "explanation": "Approved on 25 March 2026 under the Ministry of Civil Aviation (same day as India's NDC 2031–35) with a 10-year outlay of ₹28,840 crore."}, {"id": 118, "section": "January–May 2026", "tag": "SSC · RRB · UPSC CDS", "question": "What enhanced penalties does the Transgender Persons (Protection of Rights) Amendment Bill, 2026 prescribe for kidnapping/grievous injury?", "answer": "Adult: 10 years to life imprisonment & ≥₹2 lakh fine; Child: mandatory life imprisonment & ≥₹5 lakh fine", "options": ["Adult: 10 years to life imprisonment & ≥₹2 lakh fine; Child: mandatory life imprisonment & ≥₹5 lakh fine", "Adult: 5 to 10 years imprisonment & ≥₹1 lakh fine; Child: 10 years to life & ≥₹2 lakh fine", "Adult: 7 years to life imprisonment & ≥₹3 lakh fine; Child: 14 years rigorous imprisonment & ≥₹5 lakh fine", "Adult: 3 to 7 years imprisonment & ≥₹50,000 fine; Child: 7 to 14 years & ≥₹1 lakh fine"], "explanation": "Passed 24–25 March 2026 under MoSJE: Adult (10 yrs to life & ≥₹2 lakh fine); Child (mandatory life & ≥₹5 lakh fine)."}, {"id": 119, "section": "January–May 2026", "tag": "SSC · RRB · UPSC CDS", "question": "How many Central Acts are amended by the Jan Vishwas (Amendment of Provisions) Bill, 2026 (passed 1–2 April 2026)?", "answer": "80 Central Acts", "options": ["80 Central Acts", "42 Central Acts", "65 Central Acts", "98 Central Acts"], "explanation": "Passed 1–2 April 2026, amending 80 Central Acts, introducing periodic 10% fine escalation, and replacing the withdrawn 2025 Bill."}, {"id": 120, "section": "January–May 2026", "tag": "SSC · RRB · UPSC CDS", "question": "What is the approved financial outlay of the Mission for Cotton Productivity (KAPAS KANTI) cleared on 5 May 2026?", "answer": "₹5,659.22 crore", "options": ["₹5,659.22 crore", "₹3,804.17 crore", "₹4,371.10 crore", "₹7,395.55 crore"], "explanation": "Total outlay is ₹5,659.22 crore for FY 2026–27 to FY 2030–31, promoting Kasturi Cotton Bharat (<2% trash) and natural fibres (flax, ramie, bamboo, banana)."}];
+
+  const TOTAL_QUESTIONS = QUESTIONS_RAW.length; // 120
+  const SECONDS_PER_QUESTION = 36;
+  const TOTAL_SECONDS = TOTAL_QUESTIONS * SECONDS_PER_QUESTION; // 4320s = 72 min
+  const MARKS_CORRECT = 2;
+  const MARKS_INCORRECT = -0.5;
+  const MAX_SCORE = TOTAL_QUESTIONS * MARKS_CORRECT;
+  const STORAGE_KEY = "govt_schemes_2026_mock_history_v1";
+  const OPT_LETTERS = ["A", "B", "C", "D"];
+
+  // State
+  let questions = [];
+  let currentIndex = 0;
+  let responses = []; // null or selected option string
+  let visited = [];   // boolean
+  let marked = [];    // boolean
+  let remainingSeconds = TOTAL_SECONDS;
+  let timerInterval = null;
+  let isPaused = false;
+  let isSubmitted = false;
+  let startTimeMs = null;
+  let currentReviewFilter = "all";
+  let lastReviewItems = [];
+
+  // DOM refs
+  const introScreen = document.getElementById("intro-screen");
+  const examScreen = document.getElementById("exam-screen");
+  const resultScreen = document.getElementById("result-screen");
+
+  const agreeCheckbox = document.getElementById("agree-checkbox");
+  const startBtn = document.getElementById("start-btn");
+  const historyContainer = document.getElementById("history-container");
+  const clearHistoryBtn = document.getElementById("clear-history-btn");
+
+  const timerBox = document.getElementById("timer-box");
+  const timerDisplay = document.getElementById("timer-display");
+  const pauseBtn = document.getElementById("pause-btn");
+  const fullscreenBtn = document.getElementById("fullscreen-btn");
+  const topSubmitBtn = document.getElementById("top-submit-btn");
+
+  const qNumHeading = document.getElementById("q-num-heading");
+  const qSectionTag = document.getElementById("q-section-tag");
+  const qExamTag = document.getElementById("q-exam-tag");
+  const qScrollArea = document.getElementById("q-scroll-area");
+  const qText = document.getElementById("q-text");
+  const optionsList = document.getElementById("options-list");
+
+  const prevBtn = document.getElementById("prev-btn");
+  const clearBtn = document.getElementById("clear-btn");
+  const reviewNextBtn = document.getElementById("review-next-btn");
+  const nextBtn = document.getElementById("next-btn");
+  const submitBtn = document.getElementById("submit-btn");
+  const paletteSubmitBtn = document.getElementById("palette-submit-btn");
+
+  const paletteGrid = document.getElementById("palette-grid");
+  const paletteProgress = document.getElementById("palette-progress");
+  const cntAns = document.getElementById("cnt-ans");
+  const cntNa = document.getElementById("cnt-na");
+  const cntNv = document.getElementById("cnt-nv");
+  const cntRev = document.getElementById("cnt-rev");
+
+  const pauseOverlay = document.getElementById("pause-overlay");
+  const pauseTimeLeft = document.getElementById("pause-time-left");
+  const resumeBtn = document.getElementById("resume-btn");
+
+  const submitOverlay = document.getElementById("submit-overlay");
+  const cancelSubmitBtn = document.getElementById("cancel-submit-btn");
+  const confirmSubmitBtn = document.getElementById("confirm-submit-btn");
+
+  const retakeBtn = document.getElementById("retake-btn");
+  const homeBtn = document.getElementById("home-btn");
+
+  // Fisher-Yates shuffle for options ONLY (questions stay strictly ordered Q1..Q120)
+  function shuffleArray(arr) {
+    const copy = arr.slice();
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+  }
+
+  function formatTime(sec) {
+    const s = Math.max(0, Math.floor(sec));
+    const h = Math.floor(s / 3600);
+    const m = Math.floor((s % 3600) / 60);
+    const r = s % 60;
+    const pad = (n) => String(n).padStart(2, "0");
+    return `${pad(h)}:${pad(m)}:${pad(r)}`;
+  }
+
+  function formatMinutesSeconds(sec) {
+    const s = Math.max(0, Math.floor(sec));
+    const h = Math.floor(s / 3600);
+    const m = Math.floor((s % 3600) / 60);
+    const r = s % 60;
+    const pad = (n) => String(n).padStart(2, "0");
+    return h > 0 ? `${h}h ${pad(m)}m ${pad(r)}s` : `${pad(m)}m ${pad(r)}s`;
+  }
+
+  function showScreen(screenEl) {
+    [introScreen, examScreen, resultScreen].forEach((el) => el.classList.remove("active"));
+    screenEl.classList.add("active");
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  // ===== FULLSCREEN HELPERS =====
+  function enterFullscreen() {
+    const elem = document.documentElement;
+    try {
+      if (elem.requestFullscreen) {
+        elem.requestFullscreen().catch(() => {});
+      } else if (elem.webkitRequestFullscreen) {
+        elem.webkitRequestFullscreen();
+      } else if (elem.msRequestFullscreen) {
+        elem.msRequestFullscreen();
+      }
+    } catch (e) {}
+  }
+
+  function exitFullscreen() {
+    try {
+      if (document.fullscreenElement || document.webkitFullscreenElement) {
+        if (document.exitFullscreen) {
+          document.exitFullscreen().catch(() => {});
+        } else if (document.webkitExitFullscreen) {
+          document.webkitExitFullscreen();
+        }
+      }
+    } catch (e) {}
+  }
+
+  function updateFullscreenBtnLabel() {
+    const isFs = !!(document.fullscreenElement || document.webkitFullscreenElement);
+    fullscreenBtn.textContent = isFs ? "Exit Fullscreen" : "Enter Fullscreen";
+  }
+
+  document.addEventListener("fullscreenchange", updateFullscreenBtnLabel);
+  document.addEventListener("webkitfullscreenchange", updateFullscreenBtnLabel);
+
+  fullscreenBtn.addEventListener("click", () => {
+    const isFs = !!(document.fullscreenElement || document.webkitFullscreenElement);
+    if (isFs) exitFullscreen();
+    else enterFullscreen();
+  });
+
+  // ===== LOCAL STORAGE HISTORY =====
+  function loadHistory() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      const parsed = raw ? JSON.parse(raw) : [];
+      return Array.isArray(parsed) ? parsed : [];
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function saveAttemptToHistory(entry) {
+    try {
+      const history = loadHistory();
+      history.unshift(entry);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(history.slice(0, 25)));
+    } catch (e) {}
+  }
+
+  function renderHistory() {
+    const history = loadHistory();
+    if (!history.length) {
+      historyContainer.innerHTML = '<div class="history-empty">No attempts saved yet. Complete a test to store your score and analysis here.</div>';
+      clearHistoryBtn.style.display = "none";
+      return;
+    }
+    clearHistoryBtn.style.display = "inline-flex";
+    let rows = history.map((h, i) => `
+      <tr>
+        <td>${i + 1}</td>
+        <td>${escapeHtml(h.dateStr)}</td>
+        <td><strong>${h.score} / ${h.maxScore}</strong> (${h.pct}%)</td>
+        <td style="color:var(--success);font-weight:600;">${h.correct}</td>
+        <td style="color:var(--danger);font-weight:600;">${h.incorrect}</td>
+        <td>${h.unattempted}</td>
+        <td>${h.accuracy}%</td>
+        <td>${escapeHtml(h.timeTaken)}</td>
+      </tr>
+    `).join("");
+
+    historyContainer.innerHTML = `
+      <div class="history-table-wrap">
+        <table class="section-table" style="margin-bottom:0;">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Date &amp; Time</th>
+              <th>Score</th>
+              <th>Correct</th>
+              <th>Incorrect</th>
+              <th>Unattempted</th>
+              <th>Accuracy</th>
+              <th>Time Taken</th>
+            </tr>
+          </thead>
+          <tbody>${rows}</tbody>
+        </table>
+      </div>
+    `;
+  }
+
+  clearHistoryBtn.addEventListener("click", () => {
+    if (confirm("Clear all saved mock test attempts from localStorage?")) {
+      try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+      renderHistory();
+    }
+  });
+
+  // ===== INITIALIZE TEST =====
+  function initTest() {
+    // Randomize options per question, keep questions in exact order (Q1..Q120)
+    questions = QUESTIONS_RAW.map((q) => ({
+      ...q,
+      shuffledOptions: shuffleArray(q.options)
+    }));
+
+    currentIndex = 0;
+    responses = new Array(TOTAL_QUESTIONS).fill(null);
+    visited = new Array(TOTAL_QUESTIONS).fill(false);
+    marked = new Array(TOTAL_QUESTIONS).fill(false);
+    remainingSeconds = TOTAL_SECONDS;
+    isPaused = false;
+    isSubmitted = false;
+    startTimeMs = Date.now();
+
+    visited[0] = true;
+    buildPalette();
+    renderQuestion();
+    updateTimerDisplay();
+    startTimer();
+    showScreen(examScreen);
+    enterFullscreen();
+  }
+
+  function buildPalette() {
+    paletteGrid.innerHTML = "";
+    const frag = document.createDocumentFragment();
+    for (let i = 0; i < TOTAL_QUESTIONS; i++) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "p-btn";
+      btn.textContent = String(i + 1);
+      btn.dataset.index = String(i);
+      btn.addEventListener("click", () => goToQuestion(i));
+      frag.appendChild(btn);
+    }
+    paletteGrid.appendChild(frag);
+    updatePalette();
+  }
+
+  function updatePalette() {
+    let ansCount = 0;
+    let naCount = 0;
+    let nvCount = 0;
+    let revCount = 0;
+
+    const buttons = paletteGrid.children;
+    for (let i = 0; i < TOTAL_QUESTIONS; i++) {
+      const btn = buttons[i];
+      if (!btn) continue;
+      btn.className = "p-btn";
+
+      const isAns = responses[i] !== null;
+      const isRev = marked[i];
+      const isVis = visited[i];
+
+      if (isAns && isRev) {
+        btn.classList.add("answered-review");
+        ansCount++;
+        revCount++;
+      } else if (isRev) {
+        btn.classList.add("review");
+        revCount++;
+      } else if (isAns) {
+        btn.classList.add("answered");
+        ansCount++;
+      } else if (isVis) {
+        btn.classList.add("not-answered");
+        naCount++;
+      } else {
+        nvCount++;
+      }
+
+      if (i === currentIndex) {
+        btn.classList.add("current");
+      }
+    }
+
+    cntAns.textContent = String(ansCount);
+    cntNa.textContent = String(naCount);
+    cntNv.textContent = String(nvCount);
+    cntRev.textContent = String(revCount);
+    paletteProgress.textContent = `${ansCount} / ${TOTAL_QUESTIONS}`;
+  }
+
+  function renderQuestion() {
+    const q = questions[currentIndex];
+    qNumHeading.textContent = `Question ${currentIndex + 1} of ${TOTAL_QUESTIONS}`;
+    qSectionTag.textContent = q.section;
+    qExamTag.textContent = q.tag;
+    qText.textContent = q.question;
+
+    optionsList.innerHTML = "";
+    q.shuffledOptions.forEach((optText, idx) => {
+      const isSelected = responses[currentIndex] === optText;
+      const label = document.createElement("label");
+      label.className = "option-label" + (isSelected ? " selected" : "");
+
+      const radio = document.createElement("input");
+      radio.type = "radio";
+      radio.name = "mcq-option";
+      radio.value = optText;
+      radio.checked = isSelected;
+
+      radio.addEventListener("change", () => {
+        responses[currentIndex] = optText;
+        // Highlight selected option only (NO answer reveal, NO auto-jump)
+        Array.from(optionsList.children).forEach((el) => el.classList.remove("selected"));
+        label.classList.add("selected");
+        updatePalette();
+      });
+
+      const keySpan = document.createElement("span");
+      keySpan.className = "opt-key";
+      keySpan.textContent = `${OPT_LETTERS[idx]}.`;
+
+      const textSpan = document.createElement("span");
+      textSpan.textContent = optText;
+
+      label.appendChild(radio);
+      label.appendChild(keySpan);
+      label.appendChild(textSpan);
+      optionsList.appendChild(label);
+    });
+
+    prevBtn.disabled = currentIndex === 0;
+    nextBtn.textContent = currentIndex === TOTAL_QUESTIONS - 1 ? "Save" : "Next";
+    qScrollArea.scrollTop = 0;
+
+    updatePalette();
+    // Scroll active palette button into view within palette container only
+    const activePBtn = paletteGrid.children[currentIndex];
+    if (activePBtn && activePBtn.scrollIntoView) {
+      activePBtn.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    }
+  }
+
+  function goToQuestion(idx) {
+    if (idx < 0 || idx >= TOTAL_QUESTIONS) return;
+    currentIndex = idx;
+    visited[currentIndex] = true;
+    renderQuestion();
+  }
+
+  // ===== TIMER =====
+  function updateTimerDisplay() {
+    timerDisplay.textContent = formatTime(remainingSeconds);
+    if (remainingSeconds <= 300) {
+      timerBox.classList.add("warning");
+    } else {
+      timerBox.classList.remove("warning");
+    }
+  }
+
+  function startTimer() {
+    stopTimer();
+    timerInterval = setInterval(() => {
+      if (isPaused || isSubmitted) return;
+      remainingSeconds--;
+      updateTimerDisplay();
+      if (remainingSeconds <= 0) {
+        stopTimer();
+        submitTest(true);
+      }
+    }, 1000);
+  }
+
+  function stopTimer() {
+    if (timerInterval) {
+      clearInterval(timerInterval);
+      timerInterval = null;
+    }
+  }
+
+  // ===== BUTTON HANDLERS =====
+  agreeCheckbox.addEventListener("change", () => {
+    startBtn.disabled = !agreeCheckbox.checked;
+  });
+
+  startBtn.addEventListener("click", () => {
+    if (!agreeCheckbox.checked) return;
+    initTest();
+  });
+
+  prevBtn.addEventListener("click", () => {
+    if (currentIndex > 0) goToQuestion(currentIndex - 1);
+  });
+
+  nextBtn.addEventListener("click", () => {
+    // Clear review flag? In standard TCS, Save & Next clears review mark on that question
+    marked[currentIndex] = false;
+    if (currentIndex < TOTAL_QUESTIONS - 1) {
+      goToQuestion(currentIndex + 1);
+    } else {
+      updatePalette();
+    }
+  });
+
+  reviewNextBtn.addEventListener("click", () => {
+    marked[currentIndex] = true;
+    if (currentIndex < TOTAL_QUESTIONS - 1) {
+      goToQuestion(currentIndex + 1);
+    } else {
+      updatePalette();
+    }
+  });
+
+  clearBtn.addEventListener("click", () => {
+    responses[currentIndex] = null;
+    marked[currentIndex] = false;
+    renderQuestion();
+  });
+
+  pauseBtn.addEventListener("click", () => {
+    if (isSubmitted) return;
+    isPaused = true;
+    pauseTimeLeft.textContent = formatTime(remainingSeconds);
+    pauseOverlay.classList.add("active");
+  });
+
+  resumeBtn.addEventListener("click", () => {
+    isPaused = false;
+    pauseOverlay.classList.remove("active");
+  });
+
+  function openSubmitModal() {
+    if (isSubmitted) return;
+    let ans = 0, na = 0, rev = 0, nv = 0;
+    for (let i = 0; i < TOTAL_QUESTIONS; i++) {
+      if (responses[i] !== null) ans++;
+      if (marked[i]) rev++;
+      if (!visited[i]) nv++;
+      else if (responses[i] === null && !marked[i]) na++;
+    }
+    document.getElementById("mod-total").textContent = String(TOTAL_QUESTIONS);
+    document.getElementById("mod-ans").textContent = String(ans);
+    document.getElementById("mod-na").textContent = String(na);
+    document.getElementById("mod-rev").textContent = String(rev);
+    document.getElementById("mod-nv").textContent = String(nv);
+    document.getElementById("mod-time").textContent = formatTime(remainingSeconds);
+    submitOverlay.classList.add("active");
+  }
+
+  [submitBtn, topSubmitBtn, paletteSubmitBtn].forEach((b) => {
+    b.addEventListener("click", openSubmitModal);
+  });
+
+  cancelSubmitBtn.addEventListener("click", () => {
+    submitOverlay.classList.remove("active");
+  });
+
+  confirmSubmitBtn.addEventListener("click", () => {
+    submitOverlay.classList.remove("active");
+    submitTest(false);
+  });
+
+  // ===== SUBMIT & ANALYSIS =====
+  function submitTest(autoSubmitted) {
+    if (isSubmitted) return;
+    isSubmitted = true;
+    stopTimer();
+    pauseOverlay.classList.remove("active");
+    submitOverlay.classList.remove("active");
+    exitFullscreen();
+
+    const timeTakenSec = TOTAL_SECONDS - remainingSeconds;
+    let correct = 0;
+    let incorrect = 0;
+    let unattempted = 0;
+
+    const sectionOrder = [];
+    const sectionMap = {};
+    lastReviewItems = [];
+
+    questions.forEach((q, idx) => {
+      if (!sectionMap[q.section]) {
+        sectionOrder.push(q.section);
+        sectionMap[q.section] = { total: 0, correct: 0, incorrect: 0, unattempted: 0, score: 0 };
+      }
+      const sm = sectionMap[q.section];
+      sm.total++;
+
+      const userAns = responses[idx];
+      if (userAns === null) {
+        unattempted++;
+        sm.unattempted++;
+        lastReviewItems.push({
+          index: idx + 1,
+          section: q.section,
+          tag: q.tag,
+          status: "unattempted",
+          question: q.question,
+          userAnswer: null,
+          correctAnswer: q.answer,
+          explanation: q.explanation
+        });
+      } else if (userAns === q.answer) {
+        correct++;
+        sm.correct++;
+        sm.score += MARKS_CORRECT;
+      } else {
+        incorrect++;
+        sm.incorrect++;
+        sm.score += MARKS_INCORRECT;
+        lastReviewItems.push({
+          index: idx + 1,
+          section: q.section,
+          tag: q.tag,
+          status: "incorrect",
+          question: q.question,
+          userAnswer: userAns,
+          correctAnswer: q.answer,
+          explanation: q.explanation
+        });
+      }
+    });
+
+    const rawScore = (correct * MARKS_CORRECT) + (incorrect * MARKS_INCORRECT);
+    const score = Number(rawScore.toFixed(2));
+    const pct = Number(((score / MAX_SCORE) * 100).toFixed(2));
+    const attempted = correct + incorrect;
+    const accuracy = attempted > 0 ? Number(((correct / attempted) * 100).toFixed(1)) : 0;
+    const timeTakenStr = formatMinutesSeconds(timeTakenSec);
+
+    // Save to localStorage
+    const now = new Date();
+    saveAttemptToHistory({
+      dateStr: now.toLocaleString("en-IN", { day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" }),
+      score,
+      maxScore: MAX_SCORE,
+      pct,
+      correct,
+      incorrect,
+      unattempted,
+      accuracy,
+      timeTaken: timeTakenStr,
+      autoSubmitted: !!autoSubmitted
+    });
+
+    // Render KPIs
+    document.getElementById("result-meta-line").textContent =
+      `Central Govt Schemes, Policies, Bills & Acts (2026) • 120 Questions • ${autoSubmitted ? "Auto-submitted when timer ended" : "Submitted by candidate"}`;
+    document.getElementById("res-score").textContent = `${score} / ${MAX_SCORE}`;
+    document.getElementById("res-correct").textContent = String(correct);
+    document.getElementById("res-incorrect").textContent = String(incorrect);
+    document.getElementById("res-unattempted").textContent = String(unattempted);
+    document.getElementById("res-accuracy").textContent = `${accuracy}%`;
+    document.getElementById("res-time").textContent = timeTakenStr;
+
+    // Render Section Breakdown
+    const tbody = document.querySelector("#section-breakdown-table tbody");
+    tbody.innerHTML = sectionOrder.map((sec) => {
+      const s = sectionMap[sec];
+      return `
+        <tr>
+          <td><strong>${escapeHtml(sec)}</strong></td>
+          <td>${s.total}</td>
+          <td style="color:var(--success);font-weight:600;">${s.correct}</td>
+          <td style="color:var(--danger);font-weight:600;">${s.incorrect}</td>
+          <td>${s.unattempted}</td>
+          <td><strong>${Number(s.score.toFixed(2))}</strong></td>
+        </tr>
+      `;
+    }).join("");
+
+    // Filter counts (ONLY incorrect & unattempted)
+    document.getElementById("f-cnt-all").textContent = String(lastReviewItems.length);
+    document.getElementById("f-cnt-inc").textContent = String(incorrect);
+    document.getElementById("f-cnt-una").textContent = String(unattempted);
+
+    currentReviewFilter = "all";
+    document.querySelectorAll(".filter-btn").forEach((b) => {
+      b.classList.toggle("active", b.dataset.filter === "all");
+    });
+
+    renderReviewList();
+    showScreen(resultScreen);
+    resultScreen.scrollTop = 0;
+  }
+
+  function renderReviewList() {
+    const listEl = document.getElementById("review-list");
+    const filtered = lastReviewItems.filter((item) => {
+      if (currentReviewFilter === "all") return true;
+      return item.status === currentReviewFilter;
+    });
+
+    if (lastReviewItems.length === 0) {
+      listEl.innerHTML = '<div class="perfect-banner">Perfect Score! You answered all 120 questions correctly.</div>';
+      return;
+    }
+    if (filtered.length === 0) {
+      listEl.innerHTML = '<div class="history-empty">No questions in this filter category.</div>';
+      return;
+    }
+
+    listEl.innerHTML = filtered.map((item) => `
+      <div class="review-card ${item.status}">
+        <div class="review-top">
+          <div>
+            <strong>Q${item.index}.</strong>
+            <span class="q-tag-small">${escapeHtml(item.section)}</span>
+          </div>
+          <span class="status-pill ${item.status}">${item.status === "incorrect" ? "Incorrect (−0.5)" : "Unattempted (0)"}</span>
+        </div>
+        <div class="review-q">${escapeHtml(item.question)}</div>
+        <div class="review-ans-row">
+          ${item.status === "incorrect" ? `<div class="ans-wrong">Your Answer: <strong>${escapeHtml(item.userAnswer)}</strong></div>` : ""}
+          <div class="ans-right">Correct Answer: ${escapeHtml(item.correctAnswer)}</div>
+        </div>
+        <div class="review-exp"><strong>Solution:</strong> ${escapeHtml(item.explanation)}</div>
+      </div>
+    `).join("");
+  }
+
+  document.querySelectorAll(".filter-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      currentReviewFilter = btn.dataset.filter;
+      document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderReviewList();
+    });
+  });
+
+  retakeBtn.addEventListener("click", () => {
+    initTest();
+  });
+
+  homeBtn.addEventListener("click", () => {
+    renderHistory();
+    showScreen(introScreen);
+    introScreen.scrollTop = 0;
+  });
+
+  // Initial load
+  renderHistory();
+})();
+</script>
+</body>
+</html>
