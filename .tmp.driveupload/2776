@@ -1,0 +1,2254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Odisha Current Affairs 2026 — CBT Mock Test Dashboard</title>
+  <style>
+    :root {
+      --bg-page: #f4f6f9;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f8fafc;
+      --border: #d8e0ea;
+      --border-strong: #c2cedc;
+      --text-primary: #172334;
+      --text-secondary: #4a5b70;
+      --text-muted: #6b7c93;
+      --brand: #1b56a8;
+      --brand-dark: #144284;
+      --brand-light: #e9f1fc;
+      --accent: #0f766e;
+      --success: #1b8a4b;
+      --success-bg: #e7f6ee;
+      --danger: #c62828;
+      --danger-bg: #fdecec;
+      --warning: #b45309;
+      --warning-bg: #fef3c7;
+      --review: #6d28d9;
+      --review-bg: #f3e8ff;
+      --not-visited: #e5e9f0;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 6px 18px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* ================= DASHBOARD VIEW ================= */
+    .dash-wrapper {
+      min-height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .top-navbar {
+      background: var(--brand);
+      color: #ffffff;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      border-bottom: 3px solid var(--brand-dark);
+    }
+
+    .brand-block h1 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-block p {
+      font-size: 0.8rem;
+      color: #dbe8fb;
+      margin-top: 2px;
+    }
+
+    .nav-badge {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #ffffff;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .dash-main {
+      max-width: 1120px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 24px 20px 40px;
+      flex: 1;
+    }
+
+    .intro-banner {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px 24px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 22px;
+    }
+
+    .intro-text h2 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .intro-text p {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      margin-top: 4px;
+      max-width: 680px;
+    }
+
+    .intro-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .info-pill {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    .summary-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .stat-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .stat-label {
+      font-size: 0.76rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+    }
+
+    .stat-value {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-top: 4px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .section-header h3 {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .btn-ghost-danger {
+      background: #ffffff;
+      border: 1px solid #e5b7b7;
+      color: var(--danger);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 6px;
+      transition: background 0.15s ease;
+    }
+
+    .btn-ghost-danger:hover {
+      background: var(--danger-bg);
+    }
+
+    .test-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .test-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .test-card:hover {
+      border-color: var(--brand);
+      box-shadow: var(--shadow-md);
+    }
+
+    .test-card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .test-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--brand-dark);
+    }
+
+    .test-sub {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .status-chip {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .status-pending {
+      background: var(--bg-subtle);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+    }
+
+    .status-done {
+      background: var(--success-bg);
+      color: var(--success);
+      border: 1px solid #b8e3cb;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px;
+      margin-bottom: 14px;
+      text-align: center;
+    }
+
+    .meta-item strong {
+      display: block;
+      font-size: 0.95rem;
+      color: var(--text-primary);
+    }
+
+    .meta-item span {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    .saved-score-box {
+      background: var(--brand-light);
+      border: 1px solid #c7dbf7;
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-bottom: 14px;
+      font-size: 0.82rem;
+      color: var(--brand-dark);
+    }
+
+    .saved-score-box.empty {
+      background: var(--bg-subtle);
+      border-color: var(--border);
+      color: var(--text-muted);
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: auto;
+    }
+
+    .btn-primary {
+      background: var(--brand);
+      color: #ffffff;
+      border: 1px solid var(--brand-dark);
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 9px 14px;
+      border-radius: 6px;
+      flex: 1;
+      transition: background 0.15s ease;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--brand-dark);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      background: #ffffff;
+      color: var(--text-primary);
+      border: 1px solid var(--border-strong);
+      font-size: 0.86rem;
+      font-weight: 600;
+      padding: 9px 14px;
+      border-radius: 6px;
+      transition: background 0.15s ease;
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg-subtle);
+    }
+
+    /* ================= INSTRUCTIONS VIEW ================= */
+    .instr-container {
+      max-width: 820px;
+      width: 100%;
+      margin: 24px auto;
+      padding: 0 16px 32px;
+    }
+
+    .instr-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+
+    .instr-header {
+      background: var(--brand-light);
+      border-bottom: 1px solid #c7dbf7;
+      padding: 16px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .instr-header h2 {
+      font-size: 1.12rem;
+      color: var(--brand-dark);
+    }
+
+    .instr-body {
+      padding: 20px 24px;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    .instr-body h3 {
+      font-size: 0.96rem;
+      color: var(--text-primary);
+      margin: 14px 0 8px;
+    }
+
+    .instr-body h3:first-child {
+      margin-top: 0;
+    }
+
+    .instr-list {
+      padding-left: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .legend-preview {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 14px;
+    }
+
+    .legend-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.82rem;
+      color: var(--text-primary);
+    }
+
+    .instr-footer {
+      border-top: 1px solid var(--border);
+      background: var(--bg-subtle);
+      padding: 16px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .declare-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.86rem;
+      color: var(--text-primary);
+      cursor: pointer;
+    }
+
+    .declare-label input {
+      margin-top: 3px;
+      width: 16px;
+      height: 16px;
+      accent-color: var(--brand);
+    }
+
+    .instr-btns {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    /* ================= TCS / EDUQUITY EXAM INTERFACE ================= */
+    .exam-shell {
+      height: 100vh;
+      height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg-surface);
+      overflow: hidden;
+    }
+
+    .exam-header {
+      height: 54px;
+      flex-shrink: 0;
+      background: var(--brand);
+      color: #ffffff;
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 2px solid var(--brand-dark);
+    }
+
+    .exam-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .exam-title-wrap h2 {
+      font-size: 0.98rem;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .exam-header-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .timer-box {
+      background: #ffffff;
+      color: var(--text-primary);
+      border-radius: 5px;
+      padding: 5px 11px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid #cbd5e1;
+    }
+
+    .timer-box.warning {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border-color: #f3b5b5;
+    }
+
+    .hdr-btn {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      border-radius: 5px;
+      padding: 6px 11px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: background 0.15s ease;
+    }
+
+    .hdr-btn:hover {
+      background: rgba(255, 255, 255, 0.24);
+    }
+
+    .exam-body {
+      flex: 1;
+      display: flex;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    /* Left Question Pane */
+    .question-pane {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      min-height: 0;
+      background: #ffffff;
+    }
+
+    .q-subbar {
+      flex-shrink: 0;
+      background: var(--bg-subtle);
+      border-bottom: 1px solid var(--border);
+      padding: 9px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.84rem;
+    }
+
+    .q-num-label {
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .q-marks-label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .q-marks-pos {
+      color: var(--success);
+    }
+
+    .q-marks-neg {
+      color: var(--danger);
+    }
+
+    .q-scroll-area {
+      flex: 1;
+      overflow-y: auto;
+      padding: 20px 24px;
+    }
+
+    .q-text {
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--text-primary);
+      white-space: pre-line;
+      margin-bottom: 18px;
+      line-height: 1.62;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-width: 780px;
+    }
+
+    .option-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px 15px;
+      border: 1px solid var(--border-strong);
+      border-radius: 7px;
+      background: #ffffff;
+      cursor: pointer;
+      transition: background 0.12s ease, border-color 0.12s ease;
+    }
+
+    .option-row:hover {
+      background: #f5f9ff;
+      border-color: var(--brand);
+    }
+
+    .option-row.selected {
+      background: var(--brand-light);
+      border-color: var(--brand);
+      box-shadow: inset 0 0 0 1px var(--brand);
+    }
+
+    .option-row input[type="radio"] {
+      margin-top: 3px;
+      width: 16px;
+      height: 16px;
+      accent-color: var(--brand);
+      flex-shrink: 0;
+    }
+
+    .opt-letter {
+      font-weight: 700;
+      color: var(--brand-dark);
+      min-width: 22px;
+      font-size: 0.92rem;
+    }
+
+    .opt-content {
+      font-size: 0.94rem;
+      color: var(--text-primary);
+      line-height: 1.45;
+    }
+
+    /* Pinned Bottom Action Bar */
+    .exam-footer-bar {
+      flex-shrink: 0;
+      background: var(--bg-subtle);
+      border-top: 1px solid var(--border);
+      padding: 10px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .footer-left, .footer-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .exam-btn {
+      padding: 8px 14px;
+      border-radius: 5px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      border: 1px solid var(--border-strong);
+      background: #ffffff;
+      color: var(--text-primary);
+      transition: background 0.12s ease;
+    }
+
+    .exam-btn:hover:not(:disabled) {
+      background: #edf2f7;
+    }
+
+    .exam-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .exam-btn-review {
+      background: var(--review-bg);
+      border-color: #c4b5fd;
+      color: var(--review);
+    }
+
+    .exam-btn-review:hover {
+      background: #e9d5ff;
+    }
+
+    .exam-btn-next {
+      background: var(--brand);
+      border-color: var(--brand-dark);
+      color: #ffffff;
+    }
+
+    .exam-btn-next:hover {
+      background: var(--brand-dark);
+    }
+
+    .exam-btn-submit-mobile {
+      display: none;
+      background: var(--success);
+      border-color: #146c3a;
+      color: #ffffff;
+    }
+
+    .exam-btn-submit-mobile:hover {
+      background: #146c3a;
+    }
+
+    /* Right Question Palette Sidebar */
+    .palette-sidebar {
+      width: 268px;
+      flex-shrink: 0;
+      border-left: 1px solid var(--border);
+      background: var(--bg-subtle);
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+    }
+
+    .palette-legend {
+      flex-shrink: 0;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      background: #ffffff;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 7px 6px;
+      font-size: 0.72rem;
+      color: var(--text-secondary);
+    }
+
+    .pal-stat {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .pal-dot {
+      width: 22px;
+      height: 20px;
+      border-radius: 4px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .st-not-visited {
+      background: var(--not-visited);
+      color: var(--text-primary);
+      border: 1px solid #cbd5e1;
+    }
+
+    .st-not-answered {
+      background: #ef4444;
+      color: #ffffff;
+      border: 1px solid #dc2626;
+    }
+
+    .st-answered {
+      background: #22a055;
+      color: #ffffff;
+      border: 1px solid #1b8a4b;
+    }
+
+    .st-marked {
+      background: #7c3aed;
+      color: #ffffff;
+      border: 1px solid #6d28d9;
+      border-radius: 999px;
+    }
+
+    .st-answered-marked {
+      background: #7c3aed;
+      color: #ffffff;
+      border: 1px solid #6d28d9;
+      border-radius: 999px;
+      position: relative;
+    }
+
+    .st-answered-marked::after {
+      content: "";
+      position: absolute;
+      bottom: -1px;
+      right: -1px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #22c55e;
+      border: 1.5px solid #ffffff;
+    }
+
+    .palette-title-bar {
+      flex-shrink: 0;
+      background: #dce8f8;
+      color: var(--brand-dark);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 7px 12px;
+      border-bottom: 1px solid #c3d8f4;
+    }
+
+    .palette-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px;
+      min-height: 0;
+    }
+
+    .palette-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 7px;
+    }
+
+    .pal-btn {
+      height: 33px;
+      border-radius: 5px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+    }
+
+    .pal-btn.current {
+      outline: 2px solid var(--brand-dark);
+      outline-offset: 1px;
+    }
+
+    .palette-footer {
+      flex-shrink: 0;
+      padding: 10px 12px;
+      border-top: 1px solid var(--border);
+      background: #ffffff;
+    }
+
+    .btn-submit-main {
+      width: 100%;
+      background: var(--success);
+      color: #ffffff;
+      border: 1px solid #146c3a;
+      border-radius: 6px;
+      padding: 10px 14px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      transition: background 0.15s ease;
+    }
+
+    .btn-submit-main:hover {
+      background: #146c3a;
+    }
+
+    /* ================= OVERLAYS & MODALS ================= */
+    .overlay-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.56);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 1000;
+    }
+
+    .modal-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      max-width: 440px;
+      width: 100%;
+      padding: 22px 24px;
+      box-shadow: 0 20px 40px rgba(15, 23, 42, 0.22);
+    }
+
+    .modal-card h3 {
+      font-size: 1.08rem;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+    }
+
+    .modal-card p {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      margin-bottom: 16px;
+    }
+
+    .submit-summary-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 18px;
+      font-size: 0.84rem;
+    }
+
+    .submit-summary-table td {
+      padding: 7px 10px;
+      border: 1px solid var(--border);
+    }
+
+    .submit-summary-table td:last-child {
+      font-weight: 700;
+      text-align: right;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    /* ================= ANALYSIS / RESULT VIEW ================= */
+    .result-main {
+      max-width: 1040px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 22px 18px 44px;
+    }
+
+    .score-hero {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px 24px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 20px;
+    }
+
+    .score-hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+
+    .score-hero-top h2 {
+      font-size: 1.2rem;
+      color: var(--brand-dark);
+    }
+
+    .score-hero-top p {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .result-metrics {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .metric-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .metric-box .m-val {
+      font-size: 1.28rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .metric-box .m-lbl {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+      font-weight: 600;
+    }
+
+    .m-score .m-val { color: var(--brand-dark); }
+    .m-correct .m-val { color: var(--success); }
+    .m-wrong .m-val { color: var(--danger); }
+
+    .cat-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px 20px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .cat-card h3 {
+      font-size: 0.98rem;
+      margin-bottom: 12px;
+      color: var(--text-primary);
+    }
+
+    .cat-table-wrap {
+      overflow-x: auto;
+    }
+
+    .cat-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+    }
+
+    .cat-table th, .cat-table td {
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+
+    .cat-table th {
+      background: var(--bg-subtle);
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .review-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .review-header h3 {
+      font-size: 1.04rem;
+      color: var(--text-primary);
+    }
+
+    .filter-tabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .filter-tab {
+      background: #ffffff;
+      border: 1px solid var(--border-strong);
+      color: var(--text-secondary);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+
+    .filter-tab.active {
+      background: var(--brand);
+      border-color: var(--brand-dark);
+      color: #ffffff;
+    }
+
+    .review-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .review-item {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--danger);
+      border-radius: 8px;
+      padding: 16px 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .review-item.unattempted {
+      border-left-color: var(--warning);
+    }
+
+    .rev-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-size: 0.78rem;
+    }
+
+    .rev-badge {
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .rev-badge.wrong {
+      background: var(--danger-bg);
+      color: var(--danger);
+    }
+
+    .rev-badge.skipped {
+      background: var(--warning-bg);
+      color: var(--warning);
+    }
+
+    .rev-cat {
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .rev-q {
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      white-space: pre-line;
+      margin-bottom: 10px;
+    }
+
+    .rev-answers {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 0.86rem;
+      margin-bottom: 10px;
+    }
+
+    .rev-user-wrong {
+      color: var(--danger);
+      font-weight: 600;
+    }
+
+    .rev-correct {
+      color: var(--success);
+      font-weight: 700;
+    }
+
+    .rev-exp {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 10px 12px;
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+    }
+
+    .perfect-box {
+      background: var(--success-bg);
+      border: 1px solid #b8e3cb;
+      color: var(--success);
+      border-radius: 8px;
+      padding: 20px;
+      text-align: center;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    /* ================= RESPONSIVE (MOBILE HIDES PALETTE) ================= */
+    @media (max-width: 960px) {
+      .test-grid {
+        grid-template-columns: 1fr;
+      }
+      .summary-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .result-metrics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 768px) {
+      .palette-sidebar {
+        display: none !important;
+      }
+      .exam-btn-submit-mobile {
+        display: inline-block;
+      }
+      .exam-header {
+        padding: 0 10px;
+        gap: 6px;
+      }
+      .exam-title-wrap h2 {
+        font-size: 0.86rem;
+      }
+      .hdr-btn {
+        padding: 5px 8px;
+        font-size: 0.74rem;
+      }
+      .timer-box {
+        padding: 4px 8px;
+        font-size: 0.82rem;
+      }
+      .q-scroll-area {
+        padding: 14px 14px;
+      }
+      .exam-footer-bar {
+        padding: 8px 10px;
+      }
+      .exam-btn {
+        padding: 7px 10px;
+        font-size: 0.78rem;
+      }
+      .legend-preview {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= 1. DASHBOARD VIEW ================= -->
+  <div id="view-dashboard" class="dash-wrapper">
+    <header class="top-navbar">
+      <div class="brand-block">
+        <h1>Odisha Current Affairs 2026 — CBT Mock Test Series</h1>
+        <p>Odisha Police, OSSC &amp; OPSC Exam Pattern &bull; 76 Verified Questions &bull; Light CBT Interface</p>
+      </div>
+      <div class="nav-badge">Marking: +2 / -0.5</div>
+    </header>
+
+    <main class="dash-main">
+      <section class="intro-banner">
+        <div class="intro-text">
+          <h2>Welcome to the Mock Test Dashboard</h2>
+          <p>
+            All 76 questions from Odisha Current Affairs 2026 (June–November 2026 &amp; Top Jan–May Highlights) have been reshuffled into 3 balanced Computer-Based Tests. Select any mock test below to read instructions and begin.
+          </p>
+          <div class="intro-pills">
+            <span class="info-pill">36 Seconds / Question</span>
+            <span class="info-pill">+2 Correct &bull; -0.5 Incorrect</span>
+            <span class="info-pill">Randomized Options Every Attempt</span>
+            <span class="info-pill">Auto-Saved in Browser</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="summary-strip" id="dashboard-summary">
+        <div class="stat-card">
+          <div class="stat-label">Total Questions</div>
+          <div class="stat-value">76 MCQs</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Tests Completed</div>
+          <div class="stat-value" id="stat-completed">0 / 3</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Combined Best Score</div>
+          <div class="stat-value" id="stat-best-total">0 / 152</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Overall Accuracy</div>
+          <div class="stat-value" id="stat-avg-acc">--</div>
+        </div>
+      </section>
+
+      <div class="section-header">
+        <h3>Available Mock Tests</h3>
+        <button type="button" id="btn-reset-storage" class="btn-ghost-danger">Clear Saved Scores</button>
+      </div>
+
+      <section class="test-grid" id="test-cards-container"></section>
+    </main>
+  </div>
+
+  <!-- ================= 2. PRE-EXAM INSTRUCTIONS VIEW ================= -->
+  <div id="view-instructions" class="dash-wrapper hidden">
+    <header class="top-navbar">
+      <div class="brand-block">
+        <h1 id="instr-nav-title">Mock Test Instructions</h1>
+        <p>Please read the examination guidelines carefully before starting</p>
+      </div>
+      <div class="nav-badge" id="instr-nav-badge">25 Questions</div>
+    </header>
+
+    <div class="instr-container">
+      <div class="instr-card">
+        <div class="instr-header">
+          <h2 id="instr-heading">General Instructions</h2>
+          <span class="info-pill" id="instr-time-pill">Duration: 15:00</span>
+        </div>
+
+        <div class="instr-body">
+          <h3>Exam Pattern &amp; Marking Scheme</h3>
+          <ul class="instr-list" id="instr-rules-list"></ul>
+
+          <h3>Question Palette Status Legend</h3>
+          <div class="legend-preview">
+            <div class="legend-row"><span class="pal-dot st-not-visited">1</span> You have not visited the question yet.</div>
+            <div class="legend-row"><span class="pal-dot st-not-answered">2</span> You have not answered the question.</div>
+            <div class="legend-row"><span class="pal-dot st-answered">3</span> You have answered the question.</div>
+            <div class="legend-row"><span class="pal-dot st-marked">4</span> Marked for review (not answered).</div>
+            <div class="legend-row"><span class="pal-dot st-answered-marked">5</span> Answered &amp; marked for review (evaluated).</div>
+          </div>
+        </div>
+
+        <div class="instr-footer">
+          <label class="declare-label">
+            <input type="checkbox" id="chk-declare" />
+            <span>I have read and understood the instructions. I agree that the test will start in fullscreen mode with a strict countdown timer and will auto-submit when time expires.</span>
+          </label>
+          <div class="instr-btns">
+            <button type="button" id="btn-instr-back" class="btn-secondary">&larr; Back to Dashboard</button>
+            <button type="button" id="btn-begin-exam" class="btn-primary" style="flex: 0 0 auto; padding: 10px 24px;" disabled>I am ready to begin</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= 3. CBT EXAM INTERFACE VIEW ================= -->
+  <div id="view-exam" class="exam-shell hidden">
+    <header class="exam-header">
+      <div class="exam-title-wrap">
+        <h2 id="exam-header-title">Mock Test 1</h2>
+      </div>
+      <div class="exam-header-controls">
+        <div class="timer-box" id="exam-timer-box" title="Time Remaining">
+          <span>Time Left:</span>
+          <span id="exam-timer-text">15:00</span>
+        </div>
+        <button type="button" id="btn-pause" class="hdr-btn">Pause</button>
+        <button type="button" id="btn-fullscreen" class="hdr-btn">Exit Fullscreen</button>
+      </div>
+    </header>
+
+    <div class="exam-body">
+      <section class="question-pane">
+        <div class="q-subbar">
+          <span class="q-num-label" id="q-counter">Question 1 of 25</span>
+          <span class="q-marks-label">Marks: <span class="q-marks-pos">+2.0</span> | Negative: <span class="q-marks-neg">-0.5</span></span>
+        </div>
+
+        <div class="q-scroll-area" id="q-scroll-area">
+          <div class="q-text" id="q-stem"></div>
+          <div class="options-list" id="options-container"></div>
+        </div>
+
+        <div class="exam-footer-bar">
+          <div class="footer-left">
+            <button type="button" id="btn-prev" class="exam-btn">Previous</button>
+            <button type="button" id="btn-mark-next" class="exam-btn exam-btn-review">Mark for Review &amp; Next</button>
+            <button type="button" id="btn-clear" class="exam-btn">Clear</button>
+          </div>
+          <div class="footer-right">
+            <button type="button" id="btn-next" class="exam-btn exam-btn-next">Next</button>
+            <button type="button" id="btn-submit-mobile" class="exam-btn exam-btn-submit-mobile">Submit</button>
+          </div>
+        </div>
+      </section>
+
+      <aside class="palette-sidebar" aria-label="Question Palette">
+        <div class="palette-legend">
+          <div class="pal-stat"><span class="pal-dot st-answered" id="cnt-answered">0</span> Answered</div>
+          <div class="pal-stat"><span class="pal-dot st-not-answered" id="cnt-not-answered">0</span> Not Answered</div>
+          <div class="pal-stat"><span class="pal-dot st-not-visited" id="cnt-not-visited">0</span> Not Visited</div>
+          <div class="pal-stat"><span class="pal-dot st-marked" id="cnt-marked">0</span> Marked</div>
+          <div class="pal-stat" style="grid-column: span 2;"><span class="pal-dot st-answered-marked" id="cnt-ans-marked">0</span> Answered &amp; Marked</div>
+        </div>
+        <div class="palette-title-bar">Question Palette</div>
+        <div class="palette-scroll">
+          <div class="palette-grid" id="palette-grid"></div>
+        </div>
+        <div class="palette-footer">
+          <button type="button" id="btn-submit-desktop" class="btn-submit-main">Submit</button>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- ================= 4. RESULT & ANALYSIS VIEW ================= -->
+  <div id="view-result" class="dash-wrapper hidden">
+    <header class="top-navbar">
+      <div class="brand-block">
+        <h1 id="res-nav-title">Test Analysis &amp; Scorecard</h1>
+        <p id="res-nav-sub">Detailed performance summary &amp; review of incorrect and unattempted questions</p>
+      </div>
+      <button type="button" id="btn-res-dashboard-top" class="hdr-btn">Back to Dashboard</button>
+    </header>
+
+    <main class="result-main">
+      <section class="score-hero">
+        <div class="score-hero-top">
+          <div>
+            <h2 id="res-test-title">Mock Test 1</h2>
+            <p id="res-completed-at">Completed</p>
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button type="button" id="btn-res-retake" class="btn-primary" style="flex:0 0 auto;">Retake Test</button>
+            <button type="button" id="btn-res-dashboard" class="btn-secondary">Back to Dashboard</button>
+          </div>
+        </div>
+
+        <div class="result-metrics">
+          <div class="metric-box m-score">
+            <div class="m-val" id="res-score">0 / 50</div>
+            <div class="m-lbl">Final Score</div>
+          </div>
+          <div class="metric-box m-correct">
+            <div class="m-val" id="res-correct">0</div>
+            <div class="m-lbl">Correct (+2)</div>
+          </div>
+          <div class="metric-box m-wrong">
+            <div class="m-val" id="res-incorrect">0</div>
+            <div class="m-lbl">Incorrect (-0.5)</div>
+          </div>
+          <div class="metric-box">
+            <div class="m-val" id="res-unattempted">0</div>
+            <div class="m-lbl">Unattempted (0)</div>
+          </div>
+          <div class="metric-box">
+            <div class="m-val" id="res-accuracy">0%</div>
+            <div class="m-lbl" id="res-time-lbl">Accuracy &bull; 00:00</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="cat-card">
+        <h3>Category-Wise Breakdown</h3>
+        <div class="cat-table-wrap">
+          <table class="cat-table">
+            <thead>
+              <tr>
+                <th>Category</th>
+                <th>Total</th>
+                <th>Correct</th>
+                <th>Incorrect</th>
+                <th>Unattempted</th>
+                <th>Score</th>
+              </tr>
+            </thead>
+            <tbody id="res-cat-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section>
+        <div class="review-header">
+          <h3 id="review-section-heading">Solutions for Incorrect &amp; Unattempted Questions</h3>
+          <div class="filter-tabs" id="review-filter-tabs">
+            <button type="button" class="filter-tab active" data-filter="all">All Review</button>
+            <button type="button" class="filter-tab" data-filter="incorrect">Incorrect Only</button>
+            <button type="button" class="filter-tab" data-filter="unattempted">Unattempted Only</button>
+          </div>
+        </div>
+        <div class="review-list" id="review-list"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ================= PAUSE OVERLAY ================= -->
+  <div id="modal-pause" class="overlay-backdrop hidden">
+    <div class="modal-card" style="text-align:center;">
+      <h3>Test Paused</h3>
+      <p>The countdown timer has been paused and the question screen is hidden. Click below when you are ready to continue.</p>
+      <div class="modal-actions" style="justify-content:center;">
+        <button type="button" id="btn-resume-exam" class="btn-primary" style="flex:0 0 auto; padding:10px 26px;">Resume Test</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= SUBMIT CONFIRMATION MODAL ================= -->
+  <div id="modal-submit" class="overlay-backdrop hidden">
+    <div class="modal-card">
+      <h3>Submit Mock Test?</h3>
+      <p>Please review your attempt summary before final submission. Once submitted, you cannot modify your answers.</p>
+      <table class="submit-summary-table">
+        <tr><td>Total Questions</td><td id="sub-total">0</td></tr>
+        <tr><td>Answered</td><td id="sub-answered">0</td></tr>
+        <tr><td>Not Answered</td><td id="sub-not-answered">0</td></tr>
+        <tr><td>Marked for Review (Unanswered)</td><td id="sub-marked">0</td></tr>
+        <tr><td>Answered &amp; Marked for Review</td><td id="sub-ans-marked">0</td></tr>
+        <tr><td>Not Visited</td><td id="sub-not-visited">0</td></tr>
+      </table>
+      <div class="modal-actions">
+        <button type="button" id="btn-cancel-submit" class="btn-secondary">Cancel</button>
+        <button type="button" id="btn-confirm-submit" class="btn-primary" style="flex:0 0 auto; background:var(--success); border-color:#146c3a;">Confirm Submit</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= RESET STORAGE MODAL ================= -->
+  <div id="modal-reset" class="overlay-backdrop hidden">
+    <div class="modal-card">
+      <h3>Clear All Saved Scores?</h3>
+      <p>This will permanently remove your saved test scores and past analysis from this browser's local storage.</p>
+      <div class="modal-actions">
+        <button type="button" id="btn-cancel-reset" class="btn-secondary">Cancel</button>
+        <button type="button" id="btn-confirm-reset" class="btn-primary" style="flex:0 0 auto; background:var(--danger); border-color:#991b1b;">Clear Data</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const TESTS = [{"id": "mock1", "title": "Mock Test 1", "subtitle": "Odisha Current Affairs 2026 — Set A", "questionCount": 25, "durationSec": 900, "maxMarks": 50, "questions": [{"id": 47, "category": "Economy of Odisha", "q": "How much clean energy investment was proposed for Odisha through 18 MoUs (representing 11,742 MW capacity) at the Bharat Renewable Energy Summit & Expo 2026 at Bharat Mandapam, New Delhi?", "options": ["₹53,894 crore", "₹84,500 crore", "₹1.17 lakh crore", "₹2.43 lakh crore"], "answer": "₹1.17 lakh crore", "explanation": "On November 3, 2026 at Bharat Mandapam, New Delhi, GRIDCO exchanged 18 MoUs worth ₹1.17 lakh crore for 11,742 MW clean energy capacity with partners including NLC India, Adani, Avaada, Greenko, ACME, and Brookfield."}, {"id": 30, "category": "Awards & Honours", "q": "Which Bhubaneswar-based cultural organization presents the annual Guru Kelucharan Mohapatra (GKCM) Award?", "options": ["Odissi Research Centre", "Srjan (Guru Kelucharan Mohapatra Odissi Nrityabasa)", "Utkal Sangeet Mahavidyalaya", "Odisha Sangeet Natak Akademi"], "answer": "Srjan (Guru Kelucharan Mohapatra Odissi Nrityabasa)", "explanation": "Srjan (Guru Kelucharan Mohapatra Odissi Nrityabasa), Bhubaneswar presents the annual GKCM Award. The 32nd GKCM Award 2026 honoured Guru Sharon Lowen, Guru Keshab Chandra Rout, Dhirendranath Mallick, and Mahasweta Ray."}, {"id": 18, "category": "Appointments", "q": "Whom did Anu Garg, IAS succeed on January 1, 2026 to become the first woman Chief Secretary of Odisha?", "options": ["Pradeep Kumar Jena, IAS", "Manoj Ahuja, IAS", "Suresh Chandra Mahapatra, IAS", "Satyabrata Sahu, IAS"], "answer": "Manoj Ahuja, IAS", "explanation": "Anu Garg (1991-batch IAS), who had also been Odisha's first woman Development Commissioner (March 2023), succeeded Manoj Ahuja, IAS on January 1, 2026 to become Odisha's first woman Chief Secretary."}, {"id": 64, "category": "Obituaries", "q": "Consider the following statements about Pandit Jagannath Behera, who passed away in August 2026 at the age of 111:\n1. He was associated with the traditional Odia Pala folk art and was revered as 'Pala Samrat'.\n2. He received the Central Sangeet Natak Akademi Award (2009) and Odisha Sangeet Natak Akademi Award (2007).\nWhich of the statements given above is/are correct?", "options": ["1 only", "2 only", "Both 1 and 2", "Neither 1 nor 2"], "answer": "Both 1 and 2", "explanation": "Pandit Jagannath Behera (passed away August 2026, aged 111), revered as 'Pala Samrat', was a legendary exponent of Odia Pala folk art who received both the Odisha (2007) and Central (2009) Sangeet Natak Akademi Awards."}, {"id": 5, "category": "Government Schemes & Policies", "q": "How much annual DBT assistance is provided in a single installment to marine fisher families affected by seasonal fishing bans under the Mukhyamantri Matsyajeevi Kalyan Yojana?", "options": ["₹10,000 per year", "₹12,000 per year", "₹15,000 per year", "₹20,000 per year"], "answer": "₹15,000 per year", "explanation": "Marine fisher families affected by seasonal fishing bans in Olive Ridley sea turtle conservation zones receive ₹15,000 per year in a single DBT installment; allocated ₹101 crore in the November 2026 Supplementary Budget."}, {"id": 40, "category": "Economy of Odisha", "q": "Consider the following statements regarding the Odisha Annual State Budget 2026–27:\n1. Its total outlay was ₹3.10 lakh crore, presented on February 20, 2026 by CM Mohan Charan Majhi under Article 202 of the Constitution.\n2. It earmarked a Capital Outlay of ₹72,100 crore (~6.5% of GSDP) targeting 12% nominal GSDP growth.\nWhich of the statements given above is/are correct?", "options": ["1 only", "2 only", "Both 1 and 2", "Neither 1 nor 2"], "answer": "Both 1 and 2", "explanation": "Odisha's Annual State Budget 2026–27 had a total outlay of ₹3.10 lakh crore (presented Feb 20, 2026 under Article 202), with a Capital Outlay of ₹72,100 crore (~6.5% of GSDP) and 12% nominal GSDP growth target."}, {"id": 35, "category": "Awards & Honours", "q": "Who became the first Indian to win the Russia Grand Sand Master Cup 2026?", "options": ["Manas Kumar Sahoo", "Sudarsan Pattnaik", "Pramod Kumar Patnaik", "Subal Maharana"], "answer": "Sudarsan Pattnaik", "explanation": "Padma Shri awardee sand artist Sudarsan Pattnaik from Puri, Odisha became the first Indian to win the Russia Grand Sand Master Cup 2026."}, {"id": 59, "category": "Sports", "q": "Whom did Odisha tennis player Debasis Sahoo defeat at the ITF M15 Hurghada (Egypt) tournament in August–September 2026 to earn his maiden ATP ranking point?", "options": ["Prasad Ingale (India)", "Karan Singh (India)", "Aryan Shah (India)", "Dev Javia (India)"], "answer": "Prasad Ingale (India)", "explanation": "20-year-old Debasis Sahoo defeated fellow Indian Prasad Ingale at ITF M15 Hurghada (Egypt) in August–September 2026 to earn his maiden ATP ranking point."}, {"id": 74, "category": "Obituaries", "q": "Which premier news agency did veteran journalist Sarat Chandra Das (passed away June 2026, aged 83) head as Odisha Bureau Chief?", "options": ["United News of India (UNI)", "Press Trust of India (PTI)", "Asian News International (ANI)", "Indo-Asian News Service (IANS)"], "answer": "Press Trust of India (PTI)", "explanation": "Veteran journalist Sarat Chandra Das (passed away June 2026, aged 83) headed the Odisha Bureau of the Press Trust of India (PTI)."}, {"id": 26, "category": "Awards & Honours", "q": "What is the cash prize awarded to each recipient of the Biju Patnaik Bravery Award conferred annually by the Government of Odisha?", "options": ["₹50,000", "₹1 lakh", "₹2 lakh", "₹5 lakh"], "answer": "₹1 lakh", "explanation": "Each recipient of the Biju Patnaik Bravery Award receives a cash prize of ₹1 lakh on National Sports Day (August 29) for exemplary acts of courage and public service."}, {"id": 22, "category": "Appointments", "q": "Whom did Lalji Desai replace as the All India Congress Committee (AICC) In-Charge for Odisha in June 2026?", "options": ["A. Chellakumar", "Ajay Kumar Lallu", "Bhakta Charan Das", "Ajoy Kumar"], "answer": "Ajay Kumar Lallu", "explanation": "In June 2026, Lalji Desai replaced Ajay Kumar Lallu as the AICC In-Charge for Odisha."}, {"id": 11, "category": "Government Schemes & Policies", "q": "In August 2026, which state industrial policy was amended by the Odisha Cabinet to enhance capital expenditure (CapEx) subsidies for electronics manufacturing?", "options": ["Odisha Industrial Policy Resolution", "Odisha IT & ITeS Policy", "Odisha Semiconductor Policy", "Odisha Electronics Hardware Policy"], "answer": "Odisha Semiconductor Policy", "explanation": "In August 2026, the Odisha Cabinet amended the Odisha Semiconductor Policy to boost CapEx subsidies for semiconductor fabrication, OSAT units, and electronics system design."}, {"id": 46, "category": "Economy of Odisha", "q": "What total investment proposals were secured during the Odisha–UAE Investors' Meet in September 2026 across 24 investment agreements?", "options": ["₹1.17 lakh crore", "₹1.85 lakh crore", "₹2.43 lakh crore", "₹3.10 lakh crore"], "answer": "₹2.43 lakh crore", "explanation": "The Odisha–UAE Investors' Meet (September 2026) secured ₹2.43 lakh crore in total investment proposals across 24 agreements (~6.18 lakh potential jobs), including 5 MoUs worth ₹5,600 crore."}, {"id": 31, "category": "Awards & Honours", "q": "For which classical dance form did Nikita Banawalikar receive the Guru Kelucharan Mohapatra Yuva Pratibha Samman 2026 in September 2026?", "options": ["Odissi", "Bharatanatyam", "Kathak", "Kuchipudi"], "answer": "Kathak", "explanation": "Nikita Banawalikar was honoured with the Guru Kelucharan Mohapatra Yuva Pratibha Samman 2026 specifically for Kathak (not Odissi)."}, {"id": 68, "category": "Obituaries", "q": "In which musical field was Odisha Sangeet Natak Akademi awardee Pranab Patnaik (passed away August 2026, aged 88) renowned for over five decades?", "options": ["Odissi Mardala Percussion", "Odia Playback Singing", "Hindustani Violin", "Sambalpuri Folk Composition"], "answer": "Odia Playback Singing", "explanation": "Pranab Patnaik (passed away August 2026, aged 88) was a celebrated Odia playback singer who contributed to Odia music for over five decades."}, {"id": 58, "category": "Sports", "q": "Which young swimmer from Balangir swept the 50m, 100m, and 200m Breaststroke Gold medals with a national record at the 42nd Sub-Junior National Aquatics?", "options": ["Jayanta Kumar Panda", "Sourav Patel", "Dasarathi Patel", "Surendra Kumar Nayak"], "answer": "Sourav Patel", "explanation": "Balangir swimmer Sourav Patel swept 50m, 100m, and 200m Breaststroke Golds with a national record at the 42nd Sub-Junior National Aquatics."}, {"id": 16, "category": "Appointments", "q": "Which police range was 2003-batch IPS officer Himanshu Kumar Lal heading before becoming IGP, Economic Offences Wing (EOW) with additional charge of STF in August 2026?", "options": ["Central Range, Cuttack", "Northern Range, Sambalpur", "Southern Range, Berhampur", "Western Range, Rourkela"], "answer": "Northern Range, Sambalpur", "explanation": "Himanshu Kumar Lal (2003-batch IPS) headed the Northern Range, Sambalpur before taking over as IGP, Economic Offences Wing (EOW) with additional charge of the Special Task Force (STF) in August 2026."}, {"id": 1, "category": "Government Schemes & Policies", "q": "Consider the following statements regarding Odisha's Subhadra Yojana:\n1. Eligible women aged 21–60 years receive a total financial assistance of ₹50,000 over 5 financial years (2024–25 to 2028–29).\n2. The annual assistance of ₹10,000 is disbursed in two installments of ₹5,000 each on Rakhi Purnima and International Women's Day (8 March).\nWhich of the statements given above is/are correct?", "options": ["1 only", "2 only", "Both 1 and 2", "Neither 1 nor 2"], "answer": "Both 1 and 2", "explanation": "Under Odisha's Subhadra Yojana, eligible women aged 21–60 years receive ₹50,000 over 5 years (₹10,000/year) in two ₹5,000 DBT installments on Rakhi Purnima and International Women's Day. It received ₹10,145 crore in the FY 2026–27 Annual Budget and ₹550 crore in the November 2026 Supplementary Budget."}, {"id": 15, "category": "Appointments", "q": "Who was appointed on May 31, 2026 as the first woman Police Aide-de-Camp (ADC) to the Governor of Odisha?", "options": ["Ananya Awasthi, IPS", "Saumya Mishra, IPS", "Kanwar Vishal Singh, IPS", "Prateek Singh, IPS"], "answer": "Ananya Awasthi, IPS", "explanation": "IPS officer Ananya Awasthi (formerly ACP, Cuttack Urban Police District) was inducted on May 31, 2026 at Lok Bhavan, Bhubaneswar as Odisha's first woman Police ADC to the Governor, succeeding Kuldeep Meena, IPS."}, {"id": 9, "category": "Government Schemes & Policies", "q": "What is the total budget approved by the Odisha State Cabinet in November 2026 for the Odisha Shiksha Net Free Campus Wi-Fi Scheme (2026–27 to 2028–29)?", "options": ["₹285.40 crore", "₹342.50 crore", "₹393.62 crore", "₹450.00 crore"], "answer": "₹393.62 crore", "explanation": "Approved on November 10, 2026 for 3 years (2026–27 to 2028–29), the Odisha Shiksha Net Free Campus Wi-Fi Scheme has a total budget of ₹393.62 crore covering 750+ higher educational institutions."}, {"id": 49, "category": "Economy of Odisha", "q": "Where was the 25th Silver Jubilee Edition of CII Enterprise Odisha 2026 inaugurated in June 2026?", "options": ["Janata Maidan, Bhubaneswar", "Bali Jatra Ground, Cuttack", "Rourkela Municipal Ground, Rourkela", "Sambalpur Exhibition Ground, Sambalpur"], "answer": "Rourkela Municipal Ground, Rourkela", "explanation": "The 25th Silver Jubilee Edition of CII Enterprise Odisha 2026 was inaugurated at Rourkela Municipal Ground, Rourkela in June 2026."}, {"id": 52, "category": "Sports", "q": "What was host Odisha's rank in the medal tally at the 65th National Inter-State Senior Athletics Championships 2026 held at Kalinga Stadium, Bhubaneswar?", "options": ["4th place", "5th place", "7th place", "9th place"], "answer": "7th place", "explanation": "Host Odisha finished in 7th place with 6 medals (3 Gold, 1 Silver, 2 Bronze) at the 65th National Inter-State Senior Athletics Championships (June 24–28, 2026), topped by Tamil Nadu, Uttar Pradesh, and Haryana."}, {"id": 67, "category": "Obituaries", "q": "Bhimabhadra Muduli, who passed away in July 2026 at the age of 112, was widely respected as a:", "options": ["Veteran freedom fighter and former President of the Odisha State Freedom Fighters' Association", "Classical Odissi vocalist and Sangeet Natak Akademi Fellow", "Former Chief Justice of the Orissa High Court", "Tribal linguist and Ol Chiki script researcher"], "answer": "Veteran freedom fighter and former President of the Odisha State Freedom Fighters' Association", "explanation": "Bhimabhadra Muduli (passed away July 2026, aged 112) was a veteran freedom fighter and former President of the Odisha State Freedom Fighters' Association."}, {"id": 28, "category": "Awards & Honours", "q": "Who won the Mohan Sundar Dev Goswami Award (Lifetime Achievement, formerly Jayadev Award) for 2024 at the 36th Odisha State Film Awards presented in June 2026?", "options": ["Shyamalendu Bhattacharya", "Namrata Das", "Mahasweta Ray", "Ashok Pati"], "answer": "Namrata Das", "explanation": "Namrata Das won the Mohan Sundar Dev Goswami Award (Lifetime Achievement) for 2024 at the 36th Odisha State Film Awards on June 26, 2026 (while Shyamalendu Bhattacharya won the 2023 Lifetime Achievement award)."}, {"id": 62, "category": "Environment & Culture", "q": "Where was Odisha's first-ever Elephant Training Centre inaugurated on June 12, 2026 by Forest Minister Ganesh Ram Singh Khuntia?", "options": ["Chandaka, Khordha district", "Sirliguda, Kalahandi district", "Jashipur, Mayurbhanj district", "Satkosia, Angul district"], "answer": "Sirliguda, Kalahandi district", "explanation": "Odisha's first-ever Elephant Training Centre was inaugurated on June 12, 2026 at Sirliguda near Bhawanipatna (Karlapat region) in Kalahandi district, alongside a wildlife monitoring tower at Similipadar."}]}, {"id": "mock2", "title": "Mock Test 2", "subtitle": "Odisha Current Affairs 2026 — Set B", "questionCount": 25, "durationSec": 900, "maxMarks": 50, "questions": [{"id": 3, "category": "Government Schemes & Policies", "q": "How much additional free rice is distributed monthly per beneficiary under Odisha's Mukhyamantri Annapurna Yojana?", "options": ["3 kg per month", "5 kg per month", "7 kg per month", "10 kg per month"], "answer": "5 kg per month", "explanation": "Mukhyamantri Annapurna Yojana provides 5 kg of additional free rice per month per beneficiary under NFSA and SFSS, receiving an additional ₹8,312 crore in the November 2026 Supplementary Budget."}, {"id": 45, "category": "Economy of Odisha", "q": "How much central funding was approved by the Cabinet Committee on Economic Affairs (CCEA) in July 2026 for two railway multi-tracking projects (Paradip–Haridaspur doubling & Rajkharsawan–Dangoaposi 4th line)?", "options": ["₹2,840 crore", "₹3,450 crore", "₹3,907 crore", "₹4,520 crore"], "answer": "₹3,907 crore", "explanation": "CCEA approved ₹3,907 crore in July 2026 under PM Gati Shakti for Paradip–Haridaspur doubling and Rajkharsawan–Dangoaposi 4th line to decongest Odisha–Jharkhand freight corridors."}, {"id": 75, "category": "Obituaries", "q": "For which popular television satire programme was political satirist Artatrana Mishra (passed away October 2026, aged 56) widely known?", "options": ["OTV's 'The Great Odisha Political Circus'", "Kanak News's 'Katha Kahiba'", "News18's 'Odisha Politics Live'", "Argus's 'Chai Pe Charcha Odisha'"], "answer": "OTV's 'The Great Odisha Political Circus'", "explanation": "Political satirist Artatrana Mishra (passed away October 2026 following a road accident near Kishoreprasad, Nayagarh) was widely known for OTV's 'The Great Odisha Political Circus'."}, {"id": 33, "category": "Awards & Honours", "q": "For which poetic collection of 150 sonnets was Girija Kumar Baliarsingh selected for the Central Sahitya Akademi Award 2025 (announced on March 16, 2026)?", "options": ["Parikrama", "Padapurana", "Ahnika", "Nadabindu"], "answer": "Padapurana", "explanation": "Girija Kumar Baliarsingh was selected for the Central Sahitya Akademi Award 2025 (announced March 16, 2026) for 'Padapurana', a collection of 150 sonnets carrying a ₹1,00,000 cash prize."}, {"id": 72, "category": "Obituaries", "q": "Sanskrit scholar Gopinath Mohapatra (passed away October 2026, aged 92), who won the 1990 Odisha Sahitya Akademi Award for 'Jagannath Tattva', served as Vice-Chancellor of which university?", "options": ["Utkal University, Bhubaneswar", "Shree Jagannath Sanskrit University, Puri", "Ravenshaw University, Cuttack", "Utkal University of Culture, Bhubaneswar"], "answer": "Shree Jagannath Sanskrit University, Puri", "explanation": "Gopinath Mohapatra (passed away October 2026, aged 92) served as Vice-Chancellor of Shree Jagannath Sanskrit University, Puri and won the Odisha Sahitya Akademi Award (1990) for 'Jagannath Tattva'."}, {"id": 70, "category": "Obituaries", "q": "Which public offices did veteran Odisha statesman Rasabehari Behera (passed away November 2026, aged 88) hold during his career?", "options": ["Former Odisha Minister, Lok Sabha MP, and MLA", "Former Governor and Rajya Sabha MP", "Former Chief Secretary and State Election Commissioner", "Former Speaker and Union Cabinet Minister"], "answer": "Former Odisha Minister, Lok Sabha MP, and MLA", "explanation": "Rasabehari Behera (passed away November 2026, aged 88) was a veteran Odisha statesman who served as Odisha Minister, Lok Sabha MP, and MLA."}, {"id": 32, "category": "Awards & Honours", "q": "For which classical dance form did Mokshada Tripathy receive the Guru Debaprasad Yuva Pratibha Award 2026?", "options": ["Kathak", "Odissi", "Manipuri", "Mohiniyattam"], "answer": "Odissi", "explanation": "Mokshada Tripathy received the Guru Debaprasad Yuva Pratibha Award 2026 for Odissi, recognizing young artists preserving the Guru Debaprasad Das gharana."}, {"id": 61, "category": "Sports", "q": "In which district is the Baji Rout Regional Sports Hub being established under Odisha's 2026 Sports Development Plan (confirmed on National Sports Day, August 29, 2026)?", "options": ["Angul district", "Dhenkanal district", "Cuttack district", "Kendrapara district"], "answer": "Dhenkanal district", "explanation": "Confirmed on August 29, 2026, the Baji Rout Regional Sports Hub is being established in Dhenkanal district, alongside a new World-Class Sports Complex at Gothapatna, Bhubaneswar."}, {"id": 54, "category": "Sports", "q": "Where was the 1st Asian Under-23 Athletics Championships 2026 held in July 2026, where Odisha's Astik Pradhan won 4×400m Mixed Relay Gold?", "options": ["Shaoxing, China", "Ordos, China", "Bangkok, Thailand", "Doha, Qatar"], "answer": "Ordos, China", "explanation": "The 1st Asian Under-23 Athletics Championships 2026 was held in Ordos, China in July 2026, where quarter-miler Astik Pradhan helped India win 4×400m Mixed Relay Gold."}, {"id": 23, "category": "Awards & Honours", "q": "Consider the following pairs of Padma Shri 2026 awardees from Odisha and their respective fields:\n1. Dr. Mahendra Kumar Mishra — Literature & Education\n2. Charan Hembram — Literature & Education (Santhali & Ol Chiki)\n3. Guru Simanchal Patro — Art (Prahlada Nataka folk theatre)\n4. Sarat Kumar Patra — Art (Ikat/Khandua handloom weaving)\nHow many of the above pairs are correctly matched?", "options": ["Only two pairs", "Only three pairs", "All four pairs", "Only one pair"], "answer": "All four pairs", "explanation": "Four personalities from Odisha were selected for Padma Awards 2026 (all Padma Shri): Dr. Mahendra Kumar Mishra and Charan Hembram in Literature & Education, and Guru Simanchal Patro and Sarat Kumar Patra in Art (conferred May 25, 2026)."}, {"id": 27, "category": "Awards & Honours", "q": "Which Odia film, directed by Amartya Bhattacharyya and produced by Jhilik Motion Pictures, won Best Odia Feature Film (Rajat Kamal) at the 72nd National Film Awards in July 2026?", "options": ["Pushkara", "Daman", "Lahari", "Ashram"], "answer": "Lahari", "explanation": "Announced on July 18, 2026, 'Lahari' (directed by Amartya Bhattacharyya, produced by Jhilik Motion Pictures) won Best Odia Feature Film at the 72nd National Film Awards."}, {"id": 25, "category": "Awards & Honours", "q": "Who received the Biju Patnaik Sports Award 2025 for Lifetime Achievement on National Sports Day (29 August 2026)?", "options": ["Suchitra Parida", "Pranati Mishra", "Anuradha Biswal", "Rachita Panda"], "answer": "Pranati Mishra", "explanation": "Former international sprinter Pranati Mishra (1990 Beijing Asian Games Women's 4×400m relay Silver medallist) received the Biju Patnaik Sports Award 2025 for Lifetime Achievement on August 29, 2026."}, {"id": 57, "category": "Sports", "q": "Where was the Commonwealth Fencing Championships 2026 held (August 9–12, 2026), where Odisha para-fencers won 7 medals including 4 Gold?", "options": ["London, United Kingdom", "Lagos, Nigeria", "Kuala Lumpur, Malaysia", "Nairobi, Kenya"], "answer": "Lagos, Nigeria", "explanation": "The Commonwealth Fencing Championships 2026 was held in Lagos, Nigeria (August 9–12, 2026), where India topped the standings with 35 medals (Wilkinson Sword Trophy), aided by 7 medals (4 Gold) from Odisha para-fencers."}, {"id": 4, "category": "Government Schemes & Policies", "q": "Under the Mukhyamantri Kamadhenu Yojana, what percentage of the livestock insurance premium is borne by the Odisha Government?", "options": ["75%", "80%", "85%", "90%"], "answer": "85%", "explanation": "The Odisha Government bears 85% of the livestock insurance premium under Mukhyamantri Kamadhenu Yojana, while dairy farmers pay only 15%. It received ₹90 crore in the November 2026 Supplementary Budget."}, {"id": 7, "category": "Government Schemes & Policies", "q": "When is 'Garima Diwas' observed annually in Odisha, as announced at the National Garima Conclave in Bhubaneswar in August 2026?", "options": ["Second Saturday of August", "Third Saturday of August", "Fourth Saturday of August", "Last Sunday of August"], "answer": "Fourth Saturday of August", "explanation": "Chief Minister Mohan Charan Majhi announced at the National Garima Conclave in Bhubaneswar (August 2026) that Garima Diwas is observed annually on the Fourth Saturday of August to honour core sanitation workers under the GARIMA Scheme."}, {"id": 73, "category": "Obituaries", "q": "English scholar and former UGC Member Prof. Sachidananda Mohanty (passed away October 2026, aged 72) served as Vice-Chancellor of which university?", "options": ["Central University of Odisha, Koraput", "Sambalpur University, Burla", "Berhampur University, Ganjam", "Fakir Mohan University, Balasore"], "answer": "Central University of Odisha, Koraput", "explanation": "Prof. Sachidananda Mohanty (passed away October 2026, aged 72), former UGC Member and noted English scholar, served as Vice-Chancellor of Central University of Odisha, Koraput."}, {"id": 20, "category": "Appointments", "q": "Whom did 2010-batch IAS officer Sudhansu Mohan Samal succeed as Chairman-cum-Managing Director (CMD) of the Odisha Mining Corporation (OMC) on September 7, 2026?", "options": ["Balwant Singh, IAS", "Girish S.N., IAS", "Vineel Krishna, IAS", "Hemant Sharma, IAS"], "answer": "Girish S.N., IAS", "explanation": "Sudhansu Mohan Samal (2010-batch IAS) took charge as CMD of Odisha Mining Corporation (OMC) on September 7, 2026, succeeding Girish S.N., IAS."}, {"id": 21, "category": "Appointments", "q": "Which Odisha Assembly constituency does Jayanarayan Mishra, appointed Chairperson of the Committee of Privileges in June 2026, represent?", "options": ["Bargarh", "Sambalpur", "Rourkela", "Jharsuguda"], "answer": "Sambalpur", "explanation": "Senior legislator Jayanarayan Mishra represents the Sambalpur Assembly constituency and was appointed Chairperson of the Committee of Privileges of the Odisha Legislative Assembly in June 2026."}, {"id": 42, "category": "Economy of Odisha", "q": "Consider the following statements based on the Odisha Economic Survey 2025–26 (Advance Estimates):\n1. The Industry Sector contributed the highest share to Odisha's GSVA at 41.3%, followed by Services (39.1%) and Agriculture & Allied (19.6%).\n2. Odisha's real GSDP growth for 2025–26 was projected at 7.9%, with Per Capita Income at ₹1,86,761 and Debt-to-GSDP at 13.6%.\nWhich of the statements given above is/are correct?", "options": ["1 only", "2 only", "Both 1 and 2", "Neither 1 nor 2"], "answer": "Both 1 and 2", "explanation": "Per Odisha Economic Survey 2025–26 (AE), Industry led GSVA at 41.3% (Services 39.1%, Agriculture & Allied 19.6% with 5.26% real growth), real GSDP growth was projected at 7.9%, Per Capita Income at ₹1,86,761, and Debt-to-GSDP at 13.6%."}, {"id": 12, "category": "Government Schemes & Policies", "q": "What is the revised general upper age limit for Odisha Government recruitment (reiterated by CM Mohan Charan Majhi on Independence Day 2026 alongside the removal of the 6-attempt ceiling for OCS)?", "options": ["36 years", "38 years", "40 years", "42 years"], "answer": "42 years", "explanation": "Fact-Check Correction: The Odisha Government raised the general category upper age limit for state government jobs from 32 years to 42 years (not 38 years). On Independence Day 2026 (15 August), CM Mohan Charan Majhi also announced the removal of the 6-attempt cap for the Odisha Civil Services (OCS) exam (approved by Cabinet in November 2026), allowing candidates to appear up to the revised 42-year age limit."}, {"id": 41, "category": "Economy of Odisha", "q": "What was the total outlay of Odisha's First Supplementary Budget for FY 2026–27 presented on November 18, 2026?", "options": ["₹17,990 crore", "₹21,450 crore", "₹24,150 crore", "₹28,500 crore"], "answer": "₹24,150 crore", "explanation": "Odisha's First Supplementary Budget for FY 2026–27 (Nov 18, 2026) had a total outlay of ₹24,150 crore (₹17,990 crore Programme Exp, ₹5,100 crore Disaster Response, ₹1,060 crore Administrative Exp), raising total FY 2026–27 provision to ₹3.34 lakh crore."}, {"id": 56, "category": "Sports", "q": "Who was selected for the 34th Ekalabya Puraskar 2026, instituted by IMPaCT (IMFA) and announced on November 1, 2026?", "options": ["Amandeep Lakra (Hockey)", "Tanvi Patri (Badminton)", "Sunelita Toppo (Hockey)", "Swetaparna Panda (Badminton)"], "answer": "Sunelita Toppo (Hockey)", "explanation": "Hockey international Sunelita Toppo was selected for the 34th Ekalabya Puraskar 2026 (Nov 1, 2026), with Citations awarded to Amandeep Lakra and Tanvi Patri."}, {"id": 76, "category": "Education & Miscellaneous", "q": "What is the core mandate of Odisha's 'Gyanodaya – Siksha ru Samruddhi' scheme, which received ₹485 crore in the November 2026 Supplementary Budget?", "options": ["Providing free digital tablets to Class 10–12 students", "Providing free education from KG to PG", "Establishing residential tribal schools in all 30 districts", "Offering overseas postgraduate scholarships for Odia students"], "answer": "Providing free education from KG to PG", "explanation": "Odisha's 'Gyanodaya – Siksha ru Samruddhi' scheme mandates providing free education from KG to PG and was allocated ₹485 crore in the November 2026 Supplementary Budget."}, {"id": 36, "category": "Awards & Honours", "q": "Who from Bargarh, Odisha received the Sant Kabir Handloom Award 2025 from President Droupadi Murmu on National Handloom Day (7 August 2026) for his Bichitrapuri Khadi Saree?", "options": ["Sarat Kumar Patra", "Ram Meher", "Prafulla Kumar Sahu", "Chaturbhuja Meher"], "answer": "Ram Meher", "explanation": "Master weaver Ram Meher of Bargarh received the Sant Kabir Handloom Award 2025 from President Droupadi Murmu on National Handloom Day (7 August 2026) for his Bichitrapuri Khadi Saree."}, {"id": 14, "category": "Appointments", "q": "Before becoming the first Chairman of the Odisha Uniformed Services Staff Selection Commission (OUSSSC) in March 2026, retired IPS officer Rashmi Ranjan Swain served as DGP of which police force?", "options": ["Jammu & Kashmir Police", "Odisha Police", "Jharkhand Police", "Chhattisgarh Police"], "answer": "Jammu & Kashmir Police", "explanation": "Rashmi Ranjan Swain (1991-batch IPS, Retd.), former DGP of Jammu & Kashmir Police, was appointed as the first Chairman of the newly established OUSSSC in March 2026."}]}, {"id": "mock3", "title": "Mock Test 3", "subtitle": "Odisha Current Affairs 2026 — Set C", "questionCount": 26, "durationSec": 936, "maxMarks": 52, "questions": [{"id": 19, "category": "Appointments", "q": "Who assumed charge as the Acting Chief Justice of the Orissa High Court on November 16, 2026 under Article 223 of the Indian Constitution?", "options": ["Justice Chakradhari Sharan Singh", "Justice Arindam Sinha", "Justice Bibhu Prasad Routray", "Justice Sangam Kumar Sahoo"], "answer": "Justice Bibhu Prasad Routray", "explanation": "Justice Bibhu Prasad Routray assumed charge as Acting Chief Justice of the Orissa High Court on November 16, 2026 under Article 223, following the retirement of Chief Justice Harish Tandon on November 15, 2026."}, {"id": 55, "category": "Sports", "q": "Which two major international indoor athletics events in 2028 did Odisha (Kalinga Stadium, Bhubaneswar) secure hosting rights for in 2026?", "options": ["Asian Athletics Indoor Championships 2028 and World Athletics Indoor Championships 2028", "Asian Relays Championships 2028 and World U20 Athletics Championships 2028", "Commonwealth Indoor Athletics 2028 and Asian Indoor Games 2028", "World Athletics Indoor Championships 2028 and Diamond League Finals 2028"], "answer": "Asian Athletics Indoor Championships 2028 and World Athletics Indoor Championships 2028", "explanation": "Odisha secured hosting rights for both the Asian Athletics Indoor Championships 2028 and the World Athletics Indoor Championships 2028 at Kalinga Stadium, Bhubaneswar (India's first world-class indoor athletics track)."}, {"id": 65, "category": "Obituaries", "q": "For which acclaimed work did renowned Odia writer and former IAS officer Jagannath Prasad (J.P.) Das (passed away June 3, 2026, aged 90) win the Saraswati Samman in 2006?", "options": ["Ahnika", "Parikrama", "Desha Kala Patra", "Padapurana"], "answer": "Parikrama", "explanation": "J.P. Das (1936–2026) won the Saraswati Samman (2006) for 'Parikrama'. He was also selected for the Central Sahitya Akademi Award for 'Ahnika' (1990/1991), which he declined."}, {"id": 60, "category": "Sports", "q": "Which Indian pair did Odisha badminton sisters Rutaparna and Swetaparna Panda face in the Women's Doubles final at the Cameroon International 2026 (winning Silver)?", "options": ["Treesa Jolly & Gayatri Gopichand", "Kavipriya Selvam & Simran Singhi", "Tanisha Crasto & Ashwini Ponnappa", "Priya Konjengbam & Shruti Mishra"], "answer": "Kavipriya Selvam & Simran Singhi", "explanation": "Rutaparna and Swetaparna Panda faced Kavipriya Selvam & Simran Singhi in the all-Indian Women's Doubles final at Cameroon International 2026 on September 6, 2026, finishing Runner-up (Silver)."}, {"id": 10, "category": "Government Schemes & Policies", "q": "Which 44-year-old legislation was replaced by the Odisha Marine Fishing (Prohibition and Regulation) Bill/Act (OMFRA) 2026?", "options": ["Odisha Coastal Fisheries Act, 1980", "Odisha Marine Fishing Regulation Act, 1982", "Odisha Maritime Zone Fisheries Act, 1984", "Odisha Marine Conservation Act, 1982"], "answer": "Odisha Marine Fishing Regulation Act, 1982", "explanation": "Introduced in the Odisha Legislative Assembly on September 23, 2026, OMFRA 2026 replaced the 44-year-old Odisha Marine Fishing Regulation Act, 1982 to modernize fisheries regulation and coastal security."}, {"id": 44, "category": "Economy of Odisha", "q": "How many industrial projects worth ₹39,383 crore were inaugurated or had foundation stones laid at Kalinganagar (Jajpur) on October 15, 2026?", "options": ["32 industrial projects", "40 industrial projects", "46 industrial projects", "54 industrial projects"], "answer": "46 industrial projects", "explanation": "On October 15, 2026, 46 industrial projects worth ₹39,383 crore spanning 14 districts (projected 42,512 jobs) were launched at Kalinganagar (Jajpur)."}, {"id": 13, "category": "Appointments", "q": "Which police wing was 1993-batch IPS officer Vinaytosh Mishra heading when he was assigned additional charge of DGP Odisha in August 2026?", "options": ["Special Task Force (STF)", "Economic Offences Wing (EOW)", "Criminal Investigation Department – Crime Branch (CID–CB)", "State Vigilance Directorate"], "answer": "Criminal Investigation Department – Crime Branch (CID–CB)", "explanation": "Vinaytosh Mishra (1993-batch IPS) served as Director General, Criminal Investigation Department – Crime Branch (CID–CB) before temporarily holding additional charge of DGP Odisha in August 2026."}, {"id": 69, "category": "Obituaries", "q": "Which political office did Susanta Singh (passed away July 2026, aged 53) hold in Odisha?", "options": ["Former Speaker of the Odisha Legislative Assembly", "Former BJD Cabinet Minister (Rural Development & Labour) and MLA", "Former Rajya Sabha MP from western Odisha", "Former Leader of Opposition in Odisha Assembly"], "answer": "Former BJD Cabinet Minister (Rural Development & Labour) and MLA", "explanation": "Susanta Singh (passed away July 2026, aged 53) served as a BJD Cabinet Minister (Rural Development & Labour) and MLA from western Odisha."}, {"id": 48, "category": "Economy of Odisha", "q": "How many MoUs were signed by Odisha in the chemicals and petrochemicals sector during India Chem 2026 held in Mumbai in October 2026?", "options": ["5 MoUs", "9 MoUs", "14 MoUs", "18 MoUs"], "answer": "9 MoUs", "explanation": "During India Chem 2026 (Mumbai, October 2026), Odisha signed 9 MoUs (worth ₹51,443.51 crore) plus 4 investment intents, attracting ₹53,893.51 crore in total proposals."}, {"id": 71, "category": "Obituaries", "q": "Which notable historical work documenting western Odisha's cultural heritage was authored by Odia litterateur and former Odisha Sahitya Akademi Vice-President Giri Dansena (passed away August 2026)?", "options": ["Sambalpur Darpan", "Sundargarh Itihas", "Koshala Gatha", "Kalahandi Katha"], "answer": "Sundargarh Itihas", "explanation": "Giri Dansena (passed away August 2026, aged 77), former Vice-President of the Odisha Sahitya Akademi, authored 'Sundargarh Itihas'."}, {"id": 17, "category": "Appointments", "q": "Consider the following statements regarding the Governor of Odisha appointed in October 2026:\n1. Brajamohan Ram was sworn in as Governor of Odisha on October 18, 2026, succeeding Dr. Hari Babu Kambhampati.\n2. His oath of office was administered by then-Orissa High Court Chief Justice Harish Tandon.\nWhich of the statements given above is/are correct?", "options": ["1 only", "2 only", "Both 1 and 2", "Neither 1 nor 2"], "answer": "Both 1 and 2", "explanation": "Appointed by President Droupadi Murmu on October 12, 2026, Brajamohan Ram assumed office as Governor of Odisha on October 18, 2026 (succeeding Dr. Hari Babu Kambhampati), with Chief Justice Harish Tandon administering the oath."}, {"id": 34, "category": "Awards & Honours", "q": "Who received the Jayanta Mahapatra National Award for Literature 2026 for lifelong contribution to Indian English poetry?", "options": ["Arundhathi Subramaniam", "Robin S. Ngangom", "Ranjit Hoskote", "Keki N. Daruwalla"], "answer": "Robin S. Ngangom", "explanation": "Poet Robin S. Ngangom received the Jayanta Mahapatra National Award for Literature 2026, instituted in memory of Cuttack-born poet Jayanta Mahapatra."}, {"id": 8, "category": "Government Schemes & Policies", "q": "Consider the following statements about Odisha's Dakshyata Vikas Yojana (2026–29):\n1. It targets skill training for 4.20 lakh youths with a total budget outlay of ₹450 crore.\n2. It was approved at the 48th Odisha State Cabinet meeting on October 13, 2026.\nWhich of the statements given above is/are correct?", "options": ["1 only", "2 only", "Both 1 and 2", "Neither 1 nor 2"], "answer": "Both 1 and 2", "explanation": "Approved at the 48th Odisha State Cabinet meeting on October 13, 2026, Dakshyata Vikas Yojana (2026–29) carries a ₹450 crore outlay to train 4.20 lakh youths (including 3 lakh in AI, Cloud, Data Analytics & Cybersecurity)."}, {"id": 39, "category": "Awards & Honours", "q": "What was the theme of the 14th OTV Odisha Citizens Award held on September 27, 2026?", "options": ["'Viksit Odisha 2036'", "'The Change Maker'", "'Spirit of Utkarsh'", "'Voices of Grassroots'"], "answer": "'The Change Maker'", "explanation": "The 14th OTV Odisha Citizens Award was held on September 27, 2026 with the theme 'The Change Maker'."}, {"id": 29, "category": "Awards & Honours", "q": "Who won the Best Actress award at the 36th Odisha State Film Awards (2024) for her performance in 'Bhagia Bharija'?", "options": ["Debjani Deghuria", "Barsha Priyadarshini", "Archita Sahu", "Elina Samantray"], "answer": "Debjani Deghuria", "explanation": "At the 36th Odisha State Film Awards (2024), Debjani Deghuria won Best Actress for 'Bhagia Bharija', while Ashok Pati won Best Director and Babushaan Mohanty won Best Actor for 'Pabar'."}, {"id": 37, "category": "Awards & Honours", "q": "Who from Jagatsinghpur district (Singhipur / Bhaijanga) received the National Handloom Award 2025 from President Droupadi Murmu on August 7, 2026?", "options": ["Ram Meher", "Prafulla Kumar Sahu", "Sarat Kumar Patra", "Bishnu Charan Patra"], "answer": "Prafulla Kumar Sahu", "explanation": "Prafulla Kumar Sahu from Singhipur / Bhaijanga in Jagatsinghpur district received the National Handloom Award 2025 on National Handloom Day (August 7, 2026)."}, {"id": 53, "category": "Sports", "q": "Which Odisha sprinter won the Women's 100m Silver medal at the 65th National Open Athletics Championships in October 2026?", "options": ["Dutee Chand", "Srabani Nanda", "Purnima Hembram", "Pranati Mishra"], "answer": "Srabani Nanda", "explanation": "Srabani Nanda won Women's 100m Silver at the 65th National Open Athletics Championships (October 2026), where Odisha also won Silvers in Women's 4×100m Relay and Men's Long Jump (Sarun Payasingh)."}, {"id": 66, "category": "Obituaries", "q": "Renowned neurosurgeon and Padma Shri (2025) awardee Dr. Ashok Kumar Mahapatra, who passed away in November 2026, was the Founder Director of which premier medical institute?", "options": ["SCB Medical College, Cuttack", "AIIMS Bhubaneswar", "IMS & SUM Hospital, Bhubaneswar", "VIMSAR, Burla"], "answer": "AIIMS Bhubaneswar", "explanation": "Dr. Ashok Kumar Mahapatra (aged 74), Padma Shri (2025) awardee in Medicine, was the Founder Director of AIIMS Bhubaneswar."}, {"id": 38, "category": "Awards & Honours", "q": "Which two educators from Odisha received the National Teachers' Award 2026 on Teachers' Day (5 September 2026)?", "options": ["Dr. Srikant Gollapudi and Pranab Kumar Choudhury", "Dr. Mahendra Kumar Mishra and Pranab Kumar Choudhury", "Dr. Srikant Gollapudi and Prof. Sachidananda Mohanty", "Dr. Ashok Kumar Mahapatra and Dr. Srikant Gollapudi"], "answer": "Dr. Srikant Gollapudi and Pranab Kumar Choudhury", "explanation": "Dr. Srikant Gollapudi (Associate Professor, IIT Bhubaneswar) and Pranab Kumar Choudhury (Faculty, CTTC Bhubaneswar) received the National Teachers' Award 2026 on September 5, 2026."}, {"id": 51, "category": "Sports", "q": "What timing did Odisha sprinter Animesh Kujur clock to win 200m Gold and breach the 20.88s qualifying standard for the 2026 Aichi–Nagoya Asian Games?", "options": ["20.52 seconds", "20.65 seconds", "20.74 seconds", "20.82 seconds"], "answer": "20.74 seconds", "explanation": "Animesh Kujur clocked 20.74 seconds in the 200m at the 65th National Inter-State Championships in Bhubaneswar (June 24–28, 2026) to win Gold and qualify for the 2026 Aichi–Nagoya Asian Games."}, {"id": 24, "category": "Awards & Honours", "q": "Who was conferred the Kalinga Ratna Award 2026 by Sarala Sahitya Sansad, Cuttack on September 8, 2026?", "options": ["Justice Dipak Misra", "Justice Ananga Kumar Patnaik", "Dr. Pratibha Ray", "Dharmendra Pradhan"], "answer": "Justice Dipak Misra", "explanation": "Former Chief Justice of India Justice Dipak Misra was conferred the Kalinga Ratna Award 2026 on September 8, 2026 by Sarala Sahitya Sansad, Cuttack."}, {"id": 63, "category": "Environment & Culture", "q": "Which edition of the Shree Jagannath Rath Yatra was celebrated in Puri on July 16, 2026 (Ashadha Shukla Dwitiya)?", "options": ["648th Rath Yatra", "651st Rath Yatra", "653rd Rath Yatra", "655th Rath Yatra"], "answer": "653rd Rath Yatra", "explanation": "The 653rd edition of the Shree Jagannath Rath Yatra was celebrated in Puri on July 16, 2026 (Ashadha Shukla Dwitiya)."}, {"id": 6, "category": "Government Schemes & Policies", "q": "What is the maximum cumulative DBT incentive per hectare over 5 years under Odisha's Shree Anna Abhiyan (Odisha Millets Mission)?", "options": ["₹18,500 per hectare", "₹22,000 per hectare", "₹26,500 per hectare", "₹30,000 per hectare"], "answer": "₹26,500 per hectare", "explanation": "Shree Anna Abhiyan (Odisha Millets Mission) offers up to ₹26,500 per hectare in cumulative DBT incentives over 5 years for climate-resilient millet cultivation; received ₹120 crore in the November 2026 Supplementary Budget."}, {"id": 50, "category": "Sports", "q": "Consider the following statements regarding Odisha's performance at the 1st Khelo India Tribal Games 2026 held in Raipur, Chhattisgarh:\n1. Odisha secured 2nd overall rank behind Karnataka with 57 medals (21 Gold, 15 Silver, 21 Bronze).\n2. Odisha achieved a Hockey Golden Double (Men beat Jharkhand; Women beat Mizoram) and swimmer Anjali Munda won 5 Gold medals.\nWhich of the statements given above is/are correct?", "options": ["1 only", "2 only", "Both 1 and 2", "Neither 1 nor 2"], "answer": "Both 1 and 2", "explanation": "At the 1st Khelo India Tribal Games 2026 (March 25 – April 3, 2026), Odisha finished 2nd overall with 57 medals (21G, 15S, 21B) behind Karnataka, winning both hockey golds and 5 swimming golds through Anjali Munda."}, {"id": 43, "category": "Economy of Odisha", "q": "What rank did Odisha secure in NITI Aayog's inaugural Investment-Friendly Index 2026 released in July 2026?", "options": ["2nd rank", "3rd rank", "4th rank", "5th rank"], "answer": "4th rank", "explanation": "Odisha secured 4th rank nationally in NITI Aayog's inaugural Investment-Friendly Index 2026 (July 2026), behind Gujarat (1st), Maharashtra (2nd), and Tamil Nadu (3rd)."}, {"id": 2, "category": "Government Schemes & Policies", "q": "What is the assured paddy procurement price per quintal fixed by the Odisha Government under the Samruddha Krushak Yojana?", "options": ["₹2,850 per quintal", "₹3,000 per quintal", "₹3,100 per quintal", "₹3,250 per quintal"], "answer": "₹3,100 per quintal", "explanation": "Under Samruddha Krushak Yojana, Odisha procures paddy from registered farmers at ₹3,100 per quintal using electronic weighing and Aadhaar biometric verification, with DBT payment within 48 hours."}]}];
+    const STORAGE_KEY = "odisha_ca_2026_cbt_v1";
+
+    // Application state
+    let selectedTestId = null;
+    let activeExam = null;
+    let timerInterval = null;
+    let activeResult = null;
+    let activeReviewFilter = "all";
+
+    // Safe localStorage helpers
+    function loadStore() {
+      try {
+        const raw = window.localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : {};
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function saveStore(data) {
+      try {
+        window.localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+      } catch (e) {
+        // Ignore storage quota or sandbox restrictions
+      }
+    }
+
+    function clearStore() {
+      try {
+        window.localStorage.removeItem(STORAGE_KEY);
+      } catch (e) {
+        // Ignore
+      }
+    }
+
+    // Fisher-Yates shuffle (used ONLY for randomizing 4 options on each test start/refresh)
+    function shuffleArray(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = copy[i];
+        copy[i] = copy[j];
+        copy[j] = tmp;
+      }
+      return copy;
+    }
+
+    function formatTime(totalSec) {
+      const s = Math.max(0, Math.floor(totalSec));
+      const mins = Math.floor(s / 60);
+      const secs = s % 60;
+      return String(mins).padStart(2, "0") + ":" + String(secs).padStart(2, "0");
+    }
+
+    function formatScore(val) {
+      return Number.isInteger(val) ? String(val) : val.toFixed(1);
+    }
+
+    function showView(viewId) {
+      ["view-dashboard", "view-instructions", "view-exam", "view-result"].forEach(function (id) {
+        const el = document.getElementById(id);
+        if (el) el.classList.toggle("hidden", id !== viewId);
+      });
+    }
+
+    function getTestById(id) {
+      return TESTS.find(function (t) { return t.id === id; }) || null;
+    }
+
+    // ================= FULLSCREEN HELPERS =================
+    function enterFullscreenSafe() {
+      try {
+        const docEl = document.documentElement;
+        if (docEl.requestFullscreen) {
+          const p = docEl.requestFullscreen();
+          if (p && typeof p.catch === "function") p.catch(function () {});
+        } else if (docEl.webkitRequestFullscreen) {
+          docEl.webkitRequestFullscreen();
+        }
+      } catch (e) {
+        // Ignore if blocked by environment
+      }
+      updateFullscreenButtonLabel();
+    }
+
+    function exitFullscreenSafe() {
+      try {
+        if (document.fullscreenElement && document.exitFullscreen) {
+          const p = document.exitFullscreen();
+          if (p && typeof p.catch === "function") p.catch(function () {});
+        } else if (document.webkitFullscreenElement && document.webkitExitFullscreen) {
+          document.webkitExitFullscreen();
+        }
+      } catch (e) {
+        // Ignore
+      }
+      updateFullscreenButtonLabel();
+    }
+
+    function toggleFullscreenSafe() {
+      const isFs = Boolean(document.fullscreenElement || document.webkitFullscreenElement);
+      if (isFs) {
+        exitFullscreenSafe();
+      } else {
+        enterFullscreenSafe();
+      }
+    }
+
+    function updateFullscreenButtonLabel() {
+      const btn = document.getElementById("btn-fullscreen");
+      if (!btn) return;
+      const isFs = Boolean(document.fullscreenElement || document.webkitFullscreenElement);
+      btn.textContent = isFs ? "Exit Fullscreen" : "Fullscreen";
+    }
+
+    document.addEventListener("fullscreenchange", updateFullscreenButtonLabel);
+    document.addEventListener("webkitfullscreenchange", updateFullscreenButtonLabel);
+
+    // ================= 1. RENDER DASHBOARD =================
+    function renderDashboard() {
+      const store = loadStore();
+      const container = document.getElementById("test-cards-container");
+      container.innerHTML = "";
+
+      let completedCount = 0;
+      let combinedBest = 0;
+      let totalCorrect = 0;
+      let totalAttempted = 0;
+
+      TESTS.forEach(function (test) {
+        const rec = store[test.id];
+        if (rec && rec.lastResult) {
+          completedCount += 1;
+          combinedBest += typeof rec.bestScore === "number" ? rec.bestScore : rec.lastResult.score;
+          totalCorrect += rec.lastResult.correct;
+          totalAttempted += (rec.lastResult.correct + rec.lastResult.incorrect);
+        }
+
+        const card = document.createElement("article");
+        card.className = "test-card";
+
+        const statusHtml = rec && rec.lastResult
+          ? '<span class="status-chip status-done">Attempted (' + rec.attempts + 'x)</span>'
+          : '<span class="status-chip status-pending">Not Attempted</span>';
+
+        const savedHtml = rec && rec.lastResult
+          ? '<div class="saved-score-box">'
+              + '<strong>Last Score: ' + formatScore(rec.lastResult.score) + ' / ' + test.maxMarks + '</strong>'
+              + ' &bull; Best: ' + formatScore(rec.bestScore) + '<br>'
+              + 'Correct: ' + rec.lastResult.correct + ' &bull; Wrong: ' + rec.lastResult.incorrect + ' &bull; Acc: ' + rec.lastResult.accuracy + '%'
+            + '</div>'
+          : '<div class="saved-score-box empty">No attempts recorded yet. Click Start Test to begin.</div>';
+
+        const analysisBtnHtml = rec && rec.lastResult
+          ? '<button type="button" class="btn-secondary" data-action="analysis" data-test-id="' + test.id + '">Last Analysis</button>'
+          : '';
+
+        const startLabel = rec && rec.lastResult ? "Retake Test" : "Start Test";
+
+        card.innerHTML = ''
+          + '<div>'
+            + '<div class="test-card-top">'
+              + '<div>'
+                + '<div class="test-title">' + test.title + '</div>'
+                + '<div class="test-sub">' + test.subtitle + '</div>'
+              + '</div>'
+              + statusHtml
+            + '</div>'
+            + '<div class="meta-grid">'
+              + '<div class="meta-item"><strong>' + test.questionCount + '</strong><span>Questions</span></div>'
+              + '<div class="meta-item"><strong>' + formatTime(test.durationSec) + '</strong><span>Minutes</span></div>'
+              + '<div class="meta-item"><strong>' + test.maxMarks + '</strong><span>Max Marks</span></div>'
+            + '</div>'
+            + savedHtml
+          + '</div>'
+          + '<div class="card-actions">'
+            + '<button type="button" class="btn-primary" data-action="start" data-test-id="' + test.id + '">' + startLabel + '</button>'
+            + analysisBtnHtml
+          + '</div>';
+
+        container.appendChild(card);
+      });
+
+      document.getElementById("stat-completed").textContent = completedCount + " / " + TESTS.length;
+      document.getElementById("stat-best-total").textContent = formatScore(combinedBest) + " / 152";
+      document.getElementById("stat-avg-acc").textContent = totalAttempted > 0
+        ? Math.round((totalCorrect / totalAttempted) * 100) + "%"
+        : "--";
+
+      showView("view-dashboard");
+    }
+
+    // ================= 2. INSTRUCTIONS VIEW =================
+    function openInstructions(testId) {
+      const test = getTestById(testId);
+      if (!test) return;
+      selectedTestId = testId;
+
+      document.getElementById("instr-nav-title").textContent = test.title + " — Instructions";
+      document.getElementById("instr-nav-badge").textContent = test.questionCount + " Questions | " + test.maxMarks + " Marks";
+      document.getElementById("instr-heading").textContent = test.title + " (" + test.subtitle + ")";
+      document.getElementById("instr-time-pill").textContent = "Duration: " + formatTime(test.durationSec);
+
+      const rules = [
+        "This mock test contains " + test.questionCount + " multiple-choice questions (1 question displayed at a time).",
+        "Total duration is " + formatTime(test.durationSec) + " (strictly 36 seconds per question). The test will submit automatically when the timer reaches 00:00.",
+        "Marking Scheme: +2 marks for each correct answer, -0.5 marks for each incorrect answer, and 0 marks for unattempted questions.",
+        "Options are randomized on every attempt, while the question sequence remains fixed for this test.",
+        "No answers or hints are revealed during the test. After submission, your scorecard and detailed solutions for incorrect and unattempted questions will be displayed."
+      ];
+
+      const listEl = document.getElementById("instr-rules-list");
+      listEl.innerHTML = rules.map(function (r) { return "<li>" + r + "</li>"; }).join("");
+
+      const chk = document.getElementById("chk-declare");
+      chk.checked = false;
+      document.getElementById("btn-begin-exam").disabled = true;
+
+      showView("view-instructions");
+    }
+
+    // ================= 3. EXAM ENGINE =================
+    function startExam(testId) {
+      const test = getTestById(testId);
+      if (!test) return;
+
+      // Shuffle options for each question on start (do NOT shuffle question order)
+      const preparedQuestions = test.questions.map(function (q) {
+        return {
+          id: q.id,
+          category: q.category,
+          q: q.q,
+          options: shuffleArray(q.options),
+          answer: q.answer,
+          explanation: q.explanation
+        };
+      });
+
+      activeExam = {
+        test: test,
+        questions: preparedQuestions,
+        currentIndex: 0,
+        responses: new Array(preparedQuestions.length).fill(null),
+        visited: new Array(preparedQuestions.length).fill(false),
+        marked: new Array(preparedQuestions.length).fill(false),
+        remainingSec: test.durationSec,
+        isPaused: false,
+        submitted: false
+      };
+
+      activeExam.visited[0] = true;
+
+      document.getElementById("exam-header-title").textContent = test.title + " — " + test.subtitle;
+      document.getElementById("modal-pause").classList.add("hidden");
+      document.getElementById("modal-submit").classList.add("hidden");
+
+      showView("view-exam");
+      enterFullscreenSafe();
+      renderCurrentQuestion();
+      renderPalette();
+      startTimer();
+    }
+
+    function startTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+      updateTimerDisplay();
+      timerInterval = setInterval(function () {
+        if (!activeExam || activeExam.isPaused || activeExam.submitted) return;
+        activeExam.remainingSec -= 1;
+        updateTimerDisplay();
+        if (activeExam.remainingSec <= 0) {
+          clearInterval(timerInterval);
+          timerInterval = null;
+          finalizeSubmission(true);
+        }
+      }, 1000);
+    }
+
+    function updateTimerDisplay() {
+      if (!activeExam) return;
+      const timerText = document.getElementById("exam-timer-text");
+      const timerBox = document.getElementById("exam-timer-box");
+      timerText.textContent = formatTime(activeExam.remainingSec);
+      timerBox.classList.toggle("warning", activeExam.remainingSec <= 60);
+    }
+
+    function getQuestionStatus(idx) {
+      const visited = activeExam.visited[idx];
+      const answered = activeExam.responses[idx] !== null;
+      const marked = activeExam.marked[idx];
+      if (!visited) return "not-visited";
+      if (answered && marked) return "answered-marked";
+      if (!answered && marked) return "marked";
+      if (answered) return "answered";
+      return "not-answered";
+    }
+
+    function renderCurrentQuestion() {
+      if (!activeExam) return;
+      const idx = activeExam.currentIndex;
+      const total = activeExam.questions.length;
+      const qObj = activeExam.questions[idx];
+      const selectedVal = activeExam.responses[idx];
+
+      document.getElementById("q-counter").textContent = "Question " + (idx + 1) + " of " + total;
+      document.getElementById("q-stem").textContent = qObj.q;
+
+      const optContainer = document.getElementById("options-container");
+      optContainer.innerHTML = "";
+      const letters = ["A", "B", "C", "D"];
+
+      qObj.options.forEach(function (optText, optIdx) {
+        const label = document.createElement("label");
+        const isChecked = selectedVal === optText;
+        label.className = "option-row" + (isChecked ? " selected" : "");
+
+        const radio = document.createElement("input");
+        radio.type = "radio";
+        radio.name = "mcq-option";
+        radio.value = optText;
+        radio.checked = isChecked;
+
+        radio.addEventListener("change", function () {
+          if (!activeExam || activeExam.isPaused || activeExam.submitted) return;
+          activeExam.responses[activeExam.currentIndex] = optText;
+          // Update visual selection only (NO correctness hint, NO auto-jump)
+          const rows = optContainer.querySelectorAll(".option-row");
+          rows.forEach(function (row, rIdx) {
+            row.classList.toggle("selected", rIdx === optIdx);
+          });
+          renderPalette();
+        });
+
+        const letterSpan = document.createElement("span");
+        letterSpan.className = "opt-letter";
+        letterSpan.textContent = letters[optIdx] + ".";
+
+        const textSpan = document.createElement("span");
+        textSpan.className = "opt-content";
+        textSpan.textContent = optText;
+
+        label.appendChild(radio);
+        label.appendChild(letterSpan);
+        label.appendChild(textSpan);
+        optContainer.appendChild(label);
+      });
+
+      document.getElementById("btn-prev").disabled = idx === 0;
+      document.getElementById("btn-next").textContent = idx === total - 1 ? "Save" : "Next";
+      document.getElementById("q-scroll-area").scrollTop = 0;
+    }
+
+    function renderPalette() {
+      if (!activeExam) return;
+      const grid = document.getElementById("palette-grid");
+      grid.innerHTML = "";
+
+      const counts = {
+        "answered": 0,
+        "not-answered": 0,
+        "not-visited": 0,
+        "marked": 0,
+        "answered-marked": 0
+      };
+
+      activeExam.questions.forEach(function (_, idx) {
+        const st = getQuestionStatus(idx);
+        counts[st] += 1;
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "pal-btn st-" + st + (idx === activeExam.currentIndex ? " current" : "");
+        btn.textContent = String(idx + 1);
+        btn.setAttribute("aria-label", "Go to Question " + (idx + 1));
+        btn.addEventListener("click", function () {
+          jumpToQuestion(idx);
+        });
+        grid.appendChild(btn);
+      });
+
+      document.getElementById("cnt-answered").textContent = String(counts["answered"]);
+      document.getElementById("cnt-not-answered").textContent = String(counts["not-answered"]);
+      document.getElementById("cnt-not-visited").textContent = String(counts["not-visited"]);
+      document.getElementById("cnt-marked").textContent = String(counts["marked"]);
+      document.getElementById("cnt-ans-marked").textContent = String(counts["answered-marked"]);
+    }
+
+    function jumpToQuestion(targetIdx) {
+      if (!activeExam || activeExam.isPaused || activeExam.submitted) return;
+      if (targetIdx < 0 || targetIdx >= activeExam.questions.length) return;
+      activeExam.currentIndex = targetIdx;
+      activeExam.visited[targetIdx] = true;
+      renderCurrentQuestion();
+      renderPalette();
+    }
+
+    function handleNext() {
+      if (!activeExam || activeExam.isPaused || activeExam.submitted) return;
+      const idx = activeExam.currentIndex;
+      // Clear review flag if user explicitly saved & moved next
+      if (activeExam.responses[idx] !== null && activeExam.marked[idx]) {
+        activeExam.marked[idx] = false;
+      }
+      if (idx < activeExam.questions.length - 1) {
+        jumpToQuestion(idx + 1);
+      } else {
+        renderPalette();
+      }
+    }
+
+    function handlePrev() {
+      if (!activeExam || activeExam.isPaused || activeExam.submitted) return;
+      if (activeExam.currentIndex > 0) {
+        jumpToQuestion(activeExam.currentIndex - 1);
+      }
+    }
+
+    function handleClear() {
+      if (!activeExam || activeExam.isPaused || activeExam.submitted) return;
+      const idx = activeExam.currentIndex;
+      activeExam.responses[idx] = null;
+      activeExam.marked[idx] = false;
+      renderCurrentQuestion();
+      renderPalette();
+    }
+
+    function handleMarkAndNext() {
+      if (!activeExam || activeExam.isPaused || activeExam.submitted) return;
+      const idx = activeExam.currentIndex;
+      activeExam.marked[idx] = true;
+      if (idx < activeExam.questions.length - 1) {
+        jumpToQuestion(idx + 1);
+      } else {
+        renderPalette();
+      }
+    }
+
+    function openSubmitModal() {
+      if (!activeExam || activeExam.submitted) return;
+      const counts = {
+        "answered": 0,
+        "not-answered": 0,
+        "not-visited": 0,
+        "marked": 0,
+        "answered-marked": 0
+      };
+      activeExam.questions.forEach(function (_, idx) {
+        counts[getQuestionStatus(idx)] += 1;
+      });
+      document.getElementById("sub-total").textContent = String(activeExam.questions.length);
+      document.getElementById("sub-answered").textContent = String(counts["answered"]);
+      document.getElementById("sub-not-answered").textContent = String(counts["not-answered"]);
+      document.getElementById("sub-marked").textContent = String(counts["marked"]);
+      document.getElementById("sub-ans-marked").textContent = String(counts["answered-marked"]);
+      document.getElementById("sub-not-visited").textContent = String(counts["not-visited"]);
+      document.getElementById("modal-submit").classList.remove("hidden");
+    }
+
+    function finalizeSubmission(autoSubmitted) {
+      if (!activeExam || activeExam.submitted) return;
+      activeExam.submitted = true;
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+      document.getElementById("modal-submit").classList.add("hidden");
+      document.getElementById("modal-pause").classList.add("hidden");
+      exitFullscreenSafe();
+
+      const test = activeExam.test;
+      let correct = 0;
+      let incorrect = 0;
+      let unattempted = 0;
+      const catStats = {};
+      const reviewItems = [];
+
+      activeExam.questions.forEach(function (qObj, idx) {
+        const userAns = activeExam.responses[idx];
+        if (!catStats[qObj.category]) {
+          catStats[qObj.category] = { total: 0, correct: 0, incorrect: 0, unattempted: 0, score: 0 };
+        }
+        catStats[qObj.category].total += 1;
+
+        if (userAns === null) {
+          unattempted += 1;
+          catStats[qObj.category].unattempted += 1;
+          reviewItems.push({
+            qNo: idx + 1,
+            category: qObj.category,
+            q: qObj.q,
+            status: "unattempted",
+            userAnswer: null,
+            correctAnswer: qObj.answer,
+            explanation: qObj.explanation
+          });
+        } else if (userAns === qObj.answer) {
+          correct += 1;
+          catStats[qObj.category].correct += 1;
+          catStats[qObj.category].score += 2;
+        } else {
+          incorrect += 1;
+          catStats[qObj.category].incorrect += 1;
+          catStats[qObj.category].score -= 0.5;
+          reviewItems.push({
+            qNo: idx + 1,
+            category: qObj.category,
+            q: qObj.q,
+            status: "incorrect",
+            userAnswer: userAns,
+            correctAnswer: qObj.answer,
+            explanation: qObj.explanation
+          });
+        }
+      });
+
+      const score = (correct * 2) - (incorrect * 0.5);
+      const attempted = correct + incorrect;
+      const accuracy = attempted > 0 ? Math.round((correct / attempted) * 100) : 0;
+      const timeTakenSec = test.durationSec - Math.max(0, activeExam.remainingSec);
+
+      const resultObj = {
+        testId: test.id,
+        testTitle: test.title,
+        testSubtitle: test.subtitle,
+        maxMarks: test.maxMarks,
+        questionCount: test.questionCount,
+        score: score,
+        correct: correct,
+        incorrect: incorrect,
+        unattempted: unattempted,
+        accuracy: accuracy,
+        timeTakenSec: timeTakenSec,
+        autoSubmitted: Boolean(autoSubmitted),
+        completedAt: new Date().toLocaleString(),
+        catStats: catStats,
+        reviewItems: reviewItems
+      };
+
+      // Persist in localStorage
+      const store = loadStore();
+      const prev = store[test.id] || { attempts: 0, bestScore: -999 };
+      store[test.id] = {
+        attempts: prev.attempts + 1,
+        bestScore: Math.max(prev.bestScore, score),
+        lastResult: resultObj
+      };
+      saveStore(store);
+
+      activeExam = null;
+      openResultView(resultObj);
+    }
+
+    // ================= 4. RESULT & ANALYSIS VIEW =================
+    function openResultView(resultObj) {
+      activeResult = resultObj;
+      activeReviewFilter = "all";
+
+      document.getElementById("res-nav-title").textContent = resultObj.testTitle + " — Analysis";
+      document.getElementById("res-test-title").textContent = resultObj.testTitle + " (" + resultObj.testSubtitle + ")";
+      document.getElementById("res-completed-at").textContent =
+        "Completed: " + resultObj.completedAt + (resultObj.autoSubmitted ? " • Auto-submitted on timer expiry" : "");
+
+      document.getElementById("res-score").textContent = formatScore(resultObj.score) + " / " + resultObj.maxMarks;
+      document.getElementById("res-correct").textContent = String(resultObj.correct);
+      document.getElementById("res-incorrect").textContent = String(resultObj.incorrect);
+      document.getElementById("res-unattempted").textContent = String(resultObj.unattempted);
+      document.getElementById("res-accuracy").textContent = resultObj.accuracy + "%";
+      document.getElementById("res-time-lbl").textContent = "Accuracy • Time " + formatTime(resultObj.timeTakenSec);
+
+      // Category breakdown table
+      const tbody = document.getElementById("res-cat-tbody");
+      tbody.innerHTML = "";
+      Object.keys(resultObj.catStats).sort().forEach(function (cat) {
+        const s = resultObj.catStats[cat];
+        const tr = document.createElement("tr");
+        tr.innerHTML =
+          "<td><strong>" + cat + "</strong></td>" +
+          "<td>" + s.total + "</td>" +
+          "<td style='color:var(--success);font-weight:600;'>" + s.correct + "</td>" +
+          "<td style='color:var(--danger);font-weight:600;'>" + s.incorrect + "</td>" +
+          "<td>" + s.unattempted + "</td>" +
+          "<td><strong>" + formatScore(s.score) + "</strong></td>";
+        tbody.appendChild(tr);
+      });
+
+      // Reset filter tab active state
+      document.querySelectorAll("#review-filter-tabs .filter-tab").forEach(function (tab) {
+        tab.classList.toggle("active", tab.getAttribute("data-filter") === "all");
+      });
+
+      renderReviewItems();
+      showView("view-result");
+      window.scrollTo(0, 0);
+    }
+
+    function renderReviewItems() {
+      if (!activeResult) return;
+      const listEl = document.getElementById("review-list");
+      const items = activeResult.reviewItems || [];
+      const filtered = items.filter(function (item) {
+        if (activeReviewFilter === "all") return true;
+        return item.status === activeReviewFilter;
+      });
+
+      document.getElementById("review-section-heading").textContent =
+        "Solutions for Incorrect & Unattempted Questions (" + items.length + ")";
+
+      if (items.length === 0) {
+        listEl.innerHTML = '<div class="perfect-box">Perfect Score! You answered every question correctly — there are no incorrect or unattempted questions to review.</div>';
+        return;
+      }
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = '<div class="saved-score-box empty">No questions match this filter.</div>';
+        return;
+      }
+
+      listEl.innerHTML = "";
+      filtered.forEach(function (item) {
+        const card = document.createElement("article");
+        card.className = "review-item" + (item.status === "unattempted" ? " unattempted" : "");
+
+        const badgeClass = item.status === "incorrect" ? "wrong" : "skipped";
+        const badgeText = item.status === "incorrect" ? "Incorrect (-0.5)" : "Unattempted (0)";
+        const userAnsHtml = item.status === "incorrect"
+          ? '<div class="rev-user-wrong">Your Answer: ' + escapeHtml(item.userAnswer) + '</div>'
+          : '<div style="color:var(--warning);font-weight:600;">Your Answer: Not Attempted</div>';
+
+        card.innerHTML =
+          '<div class="rev-meta">' +
+            '<span><strong>Q' + item.qNo + '</strong> &nbsp;<span class="rev-badge ' + badgeClass + '">' + badgeText + '</span></span>' +
+            '<span class="rev-cat">' + escapeHtml(item.category) + '</span>' +
+          '</div>' +
+          '<div class="rev-q">' + escapeHtml(item.q) + '</div>' +
+          '<div class="rev-answers">' +
+            userAnsHtml +
+            '<div class="rev-correct">Correct Answer: ' + escapeHtml(item.correctAnswer) + '</div>' +
+          '</div>' +
+          '<div class="rev-exp"><strong>Solution:</strong> ' + escapeHtml(item.explanation) + '</div>';
+
+        listEl.appendChild(card);
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    // ================= EVENT LISTENERS =================
+    document.getElementById("test-cards-container").addEventListener("click", function (e) {
+      const btn = e.target.closest("button[data-action]");
+      if (!btn) return;
+      const action = btn.getAttribute("data-action");
+      const testId = btn.getAttribute("data-test-id");
+      if (action === "start") {
+        openInstructions(testId);
+      } else if (action === "analysis") {
+        const store = loadStore();
+        if (store[testId] && store[testId].lastResult) {
+          openResultView(store[testId].lastResult);
+        }
+      }
+    });
+
+    document.getElementById("chk-declare").addEventListener("change", function (e) {
+      document.getElementById("btn-begin-exam").disabled = !e.target.checked;
+    });
+
+    document.getElementById("btn-instr-back").addEventListener("click", function () {
+      renderDashboard();
+    });
+
+    document.getElementById("btn-begin-exam").addEventListener("click", function () {
+      if (selectedTestId) startExam(selectedTestId);
+    });
+
+    document.getElementById("btn-prev").addEventListener("click", handlePrev);
+    document.getElementById("btn-next").addEventListener("click", handleNext);
+    document.getElementById("btn-clear").addEventListener("click", handleClear);
+    document.getElementById("btn-mark-next").addEventListener("click", handleMarkAndNext);
+
+    document.getElementById("btn-pause").addEventListener("click", function () {
+      if (!activeExam || activeExam.submitted) return;
+      activeExam.isPaused = true;
+      document.getElementById("modal-pause").classList.remove("hidden");
+    });
+
+    document.getElementById("btn-resume-exam").addEventListener("click", function () {
+      if (!activeExam || activeExam.submitted) return;
+      activeExam.isPaused = false;
+      document.getElementById("modal-pause").classList.add("hidden");
+    });
+
+    document.getElementById("btn-fullscreen").addEventListener("click", toggleFullscreenSafe);
+
+    document.getElementById("btn-submit-desktop").addEventListener("click", openSubmitModal);
+    document.getElementById("btn-submit-mobile").addEventListener("click", openSubmitModal);
+
+    document.getElementById("btn-cancel-submit").addEventListener("click", function () {
+      document.getElementById("modal-submit").classList.add("hidden");
+    });
+
+    document.getElementById("btn-confirm-submit").addEventListener("click", function () {
+      finalizeSubmission(false);
+    });
+
+    document.getElementById("btn-res-dashboard").addEventListener("click", renderDashboard);
+    document.getElementById("btn-res-dashboard-top").addEventListener("click", renderDashboard);
+    document.getElementById("btn-res-retake").addEventListener("click", function () {
+      if (activeResult && activeResult.testId) {
+        openInstructions(activeResult.testId);
+      }
+    });
+
+    document.getElementById("review-filter-tabs").addEventListener("click", function (e) {
+      const tab = e.target.closest(".filter-tab");
+      if (!tab) return;
+      activeReviewFilter = tab.getAttribute("data-filter") || "all";
+      document.querySelectorAll("#review-filter-tabs .filter-tab").forEach(function (t) {
+        t.classList.toggle("active", t === tab);
+      });
+      renderReviewItems();
+    });
+
+    document.getElementById("btn-reset-storage").addEventListener("click", function () {
+      document.getElementById("modal-reset").classList.remove("hidden");
+    });
+
+    document.getElementById("btn-cancel-reset").addEventListener("click", function () {
+      document.getElementById("modal-reset").classList.add("hidden");
+    });
+
+    document.getElementById("btn-confirm-reset").addEventListener("click", function () {
+      clearStore();
+      document.getElementById("modal-reset").classList.add("hidden");
+      renderDashboard();
+    });
+
+    // Initial boot
+    renderDashboard();
+  </script>
+</body>
+</html>
