@@ -1,0 +1,2015 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Odisha Current Affairs 2026 — 8 Mock Tests Dashboard (TCS / Eduquity Interface)</title>
+  <style>
+    :root {
+      --bg-page: #f4f6f9;
+      --bg-white: #ffffff;
+      --border: #d5dce6;
+      --border-light: #e6ebf2;
+      --text-main: #1f2937;
+      --text-muted: #5b6778;
+      --tcs-navy: #1d4e89;
+      --tcs-navy-dark: #143866;
+      --tcs-blue: #2563eb;
+      --tcs-blue-soft: #eff6ff;
+      --green: #1f8a4c;
+      --green-bg: #e9f7ef;
+      --red: #c9302c;
+      --red-bg: #fdecec;
+      --amber: #c27803;
+      --amber-bg: #fef7e0;
+      --purple: #6b3fa0;
+      --purple-bg: #f3ecfa;
+      --gray-btn: #eef1f6;
+      --shadow-sm: 0 1px 3px rgba(16, 24, 40, 0.08);
+      --shadow-md: 0 4px 14px rgba(16, 24, 40, 0.1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg-page);
+      color: var(--text-main);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: 1px solid transparent;
+      border-radius: 4px;
+      font-size: 13px;
+      font-weight: 600;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    /* ================= TOP INSTITUTIONAL HEADER (DASHBOARD / INTRO / ANALYSIS) ================= */
+    .site-header {
+      background: var(--tcs-navy);
+      color: #ffffff;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      border-bottom: 3px solid #0f2c52;
+    }
+
+    .site-brand h1 {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+    }
+
+    .site-brand p {
+      font-size: 12px;
+      color: #d7e5f7;
+      margin-top: 2px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* ================= BUTTON VARIANTS ================= */
+    .btn-primary {
+      background: var(--tcs-navy);
+      color: #ffffff;
+      padding: 8px 16px;
+    }
+    .btn-primary:hover:not(:disabled) { background: var(--tcs-navy-dark); }
+
+    .btn-blue {
+      background: var(--tcs-blue);
+      color: #ffffff;
+      padding: 8px 16px;
+    }
+    .btn-blue:hover:not(:disabled) { background: #1d4ed8; }
+
+    .btn-success {
+      background: var(--green);
+      color: #ffffff;
+      padding: 8px 16px;
+    }
+    .btn-success:hover:not(:disabled) { background: #176c3a; }
+
+    .btn-purple {
+      background: var(--purple);
+      color: #ffffff;
+      padding: 8px 14px;
+    }
+    .btn-purple:hover:not(:disabled) { background: #552f83; }
+
+    .btn-danger {
+      background: var(--red);
+      color: #ffffff;
+      padding: 8px 14px;
+    }
+    .btn-danger:hover:not(:disabled) { background: #a82522; }
+
+    .btn-outline {
+      background: #ffffff;
+      color: var(--text-main);
+      border-color: var(--border);
+      padding: 8px 14px;
+    }
+    .btn-outline:hover:not(:disabled) {
+      background: #f3f6fa;
+      border-color: #b4c0d0;
+    }
+
+    .btn-header-light {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 6px 12px;
+      font-size: 12px;
+    }
+    .btn-header-light:hover:not(:disabled) {
+      background: rgba(255, 255, 255, 0.24);
+    }
+
+    /* ================= DASHBOARD VIEW ================= */
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 22px 20px 40px;
+    }
+
+    .summary-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .summary-card {
+      background: var(--bg-white);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 14px 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .summary-card .label {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .summary-card .value {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--tcs-navy);
+      margin-top: 4px;
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .section-heading h2 {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .section-heading .meta-note {
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    .tests-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+      gap: 16px;
+    }
+
+    .test-card {
+      background: var(--bg-white);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .test-card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .test-card h3 {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--tcs-navy);
+    }
+
+    .status-pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 12px;
+      white-space: nowrap;
+    }
+    .status-pill.done {
+      background: var(--green-bg);
+      color: var(--green);
+      border: 1px solid #b6e3c8;
+    }
+    .status-pill.pending {
+      background: #f1f5f9;
+      color: #475569;
+      border: 1px solid #d5dce6;
+    }
+
+    .test-specs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: #f8fafc;
+      border: 1px solid var(--border-light);
+      border-radius: 4px;
+      padding: 8px;
+      text-align: center;
+    }
+
+    .test-specs .sp-val {
+      font-weight: 700;
+      font-size: 13px;
+      color: var(--text-main);
+      display: block;
+    }
+    .test-specs .sp-lbl {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .saved-score-box {
+      background: var(--tcs-blue-soft);
+      border: 1px solid #c6dcfb;
+      border-radius: 4px;
+      padding: 8px 10px;
+      font-size: 12.5px;
+      color: #1e3a8a;
+    }
+    .saved-score-box strong {
+      font-weight: 700;
+    }
+    .saved-score-box .saved-time {
+      display: block;
+      font-size: 11px;
+      color: #4b638f;
+      margin-top: 2px;
+    }
+
+    .test-card-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: auto;
+    }
+    .test-card-actions button {
+      flex: 1;
+      padding: 8px 10px;
+    }
+
+    /* ================= INTRO / INSTRUCTIONS SCREEN ================= */
+    .intro-card {
+      background: var(--bg-white);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      max-width: 860px;
+      margin: 22px auto;
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+
+    .intro-header {
+      background: #edf2f8;
+      border-bottom: 1px solid var(--border);
+      padding: 16px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .intro-header h2 {
+      font-size: 18px;
+      color: var(--tcs-navy);
+    }
+
+    .intro-body {
+      padding: 20px 22px;
+    }
+
+    .intro-meta-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 18px;
+      font-size: 13px;
+    }
+    .intro-meta-table th, .intro-meta-table td {
+      border: 1px solid var(--border);
+      padding: 8px 12px;
+      text-align: left;
+    }
+    .intro-meta-table th {
+      background: #f5f7fa;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .intro-body h3 {
+      font-size: 14.5px;
+      color: var(--tcs-navy);
+      margin: 14px 0 8px;
+    }
+
+    .intro-list {
+      padding-left: 20px;
+      color: var(--text-main);
+      font-size: 13.5px;
+    }
+    .intro-list li {
+      margin-bottom: 6px;
+    }
+
+    .legend-preview {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+      padding: 12px;
+      background: #f9fbfd;
+      border: 1px solid var(--border-light);
+      border-radius: 4px;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+    }
+
+    .intro-footer {
+      border-top: 1px solid var(--border);
+      background: #f8fafc;
+      padding: 14px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .declaration-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .declaration-label input {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--tcs-navy);
+    }
+
+    /* ================= ACTIVE EXAM INTERFACE (TCS / EDUQUITY LIGHT THEME) ================= */
+    #exam-view {
+      height: 100vh;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      background: #ffffff;
+      overflow: hidden;
+    }
+
+    .exam-topbar {
+      height: 52px;
+      min-height: 52px;
+      background: var(--tcs-navy);
+      color: #ffffff;
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 2px solid #0e2a4d;
+    }
+
+    .exam-title-wrap {
+      font-size: 15px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .exam-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .timer-box {
+      background: #ffffff;
+      color: #111827;
+      border-radius: 4px;
+      padding: 5px 11px;
+      font-weight: 700;
+      font-size: 13.5px;
+      font-variant-numeric: tabular-nums;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid #cbd5e1;
+    }
+    .timer-box.warn {
+      background: #fef3c7;
+      color: #92400e;
+      border-color: #f59e0b;
+    }
+    .timer-box.danger {
+      background: #fee2e2;
+      color: #b91c1c;
+      border-color: #ef4444;
+    }
+
+    .exam-workspace {
+      flex: 1;
+      display: flex;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    /* Left Main Question Column */
+    .exam-main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      min-height: 0;
+      background: #ffffff;
+    }
+
+    .q-header-bar {
+      padding: 10px 20px;
+      background: #f5f7fa;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .q-number-label {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--tcs-navy);
+    }
+
+    .q-marks-badge {
+      font-size: 12px;
+      font-weight: 600;
+      color: #374151;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 3px 9px;
+    }
+    .q-marks-badge .pos { color: var(--green); }
+    .q-marks-badge .neg { color: var(--red); }
+
+    .q-scroll-area {
+      flex: 1;
+      overflow-y: auto;
+      padding: 20px 24px;
+      min-height: 0;
+    }
+
+    .q-text {
+      font-size: 16px;
+      font-weight: 600;
+      color: #111827;
+      margin-bottom: 20px;
+      line-height: 1.55;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      max-width: 780px;
+    }
+
+    .option-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px 15px;
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      background: #ffffff;
+      cursor: pointer;
+      transition: border-color 0.12s ease, background-color 0.12s ease;
+    }
+
+    .option-row:hover {
+      background: #f8fbff;
+      border-color: #93b4e8;
+    }
+
+    .option-row.selected {
+      background: #edf4ff;
+      border-color: var(--tcs-blue);
+      box-shadow: inset 3px 0 0 var(--tcs-blue);
+    }
+
+    .option-row input[type="radio"] {
+      margin-top: 3px;
+      width: 16px;
+      height: 16px;
+      accent-color: var(--tcs-blue);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .option-letter {
+      font-weight: 700;
+      color: var(--tcs-navy);
+      min-width: 22px;
+      flex-shrink: 0;
+    }
+
+    .option-text {
+      font-size: 14.5px;
+      color: #1f2937;
+      line-height: 1.45;
+    }
+
+    /* Pinned Bottom Action Bar */
+    .exam-footer-bar {
+      padding: 10px 18px;
+      background: #f5f7fa;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      flex-shrink: 0;
+    }
+
+    .footer-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Right Question Palette Sidebar (TCS Style) */
+    .exam-sidebar {
+      width: 268px;
+      min-width: 268px;
+      background: #f8fafc;
+      border-left: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+    }
+
+    .palette-legend {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      background: #ffffff;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px 6px;
+      font-size: 11.5px;
+      color: #374151;
+      flex-shrink: 0;
+    }
+
+    .pal-stat {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .pal-stat-wide {
+      grid-column: span 2;
+    }
+
+    .p-badge {
+      width: 24px;
+      height: 22px;
+      border-radius: 3px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 700;
+      flex-shrink: 0;
+      position: relative;
+    }
+
+    .p-not-visited {
+      background: #e5e9f0;
+      color: #334155;
+      border: 1px solid #cbd5e1;
+    }
+    .p-not-answered {
+      background: #d9534f;
+      color: #ffffff;
+    }
+    .p-answered {
+      background: #279655;
+      color: #ffffff;
+    }
+    .p-review {
+      background: #6f42c1;
+      color: #ffffff;
+      border-radius: 50%;
+    }
+    .p-answered-review {
+      background: #6f42c1;
+      color: #ffffff;
+      border-radius: 50%;
+    }
+    .p-answered-review::after {
+      content: "";
+      position: absolute;
+      bottom: -1px;
+      right: -1px;
+      width: 8px;
+      height: 8px;
+      background: #22c55e;
+      border: 1.5px solid #ffffff;
+      border-radius: 50%;
+    }
+
+    .palette-title {
+      padding: 8px 12px;
+      background: #e9eff7;
+      border-bottom: 1px solid var(--border);
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--tcs-navy);
+      flex-shrink: 0;
+    }
+
+    .palette-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px;
+      min-height: 0;
+    }
+
+    .palette-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+    }
+
+    .pal-btn {
+      height: 34px;
+      width: 100%;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12.5px;
+      font-weight: 700;
+      border-radius: 4px;
+      position: relative;
+    }
+
+    .pal-btn.current {
+      outline: 2.5px solid #111827;
+      outline-offset: 1px;
+    }
+
+    .sidebar-footer {
+      padding: 10px 12px;
+      border-top: 1px solid var(--border);
+      background: #ffffff;
+      flex-shrink: 0;
+    }
+
+    .sidebar-footer button {
+      width: 100%;
+      padding: 9px;
+      font-size: 13.5px;
+    }
+
+    /* ================= ANALYSIS / RESULT VIEW ================= */
+    .result-banner {
+      background: var(--bg-white);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .result-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .result-top-row h2 {
+      font-size: 18px;
+      color: var(--tcs-navy);
+    }
+
+    .score-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 12px;
+    }
+
+    .score-box {
+      background: #f8fafc;
+      border: 1px solid var(--border-light);
+      border-radius: 5px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .score-box .s-num {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--tcs-navy);
+    }
+    .score-box.c-green .s-num { color: var(--green); }
+    .score-box.c-red .s-num { color: var(--red); }
+    .score-box.c-amber .s-num { color: var(--amber); }
+
+    .score-box .s-lbl {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    .filter-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .filter-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .filter-tab {
+      background: #ffffff;
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      font-size: 12.5px;
+    }
+    .filter-tab.active {
+      background: var(--tcs-navy);
+      color: #ffffff;
+      border-color: var(--tcs-navy);
+    }
+
+    .sol-card {
+      background: var(--bg-white);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--red);
+      border-radius: 5px;
+      padding: 16px 18px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .sol-card.unattempted {
+      border-left-color: var(--amber);
+    }
+
+    .sol-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .sol-qno {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--tcs-navy);
+    }
+
+    .sol-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 10px;
+    }
+    .sol-badge.wrong {
+      background: var(--red-bg);
+      color: var(--red);
+    }
+    .sol-badge.skip {
+      background: var(--amber-bg);
+      color: var(--amber);
+    }
+
+    .sol-qtext {
+      font-size: 14.5px;
+      font-weight: 600;
+      color: #111827;
+      margin-bottom: 10px;
+    }
+
+    .sol-answers {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .sol-ans-pill {
+      padding: 8px 11px;
+      border-radius: 4px;
+      font-size: 13px;
+    }
+    .sol-ans-pill.yours {
+      background: var(--red-bg);
+      border: 1px solid #f5c2c0;
+      color: #8b1e1b;
+    }
+    .sol-ans-pill.correct {
+      background: var(--green-bg);
+      border: 1px solid #b8e2c8;
+      color: #14532d;
+    }
+
+    .sol-explanation {
+      background: #f8fafc;
+      border: 1px solid var(--border-light);
+      border-radius: 4px;
+      padding: 10px 12px;
+      font-size: 13px;
+      color: #334155;
+    }
+    .sol-explanation strong {
+      color: var(--tcs-navy);
+    }
+
+    .perfect-box {
+      background: var(--green-bg);
+      border: 1px solid #a7dfc0;
+      color: #14532d;
+      padding: 24px;
+      border-radius: 6px;
+      text-align: center;
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    /* ================= IN-PAGE MODALS & PAUSE OVERLAY ================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.58);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      padding: 16px;
+    }
+
+    .modal-box {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      max-width: 460px;
+      width: 100%;
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+    }
+
+    .modal-head {
+      background: var(--tcs-navy);
+      color: #ffffff;
+      padding: 12px 16px;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .modal-body {
+      padding: 16px;
+      font-size: 13.5px;
+      color: var(--text-main);
+    }
+
+    .modal-stats-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0;
+      font-size: 13px;
+    }
+    .modal-stats-table td {
+      border: 1px solid var(--border-light);
+      padding: 7px 10px;
+    }
+    .modal-stats-table td:last-child {
+      font-weight: 700;
+      text-align: right;
+    }
+
+    .modal-foot {
+      padding: 12px 16px;
+      background: #f8fafc;
+      border-top: 1px solid var(--border-light);
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .toast-bar {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1f2937;
+      color: #ffffff;
+      padding: 9px 16px;
+      border-radius: 5px;
+      font-size: 13px;
+      z-index: 1100;
+      box-shadow: var(--shadow-md);
+    }
+
+    /* ================= MOBILE RESPONSIVENESS (HIDE PALETTE ON MOBILE) ================= */
+    @media (max-width: 768px) {
+      .exam-sidebar {
+        display: none !important;
+      }
+      .exam-topbar {
+        height: auto;
+        padding: 8px 12px;
+        flex-wrap: wrap;
+      }
+      .exam-title-wrap {
+        font-size: 13.5px;
+        width: 100%;
+      }
+      .exam-controls {
+        width: 100%;
+        justify-content: space-between;
+      }
+      .q-scroll-area {
+        padding: 14px 14px;
+      }
+      .q-text {
+        font-size: 15px;
+      }
+      .exam-footer-bar {
+        padding: 8px 10px;
+      }
+      .exam-footer-bar button {
+        padding: 7px 10px;
+        font-size: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= 1. DASHBOARD VIEW ================= -->
+  <div id="dashboard-view">
+    <header class="site-header">
+      <div class="site-brand">
+        <h1>Odisha Current Affairs 2026 — Mock Test Series</h1>
+        <p>8 Full-Length Mock Tests &bull; 192 Questions (24 Qs/Test) &bull; Odisha Police, OSSC &amp; OPSC CBT Interface</p>
+      </div>
+      <div class="header-actions">
+        <button id="btn-reset-all" class="btn-header-light" type="button">Reset Saved Scores</button>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="summary-strip" aria-label="Overall Progress">
+        <div class="summary-card">
+          <div class="label">Total Mock Tests</div>
+          <div class="value">8 Tests</div>
+        </div>
+        <div class="summary-card">
+          <div class="label">Tests Completed</div>
+          <div class="value" id="dash-completed">0 / 8</div>
+        </div>
+        <div class="summary-card">
+          <div class="label">Average Score</div>
+          <div class="value" id="dash-avg-score">—</div>
+        </div>
+        <div class="summary-card">
+          <div class="label">Best Score</div>
+          <div class="value" id="dash-best-score">—</div>
+        </div>
+      </section>
+
+      <div class="section-heading">
+        <h2>Select a Mock Test</h2>
+        <span class="meta-note">Strict Timer: 14 min 24 sec (36s/Q) &bull; Marking: +2 Correct / -0.5 Incorrect &bull; Max Marks: 48</span>
+      </div>
+
+      <div id="tests-grid" class="tests-grid"></div>
+    </main>
+  </div>
+
+  <!-- ================= 2. TEST INTRO / INSTRUCTIONS VIEW ================= -->
+  <div id="intro-view" class="hidden">
+    <header class="site-header">
+      <div class="site-brand">
+        <h1 id="intro-top-title">Odisha Current Affairs 2026 — Mock Test</h1>
+        <p>Computer Based Test (CBT) — General Instructions</p>
+      </div>
+      <div class="header-actions">
+        <button id="btn-intro-back-top" class="btn-header-light" type="button">Back to Dashboard</button>
+      </div>
+    </header>
+
+    <div class="container">
+      <div class="intro-card">
+        <div class="intro-header">
+          <h2 id="intro-test-name">Mock Test 1</h2>
+          <span class="status-pill pending">TCS / Eduquity CBT Mode</span>
+        </div>
+
+        <div class="intro-body">
+          <table class="intro-meta-table">
+            <tr>
+              <th>Total Questions</th>
+              <td>24 Multiple Choice Questions</td>
+              <th>Total Duration</th>
+              <td>14 Minutes 24 Seconds (36 sec/Q)</td>
+            </tr>
+            <tr>
+              <th>Correct Answer</th>
+              <td style="color: var(--green); font-weight: 700;">+2.0 Marks</td>
+              <th>Incorrect Answer</th>
+              <td style="color: var(--red); font-weight: 700;">-0.5 Marks</td>
+            </tr>
+            <tr>
+              <th>Unattempted</th>
+              <td>0 Marks</td>
+              <th>Maximum Marks</th>
+              <td>48.0 Marks</td>
+            </tr>
+          </table>
+
+          <h3>General Exam Instructions</h3>
+          <ol class="intro-list">
+            <li>The exam will automatically enter <strong>Fullscreen Mode</strong> when you click <em>Start Test</em>. You may exit fullscreen at any time using the <strong>Exit Fullscreen</strong> button.</li>
+            <li>One question is displayed at a time. Selecting an option will <strong>not</strong> auto-advance to the next question and will <strong>not</strong> reveal the answer during the test.</li>
+            <li>The four answer options are randomized on every fresh attempt, while the sequence of the 24 questions remains fixed for this mock test.</li>
+            <li>The countdown timer runs strictly at <strong>36 seconds per question (14:24 total)</strong>. When the timer reaches 00:00, your test will be submitted automatically.</li>
+            <li>After submission, your scorecard is saved locally in your browser and detailed solutions are displayed <strong>only for incorrect and unattempted questions</strong>.</li>
+          </ol>
+
+          <h3>Question Palette Legend</h3>
+          <div class="legend-preview">
+            <div class="legend-item"><span class="p-badge p-not-visited">1</span> Not Visited</div>
+            <div class="legend-item"><span class="p-badge p-not-answered">2</span> Not Answered</div>
+            <div class="legend-item"><span class="p-badge p-answered">3</span> Answered</div>
+            <div class="legend-item"><span class="p-badge p-review">4</span> Marked for Review</div>
+            <div class="legend-item"><span class="p-badge p-answered-review">5</span> Answered &amp; Marked for Review</div>
+          </div>
+        </div>
+
+        <div class="intro-footer">
+          <label class="declaration-label">
+            <input type="checkbox" id="chk-declare" checked />
+            <span>I have read and understood all instructions and am ready to begin the mock test.</span>
+          </label>
+          <div class="footer-group">
+            <button id="btn-intro-back" class="btn-outline" type="button">Back to Dashboard</button>
+            <button id="btn-start-exam" class="btn-success" type="button">Start Test</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= 3. ACTIVE EXAM INTERFACE (TCS / EDUQUITY) ================= -->
+  <div id="exam-view" class="hidden">
+    <div class="exam-topbar">
+      <div class="exam-title-wrap" id="exam-header-title">Odisha Current Affairs 2026 — Mock Test 1</div>
+      <div class="exam-controls">
+        <div class="timer-box" id="timer-box">
+          <span>Time Left:</span>
+          <span id="timer-display">14:24</span>
+        </div>
+        <button id="btn-pause" class="btn-header-light" type="button">Pause</button>
+        <button id="btn-fullscreen" class="btn-header-light" type="button">Exit Fullscreen</button>
+        <button id="btn-submit-top" class="btn-success" type="button">Submit</button>
+      </div>
+    </div>
+
+    <div class="exam-workspace">
+      <!-- Left: Question Display + Pinned Bottom Buttons -->
+      <section class="exam-main">
+        <div class="q-header-bar">
+          <div class="q-number-label" id="q-number-label">Question No. 1 of 24</div>
+          <div class="q-marks-badge">Marks: <span class="pos">+2.0</span> | <span class="neg">-0.5</span></div>
+        </div>
+
+        <div class="q-scroll-area" id="q-scroll-area">
+          <div class="q-text" id="q-text"></div>
+          <div class="options-list" id="options-list"></div>
+        </div>
+
+        <div class="exam-footer-bar">
+          <div class="footer-group">
+            <button id="btn-prev" class="btn-outline" type="button">Previous</button>
+            <button id="btn-clear" class="btn-outline" type="button">Clear</button>
+            <button id="btn-review-next" class="btn-purple" type="button">Mark for Review &amp; Next</button>
+          </div>
+          <div class="footer-group">
+            <button id="btn-next" class="btn-blue" type="button">Next</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right: Compact Scrollable Question Palette (Hidden on Mobile) -->
+      <aside class="exam-sidebar" aria-label="Question Palette">
+        <div class="palette-legend">
+          <div class="pal-stat"><span class="p-badge p-answered" id="cnt-answered">0</span> Answered</div>
+          <div class="pal-stat"><span class="p-badge p-not-answered" id="cnt-not-answered">0</span> Not Answered</div>
+          <div class="pal-stat"><span class="p-badge p-not-visited" id="cnt-not-visited">24</span> Not Visited</div>
+          <div class="pal-stat"><span class="p-badge p-review" id="cnt-review">0</span> Marked</div>
+          <div class="pal-stat pal-stat-wide"><span class="p-badge p-answered-review" id="cnt-ans-review">0</span> Answered &amp; Marked for Review</div>
+        </div>
+
+        <div class="palette-title">Question Palette (1 – 24)</div>
+
+        <div class="palette-scroll">
+          <div class="palette-grid" id="palette-grid"></div>
+        </div>
+
+        <div class="sidebar-footer">
+          <button id="btn-submit-side" class="btn-success" type="button">Submit</button>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- ================= 4. RESULT & ANALYSIS VIEW ================= -->
+  <div id="analysis-view" class="hidden">
+    <header class="site-header">
+      <div class="site-brand">
+        <h1 id="analysis-top-title">Mock Test Analysis</h1>
+        <p>Performance Summary &amp; Solutions for Incorrect / Unattempted Questions</p>
+      </div>
+      <div class="header-actions">
+        <button id="btn-analysis-dash-top" class="btn-header-light" type="button">Back to Dashboard</button>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="result-banner">
+        <div class="result-top-row">
+          <div>
+            <h2 id="res-test-title">Mock Test 1 — Result</h2>
+            <div style="font-size: 12.5px; color: var(--text-muted); margin-top: 2px;" id="res-timestamp"></div>
+          </div>
+          <div class="footer-group">
+            <button id="btn-analysis-dash" class="btn-outline" type="button">Back to Dashboard</button>
+            <button id="btn-analysis-reattempt" class="btn-primary" type="button">Re-attempt Test</button>
+          </div>
+        </div>
+
+        <div class="score-grid">
+          <div class="score-box">
+            <div class="s-num" id="res-score">0 / 48</div>
+            <div class="s-lbl">Total Score</div>
+          </div>
+          <div class="score-box c-green">
+            <div class="s-num" id="res-correct">0</div>
+            <div class="s-lbl">Correct (+2)</div>
+          </div>
+          <div class="score-box c-red">
+            <div class="s-num" id="res-incorrect">0</div>
+            <div class="s-lbl">Incorrect (-0.5)</div>
+          </div>
+          <div class="score-box c-amber">
+            <div class="s-num" id="res-unattempted">0</div>
+            <div class="s-lbl">Unattempted (0)</div>
+          </div>
+          <div class="score-box">
+            <div class="s-num" id="res-accuracy">0%</div>
+            <div class="s-lbl">Accuracy</div>
+          </div>
+          <div class="score-box">
+            <div class="s-num" id="res-time">00:00</div>
+            <div class="s-lbl">Time Taken</div>
+          </div>
+        </div>
+      </section>
+
+      <div class="filter-bar">
+        <h2 style="font-size: 16px; color: var(--tcs-navy);">Solutions (Incorrect &amp; Unattempted Only)</h2>
+        <div class="filter-tabs">
+          <button class="filter-tab active" data-filter="all" type="button" id="tab-filter-all">All Review (0)</button>
+          <button class="filter-tab" data-filter="incorrect" type="button" id="tab-filter-wrong">Incorrect Only (0)</button>
+          <button class="filter-tab" data-filter="unattempted" type="button" id="tab-filter-skip">Unattempted Only (0)</button>
+        </div>
+      </div>
+
+      <div id="solutions-container"></div>
+    </main>
+  </div>
+
+  <!-- ================= PAUSE OVERLAY MODAL ================= -->
+  <div id="pause-modal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <div class="modal-head">Test Paused</div>
+      <div class="modal-body">
+        <p>Your countdown timer has been paused and questions are hidden.</p>
+        <p style="margin-top: 8px; color: var(--text-muted);">Time remaining: <strong id="pause-time-left">14:24</strong></p>
+      </div>
+      <div class="modal-foot">
+        <button id="btn-resume-exam" class="btn-success" type="button">Resume Test</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= SUBMIT CONFIRMATION MODAL ================= -->
+  <div id="submit-modal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <div class="modal-head">Confirm Test Submission</div>
+      <div class="modal-body">
+        <p>Are you sure you want to submit your mock test? You cannot change your answers after submission.</p>
+        <table class="modal-stats-table">
+          <tr><td>Total Questions</td><td id="sub-total">24</td></tr>
+          <tr><td>Answered</td><td id="sub-answered" style="color: var(--green);">0</td></tr>
+          <tr><td>Not Answered</td><td id="sub-not-answered" style="color: var(--red);">0</td></tr>
+          <tr><td>Marked for Review (Unanswered)</td><td id="sub-marked" style="color: var(--purple);">0</td></tr>
+          <tr><td>Not Visited</td><td id="sub-not-visited">0</td></tr>
+        </table>
+      </div>
+      <div class="modal-foot">
+        <button id="btn-cancel-submit" class="btn-outline" type="button">Continue Test</button>
+        <button id="btn-confirm-submit" class="btn-success" type="button">Yes, Submit Test</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= RESET SCORES CONFIRMATION MODAL ================= -->
+  <div id="reset-modal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <div class="modal-head">Reset Saved Scores</div>
+      <div class="modal-body">
+        <p>This will clear all saved scores and analysis records for all 8 mock tests from this browser's localStorage. Do you want to continue?</p>
+      </div>
+      <div class="modal-foot">
+        <button id="btn-cancel-reset" class="btn-outline" type="button">Cancel</button>
+        <button id="btn-confirm-reset" class="btn-danger" type="button">Reset All</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= TOAST NOTIFICATION ================= -->
+  <div id="toast-bar" class="toast-bar hidden"></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const MOCK_TESTS = [{"testId": 1, "title": "Mock Test 1", "subtitle": "Odisha Current Affairs 2026 • Set 1 of 8", "questionCount": 24, "durationSec": 864, "categories": ["Appointments", "Awards & Honours", "Economy of Odisha", "Government Schemes & Policies", "Obituaries (2026)", "Odisha News", "Sports"], "questions": [{"id": 174, "cat": "Obituaries (2026)", "q": "In which field did German-born Padma Shri awardee Hermann Kulke (passed away March 2026, aged 87) make landmark contributions to Odisha?", "ans": "Indology and Historical Research (Shree Jagannath tradition)", "opts": ["Indology and Historical Research (Shree Jagannath tradition)", "Odia Classical Musicology", "Marine Archaeology of Chilika", "Tribal Linguistics of Koraput"], "exp": "Awarded Padma Shri (2010); co-authored seminal works on the Cult of Jagannath and early medieval state formation in Odisha."}, {"id": 115, "cat": "Economy of Odisha", "q": "What total investment proposals were secured during the Odisha–UAE Investors' Meet in September 2026?", "ans": "₹2.43 lakh crore", "opts": ["₹2.43 lakh crore", "₹1.85 lakh crore", "₹2.10 lakh crore", "₹3.05 lakh crore"], "exp": "Spanned 24 investment agreements (~6.18 lakh potential jobs), including 5 MoUs worth ₹5,600 crore signed on September 10, 2026 across logistics, petrochemicals, and clean energy."}, {"id": 91, "cat": "Awards & Honours", "q": "Which two educators from Odisha received the National Teachers' Award 2026 on Teachers' Day (5 September)?", "ans": "Dr. Srikant Gollapudi and Pranab Kumar Choudhury", "opts": ["Dr. Srikant Gollapudi and Pranab Kumar Choudhury", "Prof. Chandi Prasad Nanda and Dr. Mahendra Kumar Mishra", "Dr. Santosh Kumar Tripathy and Dr. Bibhuti Patnaik", "Prof. Arka Kumar Dash Mohapatra and Dr. Smruti Ranjan Nayak"], "exp": "Dr. Srikant Gollapudi: Associate Professor (School of Minerals, Metallurgical & Materials Engineering) at IIT Bhubaneswar. Pranab Kumar Choudhury: Faculty at Central Tool Room & Training Centre (CTTC), Bhubaneswar."}, {"id": 168, "cat": "Odisha News", "q": "Where is the ancestral home of Utkal Gourab Madhusudan Das, being developed as a Rural Heritage Village (Smrutipeetha) in 2026, located?", "ans": "Satyabhamapur, Cuttack district", "opts": ["Satyabhamapur, Cuttack district", "Kendrapara, Kendrapara district", "Salepur, Cuttack district", "Satyabadi, Puri district"], "exp": "Honours the architect of modern Odisha and founder of Utkal Sammilani."}, {"id": 63, "cat": "Appointments", "q": "Under which rule of the Odisha Legislative Assembly was Pramila Mallik appointed Chairperson of the Public Accounts Committee (PAC) for FY 2026–27?", "ans": "Rule 197-A", "opts": ["Rule 197-A", "Rule 185-B", "Rule 204-A", "Rule 162-C"], "exp": "Appointed by Odisha Assembly Speaker Surama Padhy under the Rules of Procedure and Conduct of Business in the Odisha Legislative Assembly. PAC examines the state government's appropriation accounts and CAG audit reports."}, {"id": 136, "cat": "Sports", "q": "How many points did Urmila Bharasagria score to win Girls' Heptathlon Bronze at the 21st National Youth (U-18) Athletics Championships 2026?", "ans": "4,156 points", "opts": ["4,156 points", "3,890 points", "4,320 points", "4,510 points"], "exp": "Competed across 7 combined events at Guru Nanak Stadium, Ludhiana."}, {"id": 166, "cat": "Odisha News", "q": "What is the name of Odisha's first AI-driven short film released in February 2026?", "ans": "Nihsarta (Nisarta)", "opts": ["Nihsarta (Nisarta)", "Ananya (Ananyaa)", "Swarna Yuga", "Kalinga Maya"], "exp": "Produced under the banner of Olly Plus Entertainment, marking a milestone in Odia digital cinema."}, {"id": 65, "cat": "Appointments", "q": "Whom did historian Prof. Chandi Prasad Nanda succeed as Vice-Chancellor of Utkal University in April 2026?", "ans": "Prof. Jagneswar Dandapat", "opts": ["Prof. Jagneswar Dandapat", "Prof. Sabita Acharya", "Prof. Ashok Kumar Das", "Prof. Soumendra Mohan Patnaik"], "exp": "Utkal University (Bhubaneswar), established in 1943, is Odisha's oldest university."}, {"id": 23, "cat": "Government Schemes & Policies", "q": "What is the maximum interest-free bank loan limit provided to eligible Women Self-Help Groups (WSHGs) under Mission Shakti?", "ans": "Up to ₹5 lakh", "opts": ["Up to ₹5 lakh", "Up to ₹2 lakh", "Up to ₹3 lakh", "Up to ₹10 lakh"], "exp": "Supports micro-enterprise development and financial independence among rural and urban WSHGs in Odisha."}, {"id": 32, "cat": "Government Schemes & Policies", "q": "What is the minimum annual household income threshold under the Lakhpati Didi Initiative?", "ans": "₹1 lakh per year", "opts": ["₹1 lakh per year", "₹50,000 per year", "₹1.5 lakh per year", "₹2 lakh per year"], "exp": "Income may be earned from farm or non-farm activities; promotes sustainable micro-entrepreneurship among rural women SHG members."}, {"id": 148, "cat": "Sports", "q": "Which young swimmer from Balangir swept 50m, 100m, and 200m Breaststroke Golds with a national record at the 42nd Sub-Junior National Aquatics?", "ans": "Sourav Patel", "opts": ["Sourav Patel", "Jayanta Kumar Panda", "Pratyasa Ray", "Anshuman Jhingran"], "exp": "Also in aquatics, Odisha won 16 medals (4G, 7S, 5B) at the National Masters Swimming Championships (Sept 2026), led by Jayanta Kumar Panda (3 individual golds + relay gold with Surendra Kumar Nayak, Laxmi Chandra Mahakur, and Dasarathi Patel)."}, {"id": 74, "cat": "Awards & Honours", "q": "Who was conferred the Kalinga Ratna Award 2026 on September 8, 2026?", "ans": "Justice Dipak Misra (Former Chief Justice of India)", "opts": ["Justice Dipak Misra (Former Chief Justice of India)", "Justice Arijit Pasayat (Former Supreme Court Judge)", "Dr. Pratibha Ray (Jnanpith Laureate)", "Prof. Sitakant Mahapatra (Eminent Odia Poet)"], "exp": "Instituted annually by Sarala Sahitya Sansad, Cuttack to honour distinguished Odia personalities."}, {"id": 120, "cat": "Economy of Odisha", "q": "Under which central umbrella scheme was MSP procurement of five key pulses and oilseeds approved for Odisha in April 2026?", "ans": "PM-AASHA (Pradhan Mantri Annadata Aay Sanrakshan Abhiyan)", "opts": ["PM-AASHA (Pradhan Mantri Annadata Aay Sanrakshan Abhiyan)", "PM-KISAN (Pradhan Mantri Kisan Samman Nidhi)", "PMFBY (Pradhan Mantri Fasal Bima Yojana)", "PKVY (Paramparagat Krishi Vikas Yojana)"], "exp": "Ensures remunerative prices for non-paddy crops and encourages crop diversification."}, {"id": 128, "cat": "Sports", "q": "Whom did Pramod Bhagat defeat to win his record 6th Men's Singles SL3 title at the BWF Para-Badminton World Championships 2026?", "ans": "Muhammad Al Imran (Indonesia)", "opts": ["Muhammad Al Imran (Indonesia)", "Daniel Bethell (England)", "Daisuke Fujihara (Japan)", "Manoj Sarkar (India)"], "exp": "Won in straight games, further cementing his stature among world para-badminton's all-time greats."}, {"id": 76, "cat": "Awards & Honours", "q": "What is the cash prize awarded to each recipient of the Biju Patnaik Bravery Award?", "ans": "₹1 lakh", "opts": ["₹1 lakh", "₹50,000", "₹2 lakh", "₹5 lakh"], "exp": "Conferred annually by the Government of Odisha for exemplary acts of courage and public service."}, {"id": 185, "cat": "Obituaries (2026)", "q": "Which news agency did veteran journalist Sarat Chandra Das (passed away June 2026, aged 83) head as Odisha Bureau Chief?", "ans": "Press Trust of India (PTI)", "opts": ["Press Trust of India (PTI)", "United News of India (UNI)", "Asian News International (ANI)", "Indo-Asian News Service (IANS)"], "exp": "Chronicled decades of Odisha's political and economic transitions."}, {"id": 50, "cat": "Appointments", "q": "Whom did Anu Garg, IAS succeed on January 1, 2026 to become the first woman Chief Secretary of Odisha?", "ans": "Manoj Ahuja, IAS", "opts": ["Manoj Ahuja, IAS", "Pradeep Kumar Jena, IAS", "Suresh Chandra Mahapatra, IAS", "Asit Kumar Tripathy, IAS"], "exp": "A 1991-batch IAS officer, Anu Garg previously served as Odisha's first woman Development Commissioner (March 2023)."}, {"id": 132, "cat": "Sports", "q": "Which Odisha sprinter won Women's 100m Silver at the 65th National Open Athletics Championships (October 2026)?", "ans": "Srabani Nanda", "opts": ["Srabani Nanda", "Dutee Chand", "Mousumi Roy", "Pragyan Prasanti Sahu"], "exp": "Odisha also won Silver medals through the Women's 4×100m Relay Team and Sarun Payasingh (Men's Long Jump)."}, {"id": 107, "cat": "Economy of Odisha", "q": "Where in Odisha was India's first Flat Rolled Aluminium Product (FRP) unit co-located with a smelter inaugurated in January 2026?", "ans": "Hindalco's Aditya Aluminium Complex, Sambalpur", "opts": ["Hindalco's Aditya Aluminium Complex, Sambalpur", "NALCO Smelter Complex, Angul", "Vedanta Aluminium Park, Jharsuguda", "Jindal Aluminium Industrial Zone, Kalinganagar"], "exp": "Strengthens downstream aluminium value-addition within Odisha's industrial corridor."}, {"id": 170, "cat": "Obituaries (2026)", "q": "Which traditional Odia folk art was Pandit Jagannath Behera (passed away August 2026, aged 111) associated with?", "ans": "Pala folk art (revered as 'Pala Samrat')", "opts": ["Pala folk art (revered as 'Pala Samrat')", "Daskathia folk art", "Gotipua dance", "Chhau folk dance"], "exp": "Recipient of the Central Sangeet Natak Akademi Award (2009) and Odisha Sangeet Natak Akademi Award (2007)."}, {"id": 183, "cat": "Obituaries (2026)", "q": "Which university did Sanskrit scholar Gopinath Mohapatra (passed away October 2026, aged 92) serve as Vice-Chancellor?", "ans": "Shree Jagannath Sanskrit University, Puri", "opts": ["Shree Jagannath Sanskrit University, Puri", "Utkal University, Bhubaneswar", "Ravenshaw University, Cuttack", "Fakir Mohan University, Balasore"], "exp": "Won the Odisha Sahitya Akademi Award (1990) for his celebrated work Jagannath Tattva."}, {"id": 40, "cat": "Government Schemes & Policies", "q": "How many obsolete laws were approved for repeal under the Odisha Repealing Bill (May 2026)?", "ans": "358 obsolete laws", "opts": ["358 obsolete laws", "215 obsolete laws", "294 obsolete laws", "412 obsolete laws"], "exp": "Cleared non-functional enactments passed between 1974 and 2005 to streamline Odisha's statute book."}, {"id": 95, "cat": "Awards & Honours", "q": "Which foundation instituted the Sambhavi Puraskar, conferred in March 2026 on Sathi Parivar (Angul) and Balangir Gramodyog Samiti?", "ans": "Bansidhar & Ila Panda Foundation (BIPF)", "opts": ["Bansidhar & Ila Panda Foundation (BIPF)", "NALCO Foundation", "Tata Steel Foundation", "Odisha Corporate Social Foundation"], "exp": "Instituted in 2014 to recognize grassroots social change-makers across Odisha."}, {"id": 13, "cat": "Government Schemes & Policies", "q": "What are the three foundational principles of Odisha's rural infrastructure initiative Mission POWER?", "ans": "Speed, Scale, and Standard", "opts": ["Speed, Scale, and Standard", "Safety, Sustainability, and Service", "Strength, Stability, and Synergy", "Smartness, Simplicity, and Sustainability"], "exp": "POWER stands for Power, Water, and Road. Saturation benchmarks: uninterrupted quality power, functional household tap water, and all-weather motorable roads across unconnected rural habitations."}]}, {"testId": 2, "title": "Mock Test 2", "subtitle": "Odisha Current Affairs 2026 • Set 2 of 8", "questionCount": 24, "durationSec": 864, "categories": ["Appointments", "Awards & Honours", "Economy of Odisha", "Government Schemes & Policies", "Obituaries (2026)", "Odisha News", "Sports"], "questions": [{"id": 98, "cat": "Awards & Honours", "q": "Which two media houses jointly organized the Business Eminence Awards 2026 in Odisha?", "ans": "Dharitri and OrissaPOST", "opts": ["Dharitri and OrissaPOST", "Sambad and Kanak News", "The Samaja and Prameya", "Prajatantra and Odisha Bhaskar"], "exp": "Held on April 23, 2026, honouring 18 entrepreneurs for industrial and business leadership."}, {"id": 111, "cat": "Economy of Odisha", "q": "Which PSU partnered with Coal India Limited (CIL) to set up a Coal-to-Ammonium Nitrate Gasification Project in Odisha?", "ans": "Bharat Heavy Electricals Limited (BHEL)", "opts": ["Bharat Heavy Electricals Limited (BHEL)", "NTPC Limited", "GAIL (India) Limited", "Engineers India Limited (EIL)"], "exp": "Located at Lakhanpur (Jharsuguda district); converts domestic coal into ammonium nitrate through clean coal gasification technology."}, {"id": 97, "cat": "Awards & Honours", "q": "What was the theme of the 14th OTV Odisha Citizens Award held in September 2026?", "ans": "'The Change Maker'", "opts": ["'The Change Maker'", "'Builders of New Odisha'", "'Voices of Resilience'", "'Grassroots Heroes'"], "exp": "Held on September 27, 2026 to honour inspiring individuals driving grassroots impact across Odisha."}, {"id": 29, "cat": "Government Schemes & Policies", "q": "When is Garima Diwas observed annually in Odisha?", "ans": "Fourth Saturday of August", "opts": ["Fourth Saturday of August", "First Saturday of August", "Second Sunday of September", "Third Friday of August"], "exp": "Announced by CM Mohan Charan Majhi at the National Garima Conclave in Bhubaneswar (August 2026). The GARIMA Scheme provides social security, safety gear, and aims to eliminate manual sewer-cleaning casualties for core sanitation workers."}, {"id": 16, "cat": "Government Schemes & Policies", "q": "Under Krushi Vidya Nidhi Yojana, a student's parent must be an active beneficiary of which state scheme?", "ans": "CM-KISAN Scheme", "opts": ["CM-KISAN Scheme", "Subhadra Yojana", "Samruddha Krushak Yojana", "Antyodaya Gruha Yojana"], "exp": "Provides higher technical and professional education scholarships to children of small/marginal farmers and landless agricultural labourers."}, {"id": 4, "cat": "Government Schemes & Policies", "q": "What is the assured paddy procurement price per quintal fixed by the Odisha Government under Samruddha Krushak Yojana?", "ans": "₹3,100 per quintal", "opts": ["₹3,100 per quintal", "₹2,800 per quintal", "₹3,300 per quintal", "₹2,500 per quintal"], "exp": "Procured from registered farmers using electronic weighing and Aadhaar biometric verification. Payment is credited directly to farmers' bank accounts via DBT within 48 hours."}, {"id": 100, "cat": "Economy of Odisha", "q": "What was the total outlay of the Odisha Annual State Budget 2026–27?", "ans": "₹3.10 lakh crore", "opts": ["₹3.10 lakh crore", "₹2.65 lakh crore", "₹2.90 lakh crore", "₹3.45 lakh crore"], "exp": "Presented on February 20, 2026 by CM Mohan Charan Majhi under Article 202 of the Indian Constitution (Article 205 governs Supplementary Grants). Targeted 12% nominal GSDP growth (towards ₹11.07 lakh crore GSDP) with a Capital Outlay of ₹72,100 crore (~6.5% of GSDP)."}, {"id": 173, "cat": "Obituaries (2026)", "q": "Which traditional handloom craft was Padma Shri awardee Chaturbhuja Meher (passed away December 2026, aged 91) renowned for?", "ans": "Sambalpuri Bandha (tie-and-dye) weaving", "opts": ["Sambalpuri Bandha (tie-and-dye) weaving", "Nuapatna Khandua silk weaving", "Kotpad organic cotton weaving", "Pipili appliqué craft"], "exp": "Conferred the Padma Shri (2005) for pioneering contributions to Odia handloom and textile art."}, {"id": 149, "cat": "Sports", "q": "Which state emerged Overall Champion at the 1st All-India Indoor Rowing Championships 2026?", "ans": "Odisha (19 medals: 11 Gold, 4 Silver, 4 Bronze)", "opts": ["Odisha (19 medals: 11 Gold, 4 Silver, 4 Bronze)", "Kerala (16 medals: 9 Gold, 4 Silver, 3 Bronze)", "Maharashtra (15 medals: 8 Gold, 4 Silver, 3 Bronze)", "Haryana (17 medals: 9 Gold, 5 Silver, 3 Bronze)"], "exp": "Showcased Odisha's dominance in indoor rowing and water-sports conditioning."}, {"id": 93, "cat": "Awards & Honours", "q": "What is the primary objective of NIC Odisha's i-Detect Initiative, winner of the Best Use of Biometric Technology Award?", "ans": "Facial recognition and biometric authentication for driving licence tests", "opts": ["Facial recognition and biometric authentication for driving licence tests", "Automated number-plate recognition for highway toll collection", "Digital tracking of overloaded mining trucks", "Online vehicle registration and e-challan settlement"], "exp": "Developed by NIC Odisha (Transport Division) to prevent identity fraud; honoured at the 6th Digital Transformation Summit & Awards."}, {"id": 72, "cat": "Awards & Honours", "q": "Which traditional folk theatre form is 2026 Padma Shri awardee Guru Simanchal Patro renowned for?", "ans": "Prahlada Nataka", "opts": ["Prahlada Nataka", "Danda Nata", "Chhau Dance", "Pala Folk Theatre"], "exp": "Born in 1927 in Ganjam district (aged 99 in 2026); famed across Odisha for his iconic portrayal of Demon King Hiranyakashipu."}, {"id": 177, "cat": "Obituaries (2026)", "q": "Which musical field was Pranab Patnaik (passed away August 2026, aged 88) renowned in?", "ans": "Odia Playback Singing", "opts": ["Odia Playback Singing", "Hindustani Classical Violin", "Odissi Mardala Percussion", "Odia Folk Pala Recitation"], "exp": "Contributed to Odia music for over five decades and received the Odisha Sangeet Natak Akademi Award."}, {"id": 7, "cat": "Government Schemes & Policies", "q": "What is the total financial assistance provided per eligible marriage under Odisha's Mukhyamantri Kanya Vivah Yojana?", "ans": "₹51,000", "opts": ["₹51,000", "₹35,000", "₹41,000", "₹75,000"], "exp": "Breakdown: ₹35,000 via DBT to the bride's bank account, ₹10,000 for marriage gift kits (sarees, ornaments, utensils), and ₹6,000 for ceremony arrangements. Eligibility: Bride aged 18–35 years and groom at least 21 years from economically weaker/vulnerable families."}, {"id": 161, "cat": "Odisha News", "q": "Where was Odisha's first-ever Elephant Training Centre inaugurated on June 12, 2026?", "ans": "Sirliguda, Kalahandi district", "opts": ["Sirliguda, Kalahandi district", "Chandaka, Khordha district", "Kapilash, Dhenkanal district", "Satkosia, Angul district"], "exp": "Located near Bhawanipatna (Karlapat region); inaugurated by Forest Minister Ganesh Ram Singh Khuntia alongside a wildlife monitoring tower at Similipadar in Karlapat Wildlife Sanctuary."}, {"id": 27, "cat": "Government Schemes & Policies", "q": "What type of schools are established in remote tribal areas under the Shaheed Laxman Nayak Adarsha Vidyalaya Initiative?", "ans": "Model Residential Schools", "opts": ["Model Residential Schools", "Vocational Polytechnic Schools", "Kasturba Gandhi Balika Vidyalayas", "District Sainik Public Schools"], "exp": "Provides free CBSE-aligned education, boarding, meals, smart classrooms, science labs, and sports facilities for underprivileged SC and ST students."}, {"id": 14, "cat": "Government Schemes & Policies", "q": "What is the maximum cumulative DBT incentive per hectare over 5 years under Shree Anna Abhiyan (Odisha Millets Mission)?", "ans": "₹26,500 per hectare", "opts": ["₹26,500 per hectare", "₹18,000 per hectare", "₹22,000 per hectare", "₹30,000 per hectare"], "exp": "Incentivizes farmers adopting improved agronomic practices for climate-resilient millet cultivation."}, {"id": 140, "cat": "Sports", "q": "Who was selected for the 34th Ekalabya Puraskar 2026?", "ans": "Sunelita Toppo (Hockey)", "opts": ["Sunelita Toppo (Hockey)", "Animesh Kujur (Athletics)", "Swasti Singh (Cycling)", "Pratyasa Ray (Swimming)"], "exp": "Instituted by IMPaCT (IMFA); Sunelita Toppo and Puja also featured in India's squad that won a record 4th Women's Asian Champions Trophy 2026 title. Two Odisha players also joined India's squad for the 1st FIH Youth Hockey5s World Cup in Giza, Egypt."}, {"id": 6, "cat": "Government Schemes & Policies", "q": "What maturity amount is provided to an eligible girl child upon completing graduation under Odisha's Mukhyamantri Kanya Sumangal Yojana?", "ans": "₹1,00,001", "opts": ["₹1,00,001", "₹50,000", "₹75,000", "₹1,50,000"], "exp": "Announced in Budget 2026–27; provides a ₹20,000 savings instrument at birth that matures to ₹1,00,001 upon graduation. Implemented by the Department of Women & Child Development, Odisha for girl children from Economically Weaker Section (EWS) families."}, {"id": 84, "cat": "Awards & Honours", "q": "For which short-story collection did 2026 Sahitya Akademi Fellow Dr. Pratibha Ray win the Central Sahitya Akademi Award in 2000?", "ans": "Ullanghana", "opts": ["Ullanghana", "Yajnaseni", "Shilapadma", "Magnamati"], "exp": "Elected to the Sahitya Akademi Fellowship in 2026 — India's highest literary honour conferred by the Akademi."}, {"id": 11, "cat": "Government Schemes & Policies", "q": "What is the core financial assistance provided to construct a pucca house under Odisha's Antyodaya Gruha Yojana?", "ans": "₹1,20,000 per eligible beneficiary", "opts": ["₹1,20,000 per eligible beneficiary", "₹1,00,000 per eligible beneficiary", "₹1,50,000 per eligible beneficiary", "₹2,00,000 per eligible beneficiary"], "exp": "Implemented by the Panchayati Raj & Drinking Water Department for constructing a pucca house with a minimum carpet area of 25 sq. metres."}, {"id": 90, "cat": "Awards & Honours", "q": "Who from Jagatsinghpur district received the National Handloom Award 2025 from President Droupadi Murmu?", "ans": "Prafulla Kumar Sahu", "opts": ["Prafulla Kumar Sahu", "Ram Meher", "Sarat Kumar Patra", "Surendra Meher"], "exp": "Hails from Singhipur / Bhaijanga in Jagatsinghpur district; presented on National Handloom Day (August 7)."}, {"id": 137, "cat": "Sports", "q": "How many total medals did Odisha win in the AFI 2026 State Medal Tally across 9 national athletics championships?", "ans": "52 medals", "opts": ["52 medals", "38 medals", "44 medals", "61 medals"], "exp": "Reflects sustained investment in athletics academies across Odisha."}, {"id": 59, "cat": "Appointments", "q": "Which election post was R. Santhanagopalan, IAS holding when given additional charge as Chairman, OSBC and Principal Secretary, Excise?", "ans": "Chief Electoral Officer (CEO), Odisha", "opts": ["Chief Electoral Officer (CEO), Odisha", "State Election Commissioner (SEC), Odisha", "Principal Secretary, Finance Department", "Transport Commissioner, Odisha"], "exp": "A 2001-batch IAS officer; OSBC stands for Odisha State Beverages Corporation Ltd."}, {"id": 46, "cat": "Appointments", "q": "Who was appointed as the first woman Police Aide-de-Camp (ADC) to the Governor of Odisha in May 2026?", "ans": "Ananya Awasthi, IPS", "opts": ["Ananya Awasthi, IPS", "Padmini Sahoo, IPS", "Sagarika Nath, IPS", "Kanwar Vishal Singh, IPS"], "exp": "Inducted on May 31, 2026 at Lok Bhavan, Bhubaneswar; previously served as ACP in Cuttack Urban Police District. Succeeded IPS officer Kuldeep Meena as Police ADC (the Governor has two ADCs: one from Odisha Police and one from the Indian Navy)."}]}, {"testId": 3, "title": "Mock Test 3", "subtitle": "Odisha Current Affairs 2026 • Set 3 of 8", "questionCount": 24, "durationSec": 864, "categories": ["Appointments", "Awards & Honours", "Economy of Odisha", "Government Schemes & Policies", "Miscellaneous", "Obituaries (2026)", "Odisha News", "Sports"], "questions": [{"id": 57, "cat": "Appointments", "q": "Which post was Mansi Nimbhal, IAS holding prior to her appointment as Secretary, Department of Mission Shakti in February 2026?", "ans": "Managing Director, Odisha Lift Irrigation Corporation (OLIC)", "opts": ["Managing Director, Odisha Lift Irrigation Corporation (OLIC)", "Managing Director, Odisha State Civil Supplies Corporation (OSCSC)", "Director, Panchayati Raj & Drinking Water", "Managing Director, Odisha Small Industries Corporation (OSIC)"], "exp": "A 2010-batch IAS officer, now heading Odisha's flagship women's SHG and livelihood department."}, {"id": 162, "cat": "Odisha News", "q": "In which district of Odisha did over 2 lakh Olive Ridley sea turtles conduct mass nesting (Arribada) at the Rushikulya River mouth in March 2026?", "ans": "Ganjam district", "opts": ["Ganjam district", "Kendrapara district", "Puri district", "Balasore district"], "exp": "Rushikulya rookery (alongside Gahirmatha in Kendrapara) is among the world's largest Olive Ridley nesting sites."}, {"id": 117, "cat": "Economy of Odisha", "q": "How many MoUs were signed during Odisha Food Pro 2026 held at Janata Maidan, Bhubaneswar?", "ans": "27 MoUs", "opts": ["27 MoUs", "18 MoUs", "21 MoUs", "35 MoUs"], "exp": "Focused on agro-processing, cold-chain logistics, seafood processing, and millet value addition."}, {"id": 37, "cat": "Government Schemes & Policies", "q": "Which nodal department implements Odisha's Technology Mission on Sugarcane Development?", "ans": "Department of Agriculture & Farmers' Empowerment", "opts": ["Department of Agriculture & Farmers' Empowerment", "Department of Cooperation", "Department of Industries", "Department of Water Resources"], "exp": "Backed by a dedicated outlay of ₹27 crore to improve sugarcane productivity and farmer incomes."}, {"id": 36, "cat": "Government Schemes & Policies", "q": "Which age group of children is covered under Odisha's Ama Padhiba Ama Bhasare scheme launched in January 2026?", "ans": "3 to 6 years", "opts": ["3 to 6 years", "4 to 8 years", "5 to 10 years", "6 to 11 years"], "exp": "A 5-year mother-tongue-based early education initiative covering 6 tribal languages in Phase 1. Aligned with National Education Policy (NEP) 2020 and Article 350A of the Indian Constitution."}, {"id": 87, "cat": "Awards & Honours", "q": "Who became the first Indian to win the Russia Grand Sand Master Cup 2026?", "ans": "Sudarsan Pattnaik", "opts": ["Sudarsan Pattnaik", "Manas Kumar Sahoo", "Pramod Kumar Patnaik", "Subal Maharana"], "exp": "Padma Shri awardee sand artist from Puri, Odisha who has represented India at over 60 international sand art championships."}, {"id": 124, "cat": "Sports", "q": "In which weight category did Odisha's Bidusmita Bhoi win Gold at the 1st Khelo India Tribal Games 2026?", "ans": "Women's 63 kg Weightlifting", "opts": ["Women's 63 kg Weightlifting", "Women's 55 kg Weightlifting", "Women's 59 kg Weightlifting", "Women's 71 kg Weightlifting"], "exp": "Lifted a combined total of 195 kg (83 kg snatch + 112 kg clean & jerk)."}, {"id": 191, "cat": "Miscellaneous", "q": "What is the core mandate of Odisha's Gyanodaya – Siksha ru Samruddhi scheme?", "ans": "Providing free education from KG to PG", "opts": ["Providing free education from KG to PG", "Providing free laptops and tablets to college students", "Establishing residential skill hubs in every block", "Offering overseas postgraduate fellowships to tribal youth"], "exp": "Allocated ₹485 crore in the November 2026 Supplementary Budget to expand universal access from foundational schooling to postgraduate studies."}, {"id": 125, "cat": "Sports", "q": "Who became the first female gold medallist of the 1st Khelo India Tribal Games 2026?", "ans": "Anjali Munda (Odisha)", "opts": ["Anjali Munda (Odisha)", "Bidusmita Bhoi (Odisha)", "Sunelita Toppo (Odisha)", "Pragyan Prasanti Sahu (Odisha)"], "exp": "15-year-old swimmer who won the 200m Freestyle event clocking 2:39.02."}, {"id": 66, "cat": "Appointments", "q": "Which university did Prof. Arka Kumar Dash Mohapatra head as Vice-Chancellor before becoming Vice-Chancellor of Ravenshaw University?", "ans": "Odisha State Open University (OSOU), Sambalpur", "opts": ["Odisha State Open University (OSOU), Sambalpur", "Sambalpur University, Burla", "Berhampur University, Bhanja Vihar", "Gangadhar Meher University, Sambalpur"], "exp": "Ravenshaw University is a premier heritage institution located in Cuttack."}, {"id": 31, "cat": "Government Schemes & Policies", "q": "What is the coverage target of Odisha's Financial Assistance to Cold Storage Scheme?", "ans": "At least 1 cold storage in each of Odisha's 58 sub-divisions", "opts": ["At least 1 cold storage in each of Odisha's 58 sub-divisions", "At least 1 cold storage in each of Odisha's 30 districts", "At least 1 cold storage in each of Odisha's 314 blocks", "At least 2 cold storages in each of Odisha's 10 coastal districts"], "exp": "Budget outlay: ₹252 crore over 5 years (2025–26 to 2029–30). Offers up to 60% fixed capital subsidy for SC, ST, women, and transgender entrepreneurs in Scheduled Areas."}, {"id": 19, "cat": "Government Schemes & Policies", "q": "Which structure is constructed across minor streams under Mukhyamantri Adibandha Tiyari Yojana (MATY)?", "ans": "Permanent concrete check dams", "opts": ["Permanent concrete check dams", "Earthen percolation tanks", "Underground concrete aqueducts", "Steel floodgate barrages"], "exp": "Replaces traditional temporary mud bunds across streams and rivulets to conserve rainwater for post-monsoon irrigation and groundwater recharge."}, {"id": 147, "cat": "Sports", "q": "Where was the Track Asia Cup 2026 (Cycling) held, where Odisha cyclists Swasti Singh and Barsarani Barik won Gold?", "ans": "TNPESU Velodrome, Chennai", "opts": ["TNPESU Velodrome, Chennai", "Indira Gandhi Indoor Velodrome, New Delhi", "Balewadi Velodrome, Pune", "Kalinga Cycling Velodrome, Bhubaneswar"], "exp": "Both cyclists represented India on the continental track cycling stage."}, {"id": 43, "cat": "Appointments", "q": "Who was appointed as the full-time Director General of Police (DGP) of Odisha in December 2026?", "ans": "Raosaheb Punjabrao Koche (R.P. Koche), IPS", "opts": ["Raosaheb Punjabrao Koche (R.P. Koche), IPS", "Dr. Sudhanshu Sarangi, IPS", "Vinaytosh Mishra, IPS", "Y.B. Khurania, IPS"], "exp": "A 1993-batch IPS officer, appointed on December 10, 2026 from the UPSC-empanelled shortlist; previously served as Director of Intelligence. Succeeded interim DGP Dr. Sudhanshu Sarangi, IPS (1990 batch), who held charge after Y.B. Khurania's retirement in August 2026."}, {"id": 186, "cat": "Obituaries (2026)", "q": "For which television programme was political satirist Artatrana Mishra (passed away October 2026, aged 56) widely known?", "ans": "OTV's 'The Great Odisha Political Circus'", "opts": ["OTV's 'The Great Odisha Political Circus'", "Kanak News's 'Odisha Unplugged'", "DD Odia's 'Samaya O Samaja'", "Argus News's 'Loktantra Live'"], "exp": "Passed away following a road accident near Kishoreprasad in Nayagarh district."}, {"id": 28, "cat": "Government Schemes & Policies", "q": "What does BANDHU stand for under Odisha's urban housing initiative PMAY-Urban BANDHU?", "ans": "Beneficiary Assistance for Nurturing Development of Housing Units", "opts": ["Beneficiary Assistance for Nurturing Development of Housing Units", "Beneficiary Aid for Neighbourhood Development and Housing Upliftment", "Basic Assistance for National Domestic Housing Units", "Building Allocation for New Development of Housing Units"], "exp": "Facilitates timely urban housing delivery and beneficiary handholding under PMAY-Urban."}, {"id": 49, "cat": "Appointments", "q": "Who was sworn in as the Governor of Odisha in October 2026?", "ans": "Brajamohan Ram", "opts": ["Brajamohan Ram", "Dr. Hari Babu Kambhampati", "Raghubar Das", "Biswabhusan Harichandan"], "exp": "Appointed by President Droupadi Murmu on October 12, 2026 and assumed office on October 18, 2026, succeeding Dr. Hari Babu Kambhampati. Oath of office was administered by then-Orissa High Court Chief Justice Justice Harish Tandon."}, {"id": 121, "cat": "Economy of Odisha", "q": "Where was the 25th Silver Jubilee Edition of CII Enterprise Odisha 2026 inaugurated in June 2026?", "ans": "Rourkela Municipal Ground, Rourkela", "opts": ["Rourkela Municipal Ground, Rourkela", "Janata Maidan, Bhubaneswar", "Bali Yatra Ground, Cuttack", "VSSUT Campus, Burla"], "exp": "Showcased industrial MSMEs, startups, and manufacturing ecosystems across western and eastern Odisha."}, {"id": 52, "cat": "Appointments", "q": "Who assumed charge as the Acting Chief Justice of the Orissa High Court on November 16, 2026?", "ans": "Justice Bibhu Prasad Routray", "opts": ["Justice Bibhu Prasad Routray", "Justice Harish Tandon", "Justice Chakradhari Sharan Singh", "Justice Arindam Sinha"], "exp": "Preceded by Chief Justice Justice Harish Tandon (sworn in March 26, 2025). Orissa High Court is headquartered in Cuttack, established on July 26, 1948."}, {"id": 159, "cat": "Odisha News", "q": "Near which town in Mayurbhanj district is the world's first safari for pseudo-melanistic (black-striped) tigers located?", "ans": "Baripada", "opts": ["Baripada", "Rairangpur", "Karanjia", "Udala"], "exp": "Located adjacent to Similipal Tiger Reserve — the only wild habitat globally known for a recurring population of pseudo-melanistic tigers."}, {"id": 55, "cat": "Appointments", "q": "Whom did Dr. K. Murugesan, IFS succeed as PCCF & Head of Forest Force (HoFF) of Odisha in early 2026?", "ans": "Suresh Pant, IFS", "opts": ["Suresh Pant, IFS", "Debidutta Biswal, IFS", "Sisir Kumar Ratho, IFS", "Susanta Nanda, IFS"], "exp": "A 1994-batch IFS officer, Dr. Murugesan heads Odisha's forest administration, wildlife conservation, and eco-protection divisions."}, {"id": 104, "cat": "Economy of Odisha", "q": "What rank did Odisha secure in NITI Aayog's inaugural Investment-Friendly Index 2026?", "ans": "4th rank", "opts": ["4th rank", "2nd rank", "3rd rank", "5th rank"], "exp": "Top 4 states in India: Gujarat (1st), Maharashtra (2nd), Tamil Nadu (3rd), and Odisha (4th)."}, {"id": 75, "cat": "Awards & Honours", "q": "Who received the Biju Patnaik Sports Award 2025 for Lifetime Achievement on National Sports Day (29 August 2026)?", "ans": "Pranati Mishra", "opts": ["Pranati Mishra", "Dutee Chand", "Anuradha Biswal", "Rachita Mistry"], "exp": "Former international sprinter who won Silver in India's Women's 4×400m relay at the 1990 Beijing Asian Games. Other 2025 awardees honoured on Aug 29, 2026 included Suchitra Parida (Best Para Sportsperson), Loma Swain, Pratik Maharana, and Payal Nag."}, {"id": 151, "cat": "Sports", "q": "Which pair did Odisha badminton sisters Rutaparna & Swetaparna Panda face in the Women's Doubles final at Cameroon International 2026?", "ans": "Kavipriya Selvam & Simran Singhi", "opts": ["Kavipriya Selvam & Simran Singhi", "Treesa Jolly & Gayatri Gopichand", "Tanisha Crasto & Ashwini Ponnappa", "Sikki Reddy & Shruti Mishra"], "exp": "All-Indian women's doubles final on the international badminton circuit."}]}, {"testId": 4, "title": "Mock Test 4", "subtitle": "Odisha Current Affairs 2026 • Set 4 of 8", "questionCount": 24, "durationSec": 864, "categories": ["Appointments", "Awards & Honours", "Economy of Odisha", "Government Schemes & Policies", "Miscellaneous", "Obituaries (2026)", "Odisha News", "Sports"], "questions": [{"id": 171, "cat": "Obituaries (2026)", "q": "For which work did renowned Odia writer Jagannath Prasad (J.P.) Das (passed away 2026) win the Saraswati Samman (2006)?", "ans": "Parikrama", "opts": ["Parikrama", "Aswamedhara Ghoda", "Ullanghana", "Desa Kala Patra"], "exp": "Former IAS officer, poet, playwright, and art historian; also won the Central Sahitya Akademi Award (1991)."}, {"id": 5, "cat": "Government Schemes & Policies", "q": "How much additional free rice is distributed monthly per beneficiary under Mukhyamantri Annapurna Yojana?", "ans": "5 kg per month", "opts": ["5 kg per month", "3 kg per month", "7 kg per month", "10 kg per month"], "exp": "Covers eligible families under the National Food Security Act (NFSA) and State Food Security Scheme (SFSS). Received an additional ₹8,312 crore food subsidy allocation in the November 2026 Supplementary Budget."}, {"id": 45, "cat": "Appointments", "q": "Which police force did retired IPS officer Rashmi Ranjan Swain serve as DGP before becoming the first Chairman of OUSSSC in March 2026?", "ans": "Jammu & Kashmir Police", "opts": ["Jammu & Kashmir Police", "Central Reserve Police Force (CRPF)", "Maharashtra Police", "Assam Police"], "exp": "A 1991-batch IPS officer, Swain heads the newly established Odisha Uniformed Services Staff Selection Commission (OUSSSC) for uniformed personnel recruitment."}, {"id": 17, "cat": "Government Schemes & Policies", "q": "What is the primary objective of Odisha's Ama Bihana Ratha ('Seeds on Wheels') initiative?", "ans": "Delivering certified, climate-resilient seeds directly to farmers at Gram Panchayat level via mobile vans", "opts": ["Delivering certified, climate-resilient seeds directly to farmers at Gram Panchayat level via mobile vans", "Setting up automated seed testing labs in district headquarters", "Providing subsidised tractors to cooperative farming societies", "Exporting indigenous Odia rice varieties to neighbouring states"], "exp": "Rolled out by the Department of Agriculture & Farmers' Empowerment, Government of Odisha."}, {"id": 146, "cat": "Sports", "q": "Where was the Commonwealth Fencing Championships 2026 held, where Odisha para-fencers won 7 medals (including 4 Gold)?", "ans": "Lagos, Nigeria", "opts": ["Lagos, Nigeria", "London, United Kingdom", "Melbourne, Australia", "Kuala Lumpur, Malaysia"], "exp": "India topped the overall championship standings with major contributions from Odisha's para-fencers."}, {"id": 122, "cat": "Economy of Odisha", "q": "What record mineral production did Odisha Mining Corporation (OMC) achieve in FY 2025–26?", "ans": "44.82 Million Tonnes (MT)", "opts": ["44.82 Million Tonnes (MT)", "38.50 Million Tonnes (MT)", "41.20 Million Tonnes (MT)", "48.95 Million Tonnes (MT)"], "exp": "Generated record revenue of ₹25,300 crore; output breakdown: Iron Ore 40.02 MT (+12% YoY), Bauxite 2.83 MT, and Chrome Ore 1.69 MT."}, {"id": 113, "cat": "Economy of Odisha", "q": "How much central funding was approved by CCEA in July 2026 for two railway multi-tracking projects decongesting Odisha–Jharkhand freight corridors?", "ans": "₹3,907 crore", "opts": ["₹3,907 crore", "₹2,840 crore", "₹3,250 crore", "₹4,620 crore"], "exp": "Two approved projects: (1) Paradip–Haridaspur doubling and (2) Rajkharsawan–Dangoaposi 4th line under PM Gati Shakti."}, {"id": 119, "cat": "Economy of Odisha", "q": "What is the total planned investment to strengthen Odisha's power transmission network under Mukhyamantri Shakti Bikash Yojana (MMSBY)?", "ans": "₹15,948 crore", "opts": ["₹15,948 crore", "₹10,450 crore", "₹12,800 crore", "₹18,600 crore"], "exp": "Allocated ₹2,313 crore in the FY 2026–27 Budget to upgrade 220 kV / 132 kV grids, substations, and disaster-resilient power distribution."}, {"id": 77, "cat": "Awards & Honours", "q": "Which film won Best Odia Feature Film at the 72nd National Film Awards (July 2026)?", "ans": "Lahari", "opts": ["Lahari", "Pushkara", "Daman", "Pratikshya"], "exp": "Depicts a rural fisherman's life, father–son bond, and indigenous struggle amid eco-tourism and urbanization in coastal Odisha."}, {"id": 73, "cat": "Awards & Honours", "q": "Which traditional handloom cluster in Cuttack district does 2026 Padma Shri awardee Sarat Kumar Patra belong to?", "ans": "Nuapatna – Maniabandha handloom cluster", "opts": ["Nuapatna – Maniabandha handloom cluster", "Barpali – Sonepur handloom cluster", "Gopalpur – Jajpur tasar cluster", "Kotpad – Koraput handloom cluster"], "exp": "Master weaver honoured in Art for preserving intricate Odia tie-and-dye (ikkat / khandua) silk weaving."}, {"id": 80, "cat": "Awards & Honours", "q": "Which Bhubaneswar-based organization presents the annual Guru Kelucharan Mohapatra Award?", "ans": "Srjan (Guru Kelucharan Mohapatra Odissi Nrityabasa)", "opts": ["Srjan (Guru Kelucharan Mohapatra Odissi Nrityabasa)", "Odissi Research Centre (ORC)", "Odisha Sangeet Natak Akademi", "Kalinga Institute of Performing Arts"], "exp": "Four recipients of the 32nd GKCM Award 2026 (Sept 2026): Guru Sharon Lowen (Odissi Dance), Guru Keshab Chandra Rout (Odissi Music), Dhirendranath Mallick (Theatre), and Mahasweta Ray (Cinema)."}, {"id": 103, "cat": "Economy of Odisha", "q": "As per Odisha Economic Survey 2025–26 (Advance Estimates), which sector contributed the highest share to Odisha's GSVA?", "ans": "Industry Sector (41.3%)", "opts": ["Industry Sector (41.3%)", "Services Sector (39.1%)", "Agriculture & Allied Sector (19.6%)", "Mining & Quarrying Sector (28.4%)"], "exp": "Services contributed 39.1% and Agriculture & Allied contributed 19.6% (with 5.26% real growth rate). Real GSDP growth for 2025–26 projected at 7.9% (surpassing India's 7.4%), Per Capita Income at ₹1,86,761, and Debt-to-GSDP at 13.6%."}, {"id": 96, "cat": "Awards & Honours", "q": "Which management framework earned Dr. Smruti Ranjan Nayak the Ratnashree Award 2026 in Bhubaneswar?", "ans": "Gita Grid", "opts": ["Gita Grid", "Dharma Matrix", "Kautilya Compass", "Vedic Value Chain"], "exp": "Integrates ancient Indian philosophy with modern corporate governance; his titles include CRM: Creating Revenue Mechanism, Transaction to Transformation, and Pipeline to Profit."}, {"id": 2, "cat": "Government Schemes & Policies", "q": "What is the primary objective of the Subhadra Shakti Newspaper Programme launched in Odisha?", "ans": "Disseminating welfare scheme information and financial literacy news to women", "opts": ["Disseminating welfare scheme information and financial literacy news to women", "Providing free daily newspapers to rural libraries", "Training women journalists in district media centres", "Publishing quarterly agricultural market bulletins for farmers"], "exp": "Complements Subhadra Yojana and Mission Shakti by strengthening grassroots awareness among women Self-Help Groups (SHGs)."}, {"id": 169, "cat": "Odisha News", "q": "Which edition of the Shree Jagannath Rath Yatra was celebrated in Puri in 2026?", "ans": "653rd Rath Yatra", "opts": ["653rd Rath Yatra", "648th Rath Yatra", "651st Rath Yatra", "655th Rath Yatra"], "exp": "Other flagship 2026 heritage events included the Rajarani Music Festival (Rajarani Temple, Bhubaneswar) and Mukteswar Dance Festival (inaugurated by CM Mohan Charan Majhi in Bhubaneswar)."}, {"id": 62, "cat": "Appointments", "q": "Under which statutory Act was Babita Patra appointed as Chairperson of OSCPCR?", "ans": "Commission for Protection of Child Rights (CPCR) Act, 2005", "opts": ["Commission for Protection of Child Rights (CPCR) Act, 2005", "Juvenile Justice (Care and Protection of Children) Act, 2015", "Right of Children to Free and Compulsory Education Act, 2009", "Protection of Children from Sexual Offences (POCSO) Act, 2012"], "exp": "Odisha State Commission for Protection of Child Rights (OSCPCR) is the statutory body mandated to safeguard child rights across Odisha."}, {"id": 187, "cat": "Obituaries (2026)", "q": "Which field was Jitamitra Prasad Singh Deo (passed away 2026) associated with?", "ans": "History, Archaeology, and Cultural Research of Odisha", "opts": ["History, Archaeology, and Cultural Research of Odisha", "Marine Biology and Coastal Conservation", "Odia Cinema and Theatre Direction", "Agricultural Economics and Irrigation"], "exp": "Noted researcher who documented western Odisha's archaeological and historical heritage."}, {"id": 89, "cat": "Awards & Honours", "q": "Who from Odisha received the Sant Kabir Handloom Award 2025 from President Droupadi Murmu?", "ans": "Ram Meher (Bargarh)", "opts": ["Ram Meher (Bargarh)", "Sarat Kumar Patra (Cuttack)", "Chaturbhuja Meher (Sonepur)", "Gobardhan Panika (Kotpad)"], "exp": "Honoured for his Bichitrapuri Khadi Saree on National Handloom Day (7 August), which commemorates the 1905 Swadeshi Movement."}, {"id": 145, "cat": "Sports", "q": "How many medals did Odisha's 11-member squad win at the 8th Indian Open Para Athletics International Championships 2026?", "ans": "18 medals (8 Gold, 6 Silver, 4 Bronze)", "opts": ["18 medals (8 Gold, 6 Silver, 4 Bronze)", "14 medals (5 Gold, 5 Silver, 4 Bronze)", "16 medals (7 Gold, 4 Silver, 5 Bronze)", "22 medals (9 Gold, 7 Silver, 6 Bronze)"], "exp": "Strong international medal haul underscoring Odisha's para-athletics depth."}, {"id": 190, "cat": "Miscellaneous", "q": "By which year does Odisha's New State Water Policy (December 2026) target 24×7 urban tap water supply?", "ans": "2036 (Odisha's Centenary Year)", "opts": ["2036 (Odisha's Centenary Year)", "2030", "2032", "2047 (Viksit Bharat Centenary)"], "exp": "Cleared during the 51st State Cabinet meeting on December 18, 2026."}, {"id": 15, "cat": "Government Schemes & Policies", "q": "Which special component under Balabhadra Jaivik Chasa Mission supplies organic produce for Puri's Mahaprasad?", "ans": "Amruta Anna", "opts": ["Amruta Anna", "Swarna Dhanya", "Pavitra Bhoga", "Shree Anna Prasadam"], "exp": "Named after Lord Balabhadra, the Balabhadra Jaivik Chasa Mission promotes chemical-free organic farming and sustainable soil health. Amruta Anna supplies certified chemical-free aromatic rice and pulses for preparing Mahaprasad at Shree Jagannath Temple, Puri."}, {"id": 189, "cat": "Miscellaneous", "q": "Which tax was abolished by the Government of Odisha effective April 1, 2026?", "ans": "Profession Tax", "opts": ["Profession Tax", "Entertainment Tax", "Entry Tax", "Luxury Tax"], "exp": "Announced in the FY 2026–27 State Budget to provide direct relief to salaried employees and professionals."}, {"id": 105, "cat": "Economy of Odisha", "q": "Which port retained Rank 1 among India's 12 major ports in FY 2024–25?", "ans": "Paradip Port Authority (PPA)", "opts": ["Paradip Port Authority (PPA)", "Deendayal Port Authority (Kandla)", "Jawaharlal Nehru Port Authority (JNPA)", "Visakhapatnam Port Authority (VPA)"], "exp": "Achieved a record cargo throughput of 150.41 Million Metric Tonnes (MMT), crossing the 150 MMT milestone for the first time."}, {"id": 25, "cat": "Government Schemes & Policies", "q": "How many districts are covered under the Southern Odisha Development Council (SODC)?", "ans": "10 districts", "opts": ["10 districts", "8 districts", "12 districts", "15 districts"], "exp": "SODC 10 districts: Koraput, Malkangiri, Nabarangpur, Rayagada, Ganjam, Gajapati, Kandhamal, Boudh, Kalahandi, and Nuapada. The Northern Odisha Development Council (NODC) covers 5 districts; both councils focus on regional balance in connectivity, healthcare, and tribal livelihoods."}]}, {"testId": 5, "title": "Mock Test 5", "subtitle": "Odisha Current Affairs 2026 • Set 5 of 8", "questionCount": 24, "durationSec": 864, "categories": ["Appointments", "Awards & Honours", "Economy of Odisha", "Government Schemes & Policies", "Obituaries (2026)", "Odisha News", "Sports"], "questions": [{"id": 26, "cat": "Government Schemes & Policies", "q": "Which administrative bodies execute city-wide civic upgrades under Odisha's Sampurna Sahar Initiative?", "ans": "Urban Local Bodies (ULBs)", "opts": ["Urban Local Bodies (ULBs)", "District Rural Development Agencies (DRDAs)", "State Housing & Urban Planning Boards", "Regional Development Authorities (RDAs)"], "exp": "Empowers municipal corporations, municipalities, and Notified Area Councils (NACs) to drive urban infrastructure transformation."}, {"id": 142, "cat": "Sports", "q": "Which country did India's U-18 Women's Hockey team (captained by Odisha's Sweety Kujur) beat 3–0 to win Bronze at the 6th U-18 Women's Hockey Asia Cup 2026?", "ans": "South Korea", "opts": ["South Korea", "Japan", "China", "Malaysia"], "exp": "Four Odisha players featured in the 18-member squad: Sweety Kujur (Sundargarh, Captain), Rubina Baxla, Kiran Ekka, and Priyanka Minz."}, {"id": 86, "cat": "Awards & Honours", "q": "Who received the Jayanta Mahapatra National Award for Literature 2026?", "ans": "Robin S. Ngangom", "opts": ["Robin S. Ngangom", "Keki N. Daruwalla", "Ranjit Hoskote", "Arundhathi Subramaniam"], "exp": "Honoured for lifelong contribution to Indian English poetry; instituted in memory of iconic Cuttack-born poet Jayanta Mahapatra."}, {"id": 70, "cat": "Awards & Honours", "q": "Which UNESCO award did 2026 Padma Shri recipient Dr. Mahendra Kumar Mishra win in 2023?", "ans": "UNESCO International Mother Language Award", "opts": ["UNESCO International Mother Language Award", "UNESCO Confucius Prize for Literacy", "UNESCO King Sejong Literacy Prize", "UNESCO Sharjah Prize for Arab & World Culture"], "exp": "Became the first Indian to receive the UNESCO award for multilingual and tribal folklore education. Conferred the Padma Shri on May 25, 2026 at Ganatantra Mandap (formerly Durbar Hall), Rashtrapati Bhavan."}, {"id": 110, "cat": "Economy of Odisha", "q": "Where is Odisha's proposed 870-acre 'Odisha Silicon Valley' being developed?", "ans": "Cuttack", "opts": ["Cuttack", "Bhubaneswar (Info Valley)", "Rourkela", "Sambalpur"], "exp": "Located along the Bhubaneswar–Cuttack Urban Corridor near the Mahanadi; aligned with the Odisha Semiconductor & Fabless Policy."}, {"id": 158, "cat": "Odisha News", "q": "Which specialized enforcement wing did the Odisha Cabinet approve in April 2026 to curb highway traffic violations?", "ans": "Dedicated Transport Enforcement Cadre", "opts": ["Dedicated Transport Enforcement Cadre", "Odisha Highway Patrol Bureau", "State Road Safety Task Force", "Motor Vehicle Surveillance Wing"], "exp": "Creates specialized personnel to improve road safety and reduce highway fatalities across Odisha."}, {"id": 92, "cat": "Awards & Honours", "q": "Which nodal agency spearheaded Odisha's Ama Sathi Unified WhatsApp Bot, winner of the Technology Sabha Excellence Award 2026?", "ans": "Centre for Modernizing Government Initiative (CMGI)", "opts": ["Centre for Modernizing Government Initiative (CMGI)", "Odisha Computer Application Centre (OCAC)", "National Informatics Centre (NIC) Odisha", "Odisha Space Applications Centre (ORSAC)"], "exp": "Operates under the General Administration & Public Grievance (GA & PG) Department; award received by Surendra Kumar Meena on February 27, 2026."}, {"id": 67, "cat": "Appointments", "q": "Which department at Utkal University did Prof. Santosh Kumar Tripathy serve in before becoming Vice-Chancellor of Fakir Mohan University?", "ans": "Department of Personnel Management & Industrial Relations (PMIR)", "opts": ["Department of Personnel Management & Industrial Relations (PMIR)", "Department of Public Administration", "Department of Economics", "Department of Business Administration"], "exp": "Fakir Mohan University is located in Balasore."}, {"id": 38, "cat": "Government Schemes & Policies", "q": "How many districts are targeted under Odisha's ₹150 crore Coffee Plantation Expansion initiative?", "ans": "6 districts", "opts": ["6 districts", "4 districts", "8 districts", "10 districts"], "exp": "Covered Eastern Ghats districts: Koraput, Rayagada, Kandhamal, Gajapati, Kalahandi, and Keonjhar. Coastal districts such as Balasore are not included in this high-altitude coffee expansion zone."}, {"id": 88, "cat": "Awards & Honours", "q": "Who presented the KISS Humanitarian Award 2025 to Nita M. Ambani in Bhubaneswar on March 16, 2026?", "ans": "Prof. Mohan Munasinghe", "opts": ["Prof. Mohan Munasinghe", "Dr. Achyuta Samanta", "Kailash Satyarthi", "Prof. Muhammad Yunus"], "exp": "Prof. Munasinghe is a Nobel Peace Prize co-laureate & former IPCC Vice-Chair; award conferred by Kalinga Institute of Social Sciences (KISS), Bhubaneswar."}, {"id": 3, "cat": "Government Schemes & Policies", "q": "How much total financial assistance is provided to eligible landless agricultural households under Odisha's CM-KISAN Scheme (formerly KALIA)?", "ans": "₹12,500 (in three installments)", "opts": ["₹12,500 (in three installments)", "₹10,000 (in two installments)", "₹15,000 (in three installments)", "₹20,000 (in four installments)"], "exp": "Disbursed in three tranches of ₹5,000, ₹4,000, and ₹3,500 for allied activities such as goat rearing, poultry, and fisheries. Small and marginal farmers receive ₹4,000/year from the State (in two installments) atop ₹6,000/year under PM-KISAN (total ₹10,000/year)."}, {"id": 18, "cat": "Government Schemes & Policies", "q": "What is the core objective of Odisha's Mukhyamantri Canal Lining Yojana?", "ans": "Preventing water seepage losses and ensuring adequate tail-end irrigation", "opts": ["Preventing water seepage losses and ensuring adequate tail-end irrigation", "Constructing new hydroelectric barrages across major rivers", "Providing solar-powered borewells to dryland farmers", "Linking coastal lagoons with inland drainage channels"], "exp": "Covers major, medium, and minor canal systems to modernize Odisha's irrigation network and improve water-use efficiency."}, {"id": 114, "cat": "Economy of Odisha", "q": "Which National Waterway traversing Odisha was prioritized in 2026 for commercial multimodal development?", "ans": "National Waterway-5 (NW-5)", "opts": ["National Waterway-5 (NW-5)", "National Waterway-1 (NW-1)", "National Waterway-4 (NW-4)", "National Waterway-14 (NW-14)"], "exp": "Links the Talcher coalfields and industrial clusters with Paradip and Dhamra ports via the Brahmani–Mahanadi delta canal system."}, {"id": 130, "cat": "Sports", "q": "What timing did Odisha sprinter Animesh Kujur clock to win 200m Gold and qualify for the 2026 Aichi–Nagoya Asian Games?", "ans": "20.74 seconds", "opts": ["20.74 seconds", "20.52 seconds", "20.88 seconds", "21.04 seconds"], "exp": "Breached the 20.88s AFI qualifying standard at the 65th National Inter-State Championships (Bhubaneswar). Also clocked 10.15s in the 100m semis at the Federation Competition (where Pranab Gourav won 100m Silver)."}, {"id": 150, "cat": "Sports", "q": "Whom did Odisha tennis player Debasis Sahoo defeat at ITF M15 Hurghada (Egypt) to earn his maiden ATP ranking point?", "ans": "Prasad Ingale (India)", "opts": ["Prasad Ingale (India)", "Karan Singh (India)", "Aryan Shah (India)", "Nitin Kumar Sinha (India)"], "exp": "20-year-old Debasis Sahoo became one of Odisha's youngest male players to earn an ATP ranking point."}, {"id": 157, "cat": "Odisha News", "q": "At which newly operationalized airfield in southern Odisha were UDAN flight trials conducted in 2026?", "ans": "Malkangiri Airport", "opts": ["Malkangiri Airport", "Jeypore Airport", "Utkela Airport", "Rangeilunda Airstrip"], "exp": "Improves direct air connectivity between Odisha's southern tribal heartland and Bhubaneswar."}, {"id": 139, "cat": "Sports", "q": "Which two major global indoor athletics events in 2028 did Odisha secure hosting rights for in 2026?", "ans": "Asian Athletics Indoor Championships 2028 and World Athletics Indoor Championships 2028", "opts": ["Asian Athletics Indoor Championships 2028 and World Athletics Indoor Championships 2028", "Asian Games Athletics 2028 and Commonwealth Athletics Championships 2028", "World Relays 2028 and Asian Cross Country Championships 2028", "World U-20 Athletics Championships 2028 and Asian Athletics Championships 2028"], "exp": "Kalinga Stadium, Bhubaneswar houses India's first world-class indoor athletics track."}, {"id": 41, "cat": "Government Schemes & Policies", "q": "In August 2026, which state industrial policy was amended by the Odisha Cabinet to enhance capital expenditure (CapEx) subsidies for electronics manufacturing?", "ans": "Odisha Semiconductor Policy", "opts": ["Odisha Semiconductor Policy", "Odisha Industrial Policy Resolution (IPR) 2022", "Odisha IT & Data Centre Policy", "Odisha Startup & Innovation Policy"], "exp": "Strengthens incentives for semiconductor fabrication, OSAT units, and electronics system design in Odisha."}, {"id": 182, "cat": "Obituaries (2026)", "q": "Which historical work was authored by Odia litterateur Giri Dansena (passed away August 2026, aged 77)?", "ans": "Sundargarh Itihas", "opts": ["Sundargarh Itihas", "Sambalpur Itihas", "Kalahandi Sanskruti", "Kalinga Charita"], "exp": "Former Vice-President of the Odisha Sahitya Akademi who documented western Odisha's cultural heritage."}, {"id": 116, "cat": "Economy of Odisha", "q": "How much clean energy investment was proposed for Odisha through 18 MoUs at the Bharat Renewable Energy Summit & Expo 2026?", "ans": "₹1.17 lakh crore", "opts": ["₹1.17 lakh crore", "₹84,500 crore", "₹96,000 crore", "₹1.48 lakh crore"], "exp": "Represents 11,742 MW of proposed renewable energy capacity; held at Bharat Mandapam, New Delhi (Nov 2026). GRIDCO exchanged MoUs with NLC India, Adani, Avaada, Greenko, ACME, and Brookfield."}, {"id": 153, "cat": "Sports", "q": "Which state did Odisha Girls defeat to win Bronze at the 31st Sub-Junior National Baseball Championships 2026 (KIIT/KISS Stadium)?", "ans": "Andhra Pradesh", "opts": ["Andhra Pradesh", "Chhattisgarh", "Maharashtra", "Tamil Nadu"], "exp": "Chhattisgarh won the Boys' gold medal at the tournament; separately, Odisha won 9 medals at the 25th Junior National Wushu Championships (Nov 2026)."}, {"id": 61, "cat": "Appointments", "q": "Whom did Prathamesh Arvind Rajeshirke, IAS replace as Collector & DM of Malkangiri in March 2026?", "ans": "Somesh Kumar Upadhyay, IAS", "opts": ["Somesh Kumar Upadhyay, IAS", "Ashish Ishwar Patil, IAS", "Vishal Singh, IAS", "Siddharth Shankar Swain, IAS"], "exp": "A 2021-batch IAS officer, serving as administrative head of Odisha's southernmost tribal district."}, {"id": 106, "cat": "Economy of Odisha", "q": "What total revenue did Odisha earn from seafood exports in FY 2025–26?", "ans": "₹5,429 crore", "opts": ["₹5,429 crore", "₹4,180 crore", "₹4,850 crore", "₹6,320 crore"], "exp": "Exported 1,00,897 MT (+11.90% year-on-year growth). Odisha's marine seafood export target for the Centenary Year 2036 (100 years since 1 April 1936) is ₹25,000 crore."}, {"id": 131, "cat": "Sports", "q": "What was host Odisha's rank at the 65th National Inter-State Senior Athletics Championships 2026 (Bhubaneswar)?", "ans": "7th place", "opts": ["7th place", "4th place", "5th place", "9th place"], "exp": "Odisha won 6 medals (3 Gold, 1 Silver, 2 Bronze); medal table topped by Tamil Nadu (20), Uttar Pradesh (20), and Haryana (15)."}]}, {"testId": 6, "title": "Mock Test 6", "subtitle": "Odisha Current Affairs 2026 • Set 6 of 8", "questionCount": 24, "durationSec": 864, "categories": ["Appointments", "Awards & Honours", "Economy of Odisha", "Government Schemes & Policies", "Obituaries (2026)", "Odisha News", "Sports"], "questions": [{"id": 152, "cat": "Sports", "q": "Which Odisha player was named Best Defender at the 58th Senior National Kho Kho Championships 2026 (Kazipet, Telangana)?", "ans": "Archana Pradhan", "opts": ["Archana Pradhan", "Nasreen Shaikh", "Priyanka Ingle", "Sasmita Nayak"], "exp": "Odisha Women's team won Silver and Odisha Men's team won Bronze at the championship."}, {"id": 143, "cat": "Sports", "q": "At which venue in Bhubaneswar was the FIVB Volleyball World Beach Pro Tour Challenge 2026 (March 4–8, 2026) hosted?", "ans": "Dutee Chand Athletics Stadium, KIIT Deemed University", "opts": ["Dutee Chand Athletics Stadium, KIIT Deemed University", "Kalinga Stadium, Bhubaneswar", "Barabati Stadium, Cuttack", "Puri Blue Flag Beach Arena"], "exp": "First university in India to host an FIVB Beach Pro Tour Challenge; 83 teams from 52 countries participated (Men's Gold: Belgium; Women's Gold: USA)."}, {"id": 163, "cat": "Odisha News", "q": "What are the tribal sacred groves geo-tagged by the Odisha Forest Department in 2026 locally called?", "ans": "Sarna", "opts": ["Sarna", "Jahera", "Devarai", "Oran"], "exp": "Systematically demarcated and geo-tagged across Mayurbhanj, Keonjhar, and Sundargarh districts."}, {"id": 68, "cat": "Appointments", "q": "Whom did Lalji Desai replace as AICC In-Charge for Odisha in June 2026?", "ans": "Ajay Kumar Lallu", "opts": ["Ajay Kumar Lallu", "A. Chellakumar", "Jitendra Singh", "Bhakta Charan Das"], "exp": "Organizational appointment for the Indian National Congress in Odisha."}, {"id": 184, "cat": "Obituaries (2026)", "q": "Which university did English scholar Prof. Sachidananda Mohanty (passed away October 2026, aged 72) serve as Vice-Chancellor?", "ans": "Central University of Odisha, Koraput", "opts": ["Central University of Odisha, Koraput", "Utkal University, Bhubaneswar", "Ravenshaw University, Cuttack", "Sambalpur University, Burla"], "exp": "Also served as a former UGC Member and was widely recognized for English scholarship and Odia literary translations."}, {"id": 54, "cat": "Appointments", "q": "Which High Court did Justice Shatrughana Pujahari serve as a Judge prior to becoming Chairperson of OHRC?", "ans": "Orissa High Court", "opts": ["Orissa High Court", "Calcutta High Court", "Madras High Court", "Patna High Court"], "exp": "Serving his second term as Chairperson of the Odisha Human Rights Commission (OHRC)."}, {"id": 102, "cat": "Economy of Odisha", "q": "How much funding was allocated to Education, Sports, Art & Culture in Odisha's State Budget 2026–27?", "ans": "₹38,397 crore", "opts": ["₹38,397 crore", "₹32,450 crore", "₹35,120 crore", "₹42,600 crore"], "exp": "Prioritizes NEP 2020 implementation, school/college upgrades, and youth sports infrastructure."}, {"id": 179, "cat": "Obituaries (2026)", "q": "Which public role did Sushila Tiriya (passed away February 2026, aged 69) hold?", "ans": "Former Lok Sabha & Rajya Sabha MP and tribal rights worker", "opts": ["Former Lok Sabha & Rajya Sabha MP and tribal rights worker", "Former Chief Secretary of Odisha", "Former Judge of the Orissa High Court", "Former Vice-Chancellor of Utkal University"], "exp": "Prominent tribal leader who championed social welfare and women's empowerment in Odisha."}, {"id": 39, "cat": "Government Schemes & Policies", "q": "Which 44-year-old legislation was replaced by the Odisha Marine Fishing Prohibition & Regulation Act (OMFRA) 2026?", "ans": "Odisha Marine Fishing Regulation Act, 1982", "opts": ["Odisha Marine Fishing Regulation Act, 1982", "Odisha Coastal Fisheries Act, 1978", "Odisha Inland & Marine Fisheries Act, 1986", "Odisha Maritime Conservation Act, 1980"], "exp": "Modernizes marine fisheries regulation, sustainable fishing enforcement, and coastal ecological protection."}, {"id": 94, "cat": "Awards & Honours", "q": "At which event was Odisha Mining Corporation (OMC) conferred the Golden Peacock HR Excellence Award in February 2026?", "ans": "20th International Conference on CSR, Mumbai", "opts": ["20th International Conference on CSR, Mumbai", "18th World Mining Congress, New Delhi", "National PSU Excellence Conclave, Bengaluru", "22nd Global Sustainability Summit, Hyderabad"], "exp": "Won in the Mining & Metallurgy sector for workplace safety, digitization, and human resource practices."}, {"id": 108, "cat": "Economy of Odisha", "q": "Where in Khordha district were 36 industrial projects worth ₹40,811 crore launched in April 2026?", "ans": "Bhuinpur (under Begunia)", "opts": ["Bhuinpur (under Begunia)", "Info Valley-II (Jatni)", "Khordha Industrial Estate (Tangi)", "Derhas Seafood Park (Bhubaneswar)"], "exp": "Comprises 15 inaugurated projects and 21 foundation stones, expected to generate over 59,000 employment opportunities."}, {"id": 56, "cat": "Appointments", "q": "Whom did Sudhansu Mohan Samal, IAS succeed as CMD of Odisha Mining Corporation (OMC) on September 7, 2026?", "ans": "Girish S.N., IAS", "opts": ["Girish S.N., IAS", "Balwant Singh, IAS", "Vineel Krishna, IAS", "Hemant Sharma, IAS"], "exp": "A 2010-batch IAS officer, leading Odisha's premier state-owned mining PSU."}, {"id": 126, "cat": "Sports", "q": "Which team did Vedanta Kalinga Lancers defeat 3–2 to win the Men's Hockey India League (HIL) 2026 title?", "ans": "Ranchi Royals", "opts": ["Ranchi Royals", "Hyderabad Toofans", "Soorma Hockey Club", "Delhi SG Pipers"], "exp": "Final played at Kalinga Hockey Stadium, Bhubaneswar; second HIL title for Kalinga Lancers (first won in 2017). Champions earned ₹3 crore; runners-up earned ₹2 crore."}, {"id": 58, "cat": "Appointments", "q": "Which additional charge was assigned to Rashmita Panda, IAS alongside Vice-Chairperson of BDA in February 2026?", "ans": "Managing Director, Bhubaneswar Smart City Limited (BSCL)", "opts": ["Managing Director, Bhubaneswar Smart City Limited (BSCL)", "Commissioner, Bhubaneswar Municipal Corporation (BMC)", "Managing Director, Capital Region Urban Transport (CRUT)", "Chairman, Odisha State Housing Board (OSHB)"], "exp": "Oversees integrated urban planning (Bhubaneswar Development Authority) and smart-city infrastructure in the state capital."}, {"id": 69, "cat": "Awards & Honours", "q": "How many personalities from Odisha were selected for the Padma Awards 2026?", "ans": "4 personalities (all Padma Shri)", "opts": ["4 personalities (all Padma Shri)", "3 personalities (all Padma Shri)", "5 personalities (1 Padma Bhushan, 4 Padma Shri)", "6 personalities (all Padma Shri)"], "exp": "Literature & Education: Dr. Mahendra Kumar Mishra and Charan Hembram. Art: Guru Simanchal Patro (Folk Theatre) and Sarat Kumar Patra (Handloom Weaving)."}, {"id": 48, "cat": "Appointments", "q": "Who is serving as the Police Commissioner of the Bhubaneswar–Cuttack Police Commissionerate?", "ans": "S. Dev Datta Singh, IPS", "opts": ["S. Dev Datta Singh, IPS", "Sanjeev Panda, IPS", "Soumendra Priyadarshi, IPS", "Arun Bothra, IPS"], "exp": "A 1998-batch IPS officer; the Twin City Commissionerate was established on January 1, 2008 under the Odisha Urban Police Act, 2003 (motto: We Care – We Dare)."}, {"id": 21, "cat": "Government Schemes & Policies", "q": "What is the revised unit construction cost for an Anganwadi Centre with crèche facilities or in tribal areas under Samrudha Anganwadi Yojana?", "ans": "₹20 lakh per centre", "opts": ["₹20 lakh per centre", "₹12 lakh per centre", "₹15 lakh per centre", "₹25 lakh per centre"], "exp": "Upgrades early childhood care and nutrition infrastructure across rural and tribal Odisha."}, {"id": 180, "cat": "Obituaries (2026)", "q": "Which political office did Susanta Singh (passed away July 2026, aged 53) hold in Odisha?", "ans": "Former BJD Cabinet Minister (Rural Development & Labour) and MLA", "opts": ["Former BJD Cabinet Minister (Rural Development & Labour) and MLA", "Former Governor of Odisha", "Former Speaker of the Odisha Legislative Assembly", "Former Union Minister of Tribal Affairs"], "exp": "Served prominent legislative and ministerial tenures in western Odisha."}, {"id": 123, "cat": "Sports", "q": "What overall rank did Odisha secure at the 1st Khelo India Tribal Games 2026 held in Raipur, Chhattisgarh?", "ans": "2nd rank", "opts": ["2nd rank", "1st rank", "3rd rank", "4th rank"], "exp": "Finished behind Karnataka with 57 medals (21 Gold, 15 Silver, 21 Bronze). Odisha achieved a Hockey Golden Double: Men's team beat Jharkhand and Women's team beat Mizoram."}, {"id": 85, "cat": "Awards & Honours", "q": "For which novel was Odia writer Dr. Bibhuti Patnaik conferred the Odisha Sahitya Akademi Award?", "ans": "Aswamedhara Ghoda", "opts": ["Aswamedhara Ghoda", "Parikrama", "Padapurana", "Chha Mana Atha Guntha"], "exp": "Renowned Odia novelist and columnist honoured for his enduring literary contribution."}, {"id": 135, "cat": "Sports", "q": "Where was the 1st Asian Under-23 Athletics Championships 2026 held, where Odisha's Astik Pradhan won 4×400m Mixed Relay Gold?", "ans": "Ordos, China", "opts": ["Ordos, China", "Doha, Qatar", "Bangkok, Thailand", "Gumi, South Korea"], "exp": "Quarter-miler Astik Pradhan helped India clinch historic continental relay gold."}, {"id": 47, "cat": "Appointments", "q": "Which police range was IPS officer Himanshu Kumar Lal heading before becoming IGP, Economic Offences Wing (EOW) in August 2026?", "ans": "Northern Range, Sambalpur", "opts": ["Northern Range, Sambalpur", "Central Range, Cuttack", "Southern Range, Berhampur", "Western Range, Rourkela"], "exp": "A 2003-batch IPS officer, also entrusted with additional charge of the Special Task Force (STF) — premier specialized crime wings under Odisha Police."}, {"id": 9, "cat": "Government Schemes & Policies", "q": "How much annual DBT assistance is given to marine fisher families affected by seasonal fishing bans under Mukhyamantri Matsyajeevi Kalyan Yojana?", "ans": "₹15,000 per year", "opts": ["₹15,000 per year", "₹10,000 per year", "₹12,000 per year", "₹20,000 per year"], "exp": "Disbursed in a single installment to compensate marine fishing families for livelihood loss during seasonal fishing bans in Olive Ridley sea turtle conservation zones."}, {"id": 109, "cat": "Economy of Odisha", "q": "How many industrial projects worth ₹39,383 crore were inaugurated or had foundation stones laid at Kalinganagar (Jajpur) in October 2026?", "ans": "46 industrial projects", "opts": ["46 industrial projects", "32 industrial projects", "38 industrial projects", "54 industrial projects"], "exp": "Reinforces Kalinganagar's status as Odisha's premier steel and heavy manufacturing hub."}]}, {"testId": 7, "title": "Mock Test 7", "subtitle": "Odisha Current Affairs 2026 • Set 7 of 8", "questionCount": 24, "durationSec": 864, "categories": ["Appointments", "Awards & Honours", "Economy of Odisha", "Government Schemes & Policies", "Miscellaneous", "Obituaries (2026)", "Odisha News", "Sports"], "questions": [{"id": 24, "cat": "Government Schemes & Policies", "q": "How many bus stands are targeted for modernization across Odisha under the Atal Bus Stand Scheme?", "ans": "318 bus stands", "opts": ["318 bus stands", "214 bus stands", "256 bus stands", "410 bus stands"], "exp": "Total outlay: ₹3,400 crore (up to 2031–32); implemented by Odisha State Road Transport Corporation (OSRTC) under the Commerce & Transport Department. Bus terminals are classified into A, B, and C categories based on passenger volume."}, {"id": 51, "cat": "Appointments", "q": "To which IAS batch does Deoranjan Kumar Singh, appointed Development Commissioner-cum-ACS of Odisha in January 2026, belong?", "ans": "1993 batch (Odisha cadre)", "opts": ["1993 batch (Odisha cadre)", "1990 batch (Odisha cadre)", "1991 batch (Odisha cadre)", "1995 batch (Odisha cadre)"], "exp": "Succeeded Anu Garg as Development Commissioner upon her elevation to Chief Secretary."}, {"id": 192, "cat": "Miscellaneous", "q": "Which conservation body held its General Council meeting in December 2026 after a gap of 12 years?", "ans": "Chilika Development Authority (CDA)", "opts": ["Chilika Development Authority (CDA)", "Similipal Biosphere Reserve Authority", "Bhitarkanika Mangrove Conservation Board", "Odisha Biodiversity Board (OBB)"], "exp": "Chaired at Lok Seva Bhawan, Bhubaneswar on December 17, 2026, focusing on lagoon restoration and biodiversity protection."}, {"id": 172, "cat": "Obituaries (2026)", "q": "Which premier medical institute in Odisha was Dr. Ashok Kumar Mahapatra (passed away November 2026) the Founder Director of?", "ans": "AIIMS Bhubaneswar", "opts": ["AIIMS Bhubaneswar", "SCB Medical College & Hospital, Cuttack", "MKCG Medical College, Berhampur", "VIMSAR, Burla"], "exp": "Renowned neurosurgeon (aged 74) conferred the Padma Shri (2025) in Medicine."}, {"id": 20, "cat": "Government Schemes & Policies", "q": "Which river has been selected as the primary pilot under Odisha Sanjeevani (River Rejuvenation Programme)?", "ans": "Prachi River", "opts": ["Prachi River", "Rushikulya River", "Baitarani River", "Budhabalanga River"], "exp": "Focuses on ecological revival of drying and polluted river systems to restore natural water flow."}, {"id": 99, "cat": "Awards & Honours", "q": "What core indicator is evaluated under the Atmanirbhar Panchayat Special Award?", "ans": "Own Source Revenue (OSR) mobilization", "opts": ["Own Source Revenue (OSR) mobilization", "100% rural electrification coverage", "Digital literacy rate among Gram Sabha members", "Timely utilization of MGNREGA wage funds"], "exp": "Conferred by the Union Ministry of Panchayati Raj under the National Panchayat Awards to promote financial self-reliance in Gram Panchayats."}, {"id": 165, "cat": "Odisha News", "q": "From which island off the Odisha coast was the Agni-Prime missile successfully flight-tested in 2026?", "ans": "Dr. APJ Abdul Kalam Island", "opts": ["Dr. APJ Abdul Kalam Island", "Nalabana Island", "Kalijai Island", "Hukitola Island"], "exp": "DRDO also conducted a successful trial of Agni-3 (strike range 3,500–5,000 km) from the Integrated Test Range (ITR), Odisha."}, {"id": 42, "cat": "Government Schemes & Policies", "q": "What is the revised upper age limit for General category candidates in Odisha Government jobs announced on Independence Day 2026?", "ans": "38 years", "opts": ["38 years", "35 years", "36 years", "40 years"], "exp": "Raised from 32 years to 38 years for General category and 42 years for Reserved categories by CM Mohan Charan Majhi."}, {"id": 64, "cat": "Appointments", "q": "Which Assembly constituency does Jayanarayan Mishra, appointed Chairperson of the Committee of Privileges in June 2026, represent?", "ans": "Sambalpur", "opts": ["Sambalpur", "Bargarh", "Jharsuguda", "Bolangir"], "exp": "Senior legislator heading the privileges panel of the Odisha Legislative Assembly."}, {"id": 12, "cat": "Government Schemes & Policies", "q": "Which grassroots body is mandated to approve village infrastructure projects under Viksit Gaon Viksit Odisha?", "ans": "Special Palli Sabha and Gram Sabha", "opts": ["Special Palli Sabha and Gram Sabha", "Zila Parishad and Block Samiti", "District Collectorate Development Board", "State Rural Infrastructure Council"], "exp": "Projects include all-weather concrete roads, community halls, Kalyan Mandaps, drainage, street lighting, water body rejuvenation, and digital facilities in schools/Anganwadis."}, {"id": 138, "cat": "Sports", "q": "Where was India's first National Indoor Athletics Championships 2026 hosted?", "ans": "Indoor Athletics Centre, Kalinga Stadium, Bhubaneswar", "opts": ["Indoor Athletics Centre, Kalinga Stadium, Bhubaneswar", "Jawaharlal Nehru Stadium, New Delhi", "Sree Kanteerava Stadium, Bengaluru", "Birsa Munda Athletics Stadium, Ranchi"], "exp": "Odisha won 14 medals (4 Gold, 7 Silver, 3 Bronze) at the inaugural national indoor meet."}, {"id": 82, "cat": "Awards & Honours", "q": "For which classical dance form did Mokshada Tripathy receive the Guru Debaprasad Yuva Pratibha Award 2026?", "ans": "Odissi", "opts": ["Odissi", "Kathak", "Manipuri", "Mohiniyattam"], "exp": "Recognizes promising young classical artists preserving the Guru Debaprasad Das gharana."}, {"id": 167, "cat": "Odisha News", "q": "Which GI-tagged saree of Bargarh received an international branding push via Boyanika in 2026?", "ans": "Sambalpuri Bandha Saree", "opts": ["Sambalpuri Bandha Saree", "Bomkai Saree", "Berhampuri Patta Saree", "Kotpad Handloom Saree"], "exp": "Famed for its double-ikat silk weave reflecting temple architecture; Boyanika is Odisha's apex handloom weavers' cooperative society."}, {"id": 10, "cat": "Government Schemes & Policies", "q": "What is the eligible age bracket for senior citizens under Odisha's Shree Jagannath Darshan Yojana?", "ans": "60 to 75 years", "opts": ["60 to 75 years", "55 to 70 years", "60 to 80 years", "65 to 75 years"], "exp": "Widows up to 75 years are also eligible with no lower age limit; implemented by Odisha's Tourism Department. Provides fully sponsored Puri pilgrimage covering AC bus travel, lodging, Mahaprasad, travel kits, and group insurance up to ₹3 lakh per pilgrim."}, {"id": 156, "cat": "Odisha News", "q": "What is the total length of Phase 1 of the Bhubaneswar Metro Rail Corridor?", "ans": "26.02 km", "opts": ["26.02 km", "19.45 km", "22.80 km", "31.50 km"], "exp": "Estimated cost: ₹6,255 crore with 20 elevated stations connecting Biju Patnaik International Airport (Bhubaneswar) to Trisulia Square (Cuttack), with DMRC as consultant."}, {"id": 134, "cat": "Sports", "q": "Which Odisha sprinter achieved a Sprint Double (100m & 200m Gold) at the Indian Athletics Series 4 (2026) in Ranchi?", "ans": "Mousumi Roy", "opts": ["Mousumi Roy", "Srabani Nanda", "Dutee Chand", "Urmila Bharasagria"], "exp": "Emerged as a rising women's sprint star from Odisha."}, {"id": 160, "cat": "Odisha News", "q": "How many waterbirds were recorded in the January 2026 Chilika Lake Annual Mid-Winter Bird Census?", "ans": "11,32,200 birds (over 11.32 lakh)", "opts": ["11,32,200 birds (over 11.32 lakh)", "9,85,400 birds (over 9.85 lakh)", "10,64,500 birds (over 10.64 lakh)", "12,48,600 birds (over 12.48 lakh)"], "exp": "Spanned 196 species (increase of ~4,972 birds over 2025); Nalabana Bird Sanctuary alone hosted 3,97,587 birds of 106 species."}, {"id": 118, "cat": "Economy of Odisha", "q": "How many MoUs were signed by Odisha in the chemicals and petrochemicals sector during India Chem 2026?", "ans": "9 MoUs", "opts": ["9 MoUs", "5 MoUs", "14 MoUs", "18 MoUs"], "exp": "Targets downstream petrochemical and industrial chemical investments across Odisha's coastal corridors."}, {"id": 34, "cat": "Government Schemes & Policies", "q": "What is the total budget approved in November 2026 for the Odisha Shiksha Net Free Campus Wi-Fi Scheme?", "ans": "₹393.62 crore", "opts": ["₹393.62 crore", "₹245.50 crore", "₹312.40 crore", "₹485.00 crore"], "exp": "Implementation period: 3 years (2026–27 to 2028–29). Approved by the Odisha State Cabinet to expand high-speed digital connectivity across educational campuses."}, {"id": 33, "cat": "Government Schemes & Policies", "q": "How much funding was allocated to Mukhyamantri Swasthya Seva Mission in Odisha's FY 2026–27 Budget?", "ans": "₹5,008 crore", "opts": ["₹5,008 crore", "₹3,850 crore", "₹4,200 crore", "₹6,500 crore"], "exp": "Focuses on upgrading public health infrastructure, establishing new medical colleges, and modernizing district/peripheral hospitals. Part of Odisha's overall ₹23,182 crore Health & Family Welfare budget for FY 2026–27."}, {"id": 83, "cat": "Awards & Honours", "q": "For which poetic collection was Girija Kumar Baliarsingh selected for the Central Sahitya Akademi Award 2025 (announced March 2026)?", "ans": "Padapurana", "opts": ["Padapurana", "Aswamedhara Ghoda", "Ullanghana", "Suryasnat"], "exp": "A collection of 150 sonnets (14-line poems); announced on March 16, 2026. Carries an engraved copper plaque, shawl, and cash prize of ₹1,00,000."}, {"id": 112, "cat": "Economy of Odisha", "q": "At which Odisha port is the Green Hydrogen & Green Ammonia facility agreed by Adani / ACME Group in 2026 being set up?", "ans": "Gopalpur Port (Ganjam district)", "opts": ["Gopalpur Port (Ganjam district)", "Paradip Port (Jagatsinghpur district)", "Dhamra Port (Bhadrak district)", "Subarnarekha Port (Balasore district)"], "exp": "Positions southern Odisha as an export-oriented green fuel manufacturing hub."}, {"id": 35, "cat": "Government Schemes & Policies", "q": "Which scheme was introduced in Odisha's 2026–27 Budget to eliminate bonded labour and distress migration?", "ans": "DALKHAI Initiative", "opts": ["DALKHAI Initiative", "SHRAMIK SURAKSHA Initiative", "KARMA JYOTI Initiative", "PRABASI KALYAN Initiative"], "exp": "Provides targeted livelihood generation and local infrastructure support in migration-prone districts."}, {"id": 176, "cat": "Obituaries (2026)", "q": "Which field was Abhijit Majumdar (passed away January 2026, aged 54) associated with?", "ans": "Odia Music Direction and Playback Singing", "opts": ["Odia Music Direction and Playback Singing", "Odia Classical Dance (Odissi)", "Odia Theatre Direction and Acting", "Odia Literary Criticism"], "exp": "Composed over 700 songs, ranking among modern Ollywood's most prolific music composers."}]}, {"testId": 8, "title": "Mock Test 8", "subtitle": "Odisha Current Affairs 2026 • Set 8 of 8", "questionCount": 24, "durationSec": 864, "categories": ["Appointments", "Awards & Honours", "Economy of Odisha", "Government Schemes & Policies", "Miscellaneous", "Obituaries (2026)", "Odisha News", "Sports"], "questions": [{"id": 141, "cat": "Sports", "q": "Which 21-year-old Odisha hockey midfielder earned his maiden senior India call-up for the FIH Men's Pro League 2025–26 (Rourkela leg)?", "ans": "Roshan Kujur", "opts": ["Roshan Kujur", "Nilam Sanjeep Xess", "Amandeep Lakra", "Shilanand Lakra"], "exp": "Joined four other Odisha players in the squad: Amit Rohidas, Nilam Sanjeep Xess, Amandeep Lakra, and Shilanand Lakra."}, {"id": 154, "cat": "Sports", "q": "In which district is the Baji Rout Regional Sports Hub being established under Odisha's 2026 Sports Development Plan?", "ans": "Dhenkanal district", "opts": ["Dhenkanal district", "Sundargarh district", "Cuttack district", "Sambalpur district"], "exp": "Confirmed on National Sports Day (August 29, 2026), alongside a new World-Class Sports Complex at Gothapatna, Bhubaneswar."}, {"id": 164, "cat": "Odisha News", "q": "Which key flight-control technology was validated during three VSHORADS missile trials from Chandipur, Odisha in 2026?", "ans": "Reaction Control System (RCS)", "opts": ["Reaction Control System (RCS)", "Thrust Vector Control (TVC)", "Ramjet Propulsion System (RPS)", "Active Electronically Scanned Array (AESA)"], "exp": "RCS provides high agility and mid-flight manoeuvrability against low-altitude drones, helicopters, and aircraft."}, {"id": 178, "cat": "Obituaries (2026)", "q": "Which field was Geeta Patnaik (passed away February 2026, aged 73) associated with?", "ans": "Odia Playback Singing", "opts": ["Odia Playback Singing", "Odissi Classical Dance", "Odia Film Direction", "Traditional Pattachitra Painting"], "exp": "Celebrated voice of classic Odia cinema and devotional music."}, {"id": 129, "cat": "Sports", "q": "Who became Odisha's first-ever Deaflympics medallist at the 25th Summer Deaflympics in Tokyo?", "ans": "Loma Swain", "opts": ["Loma Swain", "Suchitra Parida", "Jayanti Behera", "Payal Nag"], "exp": "Won a historic Bronze medal in Karate on the global stage."}, {"id": 78, "cat": "Awards & Honours", "q": "Who won the Mohan Sundar Dev Goswami Award (Lifetime Achievement) for 2024 at the 36th Odisha State Film Awards?", "ans": "Namrata Das", "opts": ["Namrata Das", "Shyamalendu Bhattacharya", "Prashanta Nanda", "Uttam Mohanty"], "exp": "Formerly known as the Jayadev Award; presented on June 26, 2026 alongside the 35th Awards (2023 Lifetime Achievement winner: Shyamalendu Bhattacharya). Best Film: Pushkara (adapted from the Odia novel Nadabindu) & My Sweet Wife (2023); Ashram (2024)."}, {"id": 79, "cat": "Awards & Honours", "q": "Who won Best Actress at the 36th Odisha State Film Awards (2024)?", "ans": "Debjani Deghuria (for Bhagia Bharija)", "opts": ["Debjani Deghuria (for Bhagia Bharija)", "Archita Sahu (for Pabar)", "Barsha Priyadarshini (for Ashram)", "Sivani Sangita (for Pushkara)"], "exp": "Other major 36th Awards (2024) winners: Best Director — Ashok Pati (Pabar); Best Actor — Babushaan Mohanty (Pabar)."}, {"id": 60, "cat": "Appointments", "q": "Which additional charge was entrusted to Bishnupada Sethi, IAS alongside Chairman, OFDC in February 2026?", "ans": "Chief Administrator of the KBK region", "opts": ["Chief Administrator of the KBK region", "Managing Director, Odisha Mining Corporation (OMC)", "Chairman, Odisha Hydro Power Corporation (OHPC)", "Special Relief Commissioner (SRC), Odisha"], "exp": "OFDC stands for Odisha Forest Development Corporation; KBK refers to the Kalahandi–Balangir–Koraput special development region."}, {"id": 22, "cat": "Government Schemes & Policies", "q": "Besides malnourished children, which age group of adolescent girls is prioritized under the Odisha Pusti Mission?", "ans": "15 to 19 years", "opts": ["15 to 19 years", "10 to 14 years", "12 to 18 years", "16 to 21 years"], "exp": "Also prioritizes pregnant and lactating mothers to eradicate intergenerational malnutrition, anaemia, stunting, and wasting."}, {"id": 53, "cat": "Appointments", "q": "Who is the Advocate General of Odisha?", "ans": "Pitambar Acharya", "opts": ["Pitambar Acharya", "Ashok Kumar Parija", "Surya Prasad Misra", "Gopal Subramanium"], "exp": "Principal legal advisor to the State Government; constitutional office under Article 165 of the Indian Constitution."}, {"id": 181, "cat": "Obituaries (2026)", "q": "Which public offices did Rasabehari Behera (passed away November 2026, aged 88) hold?", "ans": "Former Odisha Minister, Lok Sabha MP, and MLA", "opts": ["Former Odisha Minister, Lok Sabha MP, and MLA", "Former Chief Justice of Orissa High Court", "Former Director General of Police, Odisha", "Former Chairman of Odisha Public Service Commission"], "exp": "Veteran statesman with a decades-long parliamentary and legislative career in Odisha."}, {"id": 144, "cat": "Sports", "q": "How many medals did Odisha win at the 24th National Para Athletics Championships 2026 at Kalinga Stadium?", "ans": "17 medals (5 Gold, 9 Silver, 3 Bronze)", "opts": ["17 medals (5 Gold, 9 Silver, 3 Bronze)", "12 medals (4 Gold, 5 Silver, 3 Bronze)", "15 medals (6 Gold, 5 Silver, 4 Bronze)", "21 medals (7 Gold, 8 Silver, 6 Bronze)"], "exp": "Star performers from Odisha included Jayanti Behera and Janaki Oram."}, {"id": 1, "cat": "Government Schemes & Policies", "q": "What is the total financial assistance provided to an eligible woman over 5 years under Odisha's Subhadra Yojana?", "ans": "₹50,000 (₹10,000 per year)", "opts": ["₹50,000 (₹10,000 per year)", "₹40,000 (₹8,000 per year)", "₹60,000 (₹12,000 per year)", "₹25,000 (₹5,000 per year)"], "exp": "Eligible age bracket: 21–60 years; tenure spans 5 financial years (2024–25 to 2028–29), covering over 1.02 crore women in Odisha. Disbursed in two annual installments of ₹5,000 each on Rakhi Purnima and International Women's Day (8 March) via Aadhaar-enabled Direct Benefit Transfer (DBT); ₹5,160 crore was disbursed on Raksha Bandhan (August 2026). Allocated ₹10,145 crore in the FY 2026–27 Annual Budget, plus ₹550 crore in the November 2026 Supplementary Budget."}, {"id": 44, "cat": "Appointments", "q": "Which police wing was IPS officer Vinaytosh Mishra heading when assigned additional charge of DGP Odisha in August 2026?", "ans": "Criminal Investigation Department – Crime Branch (CID–CB)", "opts": ["Criminal Investigation Department – Crime Branch (CID–CB)", "State Vigilance Directorate", "Special Armed Police (SAP)", "State Intelligence Wing"], "exp": "A 1993-batch IPS officer, he served as Director General, CID–Crime Branch before temporarily holding additional DGP charge."}, {"id": 188, "cat": "Miscellaneous", "q": "Which agricultural product of Odisha entered the Guinness World Records in December 2026?", "ans": "Koraput Coffee", "opts": ["Koraput Coffee", "Kandhamal Haldi (Turmeric)", "Nayagarh Kanteimundi Brinjal", "Koraput Kalajeera Rice"], "exp": "Achieved through a 5,43,210-bean (75 kg) mosaic display at the Parab 2026 festival in Koraput district."}, {"id": 175, "cat": "Obituaries (2026)", "q": "Who was Bhimabhadra Muduli, who passed away in July 2026 at the age of 112?", "ans": "Veteran freedom fighter and former President of the Odisha State Freedom Fighters' Association", "opts": ["Veteran freedom fighter and former President of the Odisha State Freedom Fighters' Association", "Renowned Odia freedom-era playwright and poet", "Former Chief Justice of the Orissa High Court", "Pioneer of the Odisha Cooperative Movement"], "exp": "Actively participated in India's independence struggle and represented Odisha's freedom fighters for decades."}, {"id": 81, "cat": "Awards & Honours", "q": "For which classical dance form did Nikita Banawalikar receive the Guru Kelucharan Mohapatra Yuva Pratibha Samman 2026?", "ans": "Kathak", "opts": ["Kathak", "Odissi", "Bharatanatyam", "Kuchipudi"], "exp": "Important exam distinction: Nikita Banawalikar was honoured for Kathak, not Odissi."}, {"id": 8, "cat": "Government Schemes & Policies", "q": "What percentage of the livestock insurance premium is borne by the Odisha Government under Mukhyamantri Kamadhenu Yojana?", "ans": "85%", "opts": ["85%", "70%", "75%", "90%"], "exp": "Dairy farmers pay only 15% of the premium; protects against sudden cattle loss and boosts rural milk production."}, {"id": 71, "cat": "Awards & Honours", "q": "Which Odisha district does Santhali author and 2026 Padma Shri awardee Charan Hembram hail from?", "ans": "Mayurbhanj district", "opts": ["Mayurbhanj district", "Keonjhar district", "Sundargarh district", "Koraput district"], "exp": "Honoured in the field of Literature & Education for promoting Santhali language and tribal literature."}, {"id": 133, "cat": "Sports", "q": "Which medal did Odisha hurdler Pragyan Prasanti Sahu win in Women's 100m Hurdles at the 29th National Senior Federation Competition (Ranchi)?", "ans": "Silver medal (13.33 seconds)", "opts": ["Silver medal (13.33 seconds)", "Gold medal (13.12 seconds)", "Bronze medal (13.48 seconds)", "Fourth place (13.62 seconds)"], "exp": "Also won Bronze (13.48s) at the 65th National Inter-State Championships in Bhubaneswar."}, {"id": 155, "cat": "Odisha News", "q": "Which edition of Utkal Divas (Odisha Formation Day) was celebrated on 1 April 2026?", "ans": "91st Utkal Divas", "opts": ["91st Utkal Divas", "89th Utkal Divas", "90th Utkal Divas", "92nd Utkal Divas"], "exp": "Odisha became India's first state formed on a linguistic basis on 1 April 1936."}, {"id": 127, "cat": "Sports", "q": "In which sport did Odisha retain its Gold medal at the 2nd Khelo India Beach Games 2026 (Ghoghla Beach, Diu)?", "ans": "Women's Beach Soccer", "opts": ["Women's Beach Soccer", "Women's Beach Volleyball", "Women's Beach Kabaddi", "Women's Sepak Takraw"], "exp": "Defeated Gujarat 2–1 with the match-winning goal scored by Khundongbam Ambalika (K. Ambalika). Odisha finished 8th overall with 7 medals (2G, 1S, 4B); the second gold came in Women's Pencak Silat."}, {"id": 101, "cat": "Economy of Odisha", "q": "What was the total outlay of Odisha's First Supplementary Budget for FY 2026–27 presented on November 18, 2026?", "ans": "₹24,150 crore", "opts": ["₹24,150 crore", "₹18,500 crore", "₹21,300 crore", "₹28,200 crore"], "exp": "Includes ₹17,990 crore for Programme Expenditure, ₹5,100 crore for Disaster Response & Management, and ₹1,060 crore for Administrative Expenditure. Raised Odisha's total FY 2026–27 budgetary provision from ₹3.10 lakh crore to ₹3.34 lakh crore."}, {"id": 30, "cat": "Government Schemes & Policies", "q": "How many youths are targeted for skill training under Odisha's Dakshata Vikas Yojana (2026–29)?", "ans": "4.20 lakh youths", "opts": ["4.20 lakh youths", "2.50 lakh youths", "3.50 lakh youths", "5.00 lakh youths"], "exp": "Total budget outlay: ₹550 crore. Includes 3 lakh youths trained in AI, Cloud Computing, Data Analytics, and Cybersecurity, and ~1.17 lakh youths in placement-linked courses."}]}];
+      const STORAGE_KEY = "oca2026_mock_tests_v1";
+      const OPTION_LETTERS = ["A", "B", "C", "D"];
+
+      // Application state
+      let activeTest = null;
+      let shuffledOptionsMap = []; // Array of 24 shuffled 4-option arrays for the current attempt
+      let responses = [];          // Selected option text or null (length 24)
+      let visited = [];            // Boolean (length 24)
+      let marked = [];             // Boolean (length 24)
+      let currentIdx = 0;
+      let remainingSec = 0;
+      let timerHandle = null;
+      let isPaused = false;
+      let currentAnalysisData = null;
+      let activeSolutionFilter = "all";
+      let toastHandle = null;
+
+      // DOM References
+      const views = {
+        dashboard: document.getElementById("dashboard-view"),
+        intro: document.getElementById("intro-view"),
+        exam: document.getElementById("exam-view"),
+        analysis: document.getElementById("analysis-view")
+      };
+
+      const elTestsGrid = document.getElementById("tests-grid");
+      const elDashCompleted = document.getElementById("dash-completed");
+      const elDashAvg = document.getElementById("dash-avg-score");
+      const elDashBest = document.getElementById("dash-best-score");
+
+      const elIntroTopTitle = document.getElementById("intro-top-title");
+      const elIntroTestName = document.getElementById("intro-test-name");
+      const elChkDeclare = document.getElementById("chk-declare");
+      const elBtnStartExam = document.getElementById("btn-start-exam");
+
+      const elExamHeaderTitle = document.getElementById("exam-header-title");
+      const elTimerBox = document.getElementById("timer-box");
+      const elTimerDisplay = document.getElementById("timer-display");
+      const elBtnFullscreen = document.getElementById("btn-fullscreen");
+      const elQNumberLabel = document.getElementById("q-number-label");
+      const elQText = document.getElementById("q-text");
+      const elOptionsList = document.getElementById("options-list");
+      const elQScrollArea = document.getElementById("q-scroll-area");
+      const elPaletteGrid = document.getElementById("palette-grid");
+      const elBtnPrev = document.getElementById("btn-prev");
+      const elBtnNext = document.getElementById("btn-next");
+
+      const elPauseModal = document.getElementById("pause-modal");
+      const elPauseTimeLeft = document.getElementById("pause-time-left");
+      const elSubmitModal = document.getElementById("submit-modal");
+      const elResetModal = document.getElementById("reset-modal");
+      const elToastBar = document.getElementById("toast-bar");
+
+      // ================= STORAGE HELPERS (SANDBOX-SAFE) =================
+      function loadSavedResults() {
+        try {
+          const raw = window.localStorage.getItem(STORAGE_KEY);
+          if (!raw) return {};
+          const parsed = JSON.parse(raw);
+          return parsed && typeof parsed === "object" ? parsed : {};
+        } catch (e) {
+          return {};
+        }
+      }
+
+      function saveTestResult(testId, record) {
+        const all = loadSavedResults();
+        all[String(testId)] = record;
+        try {
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(all));
+        } catch (e) {
+          // Ignore storage quota / sandbox restrictions gracefully
+        }
+      }
+
+      function clearAllSavedResults() {
+        try {
+          window.localStorage.removeItem(STORAGE_KEY);
+        } catch (e) {
+          // Ignore gracefully
+        }
+      }
+
+      // ================= UTILITIES =================
+      function showToast(msg) {
+        elToastBar.textContent = msg;
+        elToastBar.classList.remove("hidden");
+        if (toastHandle) clearTimeout(toastHandle);
+        toastHandle = setTimeout(() => {
+          elToastBar.classList.add("hidden");
+        }, 2800);
+      }
+
+      function formatTime(totalSec) {
+        const s = Math.max(0, Math.floor(totalSec));
+        const mins = Math.floor(s / 60);
+        const secs = s % 60;
+        return String(mins).padStart(2, "0") + ":" + String(secs).padStart(2, "0");
+      }
+
+      function fisherYatesShuffle(arr) {
+        const copy = arr.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = copy[i];
+          copy[i] = copy[j];
+          copy[j] = tmp;
+        }
+        return copy;
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function switchView(name) {
+        Object.keys(views).forEach((k) => {
+          views[k].classList.toggle("hidden", k !== name);
+        });
+        window.scrollTo(0, 0);
+      }
+
+      // ================= FULLSCREEN HELPERS =================
+      function enterFullscreenSafe() {
+        try {
+          const docEl = document.documentElement;
+          if (!document.fullscreenElement) {
+            const req = docEl.requestFullscreen || docEl.webkitRequestFullscreen || docEl.msRequestFullscreen;
+            if (req) {
+              const p = req.call(docEl);
+              if (p && typeof p.catch === "function") p.catch(() => {});
+            }
+          }
+        } catch (e) {}
+        updateFullscreenBtnLabel();
+      }
+
+      function exitFullscreenSafe() {
+        try {
+          if (document.fullscreenElement) {
+            const ex = document.exitFullscreen || document.webkitExitFullscreen || document.msExitFullscreen;
+            if (ex) {
+              const p = ex.call(document);
+              if (p && typeof p.catch === "function") p.catch(() => {});
+            }
+          }
+        } catch (e) {}
+        updateFullscreenBtnLabel();
+      }
+
+      function updateFullscreenBtnLabel() {
+        elBtnFullscreen.textContent = document.fullscreenElement ? "Exit Fullscreen" : "Enter Fullscreen";
+      }
+
+      document.addEventListener("fullscreenchange", updateFullscreenBtnLabel);
+
+      // ================= 1. RENDER DASHBOARD =================
+      function renderDashboard() {
+        stopTimer();
+        const saved = loadSavedResults();
+        const savedList = Object.values(saved);
+
+        elDashCompleted.textContent = savedList.length + " / " + MOCK_TESTS.length;
+
+        if (savedList.length > 0) {
+          const avg = savedList.reduce((acc, r) => acc + r.score, 0) / savedList.length;
+          const best = Math.max(...savedList.map((r) => r.score));
+          elDashAvg.textContent = avg.toFixed(1) + " / 48";
+          elDashBest.textContent = best.toFixed(1) + " / 48";
+        } else {
+          elDashAvg.textContent = "—";
+          elDashBest.textContent = "—";
+        }
+
+        elTestsGrid.innerHTML = MOCK_TESTS.map((test) => {
+          const rec = saved[String(test.testId)];
+          const isDone = Boolean(rec);
+          const mins = Math.floor(test.durationSec / 60);
+          const secs = test.durationSec % 60;
+          const durLabel = mins + "m " + secs + "s";
+
+          const savedHtml = isDone
+            ? `<div class="saved-score-box">
+                 Score: <strong>${rec.score.toFixed(1)} / 48</strong> &bull; Accuracy: <strong>${rec.accuracy}%</strong>
+                 <span class="saved-time">Correct: ${rec.correct} | Wrong: ${rec.incorrect} | Skipped: ${rec.unattempted} &bull; ${escapeHtml(rec.completedAt)}</span>
+               </div>`
+            : `<div style="font-size: 12.5px; color: var(--text-muted); padding: 4px 0;">
+                 Covers shuffled questions across ${test.categories.length} Odisha Current Affairs 2026 topics.
+               </div>`;
+
+          return `
+            <article class="test-card">
+              <div>
+                <div class="test-card-top">
+                  <h3>${escapeHtml(test.title)}</h3>
+                  <span class="status-pill ${isDone ? "done" : "pending"}">${isDone ? "Attempted" : "Not Attempted"}</span>
+                </div>
+                <div style="font-size: 12px; color: var(--text-muted); margin-top: 2px;">${escapeHtml(test.subtitle)}</div>
+              </div>
+
+              <div class="test-specs">
+                <div><span class="sp-val">${test.questionCount}</span><span class="sp-lbl">Questions</span></div>
+                <div><span class="sp-val">${durLabel}</span><span class="sp-lbl">Timer</span></div>
+                <div><span class="sp-val">48</span><span class="sp-lbl">Max Marks</span></div>
+              </div>
+
+              ${savedHtml}
+
+              <div class="test-card-actions">
+                <button class="btn-primary js-open-intro" data-testid="${test.testId}" type="button">
+                  ${isDone ? "Re-attempt" : "Start Test"}
+                </button>
+                ${isDone ? `<button class="btn-outline js-view-analysis" data-testid="${test.testId}" type="button">View Analysis</button>` : ""}
+              </div>
+            </article>
+          `;
+        }).join("");
+
+        switchView("dashboard");
+      }
+
+      // ================= 2. INTRO SCREEN =================
+      function openIntro(testId) {
+        const found = MOCK_TESTS.find((t) => t.testId === Number(testId));
+        if (!found) return;
+        activeTest = found;
+        elIntroTopTitle.textContent = "Odisha Current Affairs 2026 — " + activeTest.title;
+        elIntroTestName.textContent = activeTest.title + " (" + activeTest.subtitle + ")";
+        elChkDeclare.checked = true;
+        elBtnStartExam.disabled = false;
+        switchView("intro");
+      }
+
+      // ================= 3. START & RUN EXAM =================
+      function startExam() {
+        if (!activeTest) return;
+        const n = activeTest.questions.length;
+
+        // Randomize the 4 options for each question on every fresh start/refresh,
+        // while preserving the exact order of the 24 questions!
+        shuffledOptionsMap = activeTest.questions.map((q) => fisherYatesShuffle(q.opts));
+        responses = new Array(n).fill(null);
+        visited = new Array(n).fill(false);
+        marked = new Array(n).fill(false);
+        currentIdx = 0;
+        visited[0] = true;
+        remainingSec = activeTest.durationSec;
+        isPaused = false;
+
+        elExamHeaderTitle.textContent = "Odisha Current Affairs 2026 — " + activeTest.title;
+        elPauseModal.classList.add("hidden");
+        elSubmitModal.classList.add("hidden");
+
+        switchView("exam");
+        enterFullscreenSafe();
+        renderQuestion();
+        renderPalette();
+        updateTimerUI();
+        startTimer();
+      }
+
+      function startTimer() {
+        stopTimer();
+        timerHandle = setInterval(() => {
+          if (isPaused) return;
+          remainingSec -= 1;
+          updateTimerUI();
+          if (remainingSec <= 0) {
+            stopTimer();
+            showToast("Time is up! Test submitted automatically.");
+            finalizeSubmission();
+          }
+        }, 1000);
+      }
+
+      function stopTimer() {
+        if (timerHandle) {
+          clearInterval(timerHandle);
+          timerHandle = null;
+        }
+      }
+
+      function updateTimerUI() {
+        elTimerDisplay.textContent = formatTime(remainingSec);
+        elTimerBox.classList.remove("warn", "danger");
+        if (remainingSec <= 60) {
+          elTimerBox.classList.add("danger");
+        } else if (remainingSec <= 180) {
+          elTimerBox.classList.add("warn");
+        }
+      }
+
+      function getQuestionStateClass(idx) {
+        const hasAns = responses[idx] !== null;
+        const isMk = marked[idx];
+        const isVis = visited[idx];
+        if (hasAns && isMk) return "p-answered-review";
+        if (isMk) return "p-review";
+        if (hasAns) return "p-answered";
+        if (isVis) return "p-not-answered";
+        return "p-not-visited";
+      }
+
+      function renderQuestion() {
+        if (!activeTest) return;
+        const qObj = activeTest.questions[currentIdx];
+        const opts = shuffledOptionsMap[currentIdx];
+        const selectedVal = responses[currentIdx];
+        const total = activeTest.questions.length;
+
+        elQNumberLabel.textContent = "Question No. " + (currentIdx + 1) + " of " + total;
+        elQText.textContent = qObj.q;
+
+        elOptionsList.innerHTML = opts.map((optText, i) => {
+          const isSel = selectedVal === optText;
+          return `
+            <label class="option-row ${isSel ? "selected" : ""}" data-opt-index="${i}">
+              <input type="radio" name="mcq_option" value="${i}" ${isSel ? "checked" : ""} />
+              <span class="option-letter">(${OPTION_LETTERS[i]})</span>
+              <span class="option-text">${escapeHtml(optText)}</span>
+            </label>
+          `;
+        }).join("");
+
+        elBtnPrev.disabled = currentIdx === 0;
+        elBtnNext.textContent = currentIdx === total - 1 ? "Save" : "Next";
+        elQScrollArea.scrollTop = 0;
+      }
+
+      function renderPalette() {
+        if (!activeTest) return;
+        const total = activeTest.questions.length;
+        let cAns = 0, cNotAns = 0, cNotVis = 0, cRev = 0, cAnsRev = 0;
+
+        const btnsHtml = [];
+        for (let i = 0; i < total; i++) {
+          const cls = getQuestionStateClass(i);
+          if (cls === "p-answered") cAns++;
+          else if (cls === "p-not-answered") cNotAns++;
+          else if (cls === "p-not-visited") cNotVis++;
+          else if (cls === "p-review") cRev++;
+          else if (cls === "p-answered-review") cAnsRev++;
+
+          btnsHtml.push(
+            `<button type="button" class="pal-btn ${cls} ${i === currentIdx ? "current" : ""}" data-qidx="${i}">${i + 1}</button>`
+          );
+        }
+
+        elPaletteGrid.innerHTML = btnsHtml.join("");
+        document.getElementById("cnt-answered").textContent = cAns;
+        document.getElementById("cnt-not-answered").textContent = cNotAns;
+        document.getElementById("cnt-not-visited").textContent = cNotVis;
+        document.getElementById("cnt-review").textContent = cRev;
+        document.getElementById("cnt-ans-review").textContent = cAnsRev;
+      }
+
+      function goToQuestion(idx) {
+        if (!activeTest) return;
+        if (idx < 0 || idx >= activeTest.questions.length) return;
+        currentIdx = idx;
+        visited[idx] = true;
+        renderQuestion();
+        renderPalette();
+      }
+
+      function openSubmitModal() {
+        if (!activeTest) return;
+        const total = activeTest.questions.length;
+        let ans = 0, notAns = 0, mkOnly = 0, notVis = 0;
+        for (let i = 0; i < total; i++) {
+          const cls = getQuestionStateClass(i);
+          if (cls === "p-answered" || cls === "p-answered-review") ans++;
+          else if (cls === "p-review") mkOnly++;
+          else if (cls === "p-not-answered") notAns++;
+          else notVis++;
+        }
+        document.getElementById("sub-total").textContent = total;
+        document.getElementById("sub-answered").textContent = ans;
+        document.getElementById("sub-not-answered").textContent = notAns;
+        document.getElementById("sub-marked").textContent = mkOnly;
+        document.getElementById("sub-not-visited").textContent = notVis;
+        elSubmitModal.classList.remove("hidden");
+      }
+
+      // ================= 4. SUBMISSION & ANALYSIS =================
+      function finalizeSubmission() {
+        if (!activeTest) return;
+        stopTimer();
+        elSubmitModal.classList.add("hidden");
+        elPauseModal.classList.add("hidden");
+        exitFullscreenSafe();
+
+        const qs = activeTest.questions;
+        let correct = 0;
+        let incorrect = 0;
+        let unattempted = 0;
+        const reviewItems = []; // ONLY incorrect & unattempted questions!
+
+        qs.forEach((qObj, idx) => {
+          const userAns = responses[idx];
+          if (userAns === null) {
+            unattempted++;
+            reviewItems.push({
+              qNo: idx + 1,
+              status: "unattempted",
+              question: qObj.q,
+              userAnswer: null,
+              correctAnswer: qObj.ans,
+              explanation: qObj.exp
+            });
+          } else if (userAns === qObj.ans) {
+            correct++;
+          } else {
+            incorrect++;
+            reviewItems.push({
+              qNo: idx + 1,
+              status: "incorrect",
+              question: qObj.q,
+              userAnswer: userAns,
+              correctAnswer: qObj.ans,
+              explanation: qObj.exp
+            });
+          }
+        });
+
+        const score = correct * 2 - incorrect * 0.5;
+        const attempted = correct + incorrect;
+        const accuracy = attempted > 0 ? Math.round((correct / attempted) * 100) : 0;
+        const timeTakenSec = Math.max(0, activeTest.durationSec - remainingSec);
+        const nowStr = new Date().toLocaleString();
+
+        const record = {
+          testId: activeTest.testId,
+          title: activeTest.title,
+          totalQuestions: qs.length,
+          maxMarks: qs.length * 2,
+          score: score,
+          correct: correct,
+          incorrect: incorrect,
+          unattempted: unattempted,
+          accuracy: accuracy,
+          timeTakenSec: timeTakenSec,
+          completedAt: nowStr,
+          reviewItems: reviewItems
+        };
+
+        saveTestResult(activeTest.testId, record);
+        showAnalysis(record);
+      }
+
+      function showAnalysis(record) {
+        currentAnalysisData = record;
+        activeSolutionFilter = "all";
+
+        document.getElementById("analysis-top-title").textContent = "Odisha Current Affairs 2026 — " + record.title + " Analysis";
+        document.getElementById("res-test-title").textContent = record.title + " — Performance Summary";
+        document.getElementById("res-timestamp").textContent = "Submitted on " + record.completedAt;
+        document.getElementById("res-score").textContent = record.score.toFixed(1) + " / " + record.maxMarks;
+        document.getElementById("res-correct").textContent = record.correct;
+        document.getElementById("res-incorrect").textContent = record.incorrect;
+        document.getElementById("res-unattempted").textContent = record.unattempted;
+        document.getElementById("res-accuracy").textContent = record.accuracy + "%";
+        document.getElementById("res-time").textContent = formatTime(record.timeTakenSec);
+
+        const wrongCount = record.reviewItems.filter((x) => x.status === "incorrect").length;
+        const skipCount = record.reviewItems.filter((x) => x.status === "unattempted").length;
+
+        document.getElementById("tab-filter-all").textContent = "All Review (" + record.reviewItems.length + ")";
+        document.getElementById("tab-filter-wrong").textContent = "Incorrect Only (" + wrongCount + ")";
+        document.getElementById("tab-filter-skip").textContent = "Unattempted Only (" + skipCount + ")";
+
+        updateFilterTabActive("all");
+        renderSolutionsList();
+        switchView("analysis");
+      }
+
+      function updateFilterTabActive(filterKey) {
+        document.querySelectorAll(".filter-tab").forEach((btn) => {
+          btn.classList.toggle("active", btn.getAttribute("data-filter") === filterKey);
+        });
+      }
+
+      function renderSolutionsList() {
+        const container = document.getElementById("solutions-container");
+        if (!currentAnalysisData) return;
+
+        const allItems = currentAnalysisData.reviewItems;
+        if (allItems.length === 0) {
+          container.innerHTML = `<div class="perfect-box">Excellent! You answered all ${currentAnalysisData.totalQuestions} questions correctly (Score: ${currentAnalysisData.maxMarks}/${currentAnalysisData.maxMarks}). There are no incorrect or unattempted questions to review.</div>`;
+          return;
+        }
+
+        const filtered = activeSolutionFilter === "all"
+          ? allItems
+          : allItems.filter((x) => x.status === activeSolutionFilter);
+
+        if (filtered.length === 0) {
+          container.innerHTML = `<div class="summary-card" style="text-align: center; color: var(--text-muted);">No questions in this filter category.</div>`;
+          return;
+        }
+
+        container.innerHTML = filtered.map((item) => {
+          const isWrong = item.status === "incorrect";
+          return `
+            <article class="sol-card ${isWrong ? "incorrect" : "unattempted"}">
+              <div class="sol-head">
+                <span class="sol-qno">Question ${item.qNo}</span>
+                <span class="sol-badge ${isWrong ? "wrong" : "skip"}">${isWrong ? "Incorrect (-0.5)" : "Unattempted (0)"}</span>
+              </div>
+              <div class="sol-qtext">${escapeHtml(item.question)}</div>
+              <div class="sol-answers">
+                ${isWrong
+                  ? `<div class="sol-ans-pill yours"><strong>Your Answer:</strong> ${escapeHtml(item.userAnswer)}</div>`
+                  : `<div class="sol-ans-pill" style="background: var(--amber-bg); border: 1px solid #f3d48c; color: #7c4d03;"><strong>Your Answer:</strong> Not Attempted</div>`
+                }
+                <div class="sol-ans-pill correct"><strong>Correct Answer:</strong> ${escapeHtml(item.correctAnswer)}</div>
+              </div>
+              <div class="sol-explanation">
+                <strong>Explanation:</strong> ${escapeHtml(item.explanation)}
+              </div>
+            </article>
+          `;
+        }).join("");
+      }
+
+      // ================= EVENT LISTENERS =================
+      // Dashboard delegated clicks
+      elTestsGrid.addEventListener("click", (e) => {
+        const startBtn = e.target.closest(".js-open-intro");
+        if (startBtn) {
+          openIntro(startBtn.getAttribute("data-testid"));
+          return;
+        }
+        const viewBtn = e.target.closest(".js-view-analysis");
+        if (viewBtn) {
+          const tid = viewBtn.getAttribute("data-testid");
+          const saved = loadSavedResults();
+          if (saved[String(tid)]) {
+            activeTest = MOCK_TESTS.find((t) => t.testId === Number(tid)) || null;
+            showAnalysis(saved[String(tid)]);
+          }
+        }
+      });
+
+      // Reset all saved scores
+      document.getElementById("btn-reset-all").addEventListener("click", () => {
+        elResetModal.classList.remove("hidden");
+      });
+      document.getElementById("btn-cancel-reset").addEventListener("click", () => {
+        elResetModal.classList.add("hidden");
+      });
+      document.getElementById("btn-confirm-reset").addEventListener("click", () => {
+        clearAllSavedResults();
+        elResetModal.classList.add("hidden");
+        renderDashboard();
+        showToast("All saved scores have been cleared.");
+      });
+
+      // Intro screen controls
+      document.getElementById("btn-intro-back-top").addEventListener("click", renderDashboard);
+      document.getElementById("btn-intro-back").addEventListener("click", renderDashboard);
+      elChkDeclare.addEventListener("change", () => {
+        elBtnStartExam.disabled = !elChkDeclare.checked;
+      });
+      elBtnStartExam.addEventListener("click", startExam);
+
+      // Option selection (NO auto-jump, NO marking right/wrong!)
+      elOptionsList.addEventListener("click", (e) => {
+        const row = e.target.closest(".option-row");
+        if (!row || !activeTest) return;
+        const optIdx = Number(row.getAttribute("data-opt-index"));
+        const chosenText = shuffledOptionsMap[currentIdx][optIdx];
+        responses[currentIdx] = chosenText;
+        renderQuestion();
+        renderPalette();
+      });
+
+      // Palette click
+      elPaletteGrid.addEventListener("click", (e) => {
+        const btn = e.target.closest(".pal-btn");
+        if (!btn) return;
+        goToQuestion(Number(btn.getAttribute("data-qidx")));
+      });
+
+      // Bottom navigation buttons
+      elBtnPrev.addEventListener("click", () => {
+        if (currentIdx > 0) goToQuestion(currentIdx - 1);
+      });
+
+      document.getElementById("btn-clear").addEventListener("click", () => {
+        if (!activeTest) return;
+        responses[currentIdx] = null;
+        marked[currentIdx] = false;
+        renderQuestion();
+        renderPalette();
+      });
+
+      document.getElementById("btn-review-next").addEventListener("click", () => {
+        if (!activeTest) return;
+        marked[currentIdx] = true;
+        if (currentIdx < activeTest.questions.length - 1) {
+          goToQuestion(currentIdx + 1);
+        } else {
+          renderPalette();
+          showToast("Question marked for review.");
+        }
+      });
+
+      elBtnNext.addEventListener("click", () => {
+        if (!activeTest) return;
+        marked[currentIdx] = false;
+        if (currentIdx < activeTest.questions.length - 1) {
+          goToQuestion(currentIdx + 1);
+        } else {
+          renderPalette();
+          showToast("Last question reached. Click Submit when ready.");
+        }
+      });
+
+      // Pause / Resume
+      document.getElementById("btn-pause").addEventListener("click", () => {
+        if (!activeTest) return;
+        isPaused = true;
+        elPauseTimeLeft.textContent = formatTime(remainingSec);
+        elPauseModal.classList.remove("hidden");
+      });
+
+      document.getElementById("btn-resume-exam").addEventListener("click", () => {
+        isPaused = false;
+        elPauseModal.classList.add("hidden");
+      });
+
+      // Fullscreen toggle
+      elBtnFullscreen.addEventListener("click", () => {
+        if (document.fullscreenElement) {
+          exitFullscreenSafe();
+        } else {
+          enterFullscreenSafe();
+        }
+      });
+
+      // Submit buttons & modal
+      document.getElementById("btn-submit-top").addEventListener("click", openSubmitModal);
+      document.getElementById("btn-submit-side").addEventListener("click", openSubmitModal);
+      document.getElementById("btn-cancel-submit").addEventListener("click", () => {
+        elSubmitModal.classList.add("hidden");
+      });
+      document.getElementById("btn-confirm-submit").addEventListener("click", finalizeSubmission);
+
+      // Analysis view controls
+      document.getElementById("btn-analysis-dash-top").addEventListener("click", renderDashboard);
+      document.getElementById("btn-analysis-dash").addEventListener("click", renderDashboard);
+      document.getElementById("btn-analysis-reattempt").addEventListener("click", () => {
+        if (currentAnalysisData) {
+          openIntro(currentAnalysisData.testId);
+        }
+      });
+
+      document.querySelectorAll(".filter-tab").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeSolutionFilter = btn.getAttribute("data-filter");
+          updateFilterTabActive(activeSolutionFilter);
+          renderSolutionsList();
+        });
+      });
+
+      // Initial render: Dashboard (never starts test directly!)
+      renderDashboard();
+    })();
+  </script>
+</body>
+</html>
