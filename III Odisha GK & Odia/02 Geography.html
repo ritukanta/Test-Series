@@ -1,0 +1,2233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Odisha Geography &amp; GK — CBT Mock Test Portal</title>
+  <style>
+    :root {
+      --bg-page: #f1f5f9;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f8fafc;
+      --border: #cbd5e1;
+      --border-light: #e2e8f0;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --tcs-navy: #1e3a5f;
+      --tcs-blue: #1d4ed8;
+      --tcs-blue-hover: #1e40af;
+      --tcs-blue-soft: #eff6ff;
+      --green: #16a34a;
+      --green-soft: #f0fdf4;
+      --red: #dc2626;
+      --red-soft: #fef2f2;
+      --purple: #7c3aed;
+      --purple-soft: #f5f3ff;
+      --amber: #d97706;
+      --amber-soft: #fffbeb;
+      --gray-pill: #e2e8f0;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.08);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.10);
+      --radius: 8px;
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+      font-family: var(--font);
+      background: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* ======================== COMMON HEADER ======================== */
+    .portal-header {
+      background: var(--tcs-navy);
+      color: #ffffff;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .portal-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-badge {
+      background: #2563eb;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: 0.5px;
+      padding: 6px 10px;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .portal-brand h1 {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.2px;
+    }
+
+    .portal-brand p {
+      font-size: 12px;
+      color: #cbd5e1;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 16px;
+      border-radius: 6px;
+      font-size: 13.5px;
+      font-weight: 600;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.08s ease;
+      white-space: nowrap;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-primary {
+      background: var(--tcs-blue);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--tcs-blue-hover);
+    }
+
+    .btn-success {
+      background: var(--green);
+      color: #ffffff;
+    }
+
+    .btn-success:hover:not(:disabled) {
+      background: #15803d;
+    }
+
+    .btn-purple {
+      background: var(--purple);
+      color: #ffffff;
+    }
+
+    .btn-purple:hover:not(:disabled) {
+      background: #6d28d9;
+    }
+
+    .btn-outline {
+      background: #ffffff;
+      color: var(--text-primary);
+      border: 1px solid var(--border);
+    }
+
+    .btn-outline:hover:not(:disabled) {
+      background: var(--bg-subtle);
+      border-color: #94a3b8;
+    }
+
+    .btn-danger-outline {
+      background: rgba(255, 255, 255, 0.1);
+      color: #fecaca;
+      border: 1px solid rgba(254, 202, 202, 0.35);
+      font-size: 12.5px;
+      padding: 7px 12px;
+    }
+
+    .btn-danger-outline:hover:not(:disabled) {
+      background: rgba(220, 38, 38, 0.25);
+      color: #ffffff;
+    }
+
+    .btn-header-ghost {
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 6px 12px;
+      font-size: 12.5px;
+    }
+
+    .btn-header-ghost:hover {
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    /* ======================== DASHBOARD VIEW ======================== */
+    .page-container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 24px 18px 40px;
+    }
+
+    .summary-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .summary-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .summary-box .label {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .summary-box .value {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--tcs-navy);
+      margin-top: 4px;
+    }
+
+    .section-heading {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .section-heading span.sub {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .mock-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 16px;
+    }
+
+    .mock-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .mock-card:hover {
+      border-color: #93c5fd;
+      box-shadow: var(--shadow-md);
+    }
+
+    .mock-card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .mock-num {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--tcs-blue);
+      background: var(--tcs-blue-soft);
+      padding: 3px 8px;
+      border-radius: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      display: inline-block;
+      margin-bottom: 6px;
+    }
+
+    .mock-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.35;
+    }
+
+    .mock-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+    }
+
+    .meta-chip {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      padding: 4px 9px;
+      border-radius: 5px;
+      font-weight: 500;
+    }
+
+    .saved-score-bar {
+      background: var(--green-soft);
+      border: 1px solid #bbf7d0;
+      border-radius: 6px;
+      padding: 8px 11px;
+      font-size: 12.5px;
+      color: #166534;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .saved-score-bar strong {
+      font-weight: 700;
+    }
+
+    .mock-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .mock-actions .btn {
+      flex: 1;
+      min-width: 120px;
+    }
+
+    /* ======================== INTRO / INSTRUCTIONS VIEW ======================== */
+    .intro-card {
+      max-width: 820px;
+      margin: 26px auto;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+    }
+
+    .intro-card-head {
+      background: var(--bg-subtle);
+      border-bottom: 1px solid var(--border-light);
+      padding: 20px 24px;
+    }
+
+    .intro-card-head h2 {
+      font-size: 20px;
+      color: var(--tcs-navy);
+      margin-bottom: 4px;
+    }
+
+    .intro-card-head p {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+    }
+
+    .intro-body {
+      padding: 22px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .intro-specs {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .spec-tile {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: 6px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .spec-tile .k {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+
+    .spec-tile .v {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-top: 3px;
+    }
+
+    .rules-list {
+      padding-left: 20px;
+      font-size: 14px;
+      color: var(--text-secondary);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .rules-list strong {
+      color: var(--text-primary);
+    }
+
+    .legend-preview {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: 6px;
+      padding: 14px;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+    }
+
+    .pal-dot {
+      width: 24px;
+      height: 22px;
+      border-radius: 4px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 700;
+      flex-shrink: 0;
+      position: relative;
+    }
+
+    .st-not-visited { background: #e2e8f0; color: #334155; border: 1px solid #cbd5e1; }
+    .st-not-answered { background: var(--red); color: #ffffff; }
+    .st-answered { background: var(--green); color: #ffffff; }
+    .st-marked { background: var(--purple); color: #ffffff; }
+    .st-answered-marked { background: var(--purple); color: #ffffff; }
+    .st-answered-marked::after {
+      content: "";
+      position: absolute;
+      right: 2px;
+      bottom: 2px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #22c55e;
+      border: 1px solid #ffffff;
+    }
+
+    .intro-footer {
+      border-top: 1px solid var(--border-light);
+      background: var(--bg-subtle);
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* ======================== ACTIVE EXAM VIEW (TCS / EDUQUITY) ======================== */
+    #exam-view {
+      height: 100dvh;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      background: var(--bg-surface);
+    }
+
+    .exam-topbar {
+      height: 54px;
+      flex-shrink: 0;
+      background: var(--tcs-navy);
+      color: #ffffff;
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 2px solid #0f2947;
+    }
+
+    .exam-title-wrap {
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .exam-title-text {
+      font-size: 15px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .exam-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .timer-box {
+      background: #0f2947;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 5px 12px;
+      border-radius: 6px;
+      font-variant-numeric: tabular-nums;
+      font-size: 15px;
+      font-weight: 700;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .timer-box.warn {
+      background: #92400e;
+      border-color: #fbbf24;
+      color: #fef3c7;
+    }
+
+    .timer-box.danger {
+      background: #991b1b;
+      border-color: #f87171;
+      color: #fee2e2;
+      animation: pulseTimer 1s infinite;
+    }
+
+    @keyframes pulseTimer {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.72; }
+    }
+
+    .exam-workspace {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      overflow: hidden;
+    }
+
+    .question-pane {
+      flex: 1;
+      min-width: 0;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg-surface);
+    }
+
+    .question-subheader {
+      flex-shrink: 0;
+      padding: 11px 22px;
+      background: var(--bg-subtle);
+      border-bottom: 1px solid var(--border-light);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .q-number-label {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--tcs-navy);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .exam-tag-badge {
+      font-size: 11px;
+      font-weight: 600;
+      color: #334155;
+      background: #e2e8f0;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .marking-pill {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      padding: 3px 9px;
+      border-radius: 4px;
+    }
+
+    .marking-pill .pos { color: var(--green); }
+    .marking-pill .neg { color: var(--red); }
+
+    .question-scroll {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      padding: 22px 24px;
+    }
+
+    .question-stem {
+      font-size: 16.5px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 20px;
+      line-height: 1.55;
+    }
+
+    .question-stem .lists-table,
+    .review-q .lists-table {
+      width: 100%;
+      max-width: 560px;
+      border-collapse: collapse;
+      margin: 10px 0;
+      font-size: 13.5px;
+      font-weight: 500;
+    }
+
+    .question-stem .lists-table th,
+    .question-stem .lists-table td,
+    .review-q .lists-table th,
+    .review-q .lists-table td {
+      border: 1px solid var(--border);
+      padding: 7px 10px;
+      text-align: left;
+    }
+
+    .question-stem .lists-table th,
+    .review-q .lists-table th {
+      background: var(--bg-subtle);
+      color: var(--tcs-navy);
+      font-weight: 700;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      max-width: 780px;
+    }
+
+    .option-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 13px 15px;
+      border: 1.5px solid var(--border-light);
+      border-radius: 7px;
+      background: #ffffff;
+      cursor: pointer;
+      transition: border-color 0.12s ease, background 0.12s ease;
+      user-select: none;
+    }
+
+    .option-row:hover {
+      border-color: #93c5fd;
+      background: #f8fbff;
+    }
+
+    .option-row.selected {
+      border-color: var(--tcs-blue);
+      background: var(--tcs-blue-soft);
+    }
+
+    .option-row input[type="radio"] {
+      margin-top: 3px;
+      accent-color: var(--tcs-blue);
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .option-letter {
+      font-weight: 700;
+      color: var(--tcs-navy);
+      min-width: 22px;
+      font-size: 14.5px;
+    }
+
+    .option-text {
+      font-size: 15px;
+      color: var(--text-primary);
+      line-height: 1.45;
+    }
+
+    .exam-actionbar {
+      flex-shrink: 0;
+      padding: 12px 20px;
+      background: var(--bg-subtle);
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .action-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .mobile-submit-btn {
+      display: none;
+    }
+
+    /* ======================== RIGHT PALETTE PANEL ======================== */
+    .palette-pane {
+      width: 276px;
+      flex-shrink: 0;
+      border-left: 1px solid var(--border);
+      background: var(--bg-subtle);
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+    }
+
+    .palette-stats {
+      flex-shrink: 0;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border-light);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+      background: #ffffff;
+    }
+
+    .stat-mini {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      color: var(--text-secondary);
+    }
+
+    .palette-header {
+      flex-shrink: 0;
+      background: #e2e8f0;
+      color: var(--tcs-navy);
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 7px 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .palette-scroll {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      padding: 12px;
+    }
+
+    .palette-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 7px;
+    }
+
+    .pal-btn {
+      height: 32px;
+      border-radius: 5px;
+      font-size: 12.5px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      transition: transform 0.08s ease;
+    }
+
+    .pal-btn:hover {
+      filter: brightness(0.95);
+    }
+
+    .pal-btn.current {
+      outline: 2.5px solid #1d4ed8;
+      outline-offset: 1px;
+    }
+
+    .palette-footer {
+      flex-shrink: 0;
+      padding: 12px;
+      border-top: 1px solid var(--border);
+      background: #ffffff;
+    }
+
+    .palette-footer .btn {
+      width: 100%;
+    }
+
+    /* ======================== RESULT & ANALYSIS VIEW ======================== */
+    .result-banner {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 22px;
+    }
+
+    .result-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .result-head h2 {
+      font-size: 20px;
+      color: var(--tcs-navy);
+    }
+
+    .result-head p {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .score-cards {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .score-tile {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: 6px;
+      padding: 12px 14px;
+    }
+
+    .score-tile .k {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    .score-tile .v {
+      font-size: 20px;
+      font-weight: 700;
+      margin-top: 3px;
+    }
+
+    .v-blue { color: var(--tcs-blue); }
+    .v-green { color: var(--green); }
+    .v-red { color: var(--red); }
+    .v-slate { color: #475569; }
+
+    .filter-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .filter-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .filter-tab {
+      padding: 6px 13px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+    }
+
+    .filter-tab.active {
+      background: var(--tcs-blue);
+      border-color: var(--tcs-blue);
+      color: #ffffff;
+    }
+
+    .review-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .review-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-left: 4px solid var(--red);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .review-card.unattempted {
+      border-left-color: #64748b;
+    }
+
+    .review-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .status-chip {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+
+    .chip-wrong { background: var(--red-soft); color: var(--red); border: 1px solid #fecaca; }
+    .chip-unattempted { background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; }
+
+    .review-q {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 12px;
+    }
+
+    .review-answers {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      font-size: 13.5px;
+    }
+
+    .ans-box {
+      padding: 9px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--border-light);
+      background: var(--bg-subtle);
+    }
+
+    .ans-box.ans-correct {
+      background: var(--green-soft);
+      border-color: #bbf7d0;
+      color: #14532d;
+    }
+
+    .ans-box.ans-wrong {
+      background: var(--red-soft);
+      border-color: #fecaca;
+      color: #7f1d1d;
+    }
+
+    .ans-box .ans-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      opacity: 0.8;
+      margin-bottom: 2px;
+    }
+
+    .empty-perfect {
+      background: var(--green-soft);
+      border: 1px solid #bbf7d0;
+      color: #166534;
+      border-radius: var(--radius);
+      padding: 28px;
+      text-align: center;
+      font-weight: 600;
+    }
+
+    /* ======================== MODALS & PAUSE OVERLAY ======================== */
+    .overlay-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.72);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 1000;
+    }
+
+    .overlay-backdrop.opaque-pause {
+      background: #f1f5f9;
+    }
+
+    .modal-box {
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+      max-width: 440px;
+      width: 100%;
+      padding: 22px;
+      box-shadow: 0 20px 40px rgba(15, 23, 42, 0.22);
+    }
+
+    .modal-box h3 {
+      font-size: 18px;
+      color: var(--tcs-navy);
+      margin-bottom: 8px;
+    }
+
+    .modal-box p {
+      font-size: 14px;
+      color: var(--text-secondary);
+      margin-bottom: 16px;
+    }
+
+    .modal-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 18px;
+      font-size: 13px;
+    }
+
+    .modal-stat-item {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: 6px;
+      padding: 8px 10px;
+      display: flex;
+      justify-content: space-between;
+      font-weight: 600;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* ======================== MOBILE RESPONSIVE ======================== */
+    @media (max-width: 768px) {
+      .summary-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .intro-specs {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .score-cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      /* Hide right-side question palette on mobile phone interface */
+      .palette-pane {
+        display: none !important;
+      }
+      .mobile-submit-btn {
+        display: inline-flex;
+      }
+      .exam-topbar {
+        padding: 0 10px;
+        gap: 6px;
+      }
+      .exam-title-text {
+        font-size: 13px;
+      }
+      .btn-header-ghost {
+        padding: 5px 8px;
+        font-size: 11.5px;
+      }
+      .timer-box {
+        font-size: 13px;
+        padding: 4px 8px;
+      }
+      .question-subheader {
+        padding: 9px 14px;
+      }
+      .question-scroll {
+        padding: 16px 14px;
+      }
+      .question-stem {
+        font-size: 15.5px;
+      }
+      .exam-actionbar {
+        padding: 10px 12px;
+      }
+      .exam-actionbar .btn {
+        padding: 8px 11px;
+        font-size: 12.5px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ======================== 1. DASHBOARD VIEW ======================== -->
+  <div id="dashboard-view">
+    <header class="portal-header">
+      <div class="portal-brand">
+        <span class="brand-badge">CBT</span>
+        <div>
+          <h1>Odisha Geography &amp; GK — Mock Test Portal</h1>
+          <p>TCS / Eduquity Pattern &bull; Verified Chapter-Wise Practice Tests</p>
+        </div>
+      </div>
+      <button id="btn-clear-storage" class="btn btn-danger-outline" type="button">Reset Saved Scores</button>
+    </header>
+
+    <main class="page-container">
+      <section class="summary-strip" aria-label="Portal Overview">
+        <div class="summary-box">
+          <div class="label">Chapter Tests</div>
+          <div class="value" id="stat-total-mocks">7</div>
+        </div>
+        <div class="summary-box">
+          <div class="label">Verified Unique MCQs</div>
+          <div class="value" id="stat-total-qs">321</div>
+        </div>
+        <div class="summary-box">
+          <div class="label">Marking Scheme</div>
+          <div class="value">+2 / &minus;0.5</div>
+        </div>
+        <div class="summary-box">
+          <div class="label">Time Pace</div>
+          <div class="value">36 sec / Q</div>
+        </div>
+      </section>
+
+      <div class="section-heading">
+        <span>Select a Chapter Mock Test</span>
+        <span class="sub" id="stat-completed-count">0 of 7 attempted</span>
+      </div>
+
+      <section id="mock-grid" class="mock-grid" aria-label="Chapter Mock Tests"></section>
+    </main>
+  </div>
+
+  <!-- ======================== 2. INTRODUCTORY INSTRUCTIONS VIEW ======================== -->
+  <div id="intro-view" class="hidden">
+    <header class="portal-header">
+      <div class="portal-brand">
+        <span class="brand-badge">CBT</span>
+        <div>
+          <h1>Exam Instructions</h1>
+          <p>Read carefully before beginning the mock test</p>
+        </div>
+      </div>
+      <button id="btn-intro-back-top" class="btn btn-header-ghost" type="button">&larr; Dashboard</button>
+    </header>
+
+    <main class="page-container">
+      <div class="intro-card">
+        <div class="intro-card-head">
+          <h2 id="intro-title">Chapter Title</h2>
+          <p>Odisha Geography &amp; GK &bull; Computer Based Test (CBT)</p>
+        </div>
+
+        <div class="intro-body">
+          <div class="intro-specs">
+            <div class="spec-tile">
+              <div class="k">Questions</div>
+              <div class="v" id="intro-qs">0</div>
+            </div>
+            <div class="spec-tile">
+              <div class="k">Duration</div>
+              <div class="v" id="intro-duration">00:00</div>
+            </div>
+            <div class="spec-tile">
+              <div class="k">Max Marks</div>
+              <div class="v" id="intro-marks">0</div>
+            </div>
+            <div class="spec-tile">
+              <div class="k">Marking</div>
+              <div class="v">+2 / &minus;0.5</div>
+            </div>
+          </div>
+
+          <div>
+            <h3 style="font-size: 14.5px; color: var(--tcs-navy); margin-bottom: 8px;">General Instructions</h3>
+            <ol class="rules-list">
+              <li>Each question carries <strong>+2 marks</strong> for a correct answer and <strong>&minus;0.5 marks</strong> for an incorrect answer. Un-attempted questions carry <strong>0 marks</strong>.</li>
+              <li>The countdown timer is strictly calibrated at <strong>36 seconds per question</strong>. When the timer reaches <strong>00:00</strong>, the test will submit automatically.</li>
+              <li>Questions appear in fixed order, while the four answer options are randomized on each test session. Selecting an option does not reveal the answer or jump automatically.</li>
+              <li>The test opens in <strong>Fullscreen Mode</strong> automatically. You can exit or re-enter fullscreen anytime using the top bar button.</li>
+              <li>Your score and detailed solutions (for <strong>incorrect and un-attempted questions only</strong>) are displayed upon submission and saved automatically in your browser.</li>
+            </ol>
+          </div>
+
+          <div>
+            <h3 style="font-size: 14.5px; color: var(--tcs-navy); margin-bottom: 8px;">Question Palette Legend</h3>
+            <div class="legend-preview">
+              <div class="legend-item"><span class="pal-dot st-not-visited">1</span> Not Visited</div>
+              <div class="legend-item"><span class="pal-dot st-not-answered">2</span> Not Answered</div>
+              <div class="legend-item"><span class="pal-dot st-answered">3</span> Answered</div>
+              <div class="legend-item"><span class="pal-dot st-marked">4</span> Marked for Review</div>
+              <div class="legend-item"><span class="pal-dot st-answered-marked">5</span> Answered &amp; Marked</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="intro-footer">
+          <button id="btn-intro-back" class="btn btn-outline" type="button">&larr; Back to Dashboard</button>
+          <button id="btn-start-exam" class="btn btn-primary" type="button">I am ready to begin &rarr;</button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- ======================== 3. ACTIVE EXAM VIEW ======================== -->
+  <div id="exam-view" class="hidden">
+    <header class="exam-topbar">
+      <div class="exam-title-wrap">
+        <span class="brand-badge" style="padding: 3px 7px; font-size: 11px;">CBT</span>
+        <span id="exam-title" class="exam-title-text">Mock Test</span>
+      </div>
+      <div class="exam-controls">
+        <div id="exam-timer" class="timer-box" aria-live="off">00:00</div>
+        <button id="btn-pause" class="btn btn-header-ghost" type="button">Pause</button>
+        <button id="btn-fullscreen" class="btn btn-header-ghost" type="button">Exit Fullscreen</button>
+      </div>
+    </header>
+
+    <div class="exam-workspace">
+      <!-- Left Question Area -->
+      <section class="question-pane" aria-label="Question Area">
+        <div class="question-subheader">
+          <div class="q-number-label">
+            <span id="q-counter">Question No. 1 of 1</span>
+            <span id="q-tag" class="exam-tag-badge hidden"></span>
+          </div>
+          <div class="marking-pill">
+            Marks: <span class="pos">+2</span> | <span class="neg">&minus;0.5</span>
+          </div>
+        </div>
+
+        <div class="question-scroll" id="question-scroll">
+          <div id="q-text" class="question-stem"></div>
+          <div id="options-container" class="options-list" role="radiogroup" aria-label="Answer Options"></div>
+        </div>
+
+        <div class="exam-actionbar">
+          <div class="action-group">
+            <button id="btn-prev" class="btn btn-outline" type="button">Previous</button>
+            <button id="btn-clear" class="btn btn-outline" type="button">Clear</button>
+            <button id="btn-review-next" class="btn btn-purple" type="button">Mark for Review &amp; Next</button>
+          </div>
+          <div class="action-group">
+            <button id="btn-next" class="btn btn-primary" type="button">Next</button>
+            <button id="btn-submit-mobile" class="btn btn-success mobile-submit-btn" type="button">Submit</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right Question Number Palette (Hidden on Mobile) -->
+      <aside class="palette-pane" aria-label="Question Palette">
+        <div class="palette-stats">
+          <div class="stat-mini"><span class="pal-dot st-answered" id="cnt-answered">0</span> Answered</div>
+          <div class="stat-mini"><span class="pal-dot st-not-answered" id="cnt-not-answered">0</span> Not Answered</div>
+          <div class="stat-mini"><span class="pal-dot st-marked" id="cnt-marked">0</span> Marked</div>
+          <div class="stat-mini"><span class="pal-dot st-not-visited" id="cnt-not-visited">0</span> Not Visited</div>
+        </div>
+        <div class="palette-header">Question Palette</div>
+        <div class="palette-scroll">
+          <div id="palette-grid" class="palette-grid"></div>
+        </div>
+        <div class="palette-footer">
+          <button id="btn-submit-desktop" class="btn btn-success" type="button">Submit</button>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- ======================== 4. RESULT & ANALYSIS VIEW ======================== -->
+  <div id="result-view" class="hidden">
+    <header class="portal-header">
+      <div class="portal-brand">
+        <span class="brand-badge">CBT</span>
+        <div>
+          <h1>Test Score &amp; Analysis</h1>
+          <p id="result-subtitle">Post-Submission Performance Report</p>
+        </div>
+      </div>
+      <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+        <button id="btn-result-retake" class="btn btn-header-ghost" type="button">Retake Test</button>
+        <button id="btn-result-home" class="btn btn-primary" type="button">Back to Dashboard</button>
+      </div>
+    </header>
+
+    <main class="page-container">
+      <section class="result-banner">
+        <div class="result-head">
+          <div>
+            <h2 id="res-title">Chapter Title</h2>
+            <p id="res-timestamp">Saved in browser storage</p>
+          </div>
+          <div style="font-size: 13px; color: var(--text-secondary); font-weight: 600;">
+            Time Taken: <span id="res-time-taken">00:00</span>
+          </div>
+        </div>
+
+        <div class="score-cards">
+          <div class="score-tile">
+            <div class="k">Net Score</div>
+            <div class="v v-blue" id="res-score">0 / 0</div>
+          </div>
+          <div class="score-tile">
+            <div class="k">Accuracy</div>
+            <div class="v v-slate" id="res-accuracy">0%</div>
+          </div>
+          <div class="score-tile">
+            <div class="k">Correct (+2)</div>
+            <div class="v v-green" id="res-correct">0</div>
+          </div>
+          <div class="score-tile">
+            <div class="k">Incorrect (&minus;0.5)</div>
+            <div class="v v-red" id="res-wrong">0</div>
+          </div>
+          <div class="score-tile">
+            <div class="k">Un-attempted (0)</div>
+            <div class="v v-slate" id="res-unattempted">0</div>
+          </div>
+        </div>
+      </section>
+
+      <div class="filter-bar">
+        <div class="section-heading" style="margin-bottom: 0;">
+          <span>Solutions for Incorrect &amp; Un-attempted Questions</span>
+        </div>
+        <div class="filter-tabs" role="tablist">
+          <button class="filter-tab active" data-filter="all" type="button">All Review (<span id="flt-all-cnt">0</span>)</button>
+          <button class="filter-tab" data-filter="wrong" type="button">Incorrect (<span id="flt-wrong-cnt">0</span>)</button>
+          <button class="filter-tab" data-filter="unattempted" type="button">Un-attempted (<span id="flt-unatt-cnt">0</span>)</button>
+        </div>
+      </div>
+
+      <section id="review-list" class="review-list"></section>
+    </main>
+  </div>
+
+  <!-- ======================== PAUSE OVERLAY ======================== -->
+  <div id="pause-overlay" class="overlay-backdrop opaque-pause hidden" role="dialog" aria-modal="true" aria-labelledby="pause-heading">
+    <div class="modal-box" style="text-align: center;">
+      <h3 id="pause-heading">Test Paused</h3>
+      <p>The countdown timer is paused and questions are hidden. Click Resume when you are ready to continue.</p>
+      <div style="font-size: 14px; font-weight: 700; color: var(--tcs-navy); margin-bottom: 18px;">
+        Time Remaining: <span id="pause-time-left">00:00</span>
+      </div>
+      <div class="modal-actions" style="justify-content: center;">
+        <button id="btn-resume-exam" class="btn btn-primary" type="button">Resume Test</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================== SUBMIT CONFIRMATION MODAL ======================== -->
+  <div id="submit-modal" class="overlay-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="submit-heading">
+    <div class="modal-box">
+      <h3 id="submit-heading">Submit Mock Test?</h3>
+      <p>Once submitted, you cannot change your responses. Review your attempt summary below:</p>
+      <div class="modal-stats">
+        <div class="modal-stat-item"><span>Total Questions</span><span id="mod-total">0</span></div>
+        <div class="modal-stat-item"><span style="color: var(--green);">Answered</span><span id="mod-answered">0</span></div>
+        <div class="modal-stat-item"><span style="color: var(--red);">Not Answered</span><span id="mod-not-answered">0</span></div>
+        <div class="modal-stat-item"><span style="color: var(--purple);">Marked</span><span id="mod-marked">0</span></div>
+      </div>
+      <div class="modal-actions">
+        <button id="btn-cancel-submit" class="btn btn-outline" type="button">Cancel</button>
+        <button id="btn-confirm-submit" class="btn btn-success" type="button">Confirm Submit</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================== RESET STORAGE MODAL ======================== -->
+  <div id="reset-modal" class="overlay-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="reset-heading">
+    <div class="modal-box">
+      <h3 id="reset-heading">Clear All Saved Scores?</h3>
+      <p>This will permanently erase all saved mock test scores and post-submission analyses stored in this browser.</p>
+      <div class="modal-actions">
+        <button id="btn-cancel-reset" class="btn btn-outline" type="button">Cancel</button>
+        <button id="btn-confirm-reset" class="btn btn-primary" style="background: var(--red);" type="button">Clear All</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const MOCK_TESTS = [{"id": "geo_mock_01", "title": "01 Geographical Features", "questions": [{"id": 1, "q": "Which is the largest district of Odisha by area?", "opts": ["Kendujhar", "Koraput", "Ganjam", "Mayurbhanj"], "ans": "Mayurbhanj", "tag": "Odisha HC ASO 2023"}, {"id": 2, "q": "Which is the smallest district in Odisha in terms of area?", "opts": ["Nayagarh", "Dhenkanal", "Jagatsinghpur", "Boudh"], "ans": "Jagatsinghpur", "tag": "OSSC WEO 2022"}, {"id": 3, "q": "The longitudinal extension of Odisha is from:", "opts": ["17°49'E to 22°34'E", "81°27'E to 87°29'E", "91°27'E to 77°29'E", "82°27'E to 97°29'E"], "ans": "81°27'E to 87°29'E", "tag": "OSSC 2023"}, {"id": 4, "q": "Which of the following is an Odisha's neighbouring state?", "opts": ["Bihar", "Jharkhand", "Uttar Pradesh", "Madhya Pradesh"], "ans": "Jharkhand", "tag": "Odisha Constable 2022"}, {"id": 5, "q": "The revised coastline length of Odisha is:", "opts": ["476.4 km", "574.71 km", "600.2 km", "512.5 km"], "ans": "574.71 km", "tag": "OSSC 2023"}, {"id": 6, "q": "Odisha highlands are also known as the:", "opts": ["Gali Konda", "Garhjat Hills", "Nilgiri Hills", "Taria Konda"], "ans": "Garhjat Hills", "tag": "OSSC CGL 2022"}, {"id": 7, "q": "How many central plateaus are there in Odisha?", "opts": ["2", "3", "4", "5"], "ans": "2", "tag": "OSSC 2022"}, {"id": 8, "q": "Which one of the following Ramsar sites is not located in Odisha?", "opts": ["Chilika Lake", "Ansupa Lake", "Tampara Lake", "Samaspur Bird Sanctuary"], "ans": "Samaspur Bird Sanctuary", "tag": "OSSC 2023"}, {"id": 9, "q": "The Chilika lake spreads across which of the following districts?", "opts": ["Cuttack, Balasore, Ganjam", "Sundergarh, Koraput, Khordha", "Puri, Khordha and Ganjam", "Kalahandi, Jajpur, Deogarh"], "ans": "Puri, Khordha and Ganjam", "tag": "OSSC WEO 2022"}, {"id": 10, "q": "Which is the largest lake of Odisha?", "opts": ["Kanjia lake", "Chilika lake", "Ansupa lake", "Sara lake"], "ans": "Chilika lake", "tag": "OSSC CGL 2022"}, {"id": 11, "q": "Consider the following statements about Odisha (as per Census 2011):<br><br>(i) It is the ninth largest state by area.<br>(ii) It is the eleventh largest state by population.<br><br>Which of the statements given above is/are correct?", "opts": ["Only (i)", "Only (ii)", "Both (i) and (ii)", "Neither (i) nor (ii)"], "ans": "Only (ii)", "tag": "OSSC Traffic SI 2022"}, {"id": 12, "q": "Which of the following lakes is located in Cuttack district?<br><br>1. Ansupa<br>2. Sara", "opts": ["Both 1 and 2", "Only 2", "Neither 1 nor 2", "Only 1"], "ans": "Only 1", "tag": "Odisha JT 2023"}, {"id": 13, "q": "Match the following lists:<br><br><table class='lists-table'><tr><th>List I<\/th><th>List II<\/th><\/tr><tr><td>A. Zone of Transition<\/td><td>1. Source of Hydro Electrical Project<\/td><\/tr><tr><td>B. Little Sunderbans<\/td><td>2. Coastal Plains<\/td><\/tr><tr><td>C. Rice Bowl<\/td><td>3. Sub-montane tract of the Rushikulya Plains<\/td><\/tr><tr><td>D. Flood Plains<\/td><td>4. Salt tract along coast<\/td><\/tr><\/table><br>Choose the correct codes:", "opts": ["A-3, B-1, C-2, D-4", "A-3, B-4, C-2, D-1", "A-2, B-3, C-4, D-1", "A-1, B-2, C-3, D-4"], "ans": "A-3, B-4, C-2, D-1", "tag": "OSSC 2023"}, {"id": 14, "q": "What is the latitudinal extent of the state of Odisha?", "opts": ["17°49'N to 22°34'N", "18°49'N to 22°34'N", "17°49'N to 23°34'N", "16°49'N to 21°34'N"], "ans": "17°49'N to 22°34'N", "tag": ""}, {"id": 15, "q": "In terms of total geographical area, what is the ranking of Odisha among the Indian states?", "opts": ["6th", "8th", "9th", "11th"], "ans": "8th", "tag": ""}, {"id": 16, "q": "Which of the following districts lies at the southwestern extremity of Odisha and borders both Andhra Pradesh and Chhattisgarh?", "opts": ["Koraput", "Ganjam", "Malkangiri", "Gajapati"], "ans": "Malkangiri", "tag": ""}, {"id": 17, "q": "How many districts of Odisha share a coastal boundary along the Bay of Bengal?", "opts": ["4", "5", "6", "7"], "ans": "6", "tag": ""}, {"id": 18, "q": "Which of the following groups of rivers is primarily responsible for forming the Balasore coastal plain?", "opts": ["Subarnarekha and Budhabalanga", "Baitarani and Brahmani", "Mahanadi and Rushikulya", "Sankh and Koel"], "ans": "Subarnarekha and Budhabalanga", "tag": ""}, {"id": 19, "q": "The salt tract of the Rushikulya coastal plain is popularly known by which of the following names?", "opts": ["Hexadeltaic Region", "Rice Bowl of Odisha", "Utkala Plains", "Little Sundarbans"], "ans": "Little Sundarbans", "tag": ""}, {"id": 20, "q": "Which mountainous region in Odisha is classified as being of volcanic origin?", "opts": ["Mankadnacha and Malayagiri", "Simlipal and Meghasani Mountains", "Potangi and Chandragiri Mt. Ranges", "Gandhamardan"], "ans": "Simlipal and Meghasani Mountains", "tag": ""}, {"id": 21, "q": "The Nabarangpur-Jeypore plateau region is primarily associated with the upper catchment basin of which river?", "opts": ["Baitarani river", "Sabari river", "Nagavali river", "Tel river"], "ans": "Sabari river", "tag": ""}, {"id": 22, "q": "Which among the following is the highest mountain peak in the state of Odisha?", "opts": ["Mahendragiri Peak", "Deomali Peak", "Malayagiri Peak", "Meghasani Peak"], "ans": "Deomali Peak", "tag": ""}, {"id": 23, "q": "The Bargarh upland, part of the Western Rolling Uplands, lies in the basin of which rivers?", "opts": ["Jeera and Jhaun basins", "Koel and Sankh rivers", "Northern Tel basin", "Ib basin"], "ans": "Jeera and Jhaun basins", "tag": ""}, {"id": 24, "q": "Which of the following ports is recognized as the major natural port in Odisha and is located in the Jagatsinghpur district?", "opts": ["Dhamra Port", "Gopalpur Port", "Paradeep Port", "Chandabali Port"], "ans": "Paradeep Port", "tag": ""}, {"id": 25, "q": "The coastal plains of Odisha, also known as the Utkala plains, are historically composed of depositional landforms belonging to which geological period?", "opts": ["Pre-Cambrian period", "Tertiary period", "Post-Tertiary period", "Mesozoic period"], "ans": "Post-Tertiary period", "tag": ""}, {"id": 26, "q": "The Panposh-Keonjhar-Pallahara plateau constitutes the upper catchment basin of which major river?", "opts": ["Brahmani", "Subarnarekha", "Baitarani", "Mahanadi"], "ans": "Baitarani", "tag": ""}, {"id": 27, "q": "What percentage of the total geographical area of India does the state of Odisha occupy?", "opts": ["3.87%", "4.87%", "5.87%", "6.87%"], "ans": "4.87%", "tag": ""}, {"id": 28, "q": "Which of the following mountain ranges separates the Sabari river basin from the Nagavali river basin?", "opts": ["Mankadnacha and Malayagiri", "Simlipal and Meghasani", "Potangi and Chandragiri Mountain Ranges", "Gandhamardan Range"], "ans": "Potangi and Chandragiri Mountain Ranges", "tag": ""}, {"id": 29, "q": "What is the general elevation range of the highly fertile river valleys and flood plains of Odisha?", "opts": ["75 to 150 meters", "153 to 305 meters", "305 to 610 meters", "610 to 1062 meters"], "ans": "75 to 150 meters", "tag": ""}, {"id": 30, "q": "Which pair of rivers forms the primary drainage for the Rajgangpur-Panposh uplands?", "opts": ["Koel and Sankh rivers", "Jeera and Jhaun rivers", "Ib and Tel rivers", "Sabari and Sileru rivers"], "ans": "Koel and Sankh rivers", "tag": ""}, {"id": 31, "q": "Among the physiographic divisions of Odisha, the Middle Mountainous and Highlands Region occupies approximately what fraction of the state's total area?", "opts": ["One-half", "Two-thirds", "Three-fourths", "Four-fifths"], "ans": "Three-fourths", "tag": ""}, {"id": 32, "q": "The Dhamra and Chandabali ports are situated in which of the following coastal districts of Odisha?", "opts": ["Balasore", "Bhadrak", "Kendrapada", "Ganjam"], "ans": "Bhadrak", "tag": ""}, {"id": 33, "q": "Which of the following lakes is recognized as the largest freshwater lake in Odisha and is situated in the Cuttack district?", "opts": ["Chilika Lake", "Tampara Lake", "Ansupa Lake", "Kanjia Lake"], "ans": "Ansupa Lake", "tag": ""}, {"id": 34, "q": "Which of the following states shares its border with Odisha to the south?", "opts": ["Chhattisgarh", "West Bengal", "Jharkhand", "Andhra Pradesh"], "ans": "Andhra Pradesh", "tag": ""}, {"id": 35, "q": "The Mankadnacha, Malayagiri, and Gandhamardan mountain ranges are an integral part of which broader geographical feature?", "opts": ["Western Ghats", "Eastern Ghats", "Vindhyan Range", "Satpura Range"], "ans": "Eastern Ghats", "tag": ""}, {"id": 36, "q": "Which central plateau region of Odisha receives the highest annual rainfall?", "opts": ["Panposh-Keonjhar-Pallahara plateau", "Nabarangpur-Jeypore Region", "Bargarh upland", "Jharsuguda upland"], "ans": "Nabarangpur-Jeypore Region", "tag": ""}, {"id": 37, "q": "Terrace cultivation is predominantly practiced in which of the following mountainous regions of Odisha?", "opts": ["Simlipal and Meghasani Mountains", "Mankadnacha and Malayagiri", "Potangi and Chandragiri Mountain Ranges", "Gandhamardan"], "ans": "Potangi and Chandragiri Mountain Ranges", "tag": ""}, {"id": 38, "q": "What is the recognized elevation of the Mahendragiri peak situated in the Eastern Ghats of Odisha?", "opts": ["1044 meters", "1170 meters", "1501 meters", "1672 meters"], "ans": "1501 meters", "tag": ""}, {"q": "Which country is comparable with the geographical size of Odisha?", "opts": ["Bangladesh", "Netherlands", "Tunisia", "Myanmar"], "ans": "Bangladesh", "tag": "", "id": 39}, {"q": "Odisha is located in which part of India?", "opts": ["Eastern Coast", "Northern Plain", "Southern Peninsula", "Western Coast"], "ans": "Eastern Coast", "tag": "", "id": 40}, {"q": "What is the total number of districts in Odisha?", "opts": ["30", "23", "28", "32"], "ans": "30", "tag": "", "id": 41}, {"q": "How many districts of Odisha share a border with Chhattisgarh?", "opts": ["8 Districts", "9 Districts", "7 Districts", "4 Districts"], "ans": "8 Districts", "tag": "", "id": 42}, {"q": "How many districts of Odisha share a border with Andhra Pradesh?", "opts": ["5 Districts", "8 Districts", "7 Districts", "4 Districts"], "ans": "5 Districts", "tag": "", "id": 43}, {"q": "How many districts of Odisha share a border with West Bengal?", "opts": ["2 Districts", "5 Districts", "8 Districts", "4 Districts"], "ans": "2 Districts", "tag": "", "id": 44}, {"q": "How many districts of Odisha share a border with Jharkhand?", "opts": ["3 Districts", "5 Districts", "7 Districts", "4 Districts"], "ans": "3 Districts", "tag": "", "id": 45}, {"q": "Which popular hill station in Kandhamal district is nicknamed the 'Kashmir of Odisha'?", "opts": ["Daringbadi", "Tensa", "Mahendragiri", "Taptapani"], "ans": "Daringbadi", "tag": "", "id": 46}, {"q": "Which place in Ganjam district of Odisha is famous for its hot water springs?", "opts": ["Taptapani", "Mahendragiri", "Tensa", "Daringbadi"], "ans": "Taptapani", "tag": "", "id": 47}, {"q": "Which among the following beaches is located in Balasore district (popularly known as the 'Hide and Seek Beach')?", "opts": ["Chandipur", "Aryapalli", "Gopalpur", "Sonapur"], "ans": "Chandipur", "tag": "", "id": 48}]}, {"id": "geo_mock_02", "title": "02 Climate and Soils", "questions": [{"id": 1, "q": "Which type of climate does Odisha primarily enjoy?", "opts": ["Tropical Monsoon", "Temperate", "Equatorial", "Tundra"], "ans": "Tropical Monsoon", "tag": "OSSC 2021, OPSC 2023"}, {"id": 2, "q": "When does the summer season commence in Odisha?", "opts": ["March", "June", "January", "May"], "ans": "March", "tag": ""}, {"id": 3, "q": "By which month does the South-West monsoon typically cover the entire state of Odisha?", "opts": ["June", "April", "May", "August"], "ans": "June", "tag": ""}, {"id": 4, "q": "In which season do the coastal parts of Odisha most frequently experience severe cyclones?", "opts": ["Post-Monsoon (Autumn)", "Mid-Winter", "South-West Monsoon", "Spring"], "ans": "Post-Monsoon (Autumn)", "tag": ""}, {"id": 5, "q": "The generally wettest month in Odisha is:", "opts": ["July", "June", "August", "September"], "ans": "July", "tag": ""}, {"id": 6, "q": "Which rivers' catchment areas receive high annual rainfall exceeding 155 cm?", "opts": ["Budhabalanga, Baitarani, Brahmani, Ib", "Mahanadi, Subarnarekha, Nagavali, Vansadhara", "Tel, Indravati, Rushikulya, Devi", "Salandi, Rushikulya, Bansadhara, Mahendratanaya"], "ans": "Budhabalanga, Baitarani, Brahmani, Ib", "tag": ""}, {"id": 7, "q": "Which region of Odisha is generally the least directly affected by severe coastal cyclones originating in the Bay of Bengal?", "opts": ["North-Western Table Land", "South-East Coastal Plains", "Middle Coastal Plains", "North Coastal Plains"], "ans": "North-Western Table Land", "tag": ""}, {"id": 8, "q": "What is the approximate average annual rainfall in Odisha?", "opts": ["145 to 150 cm", "100 cm", "250 cm", "175 cm"], "ans": "145 to 150 cm", "tag": ""}, {"id": 9, "q": "Sharad or Autumn season prevails in Odisha from:", "opts": ["mid August to mid October", "mid July to mid September", "mid December to mid February", "mid October to mid November"], "ans": "mid August to mid October", "tag": ""}, {"id": 10, "q": "Which among the following regions in Odisha experience high monsoon rainfall?", "opts": ["Phulbani and Phiringia", "Balasore and Mayurbhanj", "Koraput and Ganjam", "Middle Baitarini Basin"], "ans": "Phulbani and Phiringia", "tag": ""}, {"id": 11, "q": "Which areas in Odisha receive more than 5 cm of rainfall during winters?", "opts": ["Puri and Khurda", "Koraput", "Phulbani", "Both Koraput and Phulbani"], "ans": "Puri and Khurda", "tag": ""}, {"id": 12, "q": "As per Koppen's climate classification, most parts of Odisha come under which type of climate?", "opts": ["Aw", "Bsh", "Bsk", "Af"], "ans": "Aw", "tag": "OSSC CGL 2022"}, {"id": 13, "q": "Odisha experiences which types of climates according to Koeppen's climatic classification?", "opts": ["Tropical Savanna", "Humid Subtropical", "Mediterranean", "Subtropical Steppe"], "ans": "Tropical Savanna", "tag": "OPSC 2023, Odisha JT 2023, OTET 2024"}, {"id": 14, "q": "As per Thornthwaite's climatic classification, Odisha comes under which category?", "opts": ["Sub Humid", "Dry", "Wet Temperate", "Very Dry"], "ans": "Sub Humid", "tag": "OSSC CGL Exam 2022"}, {"id": 15, "q": "Odisha has been divided into how many agro climatic zones?", "opts": ["10", "8", "9", "12"], "ans": "10", "tag": "OSSC CGL Mains 2024"}, {"id": 16, "q": "What type of climate does the North-Central Plateau experience?", "opts": ["Hot and moist sub-humid", "Hot and dry sub-humid", "Moist sub-humid", "Warm and humid"], "ans": "Hot and moist sub-humid", "tag": ""}, {"id": 17, "q": "What type of climate is observed in the Eastern Ghats Highland?", "opts": ["Warm and humid", "Hot and moist sub-humid", "Moist sub-humid", "Hot and arid"], "ans": "Warm and humid", "tag": ""}, {"id": 18, "q": "The districts of Phulbani, Rayagada and Gajapati fall under which agro-climatic zone?", "opts": ["North-Eastern Ghats", "Western Central Table Land", "Mid Central Table Land", "South-Eastern Ghats"], "ans": "North-Eastern Ghats", "tag": ""}, {"id": 19, "q": "How do winds rotate in a cyclone in the Northern Hemisphere?", "opts": ["Anti-clockwise", "Clockwise", "Randomly", "Horizontally"], "ans": "Anti-clockwise", "tag": ""}, {"id": 20, "q": "What was the intensity classification of Cyclone Yaas?", "opts": ["Very Severe Cyclonic Storm", "Extremely Severe Cyclonic Storm", "Tropical Storm", "Severe Cyclonic Storm"], "ans": "Very Severe Cyclonic Storm", "tag": ""}, {"id": 21, "q": "Which of the following is most heterogeneous in nature in Odisha?", "opts": ["Soils of Odisha", "Soils parent material", "Natural vegetation", "None of these"], "ans": "Soils of Odisha", "tag": ""}, {"id": 22, "q": "Which of the following soils covers the largest area of Odisha?", "opts": ["Red Soil", "Black Soil", "Laterite Soil", "Coastal Saline and Alluvial Soil"], "ans": "Red Soil", "tag": "OSSC 2024"}, {"id": 23, "q": "Black Soil has been developed in which region of Odisha?", "opts": ["Angul, Athamallik, and Boudh", "Brahmani Basin", "Mayurbhanj", "Sambalpur Valley"], "ans": "Angul, Athamallik, and Boudh", "tag": "OPSC OCS 2023"}, {"id": 24, "q": "Which of the following soils occurs predominantly in undulating and rolling terrains?", "opts": ["Red and Yellow", "Red and Black", "Alluvial", "Laterite and Red"], "ans": "Red and Yellow", "tag": ""}, {"id": 25, "q": "Which soil in Odisha is formed as a result of weathering of basic rock in the low-lying regions of Nuapada, Balangir, Sonepur, Boudh, Sambalpur, and Angul?", "opts": ["Black Soil", "Brown Forest Soil", "Deltaic Alluvial Soil", "Laterite Soil"], "ans": "Black Soil", "tag": "OSSC"}, {"id": 26, "q": "Which of the following soils is rich in aluminium and iron in the area of Odisha?", "opts": ["Laterite", "Red", "Black", "Red and Yellow"], "ans": "Laterite", "tag": ""}, {"id": 27, "q": "Laterite Soil is prominently found in the districts of:", "opts": ["Khurda, Cuttack, and Dhenkanal", "Koraput and Malkangiri", "Bargarh and Jharsuguda", "Kendrapara and Jagatsinghpur"], "ans": "Khurda, Cuttack, and Dhenkanal", "tag": ""}, {"id": 28, "q": "The delta area of the state, specifically North Balasore, contains which type of soil?", "opts": ["Sandy loam / Coastal Alluvial", "Clay loam", "Silt sand", "Lateritic clay"], "ans": "Sandy loam / Coastal Alluvial", "tag": ""}, {"id": 29, "q": "Which soil loses its fertility if it is not recharged regularly by floods?", "opts": ["Deltaic Alluvial", "Red and Yellow soil", "Black soil", "Red soil"], "ans": "Deltaic Alluvial", "tag": ""}, {"id": 30, "q": "Which of the following soils is affected by coastal salt?", "opts": ["Coastal Saline and Alluvial", "Red", "Laterite", "Black"], "ans": "Coastal Saline and Alluvial", "tag": ""}, {"id": 31, "q": "Brown forest soil is primarily found in:", "opts": ["Phulbani and Kandhamal", "Balasore and Bhadrak", "Rayagada and Gajapati", "Sambalpur and Bargarh"], "ans": "Phulbani and Kandhamal", "tag": ""}, {"id": 32, "q": "Which soil in Odisha is rich in calcium and iron with a light to medium texture?", "opts": ["Mixed red and black soil", "Red Soil", "Black Soil", "Deltaic Alluvial Soil"], "ans": "Mixed red and black soil", "tag": ""}, {"id": 33, "q": "Which among the following measures is taken to check iron toxicity in lowland soils in Odisha?", "opts": ["Application of organic manures and lime", "Avoidance of fallow land", "Constructing embankments across the slope", "Deep plowing in summer"], "ans": "Application of organic manures and lime", "tag": ""}, {"id": 34, "q": "Which month is recorded as the hottest month in the state of Odisha, where western districts experience extreme heat?", "opts": ["May", "March", "April", "June"], "ans": "May", "tag": ""}, {"id": 35, "q": "What is the approximate average rainfall received by Odisha during the South-West Monsoon season (June to September)?", "opts": ["115 to 120 cm", "145 to 150 cm", "160 to 170 cm", "75 to 85 cm"], "ans": "115 to 120 cm", "tag": ""}, {"id": 36, "q": "Which of the following districts are known to be the coldest in Odisha during winter, with temperatures dropping to as low as 3°C to 4°C?", "opts": ["Koraput and Kandhamal", "Puri and Jagatsinghpur", "Cuttack and Kendrapara", "Sambalpur and Bargarh"], "ans": "Koraput and Kandhamal", "tag": ""}, {"id": 37, "q": "Which devastating climatic event hit Odisha between 25th October and 4th November 1999?", "opts": ["Super Cyclonic Storm", "Cyclone Phailin", "Cyclone Amphan", "Cyclone Yaas"], "ans": "Super Cyclonic Storm", "tag": ""}, {"id": 38, "q": "Why does the black soil found in Odisha exhibit a distinct dark color?", "opts": ["Presence of titaniferous magnetite and humus", "High concentration of iron oxides", "Accumulation of coastal salts", "Weathering of laterite rocks"], "ans": "Presence of titaniferous magnetite and humus", "tag": ""}, {"id": 39, "q": "What is the typical pH range of the most widespread soil in Odisha (Red Soil)?", "opts": ["4.5 to 6.5 (Acidic)", "7.0 to 8.5 (Alkaline)", "8.0 to 9.5 (Highly Alkaline)", "3.0 to 4.0 (Highly Acidic)"], "ans": "4.5 to 6.5 (Acidic)", "tag": ""}]}, {"id": "geo_mock_03", "title": "03 Rivers and Drainage System", "questions": [{"id": 1, "q": "The length of Brahmani river in Odisha is about", "opts": ["464 km", "541 km", "360 km", "200 km"], "ans": "541 km", "tag": "OSSC 2023"}, {"id": 2, "q": "The total course (length) of river Mahanadi is", "opts": ["858 km", "958 km", "585 km", "859 km"], "ans": "858 km", "tag": "OPSC ASO 2015"}, {"id": 3, "q": "The river Mahanadi rises from which of the following states?", "opts": ["Madhya Pradesh", "Chhattisgarh", "Jharkhand", "West Bengal"], "ans": "Chhattisgarh", "tag": "OPRB Police SI 2023"}, {"id": 4, "q": "Which among following rivers does not originate in Odisha?", "opts": ["Rushikulya", "Mahanadi", "Budhabalanga", "Baitarani"], "ans": "Mahanadi", "tag": "OSSC Amin 2023"}, {"id": 5, "q": "Select the states through which the river Mahanadi flows.", "opts": ["Odisha and Jharkhand", "Odisha and Chhattisgarh", "Odisha, Jharkhand and Chhattisgarh", "Odisha, Telangana and Chhattisgarh"], "ans": "Odisha and Chhattisgarh", "tag": "Odisha Districts Police Constable 2023"}, {"id": 6, "q": "Which of the following tributaries of Mahanadi joins it on a bank different from the other three?", "opts": ["Hasdeo", "Ib", "The Jonk", "The Mand"], "ans": "The Jonk", "tag": "OSSC Supply Inspector 2017"}, {"id": 7, "q": "Which of the following rivers is not a tributary of the river Bahuda?", "opts": ["Bogiriadi", "Batrada Nalla", "Kantajura Nalla", "Baghua"], "ans": "Baghua", "tag": "OSSC 2022"}, {"id": 8, "q": "Where does the Vamsadhara river join the Bay of Bengal?", "opts": ["Odisha", "Andhra Pradesh (Kalingapatnam)", "Tamil Nadu", "Telangana"], "ans": "Andhra Pradesh (Kalingapatnam)", "tag": "OSSC 2024"}, {"id": 9, "q": "Budhabalanga river flows through which districts of Odisha?", "opts": ["Mayurbhanj and Balasore", "Koraput and Nabarangpur", "Nayagarh and Puri", "Bolangir and Bargarh"], "ans": "Mayurbhanj and Balasore", "tag": "Odisha Battalion 2017"}, {"id": 10, "q": "Baitarani river originates from which source?", "opts": ["Gonasika", "Kandhadhar", "Barbil", "Nayakote"], "ans": "Gonasika", "tag": "Odisha Districts Police Constable 2018"}, {"id": 11, "q": "River Tel drains into the river Mahanadi at", "opts": ["Manamunda", "Boudh", "Sonepur", "Binka"], "ans": "Sonepur", "tag": "OSSSC Junior Clerk 2015"}, {"id": 12, "q": "Which of the following rivers in Odisha is East flowing?", "opts": ["Bhaskel", "Nagabali", "Poteru", "Sileru"], "ans": "Nagabali", "tag": "OSSC VAW 2016"}, {"id": 13, "q": "Which among the following is one of the largest wintering ground for the migratory waterfowl in India?", "opts": ["Ghana Sanctuary, Rajasthan", "Sultanpur Bird Sanctuary, Haryana", "Chilika Lake, Odisha", "Dal Lake, Kashmir"], "ans": "Chilika Lake, Odisha", "tag": "OPSC 2018"}, {"id": 14, "q": "Which of the following lakes is not located in Odisha state?", "opts": ["Anupam lake", "Ansupa lake", "Tampara lake", "Kanjia lake"], "ans": "Anupam lake", "tag": "OPSC Ast. Director of F & B 2023"}, {"id": 15, "q": "The Kolab reservoir is located in which district of Odisha?", "opts": ["Mayurbhanj", "Balasore", "Keonjhar", "Koraput"], "ans": "Koraput", "tag": "OSSC 2023"}, {"id": 16, "q": "Which among the following lakes is not a freshwater lake?", "opts": ["Chilika lake", "Ansupa lake", "Tampara lake", "Kanjia lake"], "ans": "Chilika lake", "tag": "OSSC Amin Pre 2023"}, {"id": 17, "q": "The river Sileru in its upper reaches is called", "opts": ["Saberia", "Machhkund", "Mathili", "Potteru"], "ans": "Machhkund", "tag": "OSSC Junior Clerk 2015"}, {"id": 18, "q": "The waterfall 'Duduma' is associated with which river?", "opts": ["Indravati", "Nagabali", "Rushikulya", "Machkund"], "ans": "Machkund", "tag": "OSSSC VAW 2016"}, {"id": 19, "q": "The famous shrine of Lord Hatakeswara temple is situated near which spring?", "opts": ["Atri", "Taptapani", "Tarabalo", "Deulajhari"], "ans": "Atri", "tag": "OSSC 2023"}, {"id": 20, "q": "According to the latest audits and the state's Department of Water Resources, what is the estimated total annual surface water availability in Odisha?", "opts": ["120.4 BCM", "95.54 BCM", "151.9 BCM", "85.8 BCM"], "ans": "120.4 BCM", "tag": ""}, {"id": 21, "q": "What is the total utilizable surface water in the state of Odisha according to the Department of Water Resources?", "opts": ["95.54 BCM", "120.4 BCM", "79.0 BCM", "151.9 BCM"], "ans": "95.54 BCM", "tag": ""}, {"id": 22, "q": "How many major rivers primarily drain the state of Odisha?", "opts": ["12", "10", "14", "8"], "ans": "12", "tag": ""}, {"id": 23, "q": "Which of the following characteristics best describes the rivers of Odisha?", "opts": ["Primarily peninsular and non-perennial", "Primarily Himalayan and perennial", "Primarily peninsular and perennial", "Primarily Himalayan and non-perennial"], "ans": "Primarily peninsular and non-perennial", "tag": ""}, {"id": 24, "q": "What is the approximate total area of the major river basins in Odisha?", "opts": ["1,51,976 sq km", "1,20,400 sq km", "95,540 sq km", "2,10,000 sq km"], "ans": "1,51,976 sq km", "tag": ""}, {"id": 25, "q": "Which of the following plateaus is the primary source of the Subarnarekha and Brahmani rivers?", "opts": ["Chota Nagpur plateau", "Dandakaranya plateau", "Keonjhar plateau", "Bastar plateau"], "ans": "Chota Nagpur plateau", "tag": ""}, {"id": 26, "q": "According to geographical facts, the Mahanadi river actually originates from which of the following regions?", "opts": ["Dandakaranya plateau (Sihawa hills)", "Amarkantak plateau", "Chota Nagpur plateau", "Keonjhar plateau"], "ans": "Dandakaranya plateau (Sihawa hills)", "tag": ""}, {"id": 27, "q": "Which of the following groups of rivers originate from the Mahanadi Delta?", "opts": ["Somali, Gobari, Prachi, Kadua", "Baitarani, Salandi, Bahuda", "Indravati, Kolab, Machkund", "Sankh, Koel, Tel, Ong"], "ans": "Somali, Gobari, Prachi, Kadua", "tag": ""}, {"id": 28, "q": "The Keonjhar plateau serves as the primary source for which of the following major rivers?", "opts": ["Baitarani", "Budhabalanga", "Rushikulya", "Salandi"], "ans": "Baitarani", "tag": ""}, {"id": 29, "q": "Budhabalanga, Rushikulya, and Salandi rivers originate from which geographical feature?", "opts": ["Eastern slope of Eastern Ghats", "Chota Nagpur plateau", "Mahanadi Delta", "Dandakaranya plateau"], "ans": "Eastern slope of Eastern Ghats", "tag": ""}, {"id": 30, "q": "Which of the following river systems originates from the other parts of the Eastern Ghats?", "opts": ["Bahuda, Nagabali, Vamsadhara and Godavari System", "Subarnarekha and Brahmani", "Somali, Gobari, and Prachi", "Mahanadi and Baitarani"], "ans": "Bahuda, Nagabali, Vamsadhara and Godavari System", "tag": ""}, {"id": 31, "q": "What is the total length of the Subarnarekha river from its origin to its mouth?", "opts": ["433 km", "799 km", "858 km", "175 km"], "ans": "433 km", "tag": ""}, {"id": 32, "q": "What is the total length of the Subarnarekha river flowing specifically within the boundaries of Odisha?", "opts": ["70 km", "395 km", "100 km", "150 km"], "ans": "70 km", "tag": ""}, {"id": 33, "q": "Through which of the following states does the Subarnarekha river flow?", "opts": ["Jharkhand, Odisha, West Bengal", "Chhattisgarh, Odisha, Andhra Pradesh", "Jharkhand, Odisha, Chhattisgarh", "Odisha, West Bengal, Bihar"], "ans": "Jharkhand, Odisha, West Bengal", "tag": ""}, {"id": 34, "q": "Which districts in Odisha does the Subarnarekha river flow through before exiting the state?", "opts": ["Mayurbhanj and Balasore", "Keonjhar and Bhadrak", "Sundargarh and Jharsuguda", "Cuttack and Puri"], "ans": "Mayurbhanj and Balasore", "tag": ""}, {"id": 35, "q": "At which specific location does the Subarnarekha river enter the state of Odisha?", "opts": ["Jaleshwar", "Vedvyasa", "Padampur", "Naraj"], "ans": "Jaleshwar", "tag": ""}, {"id": 36, "q": "Which of the following is a major left bank tributary of the Subarnarekha river?", "opts": ["Dulang", "Karkari", "Kharkai", "Raru"], "ans": "Dulang", "tag": ""}, {"id": 37, "q": "Which of the following groups represents the right bank tributaries of the Subarnarekha river?", "opts": ["Kanchi, Karkari, Kharkai, Raru", "Seonath, Hasdeo, Mand, Ib", "Ong, Tel, Jonk", "Padma, Ghodahada, Baghua"], "ans": "Kanchi, Karkari, Kharkai, Raru", "tag": ""}, {"id": 38, "q": "The Brahmani river is formed by the confluence of which two smaller rivers?", "opts": ["Sankh and Koel", "Ong and Tel", "Mand and Ib", "Padma and Ghodahada"], "ans": "Sankh and Koel", "tag": ""}, {"id": 39, "q": "Where exactly do the Sankh and Koel rivers join to form the Brahmani river?", "opts": ["Vedvyasa near Rourkela", "Naraj near Cuttack", "Dhamra near Chandabali", "Satkosia near Angul"], "ans": "Vedvyasa near Rourkela", "tag": ""}, {"id": 40, "q": "What is the total length of the Brahmani river?", "opts": ["799 km", "858 km", "541 km", "395 km"], "ans": "799 km", "tag": ""}, {"id": 41, "q": "In terms of size, where does the Brahmani river rank among the rivers of Odisha?", "opts": ["Second largest", "Largest", "Third largest", "Fourth largest"], "ans": "Second largest", "tag": ""}, {"id": 42, "q": "The Brahmani river forms a minor gorge at which of the following locations?", "opts": ["Rengali, Angul", "Satkosia, Nayagarh", "Naraj, Cuttack", "Vedvyasa, Sundargarh"], "ans": "Rengali, Angul", "tag": ""}, {"id": 43, "q": "Brahmani and Mahanadi share a common outlet for their floodwaters forming Wheeler islands. Through which region does this occur?", "opts": ["Maipara", "Dhamra", "Chandipur", "Kalingapatnam"], "ans": "Maipara", "tag": ""}, {"id": 44, "q": "Where does the Brahmani river finally discharge its waters?", "opts": ["Bay of Bengal at Dhamra", "Bay of Bengal at Chandipur", "Bay of Bengal at Kalingapatnam", "Chilika Lake"], "ans": "Bay of Bengal at Dhamra", "tag": ""}, {"id": 45, "q": "The Brahmani river receives flood spills from which adjacent major river?", "opts": ["Baitarani", "Subarnarekha", "Mahanadi", "Rushikulya"], "ans": "Baitarani", "tag": ""}, {"id": 46, "q": "How long is the course of the Mahanadi river within Odisha?", "opts": ["494 km", "858 km", "541 km", "167 km"], "ans": "494 km", "tag": ""}, {"id": 47, "q": "Where does the Mahanadi river rank in size among all the rivers in India?", "opts": ["6th largest", "4th largest", "2nd largest", "8th largest"], "ans": "6th largest", "tag": ""}, {"id": 48, "q": "Which river is historically referred to as the 'Sorrow of Odisha'?", "opts": ["Mahanadi", "Brahmani", "Subarnarekha", "Baitarani"], "ans": "Mahanadi", "tag": ""}, {"id": 49, "q": "Which of the following are the left bank tributaries of the Mahanadi river?", "opts": ["Seonath, Hasdeo, Mand, Ib", "Ong, Tel, Jonk", "Sankh, Koel", "Dulang, Karkari"], "ans": "Seonath, Hasdeo, Mand, Ib", "tag": ""}, {"id": 50, "q": "Which of the following are the right bank tributaries of the Mahanadi river?", "opts": ["Ong, Tel, Jonk", "Seonath, Hasdeo, Mand", "Padma, Ghodahada", "Sankh, Koel"], "ans": "Ong, Tel, Jonk", "tag": ""}, {"id": 51, "q": "At which location does the Mahanadi river enter the state of Odisha?", "opts": ["Padampur, Jharsuguda", "Jaleshwar, Balasore", "Vedvyasa, Sundargarh", "Naraj, Cuttack"], "ans": "Padampur, Jharsuguda", "tag": ""}, {"id": 52, "q": "Which is the largest tributary of the Mahanadi river?", "opts": ["Tel river", "Ib river", "Jonk river", "Seonath river"], "ans": "Tel river", "tag": ""}, {"id": 53, "q": "The Mahanadi river crosses the Eastern Ghats and forms a deep gorge at which location?", "opts": ["Satkosia", "Rengali", "Naraj", "Vedvyasa"], "ans": "Satkosia", "tag": ""}, {"id": 54, "q": "Where does the Mahanadi river meet the old shoreline to form its extensive delta?", "opts": ["Naraj, Cuttack", "Dhamra, Bhadrak", "Chandipur, Balasore", "Paradip, Jagatsinghpur"], "ans": "Naraj, Cuttack", "tag": ""}, {"id": 55, "q": "Before entering the city of Cuttack, the Mahanadi forms a major distributary known as:", "opts": ["Kathajodi", "Kuakhai", "Bhargavi", "Daya"], "ans": "Kathajodi", "tag": ""}, {"id": 56, "q": "From which district does the Mahanadi river finally empty into the Bay of Bengal?", "opts": ["Jagatsinghpur", "Puri", "Kendrapara", "Balasore"], "ans": "Jagatsinghpur", "tag": ""}, {"id": 57, "q": "The Daya and Bhargavi rivers are distributaries that eventually fall into which water body?", "opts": ["Chilika Lake", "Bay of Bengal directly", "Ansupa Lake", "Mahanadi Delta Main Stream"], "ans": "Chilika Lake", "tag": ""}, {"id": 58, "q": "The Mahanadi River Water Dispute primarily involves the state of Odisha and which other neighboring state?", "opts": ["Chhattisgarh", "Jharkhand", "Andhra Pradesh", "West Bengal"], "ans": "Chhattisgarh", "tag": ""}, {"id": 59, "q": "The Baitarani river flows in a northerly direction initially. By what angle does it suddenly change its path to flow eastward?", "opts": ["90 degrees", "45 degrees", "180 degrees", "120 degrees"], "ans": "90 degrees", "tag": ""}, {"id": 60, "q": "The Baitarani river acts as a boundary between Odisha and which other state?", "opts": ["Jharkhand", "West Bengal", "Chhattisgarh", "Andhra Pradesh"], "ans": "Jharkhand", "tag": ""}, {"id": 61, "q": "Where does the Baitarani river join the Brahmani river before falling into the Bay of Bengal?", "opts": ["Dhamra near Chandabali", "Maipara near Wheeler Islands", "Naraj near Cuttack", "Chandipur near Balasore"], "ans": "Dhamra near Chandabali", "tag": ""}, {"id": 62, "q": "Where does the Budhabalanga river originate?", "opts": ["Similipal massif, Mayurbhanj", "Gonasika hills, Keonjhar", "Meghasani hills, Mayurbhanj", "Ramgiri hills, Gajapati"], "ans": "Similipal massif, Mayurbhanj", "tag": ""}, {"id": 63, "q": "What is the total length of the Budhabalanga river, which flows entirely within Odisha?", "opts": ["175 km", "144 km", "165 km", "73 km"], "ans": "175 km", "tag": ""}, {"id": 64, "q": "The valley of which river is known for discoveries of Palaeolithic and Neolithic sites?", "opts": ["Budhabalanga", "Rushikulya", "Baitarani", "Salandi"], "ans": "Budhabalanga", "tag": ""}, {"id": 65, "q": "Where does the Budhabalanga river drain into the Bay of Bengal?", "opts": ["Chandipur, Balasore", "Dhamra, Bhadrak", "Ganjam", "Kalingapatnam"], "ans": "Chandipur, Balasore", "tag": ""}, {"id": 66, "q": "Where does the Rushikulya river originate?", "opts": ["Rushyamala mountain, Kandhamal", "Similipal massif, Mayurbhanj", "Eastern Ghats, Kalahandi", "Ramgiri Hills, Gajapati"], "ans": "Rushyamala mountain, Kandhamal", "tag": ""}, {"id": 67, "q": "Which of the following pairs represent the left bank tributaries of the Rushikulya river?", "opts": ["Baghua and Dhanei", "Padma and Ghodahada", "Sankh and Koel", "Mand and Ib"], "ans": "Baghua and Dhanei", "tag": ""}, {"id": 68, "q": "Which prominent river in Odisha is known to fall into the Bay of Bengal at Ganjam without forming a delta?", "opts": ["Rushikulya", "Subarnarekha", "Baitarani", "Budhabalanga"], "ans": "Rushikulya", "tag": ""}, {"id": 69, "q": "Which river is popularly known as the 'Lifeline of Ganjam'?", "opts": ["Rushikulya", "Bahuda", "Vamsadhara", "Nagabali"], "ans": "Rushikulya", "tag": ""}, {"id": 70, "q": "The Salandi river, which has the Salandi Dam built on it, is a tributary of which major river?", "opts": ["Baitarani", "Brahmani", "Budhabalanga", "Subarnarekha"], "ans": "Baitarani", "tag": ""}, {"id": 71, "q": "From where does the Bahuda river originate?", "opts": ["Ramgiri Hills, Gajapati", "Rushyamala mountain, Kandhamal", "Meghasani hills, Mayurbhanj", "Eastern Ghats, Lanjigarh"], "ans": "Ramgiri Hills, Gajapati", "tag": ""}, {"id": 72, "q": "The Nagabali river, originating in the Eastern Ghats of Kalahandi, is also known by which other name?", "opts": ["Langulya River", "Matsya Tirtha", "Sorada Ghai", "Kabula Nalla"], "ans": "Langulya River", "tag": ""}, {"id": 73, "q": "The Indravati river acts as a natural boundary between Odisha and which state?", "opts": ["Chhattisgarh", "Andhra Pradesh", "Jharkhand", "West Bengal"], "ans": "Chhattisgarh", "tag": ""}, {"id": 74, "q": "Which major reservoir has been created to generate hydel power over the Sileru River?", "opts": ["Balimela Reservoir", "Jalaput Reservoir", "Hirakud Reservoir", "Mandira Reservoir"], "ans": "Balimela Reservoir", "tag": ""}, {"id": 75, "q": "Which lake is situated on the left bank of the Mahanadi river in Cuttack and is directly linked to it by the Kabula Nalla?", "opts": ["Ansupa Lake", "Chilika Lake", "Kanjia Lake", "Tampara Lake"], "ans": "Ansupa Lake", "tag": ""}, {"id": 76, "q": "Consider the following statements regarding the Mahanadi river system:<br>1. The Seonath, Hasdeo, Mand, and Ib are its right bank tributaries.<br>2. The Tel river is its largest tributary and meets the Mahanadi at Sonepur.<br>3. It crosses the Eastern Ghats to form a gorge at Satkosia.<br>Which of the statements given above is/are correct?", "opts": ["2 and 3 only", "1 and 2 only", "1 and 3 only", "1, 2, and 3"], "ans": "2 and 3 only", "tag": ""}, {"id": 77, "q": "Consider the following statements regarding the lakes of Odisha:<br>1. Chilika Lake was declared the first Indian Wetland of International Importance in 1981 under the Ramsar Convention.<br>2. Ansupa is the largest brackish water lagoon in Odisha, shaped like a horseshoe.<br>3. Kanjia Lake is associated with the Nandankanan Biological Park in Bhubaneswar.<br>Which of the statements given above are correct?", "opts": ["1 and 3 only", "1 and 2 only", "2 and 3 only", "1, 2, and 3"], "ans": "1 and 3 only", "tag": ""}, {"id": 78, "q": "Assertion (A): Textbooks often incorrectly cite the Amarkantak plateau as the source of the Mahanadi river.<br>Reason (R): The authentic geographical origin of the Mahanadi river lies in the Sihawa hills of the Bastar Plateau in Chhattisgarh.<br>Choose the correct option:", "opts": ["Both A and R are true and R is the correct explanation of A", "Both A and R are true but R is not the correct explanation of A", "A is true but R is false", "A is false but R is true"], "ans": "Both A and R are true and R is the correct explanation of A", "tag": ""}, {"id": 79, "q": "Consider the following pairs of Rivers and their Origins:<br>1. Subarnarekha : Chota Nagpur plateau<br>2. Baitarani : Gonasika hills<br>3. Rushikulya : Meghasani hills<br>Which of the pairs given above is/are correctly matched?", "opts": ["1 and 2 only", "2 and 3 only", "1 and 3 only", "1, 2, and 3"], "ans": "1 and 2 only", "tag": ""}, {"id": 80, "q": "Consider the following statements regarding the Godavari river system's tributaries in Odisha:<br>1. The Indravati river originates from the Dandakaranya range and acts as a boundary between Odisha and Chhattisgarh.<br>2. The Kolab river originates from the Sinkaran hills in Koraput.<br>3. The Machkund river flows northwards into the Jalaput reservoir to become the Sileru river.<br>Which of the statements given above are correct?", "opts": ["1, 2, and 3", "1 and 2 only", "2 and 3 only", "1 and 3 only"], "ans": "1, 2, and 3", "tag": ""}, {"id": 81, "q": "Consider the following statements about the reservoirs in Odisha:<br>1. Hirakud Reservoir is the largest earthen dam built in 1957 over the Mahanadi river.<br>2. Sorada Reservoir, also known as Sorada Ghai, is located near Berhampur primarily for irrigation.<br>3. Mandira Reservoir is built over the Ib river in Sundargarh.<br>Which of the statements given above is/are correct?", "opts": ["1 and 2 only", "1 and 3 only", "2 and 3 only", "1, 2, and 3"], "ans": "1 and 2 only", "tag": ""}, {"id": 82, "q": "Consider the following pairs of Hot Springs and their associated districts:<br>1. Deulajhari : Angul<br>2. Atri : Khordha<br>3. Tarabalo : Nayagarh<br>Which of the pairs given above are correctly matched?", "opts": ["1, 2, and 3", "1 and 2 only", "2 and 3 only", "1 and 3 only"], "ans": "1, 2, and 3", "tag": ""}, {"id": 83, "q": "Assertion (A): The Rushikulya river is known as the Lifeline of Ganjam and forms a massive delta before entering the Bay of Bengal.<br>Reason (R): It receives substantial water from its tributaries like Padma, Ghodahada, Baghua, and Dhanei.<br>Choose the correct option:", "opts": ["A is false but R is true", "Both A and R are true and R is the correct explanation of A", "Both A and R are true but R is not the correct explanation of A", "A is true but R is false"], "ans": "A is false but R is true", "tag": ""}, {"id": 84, "q": "Consider the following statements about the Waterfalls of Odisha:<br>1. Barehipani is the highest waterfall in Odisha, located in Mayurbhanj with a height of approximately 399m (about 400m).<br>2. Duduma waterfall, also known as Matsya Tirtha, is situated on the Andhra-Odisha border associated with the Machkund River.<br>3. Joranda waterfall is located near the Similipal National Park.<br>Which of the statements given above is/are correct?", "opts": ["1, 2, and 3", "1 and 2 only", "2 and 3 only", "1 and 3 only"], "ans": "1, 2, and 3", "tag": ""}, {"id": 85, "q": "Consider the following statements regarding interstate water disputes involving Odisha:<br>1. The Mahanadi River Water Dispute tribunal was established to settle water sharing issues exclusively between Odisha and Jharkhand.<br>2. In 2006, Odisha filed a complaint under the Interstate River Water Disputes Act, 1956, against Andhra Pradesh regarding the Vamsadhara River.<br>Which of the statements given above is/are correct?", "opts": ["2 only", "1 only", "Both 1 and 2", "Neither 1 nor 2"], "ans": "2 only", "tag": ""}, {"q": "The East Coastal Plain of Odisha is popularly known as the 'Gift of Six Rivers.' Which among the following is NOT a part of it?", "opts": ["Mahananda", "Subarnarekha", "Baitarani", "Rushikulya"], "ans": "Mahananda", "tag": "", "id": 86}, {"q": "Which is the largest river of Odisha?", "opts": ["Mahanadi", "Baitarani", "Subarnarekha", "Brahmani"], "ans": "Mahanadi", "tag": "", "id": 87}, {"q": "The total length of the Salandi river is approximately:", "opts": ["144 km", "100 km", "250 km", "461 km"], "ans": "144 km", "tag": "", "id": 88}, {"q": "Which of the following tributaries does NOT belong to the river Rushikulya?", "opts": ["Karandi Nalla", "Baghua", "Dhanei", "Padma"], "ans": "Karandi Nalla", "tag": "", "id": 89}]}, {"id": "geo_mock_04", "title": "04 Natural Vegetation", "questions": [{"id": 1, "q": "What is the total forest cover of Odisha as reported in the India State of Forest Report, 2023?", "opts": ["52,433.56 sq km", "61,204.32 sq km", "45,876.10 sq km", "58,123.45 sq km"], "ans": "52,433.56 sq km", "tag": ""}, {"id": 2, "q": "According to the India State of Forest Report, 2023, what is the total percentage of Forest cover in Odisha?", "opts": ["33.67%", "21.54%", "43.12%", "18.98%"], "ans": "33.67%", "tag": ""}, {"id": 3, "q": "Those forests where the right of grazing and cultivation is subjected to a few minor restrictions are known as:", "opts": ["Protected Forests", "Reserved Forests", "Unclassed Forests", "Village Forests"], "ans": "Protected Forests", "tag": ""}, {"id": 4, "q": "Which of the following forests covers the maximum area of forest cover in Odisha?", "opts": ["Open Forest", "Very Dense Forest", "Moderately Dense Forest", "Mangrove Forest"], "ans": "Open Forest", "tag": "OSSC 2022"}, {"id": 5, "q": "As per the India State of Forest Report 2023, which of the following districts has the lowest forest cover in Odisha?", "opts": ["Bhadrak", "Puri", "Jagatsinghpur", "Kendrapara"], "ans": "Bhadrak", "tag": "OSSC 2022"}, {"id": 6, "q": "As per the India State of Forest Report 2023, which district of Odisha has the highest forest cover?", "opts": ["Kandhamal", "Mayurbhanj", "Sundargarh", "Keonjhar"], "ans": "Kandhamal", "tag": ""}, {"id": 7, "q": "Forests in Odisha are classified into how many broad divisions as per the Forest Department of Odisha?", "opts": ["4", "3", "5", "6"], "ans": "4", "tag": ""}, {"id": 8, "q": "Which of the following forests are found at an elevation above 600 m in Odisha?", "opts": ["Northern Tropical Semi-Evergreen Forests", "Tropical Moist Deciduous Forests", "Tropical Dry Deciduous Forests", "Mangrove or Tidal Forests"], "ans": "Northern Tropical Semi-Evergreen Forests", "tag": ""}, {"id": 9, "q": "Which type of forests are found in the divisions of Puri, Mayurbhanj, Dhenkanal, Athgarh, and Koraput?", "opts": ["Northern Tropical Semi-Evergreen Forests", "Tropical Moist Deciduous Forests", "Tropical Dry Deciduous Forests", "Littoral and Swamp Forests"], "ans": "Northern Tropical Semi-Evergreen Forests", "tag": ""}, {"id": 10, "q": "Absence of Bamboo growth is the most striking feature of which type of forests?", "opts": ["Northern Tropical Semi-Evergreen Forests", "Tropical Moist Deciduous Forests", "Tropical Dry Deciduous Forests", "Tidal Forests"], "ans": "Northern Tropical Semi-Evergreen Forests", "tag": ""}, {"id": 11, "q": "Which type of forests cover the largest forest area in Odisha?", "opts": ["Tropical Moist Deciduous Forests", "Northern Tropical Semi-Evergreen Forests", "Tropical Dry Deciduous Forests", "Mangrove Forests"], "ans": "Tropical Moist Deciduous Forests", "tag": ""}, {"id": 12, "q": "Which tree species is found in the North and North-East of the Brahmani River?", "opts": ["Sal", "Teak", "Bamboo", "Hentala"], "ans": "Sal", "tag": ""}, {"id": 13, "q": "What is the dominant species of trees in the Tropical Moist Deciduous Forests in Odisha?", "opts": ["Sal", "Teak", "Banyan", "Eucalyptus"], "ans": "Sal", "tag": ""}, {"id": 14, "q": "Which of the following tree species is the pre-dominant species of Tropical Dry Deciduous Forests in Odisha?", "opts": ["Teak and Salia bamboo", "Sal and Pine", "Hentala and Sundari", "Rosewood and Mahogany"], "ans": "Teak and Salia bamboo", "tag": ""}, {"id": 15, "q": "Which forests are locally known as 'Hental Van'?", "opts": ["Mangrove or Tidal Forests", "Tropical Moist Deciduous Forests", "Tropical Dry Deciduous Forests", "Semi-Evergreen Forests"], "ans": "Mangrove or Tidal Forests", "tag": ""}, {"id": 16, "q": "The pre-dominant species of mangrove forests is:", "opts": ["Hentala", "Sal", "Teak", "Salia bamboo"], "ans": "Hentala", "tag": ""}, {"id": 17, "q": "What is the local name of the hills with flat tops in the Eastern Ghats region of Odisha?", "opts": ["Pats or Malis", "Duns or Valleys", "Terai or Bhabar", "Khadar or Bhangar"], "ans": "Pats or Malis", "tag": ""}, {"id": 18, "q": "Which districts of Odisha face destruction of forests due to the practice of Podu Cultivation?", "opts": ["Tribal-dominated Districts", "Coastal Districts", "Urban Districts", "Northern Plains"], "ans": "Tribal-dominated Districts", "tag": ""}, {"id": 19, "q": "Which tree covers almost 33% of forest cover in Odisha?", "opts": ["Sal", "Teak", "Bamboo", "Hentala"], "ans": "Sal", "tag": "OSSC 2023"}, {"id": 20, "q": "Which of the following is a medicinal plant found in Odisha?", "opts": ["All of these", "Only Sarpagandha", "Only Kochila", "Only Swasamari"], "ans": "All of these", "tag": "OSSC 2024"}, {"id": 21, "q": "The Odisha Forest Development Corporation Ltd. came into existence in which year?", "opts": ["1962", "1952", "1972", "1982"], "ans": "1962", "tag": ""}, {"id": 22, "q": "When was the Sabuja Odisha Mission launched by the Odisha state Government?", "opts": ["November 2013", "October 2014", "September 2012", "December 2015"], "ans": "November 2013", "tag": ""}]}, {"id": "geo_mock_05", "title": "05 National Parks and Wildlife Sanctuaries", "questions": [{"id": 1, "q": "How many National Parks are there in Odisha?", "opts": ["2", "6", "11", "15"], "ans": "2", "tag": "Odisha HC ASO 2023"}, {"id": 2, "q": "Bhitarkanika National Park is located in which district of Odisha?", "opts": ["Kendrapara", "Ganjam", "Kandhamal", "Boudh"], "ans": "Kendrapara", "tag": "OSSC Traffic SI 2022"}, {"id": 3, "q": "Simlipal National Park is located in which district of Odisha?", "opts": ["Kalahandi", "Nuapada", "Mayurbhanj", "Koraput"], "ans": "Mayurbhanj", "tag": "OSSSC LSI, Forester 2024, Odisha JT 2023"}, {"id": 4, "q": "Barehipani waterfalls is located in which of the following National Parks/Wildlife Sanctuaries?", "opts": ["Bhitarkanika National Park", "Satkosia National Park", "Simlipal National Park", "Sunabeda Wildlife Sanctuary"], "ans": "Simlipal National Park", "tag": "OSSC WEO 2022, OSSSC Livestock Inspector 2021"}, {"id": 5, "q": "Ushakothi Wildlife Sanctuary is located in which district?", "opts": ["Jharsuguda", "Bargarh", "Mayurbhanj", "Sambalpur"], "ans": "Sambalpur", "tag": "OPRB Police SI 2023"}, {"id": 6, "q": "Satkosia Gorge Wildlife Sanctuary is situated in which district of Odisha?", "opts": ["Angul", "Khordha", "Sambalpur", "Ganjam"], "ans": "Angul", "tag": ""}, {"id": 7, "q": "Which wildlife sanctuary in Odisha lies adjoining to Udanti Sanctuary of Chhattisgarh?", "opts": ["Sunabeda", "Hadgarh", "Kuldiha", "Lakhari"], "ans": "Sunabeda", "tag": "OSSC 2023"}, {"id": 8, "q": "Which among the following is the largest nesting ground for the Olive Ridley sea turtles in Odisha?", "opts": ["Aryapalli Beach", "Gahirmatha Beach", "Dagara Beach", "Gopalpur Beach"], "ans": "Gahirmatha Beach", "tag": "OPSC ASO 2019"}, {"id": 9, "q": "Olive Ridley Sea Turtles migrate thousands of miles every year and gather for mass nesting near Gahirmatha in which of the following Indian states?", "opts": ["Kerala", "Odisha", "Andhra Pradesh", "Tamil Nadu"], "ans": "Odisha", "tag": "OSSC JA 2022"}, {"id": 10, "q": "Gahirmatha and Rushikulya are well known sites in Odisha for which of the following purposes?", "opts": ["Confluence of rivers", "Major Fishing location", "Resting site of Olive Ridley sea turtle", "World Heritage sites"], "ans": "Resting site of Olive Ridley sea turtle", "tag": "OSSC Traffic Constable 2022"}, {"id": 11, "q": "Which of the following sanctuaries in Odisha is also known as Turtle's paradise?", "opts": ["Baisipali Wildlife Sanctuary", "Gahirmatha Wildlife Sanctuary", "Bhitarkanika Wildlife Sanctuary", "Kuldiha Wildlife Sanctuary"], "ans": "Gahirmatha Wildlife Sanctuary", "tag": "OSSSC Combined Recr. 2022"}, {"id": 12, "q": "Which of the following was one of the first wetlands in India to be designated a Ramsar Site in 1981?", "opts": ["Gahirmatha beach", "Anshupa Lake", "Chilika Lake", "Bhitarkanika Mangroves"], "ans": "Chilika Lake", "tag": "OSSC CGL 2021"}, {"id": 13, "q": "Odisha Wildlife Organisation came into existence in which year?", "opts": ["1966", "1974", "1987", "1999"], "ans": "1974", "tag": "OSSC 2023"}, {"id": 14, "q": "The 'Olive Ridley Turtles' are considered to be endangered because of their few remaining nesting sites in the world. In this context, which among the following statement(s) is/are correct?<br><br>1. Their peculiar behaviour of synchronised nesting in mass numbers is known as 'Arribada'.<br>2. Gahirmatha Beach in Orissa is one of their few nesting grounds in the world.", "opts": ["Only 1", "Only 2", "Both 1 and 2", "Neither 1 nor 2"], "ans": "Both 1 and 2", "tag": "OPSC 2016"}, {"id": 15, "q": "Based on the ENVIS report, what is the total number of wildlife sanctuaries currently present in the state of Odisha?", "opts": ["19", "21", "15", "25"], "ans": "19", "tag": ""}, {"id": 16, "q": "Which of the following wildlife sanctuaries holds the distinction of being the largest wildlife sanctuary in Odisha?", "opts": ["Gahirmatha Wildlife Sanctuary", "Simlipal Wildlife Sanctuary", "Satkosia Gorge Wildlife Sanctuary", "Sunabeda Wildlife Sanctuary"], "ans": "Gahirmatha Wildlife Sanctuary", "tag": ""}, {"id": 17, "q": "Identify the smallest wildlife sanctuary located within the state borders of Odisha.", "opts": ["Nandankanan Wildlife Sanctuary", "Badrama Wildlife Sanctuary", "Baisipalli Wildlife Sanctuary", "Balukhand Wildlife Sanctuary"], "ans": "Nandankanan Wildlife Sanctuary", "tag": ""}, {"id": 18, "q": "Bhitarkanika National Park, recognized as the second largest mangrove habitat in India, was officially established in which year?", "opts": ["1998", "1975", "2002", "1997"], "ans": "1998", "tag": ""}, {"id": 19, "q": "In which year did the Bhitarkanika National Park receive its prestigious designation as a recognized Ramsar Site?", "opts": ["2002", "1998", "2005", "2010"], "ans": "2002", "tag": ""}, {"id": 20, "q": "The Badrama Wildlife Sanctuary is also widely recognized by which alternative name?", "opts": ["Ushakothi Sanctuary", "Nalabana Sanctuary", "Karlapat Sanctuary", "Kotagarh Sanctuary"], "ans": "Ushakothi Sanctuary", "tag": ""}, {"id": 21, "q": "The Hirakud Dam is strategically located along the boundary of the Debrigarh Wildlife Sanctuary across which major river?", "opts": ["Mahanadi River", "Brahmani River", "Baitarani River", "Subarnarekha River"], "ans": "Mahanadi River", "tag": ""}, {"id": 22, "q": "The estuarine region formed by the confluence of the Brahmani and Baitarani rivers hosts which prominent wildlife sanctuary?", "opts": ["Bhitarkanika Wildlife Sanctuary", "Gahirmatha Marine Sanctuary", "Satkosia Gorge Sanctuary", "Chandaka-Dampara Sanctuary"], "ans": "Bhitarkanika Wildlife Sanctuary", "tag": ""}, {"id": 23, "q": "Which wildlife sanctuary in Odisha was officially recognized as a Ramsar site recently in the year 2021?", "opts": ["Satkosia Gorge Wildlife Sanctuary", "Chilika Wildlife Sanctuary", "Baisipalli Wildlife Sanctuary", "Nandankanan Wildlife Sanctuary"], "ans": "Satkosia Gorge Wildlife Sanctuary", "tag": ""}, {"id": 24, "q": "The Gharial Research and Conservation Unit, focused on protecting endangered crocodiles, is specifically situated at which location?", "opts": ["Tikarapada", "Chandbali", "Barkul", "Rambha"], "ans": "Tikarapada", "tag": ""}, {"id": 25, "q": "The Nandankanan Wildlife Sanctuary holds the unique distinction of being the sole conservation breeding center for which endangered species?", "opts": ["Indian pangolins", "Royal Bengal tigers", "Asiatic elephants", "Sloth bears"], "ans": "Indian pangolins", "tag": ""}, {"id": 26, "q": "In 2009, Nandankanan Zoological Park achieved global recognition by becoming the first Indian zoo to join which international organization?", "opts": ["World Association of Zoos and Aquariums (WAZA)", "International Union for Conservation of Nature (IUCN)", "World Wildlife Fund (WWF)", "Global Tiger Forum (GTF)"], "ans": "World Association of Zoos and Aquariums (WAZA)", "tag": ""}, {"id": 27, "q": "The Sanskrit phrase 'Nandankanan,' which serves as the namesake for the famous zoological park, literally translates to what meaning?", "opts": ["The Garden of Heaven or The Garden of pleasure", "The Forest of Tigers", "The Lake of Sorrow", "The Land of Elephants"], "ans": "The Garden of Heaven or The Garden of pleasure", "tag": ""}, {"id": 28, "q": "The Satkosia Tiger Reserve, officially designated in the year 2007, was formed by merging the Satkosia Gorge Wildlife Sanctuary with which other sanctuary?", "opts": ["Baisipalli Wildlife Sanctuary", "Chandaka-Dampara Wildlife Sanctuary", "Badrama Wildlife Sanctuary", "Sunabeda Wildlife Sanctuary"], "ans": "Baisipalli Wildlife Sanctuary", "tag": ""}, {"id": 29, "q": "The Chandaka-Dampara Wildlife Sanctuary, established in 1982 in Khorda and Cuttack, is bordered on its northern side by which river?", "opts": ["Mahanadi River", "Rushikulya River", "Vansadhara River", "Baitarani River"], "ans": "Mahanadi River", "tag": ""}, {"id": 30, "q": "Which wildlife sanctuary acts as a critical wintering ground and provides shelter to approximately 60% of the total migratory bird species visiting the region?", "opts": ["Chilika Wildlife Sanctuary", "Bhitarkanika Wildlife Sanctuary", "Satkosia Gorge Wildlife Sanctuary", "Gahirmatha Marine Sanctuary"], "ans": "Chilika Wildlife Sanctuary", "tag": ""}, {"id": 31, "q": "The Chilika Development Authority (CDA), an agency established in 1992 for the restoration and overall development of the lake, is headed by whom?", "opts": ["Chief Minister of Odisha", "Governor of Odisha", "Forest Minister of Odisha", "Prime Minister of India"], "ans": "Chief Minister of Odisha", "tag": ""}, {"id": 32, "q": "The Sunabeda Wildlife Sanctuary, characterized by beautiful waterfalls and seasonal streams, serves as an ideal habitat for which specific animal?", "opts": ["Barasingha", "Snow Leopard", "Blackbuck", "Nilgiri Tahr"], "ans": "Barasingha", "tag": ""}, {"id": 33, "q": "The catchment area for the Jonk river and the Indra river towards its south falls under the geographical expanse of which wildlife sanctuary?", "opts": ["Sunabeda Wildlife Sanctuary", "Badrama Wildlife Sanctuary", "Karlapat Wildlife Sanctuary", "Debrigarh Wildlife Sanctuary"], "ans": "Sunabeda Wildlife Sanctuary", "tag": ""}, {"id": 34, "q": "Established in the year 1956, which reserve in Odisha is recognized as one of the earliest dedicated habitats for tiger conservation?", "opts": ["Similipal Tiger Reserve", "Satkosia Tiger Reserve", "Sunabeda Tiger Reserve", "Baisipalli Tiger Reserve"], "ans": "Similipal Tiger Reserve", "tag": ""}, {"id": 35, "q": "The Mayurbhanj Elephant Reserve, officially established in 2001, comprises the Hadgarh Sanctuary and its reservoir adjoining which prominent hills?", "opts": ["Baula Hills", "Niyamgiri Hills", "Mahendragiri Hills", "Malayagiri Hills"], "ans": "Baula Hills", "tag": ""}, {"id": 36, "q": "In the context of wildlife reserves in Odisha, the district of Dhenkanal is popularly acknowledged as the home of which two majestic animal species?", "opts": ["Elephants and Tigers", "Leopards and Bears", "Crocodiles and Turtles", "Rhinoceros and Deer"], "ans": "Elephants and Tigers", "tag": ""}, {"id": 37, "q": "How many distinct rivers are known to run across and naturally drain through the dense forest landscape of Similipal National Park?", "opts": ["At least 12 rivers", "Exactly 5 rivers", "More than 20 rivers", "Only 3 rivers"], "ans": "At least 12 rivers", "tag": ""}, {"id": 38, "q": "The Baisipalli Wildlife Sanctuary, established in 1981, is located in close geographical proximity to which other major gorge sanctuary in Nayagarh?", "opts": ["Satkosia Gorge Wildlife Sanctuary", "Mahanadi Gorge Sanctuary", "Tikarapada Gorge Sanctuary", "Chilika Lake Sanctuary"], "ans": "Satkosia Gorge Wildlife Sanctuary", "tag": ""}, {"id": 39, "q": "According to the specific data provided in the handwritten notes, the Mahanadi Elephant Reserve was formally established in which of the following years?", "opts": ["2002", "1998", "2005", "2010"], "ans": "2002", "tag": ""}, {"q": "Which protected area of Odisha has the unique distinction of being a Tiger Reserve, a Biosphere Reserve, and a National Park?", "opts": ["Similipal", "Bhitarkanika", "Satkosia", "Gahirmatha"], "ans": "Similipal", "tag": "", "id": 40}, {"q": "The wildlife sanctuary around Satkosia Gorge gets its water from which river in Odisha?", "opts": ["Mahanadi", "Brahmani", "Subarnarekha", "Indravati"], "ans": "Mahanadi", "tag": "", "id": 41}, {"q": "Bhitarkanika was declared a Wildlife Sanctuary in which year?", "opts": ["1975", "1984", "1962", "1998"], "ans": "1975", "tag": "", "id": 42}, {"q": "Which among the following wildlife sanctuaries is located along the sea coast of Odisha?", "opts": ["Balukhand-Konark Wildlife Sanctuary", "Sunabeda Wildlife Sanctuary", "Satkosia Gorge Wildlife Sanctuary", "Badrama Wildlife Sanctuary"], "ans": "Balukhand-Konark Wildlife Sanctuary", "tag": "", "id": 43}, {"q": "Chandaka-Dampara Wildlife Sanctuary is located in which district(s) of Odisha?", "opts": ["Both Khordha and Cuttack", "Khordha only", "Cuttack only", "Boudh"], "ans": "Both Khordha and Cuttack", "tag": "", "id": 44}, {"q": "Birds' Island is a part of which sanctuary of Odisha?", "opts": ["Chilika Lake Bird Sanctuary", "Nandankanan Wildlife Sanctuary", "Bhitarkanika Wildlife Sanctuary", "Baisipalli Wildlife Sanctuary"], "ans": "Chilika Lake Bird Sanctuary", "tag": "", "id": 45}, {"q": "Which is the only Marine Wildlife Sanctuary in Odisha?", "opts": ["Gahirmatha", "Nalabana", "Bhitarkanika", "Debrigarh"], "ans": "Gahirmatha", "tag": "", "id": 46}, {"q": "Mahanadi Elephant Reserve spans across which of the following districts of Odisha?", "opts": ["Angul", "Cuttack", "Nayagarh", "All of these"], "ans": "All of these", "tag": "", "id": 47}, {"q": "The Mayurbhanj Elephant Reserve comprises which of the following protected areas of Odisha?", "opts": ["Hadgarh Wildlife Sanctuary", "Similipal Tiger Reserve", "Kuldiha Wildlife Sanctuary", "All of the above"], "ans": "All of the above", "tag": "", "id": 48}, {"q": "Similipal Biosphere Reserve was notified by the Government of India in which year?", "opts": ["1994", "1956", "1974", "2001"], "ans": "1994", "tag": "", "id": 49}, {"q": "Which of the following wildlife sanctuaries in Odisha are also designated Tiger Reserves?", "opts": ["Both Satkosia and Similipal", "Satkosia Wildlife Sanctuary only", "Similipal Wildlife Sanctuary only", "None of the above"], "ans": "Both Satkosia and Similipal", "tag": "", "id": 50}, {"q": "Ramatirtha Conservation Centre in Odisha runs a conservation program for protecting which endangered species?", "opts": ["Crocodile", "Sea turtle", "Royal Bengal tiger", "Elephant"], "ans": "Crocodile", "tag": "", "id": 51}]}, {"id": "geo_mock_06", "title": "06 Agriculture and Irrigation", "questions": [{"id": 1, "q": "What is the percentage of land exploited for cultivation in Odisha?", "opts": ["50%", "55%", "40%", "45%"], "ans": "40%", "tag": ""}, {"id": 2, "q": "In which district of Odisha, shifting cultivation is known as Toila Chasa?", "opts": ["Keonjhar", "Dhenkanal", "Koraput", "Sambalpur"], "ans": "Keonjhar", "tag": ""}, {"id": 3, "q": "Which agricultural season plays a major role in the economy of Odisha?", "opts": ["Kharif", "Rabi", "Zaid", "None of these"], "ans": "Kharif", "tag": "OSSC 2024"}, {"id": 4, "q": "Which among the following is not a kharif crop in Odisha?", "opts": ["Wheat", "Maize", "Groundnut", "Cotton"], "ans": "Wheat", "tag": ""}, {"id": 5, "q": "Which crop has the largest area under cultivation in Odisha?", "opts": ["Jute", "Sugarcane", "Paddy", "Cashewnut"], "ans": "Paddy", "tag": "OSSC 2023"}, {"id": 6, "q": "Mayurbhanj ranks high in the production of", "opts": ["Wheat", "Maize", "Coconut", "Chillies"], "ans": "Maize", "tag": ""}, {"id": 7, "q": "Srimati, Priya, Prasant are varieties of which crop grown in Odisha?", "opts": ["Mango", "Jute", "Turmeric", "Rice"], "ans": "Rice", "tag": ""}, {"id": 8, "q": "In which of the following soils of Odisha production of rice takes place?", "opts": ["Alluvial soil", "Red soil", "Yellow soil", "None of these"], "ans": "Alluvial soil", "tag": ""}, {"id": 9, "q": "In which of the following districts of Odisha, jute is grown?", "opts": ["Cuttack", "Balasore", "Puri", "All of these"], "ans": "All of these", "tag": ""}, {"id": 10, "q": "Which is the second most important cash crop in Odisha?", "opts": ["Jute", "Sugarcane", "Rice", "Oilseeds"], "ans": "Jute", "tag": ""}, {"id": 11, "q": "What is Odisha's rank in sugarcane production in India?", "opts": ["7th", "8th", "9th", "10th"], "ans": "8th", "tag": ""}, {"id": 12, "q": "Which of the following districts is not a major producer of coconut in Odisha?", "opts": ["Cuttack", "Puri", "Rourkela", "Kendrapara"], "ans": "Rourkela", "tag": ""}, {"id": 13, "q": "Koraput, Balangir and Kalahandi have suitable soil and climate conditions for", "opts": ["oil seeds", "cashew", "coconut", "cotton"], "ans": "cotton", "tag": ""}, {"id": 14, "q": "Which among the following are the major spices produced in Odisha?", "opts": ["Turmeric", "Ginger", "Pepper", "Both Turmeric and Ginger"], "ans": "Both Turmeric and Ginger", "tag": ""}, {"id": 15, "q": "Where does coffee not grow in Odisha?", "opts": ["Forest lands of Eastern Ghats", "Areas in Koraput, Kalahandi, Malkangiri, Rayagada, Udayagiri, Balliguda (Kandhamal district)", "Coastal plains of Odisha", "Forest regions of Kandhamal"], "ans": "Coastal plains of Odisha", "tag": ""}, {"id": 16, "q": "Lateritic soil is not found in which Agro-climatic zone?", "opts": ["Eastern Ghat High Land", "South Eastern Ghat", "Western Central Table Land", "Mid Central Table Land"], "ans": "Eastern Ghat High Land", "tag": ""}, {"id": 17, "q": "Where is the medicinal plant garden Ekamravan located in Odisha?", "opts": ["Bhubaneswar", "Puri", "Cuttack", "Sambalpur"], "ans": "Bhubaneswar", "tag": ""}, {"id": 18, "q": "Which of the following is not a key dam under the Subarnarekha Multipurpose Project?", "opts": ["Chandil Dam", "Guludih Barrage", "Hirakud Dam", "Icha Dam"], "ans": "Hirakud Dam", "tag": ""}, {"id": 19, "q": "Which among the following areas are not a major flower growing area in Odisha?", "opts": ["Kalahandi", "Khordha", "Rourkela", "Sambalpur"], "ans": "Rourkela", "tag": ""}, {"id": 20, "q": "Which one of the following is the first Agri-Export Zone of Odisha?", "opts": ["Rice Technology Park, Bhadrak", "Sea Food Park, Dewas", "Kandhamal", "Dhenkanal"], "ans": "Kandhamal", "tag": ""}, {"id": 21, "q": "Which of the following institutes were incorporated in 1978?", "opts": ["Odisha University of Agriculture and Technology", "ICAR-CRRI", "Odisha State Seeds Corporation Ltd", "APICOL"], "ans": "Odisha State Seeds Corporation Ltd", "tag": ""}, {"id": 22, "q": "Which agricultural scheme of Odisha is destined to provide health and accidental insurance to farm families?", "opts": ["RKVY", "BKKY", "BKVY", "NMSA"], "ans": "BKKY", "tag": ""}, {"id": 23, "q": "National Horticulture Mission is operationalised in Odisha since", "opts": ["2004-05", "2007-08", "2008-09", "2005-06"], "ans": "2005-06", "tag": "OSSC 2022"}, {"id": 24, "q": "Mini Mission-1 is related to", "opts": ["cotton", "oil seeds", "rice", "jute"], "ans": "jute", "tag": ""}, {"id": 25, "q": "Which of the following offices is implementing the 'Seed Village Programmes'?", "opts": ["Odisha Agro Industries Corporation", "Odisha State Seed Corporation", "ICAR-Central Rice Research Institute", "Odisha University of Agriculture and Technology"], "ans": "Odisha State Seed Corporation", "tag": ""}, {"id": 26, "q": "Which of the following statements is correct about the sources of irrigation in Odisha?", "opts": ["Canals cover 65.76% of the net irrigated area in Odisha.", "Wells and Tubewells cover 19.98% of the net irrigated area in Odisha.", "Canals and Ponds cover 19.98% of the net irrigated area in Odisha.", "Canals are not a major source of irrigation in Odisha."], "ans": "Canals cover 65.76% of the net irrigated area in Odisha.", "tag": ""}, {"id": 27, "q": "Where is the Central Rice Research Institute located?", "opts": ["Bhubaneswar", "Cuttack", "Sambalpur", "Rourkela"], "ans": "Cuttack", "tag": "OSSC 2023"}, {"id": 28, "q": "What is the share of wells, hand pumps and borewells in Odishan Irrigation System?", "opts": ["1/3 rd", "2/3 rd", "1/4 th", "3/4 th"], "ans": "1/3 rd", "tag": ""}, {"id": 29, "q": "The proposed inter-basin transfer project for assured irrigation in the Rushikulya basin is linked to which major river basin?", "opts": ["Godavari", "Mahanadi", "Brahmani", "Baitarni"], "ans": "Mahanadi", "tag": ""}, {"id": 30, "q": "Which among the following irrigation project in Odisha is not based on Godavari basin?", "opts": ["Kanupur project", "Kolab project", "Potteru project", "Upper Indravati project"], "ans": "Kanupur project", "tag": ""}, {"id": 31, "q": "Which of the following districts do not get water from the Hirakud project in Odisha?", "opts": ["Bargarh", "Balasore", "Balangir", "Sambalpur"], "ans": "Balasore", "tag": ""}, {"id": 32, "q": "Odisha Watershed Development Mission has been designated as State Nodal Agency for", "opts": ["IWMP", "Mahanadi Basin Development Plan", "PMKSY", "OCTMP"], "ans": "PMKSY", "tag": ""}, {"id": 33, "q": "Agricultural Promotion and Investment Corporation of Odisha Limited was established during the year", "opts": ["2000", "2001", "1994", "1996"], "ans": "1996", "tag": ""}, {"id": 34, "q": "Major projects namely Upper Indravati Left Canal System and Upper Kolab Irrigation Project have been sanctioned under which scheme?", "opts": ["Odisha Integrated Irrigated Agriculture and Water Management Investment Project (OIIAWMIP)", "Odisha Community Tank Management Project (OCTMP)", "Japan International Cooperation Agency (JICA)", "None of the above"], "ans": "Odisha Integrated Irrigated Agriculture and Water Management Investment Project (OIIAWMIP)", "tag": ""}, {"id": 35, "q": "Which of the following act as a Virtual office of Agricultural and Processed Food Products Export Development Authority?", "opts": ["ICAR-CRRI", "Odisha University of Agriculture", "APICOL", "Odisha State Seeds Corporation"], "ans": "APICOL", "tag": ""}, {"id": 36, "q": "District-wise in Odisha, which of the following is in second rank in jute production?", "opts": ["Puri and Balasore", "Mayurbhanj and Puri", "Puri and Cuttack", "Balasore and Cuttack"], "ans": "Balasore and Cuttack", "tag": ""}, {"id": 37, "q": "What is the title of Agriculture Policy 2020 of Odisha?", "opts": ["Samrudhi 2020", "Balaram 2020", "Upakari Bagicha 2020", "Kalia 2020"], "ans": "Samrudhi 2020", "tag": "OSSC BSSO 2022"}, {"id": 38, "q": "Which district of Odisha is the largest producer of rice?", "opts": ["Koraput", "Balangir", "Bargarh", "Dhenkanal"], "ans": "Bargarh", "tag": "OSSC Livestock Inspector 2021"}, {"id": 39, "q": "Rengali dam is built over which of the following river?", "opts": ["Baitarani", "Rushikulya", "Brahmani", "Mahanadi"], "ans": "Brahmani", "tag": "OSSSC Combined Recruitment 2022"}, {"id": 40, "q": "Which of the following districts of Odisha has topped in production of Turmeric?", "opts": ["Ganjam", "Mayurbhanj", "Kandhamal", "Sundargarh"], "ans": "Kandhamal", "tag": "OSSSC AI Exam 2021"}, {"id": 41, "q": "Consider the following statements about the aims of State Agricultural Policy, 2013.<br><br>1. To encourage modern farming system approach.<br>2. To encourage organic farming.<br>3. To focus on horticultural crops including dry-land horticulture.<br><br>Which of the above statements is/are Correct?", "opts": ["1 and 2", "2 and 3", "1 and 3", "All of the above"], "ans": "All of the above", "tag": ""}]}, {"id": "geo_mock_07", "title": "07 Animal Husbandry", "questions": [{"id": 1, "q": "What percentage of the state's Net Domestic Product (NDP) is officially contributed by the Livestock sector in Odisha?", "opts": ["7.25%", "5.00%", "10.50%", "12.00%"], "ans": "7.25%", "tag": ""}, {"id": 2, "q": "According to Basic Animal Husbandry Statistics 2023, what was Odisha’s rank among Indian states in egg production?", "opts": ["9th", "8th", "12th", "15th"], "ans": "9th", "tag": ""}, {"id": 3, "q": "Which specific breed of buffalo in Odisha is strictly noted for yielding milk with the highest fat content among all South Odishan breeds?", "opts": ["Manda", "Chilika", "Kalahandi", "Murrah"], "ans": "Manda", "tag": ""}, {"id": 4, "q": "According to the 20th Livestock Census (2019), approximately how many goats were recorded in Odisha?", "opts": ["63.9 Lakh", "50.5 Lakh", "72.1 Lakh", "45.3 Lakh"], "ans": "63.9 Lakh", "tag": ""}, {"id": 5, "q": "Which among the following is formally recognized as a specific breed of sheep native to the state of Odisha?", "opts": ["Ganjam", "Garole", "Nellore", "Mandya"], "ans": "Ganjam", "tag": ""}, {"id": 6, "q": "The indigenous pig breed commonly referred to as 'Pondi' or 'Thinga' is native to which of the following districts in Odisha?", "opts": ["Rayagada", "Koraput", "Malkangiri", "Kandhamal"], "ans": "Rayagada", "tag": ""}, {"id": 7, "q": "In which financial year was the comprehensive Poultry Development Policy officially launched by the Government of Odisha?", "opts": ["2015-16", "2012-13", "2018-19", "2020-21"], "ans": "2015-16", "tag": ""}, {"id": 8, "q": "How many district poultry hatcheries were successfully established under the SGSY Infrastructure Fund across the state of Odisha?", "opts": ["48", "30", "55", "62"], "ans": "48", "tag": ""}, {"id": 9, "q": "Where is the prominent Government Cattle Breeding Farm geographically located within the state of Odisha?", "opts": ["Sunabeda, Koraput", "Chiplima, Sambalpur", "Khapuria, Cuttack", "Bhanjanagar, Ganjam"], "ans": "Sunabeda, Koraput", "tag": ""}, {"id": 10, "q": "What does the acronym 'PDE Scheme' formally stand for in the context of animal husbandry initiatives in Odisha?", "opts": ["Promotion of Dairy Entrepreneurship", "Primary Dairy Expansion", "Poultry Development Enterprise", "Pastoral Disease Eradication"], "ans": "Promotion of Dairy Entrepreneurship", "tag": ""}, {"id": 11, "q": "Which specific livestock programme in Odisha comprises four key components: cattle development, goat development, fodder development, and the development of the Chipilima fodder farm?", "opts": ["Integrated Livestock Development Programme (Kalyani)", "Mukhyamantri Krushi Udyog Yojana", "State Livestock Health Scheme", "National Livestock Mission"], "ans": "Integrated Livestock Development Programme (Kalyani)", "tag": ""}, {"id": 12, "q": "The establishment and continuous operation of OMFED in Odisha is fundamentally symbolic of which major agricultural revolution?", "opts": ["White Revolution", "Green Revolution", "Blue Revolution", "Pink Revolution"], "ans": "White Revolution", "tag": ""}, {"id": 13, "q": "In which year was the Orissa State Cooperative Milk Producers' Federation (OMFED) officially established?", "opts": ["1980", "1985", "1990", "1995"], "ans": "1980", "tag": ""}, {"id": 14, "q": "OPOLFED operates under a two-tier organizational structure. Which exact entities constitute this functional system?", "opts": ["Primary Poultry Co-operative Society and Women Poultry Co-operative Society", "State Poultry Board and District Poultry Units", "National Co-operative Society and State Co-operative Society", "Village Poultry Units and Block Poultry Units"], "ans": "Primary Poultry Co-operative Society and Women Poultry Co-operative Society", "tag": ""}, {"id": 15, "q": "According to the prevalent Breeding Policy in Odisha, local indigenous cattle are officially recommended to be upgraded primarily with which breed?", "opts": ["Gir (Sindhi)", "Holstein Friesian", "Jersey", "Sahiwal"], "ans": "Gir (Sindhi)", "tag": ""}, {"id": 16, "q": "As documented in the state Economic Survey, what is the exact number of Exotic Cattle Breeding (ECB) farms currently operational in Odisha?", "opts": ["1", "3", "5", "7"], "ans": "1", "tag": ""}, {"id": 17, "q": "Where is the primary Frozen Semen Bank situated in the state of Odisha to actively support artificial insemination programs?", "opts": ["Cuttack", "Bhubaneswar", "Berhampur", "Sambalpur"], "ans": "Cuttack", "tag": ""}, {"id": 18, "q": "Which dedicated institute is located at Phulnakhara, Cuttack, specializing heavily in advanced livestock health care and diagnostics?", "opts": ["Animal Disease Research Institute", "State Veterinary Polyclinic", "Regional Center for Animal Health", "Central Avian Research Institute"], "ans": "Animal Disease Research Institute", "tag": ""}, {"id": 19, "q": "What was Odisha’s annual per-capita fish consumption reported for 2016–17?", "opts": ["13.49 kg", "10.25 kg", "16.50 kg", "9.80 kg"], "ans": "13.49 kg", "tag": ""}, {"id": 20, "q": "According to standard textbooks and verified official statistics, how many marine fish landing centres are present along the coast of Odisha?", "opts": ["73", "55", "60", "85"], "ans": "73", "tag": ""}, {"id": 21, "q": "Which coastal district in Odisha boasts the longest continuous geographical coastline?", "opts": ["Puri", "Ganjam", "Balasore", "Kendrapara"], "ans": "Puri", "tag": ""}, {"id": 22, "q": "The Odisha Maritime Fishing Regulation Act is strictly implemented to achieve which of the following primary objectives?", "opts": ["Safeguard coastal water areas", "Promote deep-sea fishing exports", "Subsidize motorized fishing boats", "Regulate the sale of freshwater fish"], "ans": "Safeguard coastal water areas", "tag": ""}, {"id": 23, "q": "The Fish Farmers Development Agency (FFDA) scheme operates fundamentally under which type of administrative funding mechanism?", "opts": ["Centrally Sponsored", "State Sponsored", "Public-Private Partnership", "Fully Privately Funded"], "ans": "Centrally Sponsored", "tag": ""}, {"id": 24, "q": "Under the state's Reservoir Fishery Policy, reservoirs of what minimum area capacity can be legally transferred to the jurisdiction of the Fisheries Department?", "opts": ["100 acres", "50 acres", "200 acres", "500 acres"], "ans": "100 acres", "tag": ""}, {"id": 25, "q": "In which year did the comprehensive Odisha Fisheries Policy officially come into existence to guide the overall growth of the sector?", "opts": ["2015", "2012", "2018", "2020"], "ans": "2015", "tag": ""}, {"id": 26, "q": "The Arni breed, primarily found in the Koraput district of Odisha, belongs to which specific livestock population?", "opts": ["Buffalo", "Cow", "Sheep", "Goat"], "ans": "Buffalo", "tag": "OSSC 2023"}, {"id": 27, "q": "The Kathargad–Dasmantpur population mentioned in local sheep records is associated with which type of animal?", "opts": ["Sheep", "Goat", "Pig", "Duck"], "ans": "Sheep", "tag": "OSSC 2023"}, {"id": 28, "q": "A government duck-breeding facility with a capacity of about 7,000 birds is situated in which district?", "opts": ["Cuttack", "Puri", "Khordha", "Balasore"], "ans": "Cuttack", "tag": ""}, {"id": 29, "q": "What is universally recognized and documented as the primary natural source of brackish water fisheries in the state of Odisha?", "opts": ["Chilika Lake", "Ansupa Lake", "Kanjia Lake", "Tampara Lake"], "ans": "Chilika Lake", "tag": ""}, {"id": 30, "q": "The Odisha Pisciculture Development Corporation Ltd. was officially formed in which of the following years?", "opts": ["1998", "1991", "1985", "2001"], "ans": "1998", "tag": "OSSC 2023"}, {"id": 31, "q": "Consider the following statements regarding fisheries and aquaculture in Odisha:<br>I. Central Institute of Fresh Water Aquaculture was established in 1987.<br>II. Chilika lake is the main source of brackish water fisheries in Odisha.<br>Which among the above statements is/are factually correct?", "opts": ["Both I and II", "Only I", "Only II", "Neither I nor II"], "ans": "Both I and II", "tag": "OSSC 2024 / OSSC 2022"}]}];
+      const STORAGE_KEY = "odisha_geography_cbt_v2";
+      const SECONDS_PER_QUESTION = 36;
+      const POSITIVE_MARKS = 2;
+      const NEGATIVE_MARKS = 0.5;
+      const OPTION_LETTERS = ["A", "B", "C", "D"];
+
+      // ---------------- Storage Helpers (Sandbox-safe) ----------------
+      function loadSavedResults() {
+        try {
+          const raw = window.localStorage.getItem(STORAGE_KEY);
+          return raw ? JSON.parse(raw) : {};
+        } catch (e) {
+          return {};
+        }
+      }
+
+      function saveResultRecord(mockId, record) {
+        try {
+          const all = loadSavedResults();
+          all[mockId] = record;
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(all));
+        } catch (e) {
+          // Ignore storage quota or sandbox restrictions gracefully
+        }
+      }
+
+      function clearAllSavedResults() {
+        try {
+          window.localStorage.removeItem(STORAGE_KEY);
+        } catch (e) {
+          // Ignore
+        }
+      }
+
+      // ---------------- Formatting Helpers ----------------
+      function formatMMSS(sec) {
+        const s = Math.max(0, Math.floor(sec));
+        const mins = Math.floor(s / 60);
+        const rem = s % 60;
+        return String(mins).padStart(2, "0") + ":" + String(rem).padStart(2, "0");
+      }
+
+      function formatDurationReadable(sec) {
+        const mins = Math.floor(sec / 60);
+        const rem = sec % 60;
+        if (rem === 0) return mins + " min";
+        return mins + "m " + rem + "s";
+      }
+
+      function formatScore(val) {
+        const rounded = Math.round(val * 100) / 100;
+        return Number.isInteger(rounded) ? String(rounded) : rounded.toFixed(1);
+      }
+
+      function renderRichMarkup(container, markup) {
+        const tpl = document.createElement("template");
+        tpl.innerHTML = String(markup == null ? "" : markup);
+        const allowed = { BR: 1, TABLE: 1, THEAD: 1, TBODY: 1, TR: 1, TH: 1, TD: 1, STRONG: 1, B: 1, EM: 1, I: 1 };
+        function cloneSafe(node) {
+          if (node.nodeType === 3) return document.createTextNode(node.nodeValue || "");
+          if (node.nodeType !== 1) return document.createTextNode("");
+          const tag = node.tagName;
+          if (!allowed[tag]) return document.createTextNode(node.textContent || "");
+          const el = document.createElement(tag.toLowerCase());
+          if (tag === "TABLE" && node.classList.contains("lists-table")) {
+            el.className = "lists-table";
+          }
+          for (let i = 0; i < node.childNodes.length; i++) {
+            el.appendChild(cloneSafe(node.childNodes[i]));
+          }
+          return el;
+        }
+        const frag = document.createDocumentFragment();
+        for (let i = 0; i < tpl.content.childNodes.length; i++) {
+          frag.appendChild(cloneSafe(tpl.content.childNodes[i]));
+        }
+        container.replaceChildren(frag);
+      }
+
+      function shuffleOptionsKeepAnchors(opts) {
+        const anchorRegex = /^(all of (the )?(above|these)|none of (the )?(above|these)|both\b)/i;
+        const regular = [];
+        const anchors = [];
+        for (let i = 0; i < opts.length; i++) {
+          if (anchorRegex.test(opts[i].trim())) {
+            anchors.push(opts[i]);
+          } else {
+            regular.push(opts[i]);
+          }
+        }
+        for (let i = regular.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = regular[i];
+          regular[i] = regular[j];
+          regular[j] = tmp;
+        }
+        return regular.concat(anchors);
+      }
+
+      // ---------------- App State ----------------
+      const state = {
+        selectedMockIndex: 0,
+        sessionQuestions: [],
+        answers: [],       // string or null
+        visited: [],       // boolean
+        marked: [],        // boolean
+        currentIdx: 0,
+        totalSeconds: 0,
+        remainingSeconds: 0,
+        timerId: null,
+        isPaused: false,
+        activeResultRecord: null,
+        activeFilter: "all"
+      };
+
+      // ---------------- DOM References ----------------
+      const views = {
+        dashboard: document.getElementById("dashboard-view"),
+        intro: document.getElementById("intro-view"),
+        exam: document.getElementById("exam-view"),
+        result: document.getElementById("result-view")
+      };
+
+      const elMockGrid = document.getElementById("mock-grid");
+      const elStatTotalMocks = document.getElementById("stat-total-mocks");
+      const elStatTotalQs = document.getElementById("stat-total-qs");
+      const elStatCompleted = document.getElementById("stat-completed-count");
+
+      const elIntroTitle = document.getElementById("intro-title");
+      const elIntroQs = document.getElementById("intro-qs");
+      const elIntroDuration = document.getElementById("intro-duration");
+      const elIntroMarks = document.getElementById("intro-marks");
+
+      const elExamTitle = document.getElementById("exam-title");
+      const elExamTimer = document.getElementById("exam-timer");
+      const elBtnFullscreen = document.getElementById("btn-fullscreen");
+      const elQCounter = document.getElementById("q-counter");
+      const elQTag = document.getElementById("q-tag");
+      const elQText = document.getElementById("q-text");
+      const elOptionsContainer = document.getElementById("options-container");
+      const elQuestionScroll = document.getElementById("question-scroll");
+      const elPaletteGrid = document.getElementById("palette-grid");
+
+      const elCntAnswered = document.getElementById("cnt-answered");
+      const elCntNotAnswered = document.getElementById("cnt-not-answered");
+      const elCntMarked = document.getElementById("cnt-marked");
+      const elCntNotVisited = document.getElementById("cnt-not-visited");
+
+      const elBtnPrev = document.getElementById("btn-prev");
+      const elBtnNext = document.getElementById("btn-next");
+      const elBtnClear = document.getElementById("btn-clear");
+      const elBtnReviewNext = document.getElementById("btn-review-next");
+
+      const elPauseOverlay = document.getElementById("pause-overlay");
+      const elPauseTimeLeft = document.getElementById("pause-time-left");
+      const elSubmitModal = document.getElementById("submit-modal");
+      const elResetModal = document.getElementById("reset-modal");
+
+      const elResTitle = document.getElementById("res-title");
+      const elResTimestamp = document.getElementById("res-timestamp");
+      const elResTimeTaken = document.getElementById("res-time-taken");
+      const elResScore = document.getElementById("res-score");
+      const elResAccuracy = document.getElementById("res-accuracy");
+      const elResCorrect = document.getElementById("res-correct");
+      const elResWrong = document.getElementById("res-wrong");
+      const elResUnattempted = document.getElementById("res-unattempted");
+      const elReviewList = document.getElementById("review-list");
+      const elFltAllCnt = document.getElementById("flt-all-cnt");
+      const elFltWrongCnt = document.getElementById("flt-wrong-cnt");
+      const elFltUnattCnt = document.getElementById("flt-unatt-cnt");
+
+      // ---------------- View Switching ----------------
+      function showView(name) {
+        Object.keys(views).forEach(function (k) {
+          views[k].classList.toggle("hidden", k !== name);
+        });
+        window.scrollTo(0, 0);
+      }
+
+      // ---------------- Fullscreen Helpers ----------------
+      function enterFullscreenSafe() {
+        try {
+          const docEl = document.documentElement;
+          if (!document.fullscreenElement && docEl.requestFullscreen) {
+            const p = docEl.requestFullscreen();
+            if (p && typeof p.catch === "function") {
+              p.catch(function () {});
+            }
+          }
+        } catch (e) {
+          // Ignore fullscreen refusal in sandboxed frames
+        }
+      }
+
+      function exitFullscreenSafe() {
+        try {
+          if (document.fullscreenElement && document.exitFullscreen) {
+            const p = document.exitFullscreen();
+            if (p && typeof p.catch === "function") {
+              p.catch(function () {});
+            }
+          }
+        } catch (e) {
+          // Ignore
+        }
+      }
+
+      function syncFullscreenButton() {
+        if (document.fullscreenElement) {
+          elBtnFullscreen.textContent = "Exit Fullscreen";
+        } else {
+          elBtnFullscreen.textContent = "Enter Fullscreen";
+        }
+      }
+
+      document.addEventListener("fullscreenchange", syncFullscreenButton);
+
+      // ---------------- Dashboard Rendering ----------------
+      function renderDashboard() {
+        const saved = loadSavedResults();
+        let totalQs = 0;
+        let attemptedCount = 0;
+
+        elMockGrid.innerHTML = "";
+
+        MOCK_TESTS.forEach(function (mock, idx) {
+          const qCount = mock.questions.length;
+          totalQs += qCount;
+          const durationSec = qCount * SECONDS_PER_QUESTION;
+          const maxMarks = qCount * POSITIVE_MARKS;
+          const prev = saved[mock.id];
+          if (prev) attemptedCount++;
+
+          const card = document.createElement("article");
+          card.className = "mock-card";
+
+          const topDiv = document.createElement("div");
+
+          const badge = document.createElement("span");
+          badge.className = "mock-num";
+          badge.textContent = "Mock Test " + String(idx + 1).padStart(2, "0");
+
+          const title = document.createElement("h3");
+          title.className = "mock-title";
+          title.textContent = mock.title;
+
+          const meta = document.createElement("div");
+          meta.className = "mock-meta";
+          meta.style.marginTop = "10px";
+          meta.innerHTML =
+            '<span class="meta-chip">' + qCount + ' Questions</span>' +
+            '<span class="meta-chip">' + formatDurationReadable(durationSec) + '</span>' +
+            '<span class="meta-chip">' + maxMarks + ' Marks</span>';
+
+          topDiv.appendChild(badge);
+          topDiv.appendChild(title);
+          topDiv.appendChild(meta);
+
+          if (prev) {
+            const scoreBar = document.createElement("div");
+            scoreBar.className = "saved-score-bar";
+            scoreBar.style.marginTop = "12px";
+            scoreBar.innerHTML =
+              '<span>Last Score: <strong>' + formatScore(prev.score) + ' / ' + prev.maxMarks + '</strong></span>' +
+              '<span>Accuracy: <strong>' + prev.accuracy + '%</strong></span>';
+            topDiv.appendChild(scoreBar);
+          }
+
+          const actions = document.createElement("div");
+          actions.className = "mock-actions";
+
+          const startBtn = document.createElement("button");
+          startBtn.type = "button";
+          startBtn.className = "btn btn-primary";
+          startBtn.textContent = prev ? "Retake Test" : "Start Test";
+          startBtn.addEventListener("click", function () {
+            openIntro(idx);
+          });
+          actions.appendChild(startBtn);
+
+          if (prev) {
+            const viewBtn = document.createElement("button");
+            viewBtn.type = "button";
+            viewBtn.className = "btn btn-outline";
+            viewBtn.textContent = "View Analysis";
+            viewBtn.addEventListener("click", function () {
+              state.selectedMockIndex = idx;
+              openResultView(prev);
+            });
+            actions.appendChild(viewBtn);
+          }
+
+          card.appendChild(topDiv);
+          card.appendChild(actions);
+          elMockGrid.appendChild(card);
+        });
+
+        elStatTotalMocks.textContent = String(MOCK_TESTS.length);
+        elStatTotalQs.textContent = String(totalQs);
+        elStatCompleted.textContent = attemptedCount + " of " + MOCK_TESTS.length + " attempted";
+      }
+
+      // ---------------- Intro Screen ----------------
+      function openIntro(mockIdx) {
+        state.selectedMockIndex = mockIdx;
+        const mock = MOCK_TESTS[mockIdx];
+        const qCount = mock.questions.length;
+        const durSec = qCount * SECONDS_PER_QUESTION;
+
+        elIntroTitle.textContent = mock.title;
+        elIntroQs.textContent = String(qCount);
+        elIntroDuration.textContent = formatDurationReadable(durSec);
+        elIntroMarks.textContent = String(qCount * POSITIVE_MARKS);
+
+        showView("intro");
+      }
+
+      // ---------------- Start Exam ----------------
+      function startExam() {
+        const mock = MOCK_TESTS[state.selectedMockIndex];
+        const qCount = mock.questions.length;
+
+        // Keep questions in exact order; randomize options per question
+        state.sessionQuestions = mock.questions.map(function (q) {
+          return {
+            id: q.id,
+            q: q.q,
+            opts: shuffleOptionsKeepAnchors(q.opts),
+            ans: q.ans,
+            tag: q.tag || ""
+          };
+        });
+
+        state.answers = new Array(qCount).fill(null);
+        state.visited = new Array(qCount).fill(false);
+        state.marked = new Array(qCount).fill(false);
+        state.currentIdx = 0;
+        state.visited[0] = true;
+        state.totalSeconds = qCount * SECONDS_PER_QUESTION;
+        state.remainingSeconds = state.totalSeconds;
+        state.isPaused = false;
+
+        elExamTitle.textContent = mock.title;
+        elPauseOverlay.classList.add("hidden");
+        elSubmitModal.classList.add("hidden");
+
+        showView("exam");
+        enterFullscreenSafe();
+        syncFullscreenButton();
+
+        renderQuestion();
+        renderPalette();
+        startTimer();
+      }
+
+      // ---------------- Timer ----------------
+      function stopTimer() {
+        if (state.timerId !== null) {
+          clearInterval(state.timerId);
+          state.timerId = null;
+        }
+      }
+
+      function updateTimerDisplay() {
+        elExamTimer.textContent = formatMMSS(state.remainingSeconds);
+        elExamTimer.classList.remove("warn", "danger");
+        if (state.remainingSeconds <= 60) {
+          elExamTimer.classList.add("danger");
+        } else if (state.remainingSeconds <= 180) {
+          elExamTimer.classList.add("warn");
+        }
+      }
+
+      function startTimer() {
+        stopTimer();
+        updateTimerDisplay();
+        state.timerId = setInterval(function () {
+          if (state.isPaused) return;
+          state.remainingSeconds--;
+          updateTimerDisplay();
+          if (state.remainingSeconds <= 0) {
+            stopTimer();
+            finalizeSubmission();
+          }
+        }, 1000);
+      }
+
+      // ---------------- Question & Palette Rendering ----------------
+      function getQuestionStatusClass(idx) {
+        if (!state.visited[idx]) return "st-not-visited";
+        const hasAns = state.answers[idx] !== null;
+        const isMarked = state.marked[idx];
+        if (hasAns && isMarked) return "st-answered-marked";
+        if (isMarked) return "st-marked";
+        if (hasAns) return "st-answered";
+        return "st-not-answered";
+      }
+
+      function renderQuestion() {
+        const idx = state.currentIdx;
+        const total = state.sessionQuestions.length;
+        const q = state.sessionQuestions[idx];
+        const selectedVal = state.answers[idx];
+
+        elQCounter.textContent = "Question No. " + (idx + 1) + " of " + total;
+        if (q.tag) {
+          elQTag.textContent = q.tag;
+          elQTag.classList.remove("hidden");
+        } else {
+          elQTag.textContent = "";
+          elQTag.classList.add("hidden");
+        }
+
+        renderRichMarkup(elQText, q.q);
+        elOptionsContainer.innerHTML = "";
+
+        q.opts.forEach(function (optText, optIdx) {
+          const row = document.createElement("label");
+          row.className = "option-row" + (selectedVal === optText ? " selected" : "");
+
+          const radio = document.createElement("input");
+          radio.type = "radio";
+          radio.name = "mcq-option";
+          radio.value = optText;
+          radio.checked = selectedVal === optText;
+
+          radio.addEventListener("change", function () {
+            state.answers[idx] = optText;
+            // Highlight selected option without revealing correctness or auto-jumping
+            const rows = elOptionsContainer.querySelectorAll(".option-row");
+            rows.forEach(function (r) { r.classList.remove("selected"); });
+            row.classList.add("selected");
+            renderPalette();
+          });
+
+          const letter = document.createElement("span");
+          letter.className = "option-letter";
+          letter.textContent = OPTION_LETTERS[optIdx] + ".";
+
+          const textSpan = document.createElement("span");
+          textSpan.className = "option-text";
+          textSpan.textContent = optText;
+
+          row.appendChild(radio);
+          row.appendChild(letter);
+          row.appendChild(textSpan);
+          elOptionsContainer.appendChild(row);
+        });
+
+        elBtnPrev.disabled = idx === 0;
+        elBtnNext.textContent = idx === total - 1 ? "Save" : "Next";
+        elQuestionScroll.scrollTop = 0;
+      }
+
+      function computeCounts() {
+        let answered = 0;
+        let notAnswered = 0;
+        let marked = 0;
+        let notVisited = 0;
+
+        for (let i = 0; i < state.sessionQuestions.length; i++) {
+          if (!state.visited[i]) {
+            notVisited++;
+          } else {
+            if (state.answers[i] !== null) {
+              answered++;
+            } else {
+              notAnswered++;
+            }
+            if (state.marked[i]) {
+              marked++;
+            }
+          }
+        }
+        return { answered: answered, notAnswered: notAnswered, marked: marked, notVisited: notVisited };
+      }
+
+      function renderPalette() {
+        const counts = computeCounts();
+        elCntAnswered.textContent = String(counts.answered);
+        elCntNotAnswered.textContent = String(counts.notAnswered);
+        elCntMarked.textContent = String(counts.marked);
+        elCntNotVisited.textContent = String(counts.notVisited);
+
+        elPaletteGrid.innerHTML = "";
+        for (let i = 0; i < state.sessionQuestions.length; i++) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "pal-btn " + getQuestionStatusClass(i) + (i === state.currentIdx ? " current" : "");
+          btn.textContent = String(i + 1);
+          btn.setAttribute("aria-label", "Go to Question " + (i + 1));
+          (function (targetIdx) {
+            btn.addEventListener("click", function () {
+              goToQuestion(targetIdx);
+            });
+          })(i);
+          elPaletteGrid.appendChild(btn);
+        }
+      }
+
+      function goToQuestion(targetIdx) {
+        if (targetIdx < 0 || targetIdx >= state.sessionQuestions.length) return;
+        state.currentIdx = targetIdx;
+        state.visited[targetIdx] = true;
+        renderQuestion();
+        renderPalette();
+      }
+
+      // ---------------- Exam Controls ----------------
+      elBtnPrev.addEventListener("click", function () {
+        if (state.currentIdx > 0) {
+          goToQuestion(state.currentIdx - 1);
+        }
+      });
+
+      elBtnNext.addEventListener("click", function () {
+        if (state.currentIdx < state.sessionQuestions.length - 1) {
+          goToQuestion(state.currentIdx + 1);
+        } else {
+          renderPalette();
+        }
+      });
+
+      elBtnClear.addEventListener("click", function () {
+        state.answers[state.currentIdx] = null;
+        state.marked[state.currentIdx] = false;
+        renderQuestion();
+        renderPalette();
+      });
+
+      elBtnReviewNext.addEventListener("click", function () {
+        state.marked[state.currentIdx] = true;
+        if (state.currentIdx < state.sessionQuestions.length - 1) {
+          goToQuestion(state.currentIdx + 1);
+        } else {
+          renderPalette();
+        }
+      });
+
+      document.getElementById("btn-pause").addEventListener("click", function () {
+        state.isPaused = true;
+        elPauseTimeLeft.textContent = formatMMSS(state.remainingSeconds);
+        elPauseOverlay.classList.remove("hidden");
+      });
+
+      document.getElementById("btn-resume-exam").addEventListener("click", function () {
+        state.isPaused = false;
+        elPauseOverlay.classList.add("hidden");
+      });
+
+      elBtnFullscreen.addEventListener("click", function () {
+        if (document.fullscreenElement) {
+          exitFullscreenSafe();
+        } else {
+          enterFullscreenSafe();
+        }
+      });
+
+      function openSubmitModal() {
+        const counts = computeCounts();
+        document.getElementById("mod-total").textContent = String(state.sessionQuestions.length);
+        document.getElementById("mod-answered").textContent = String(counts.answered);
+        document.getElementById("mod-not-answered").textContent = String(counts.notAnswered + counts.notVisited);
+        document.getElementById("mod-marked").textContent = String(counts.marked);
+        elSubmitModal.classList.remove("hidden");
+      }
+
+      document.getElementById("btn-submit-desktop").addEventListener("click", openSubmitModal);
+      document.getElementById("btn-submit-mobile").addEventListener("click", openSubmitModal);
+
+      document.getElementById("btn-cancel-submit").addEventListener("click", function () {
+        elSubmitModal.classList.add("hidden");
+      });
+
+      document.getElementById("btn-confirm-submit").addEventListener("click", function () {
+        elSubmitModal.classList.add("hidden");
+        finalizeSubmission();
+      });
+
+      // ---------------- Finalize & Save Analysis ----------------
+      function finalizeSubmission() {
+        stopTimer();
+        state.isPaused = false;
+        elPauseOverlay.classList.add("hidden");
+        exitFullscreenSafe();
+
+        const mock = MOCK_TESTS[state.selectedMockIndex];
+        const total = state.sessionQuestions.length;
+        let correct = 0;
+        let wrong = 0;
+        let unattempted = 0;
+        const reviewItems = [];
+
+        for (let i = 0; i < total; i++) {
+          const q = state.sessionQuestions[i];
+          const userAns = state.answers[i];
+          if (userAns === null) {
+            unattempted++;
+            reviewItems.push({
+              qNum: i + 1,
+              q: q.q,
+              tag: q.tag,
+              userAns: null,
+              correctAns: q.ans,
+              status: "unattempted"
+            });
+          } else if (userAns === q.ans) {
+            correct++;
+            // Correct questions intentionally omitted from solution list
+          } else {
+            wrong++;
+            reviewItems.push({
+              qNum: i + 1,
+              q: q.q,
+              tag: q.tag,
+              userAns: userAns,
+              correctAns: q.ans,
+              status: "wrong"
+            });
+          }
+        }
+
+        const attempted = correct + wrong;
+        const score = correct * POSITIVE_MARKS - wrong * NEGATIVE_MARKS;
+        const maxMarks = total * POSITIVE_MARKS;
+        const accuracy = attempted > 0 ? Math.round((correct / attempted) * 100) : 0;
+        const timeTakenSec = Math.max(0, state.totalSeconds - state.remainingSeconds);
+
+        const record = {
+          mockId: mock.id,
+          mockTitle: mock.title,
+          total: total,
+          correct: correct,
+          wrong: wrong,
+          unattempted: unattempted,
+          score: score,
+          maxMarks: maxMarks,
+          accuracy: accuracy,
+          timeTakenSec: timeTakenSec,
+          submittedAt: new Date().toLocaleString(),
+          reviewItems: reviewItems
+        };
+
+        saveResultRecord(mock.id, record);
+        openResultView(record);
+      }
+
+      // ---------------- Result & Solutions Rendering ----------------
+      function openResultView(record) {
+        state.activeResultRecord = record;
+        state.activeFilter = "all";
+
+        elResTitle.textContent = record.mockTitle;
+        elResTimestamp.textContent = "Completed on " + record.submittedAt + " (Saved in browser localStorage)";
+        elResTimeTaken.textContent = formatMMSS(record.timeTakenSec);
+        elResScore.textContent = formatScore(record.score) + " / " + record.maxMarks;
+        elResAccuracy.textContent = record.accuracy + "%";
+        elResCorrect.textContent = String(record.correct);
+        elResWrong.textContent = String(record.wrong);
+        elResUnattempted.textContent = String(record.unattempted);
+
+        elFltAllCnt.textContent = String(record.reviewItems.length);
+        elFltWrongCnt.textContent = String(record.wrong);
+        elFltUnattCnt.textContent = String(record.unattempted);
+
+        document.querySelectorAll(".filter-tab").forEach(function (tab) {
+          tab.classList.toggle("active", tab.getAttribute("data-filter") === "all");
+        });
+
+        renderReviewCards();
+        showView("result");
+      }
+
+      function renderReviewCards() {
+        const record = state.activeResultRecord;
+        if (!record) return;
+
+        elReviewList.innerHTML = "";
+        const items = record.reviewItems.filter(function (item) {
+          if (state.activeFilter === "all") return true;
+          return item.status === state.activeFilter;
+        });
+
+        if (record.reviewItems.length === 0) {
+          const perfect = document.createElement("div");
+          perfect.className = "empty-perfect";
+          perfect.textContent = "Perfect Score! Every question was answered correctly — there are no incorrect or un-attempted questions to review.";
+          elReviewList.appendChild(perfect);
+          return;
+        }
+
+        if (items.length === 0) {
+          const noneDiv = document.createElement("div");
+          noneDiv.className = "empty-perfect";
+          noneDiv.style.background = "#f8fafc";
+          noneDiv.style.borderColor = "#cbd5e1";
+          noneDiv.style.color = "#475569";
+          noneDiv.textContent = "No questions in this filter category.";
+          elReviewList.appendChild(noneDiv);
+          return;
+        }
+
+        items.forEach(function (item) {
+          const card = document.createElement("article");
+          card.className = "review-card" + (item.status === "unattempted" ? " unattempted" : "");
+
+          const top = document.createElement("div");
+          top.className = "review-top";
+
+          const leftMeta = document.createElement("div");
+          leftMeta.style.display = "flex";
+          leftMeta.style.alignItems = "center";
+          leftMeta.style.gap = "8px";
+          leftMeta.style.flexWrap = "wrap";
+
+          const qBadge = document.createElement("strong");
+          qBadge.style.fontSize = "13.5px";
+          qBadge.style.color = "var(--tcs-navy)";
+          qBadge.textContent = "Q" + item.qNum;
+          leftMeta.appendChild(qBadge);
+
+          if (item.tag) {
+            const tagEl = document.createElement("span");
+            tagEl.className = "exam-tag-badge";
+            tagEl.textContent = item.tag;
+            leftMeta.appendChild(tagEl);
+          }
+
+          const statusChip = document.createElement("span");
+          statusChip.className = "status-chip " + (item.status === "wrong" ? "chip-wrong" : "chip-unattempted");
+          statusChip.textContent = item.status === "wrong" ? "Incorrect (-0.5)" : "Un-attempted (0)";
+
+          top.appendChild(leftMeta);
+          top.appendChild(statusChip);
+
+          const qText = document.createElement("div");
+          qText.className = "review-q";
+          renderRichMarkup(qText, item.q);
+
+          const ansGrid = document.createElement("div");
+          ansGrid.className = "review-answers";
+
+          const yourBox = document.createElement("div");
+          yourBox.className = "ans-box" + (item.status === "wrong" ? " ans-wrong" : "");
+          const yourLbl = document.createElement("div");
+          yourLbl.className = "ans-label";
+          yourLbl.textContent = "Your Answer";
+          const yourVal = document.createElement("div");
+          yourVal.style.fontWeight = "600";
+          yourVal.textContent = item.userAns !== null ? item.userAns : "Not Attempted";
+          yourBox.appendChild(yourLbl);
+          yourBox.appendChild(yourVal);
+
+          const corrBox = document.createElement("div");
+          corrBox.className = "ans-box ans-correct";
+          const corrLbl = document.createElement("div");
+          corrLbl.className = "ans-label";
+          corrLbl.textContent = "Correct Answer";
+          const corrVal = document.createElement("div");
+          corrVal.style.fontWeight = "700";
+          corrVal.textContent = item.correctAns;
+          corrBox.appendChild(corrLbl);
+          corrBox.appendChild(corrVal);
+
+          ansGrid.appendChild(yourBox);
+          ansGrid.appendChild(corrBox);
+
+          card.appendChild(top);
+          card.appendChild(qText);
+          card.appendChild(ansGrid);
+          elReviewList.appendChild(card);
+        });
+      }
+
+      // ---------------- Navigation & Filter Events ----------------
+      document.querySelectorAll(".filter-tab").forEach(function (tab) {
+        tab.addEventListener("click", function () {
+          state.activeFilter = tab.getAttribute("data-filter");
+          document.querySelectorAll(".filter-tab").forEach(function (t) {
+            t.classList.toggle("active", t === tab);
+          });
+          renderReviewCards();
+        });
+      });
+
+      document.getElementById("btn-intro-back").addEventListener("click", function () {
+        renderDashboard();
+        showView("dashboard");
+      });
+
+      document.getElementById("btn-intro-back-top").addEventListener("click", function () {
+        renderDashboard();
+        showView("dashboard");
+      });
+
+      document.getElementById("btn-start-exam").addEventListener("click", startExam);
+
+      document.getElementById("btn-result-home").addEventListener("click", function () {
+        renderDashboard();
+        showView("dashboard");
+      });
+
+      document.getElementById("btn-result-retake").addEventListener("click", function () {
+        openIntro(state.selectedMockIndex);
+      });
+
+      document.getElementById("btn-clear-storage").addEventListener("click", function () {
+        elResetModal.classList.remove("hidden");
+      });
+
+      document.getElementById("btn-cancel-reset").addEventListener("click", function () {
+        elResetModal.classList.add("hidden");
+      });
+
+      document.getElementById("btn-confirm-reset").addEventListener("click", function () {
+        clearAllSavedResults();
+        elResetModal.classList.add("hidden");
+        renderDashboard();
+      });
+
+      // ---------------- Init ----------------
+      renderDashboard();
+      showView("dashboard");
+    })();
+  </script>
+</body>
+</html>
